@@ -139,3 +139,35 @@ def test_panel_a_profile_badges_hide_no_observation(figure):
         assert clearance > 0, (
             f"panel a's badge {number} overlaps an observation by {-clearance:.2f} points"
         )
+
+
+def test_no_panel_d_label_is_crossed_by_the_heavy_target_line(figure):
+    """Each profile's own line (the intended character across Neural, Prior and Fused) is the
+    heavy one. A label of the figure's own panel d that it runs through is struck out: the
+    first profile's "top 'SP'" was, before it was lifted clear of the line."""
+    renderer = _renderer(figure)
+    checked = 0
+    for axis in figure.axes:
+        if axis.get_yscale() != "log":
+            continue
+        heavy = [line for line in axis.get_lines() if line.get_linewidth() >= 1.5]
+        assert len(heavy) <= 1
+        if not heavy:
+            continue
+        pixels = axis.transData.transform(np.column_stack(heavy[0].get_data()))
+        # sample every segment finely, so a label between two vertices cannot be missed
+        points = np.vstack([
+            np.linspace(start, end, 200) for start, end in zip(pixels[:-1], pixels[1:])
+        ])
+        for text in axis.texts:
+            if not text.get_visible() or not text.get_text().strip():
+                continue
+            box = text.get_window_extent(renderer)
+            slack = 1.0 / 72 * figure.dpi  # one point
+            inside = ((points[:, 0] > box.x0 - slack) & (points[:, 0] < box.x1 + slack)
+                      & (points[:, 1] > box.y0 - slack) & (points[:, 1] < box.y1 + slack))
+            assert not inside.any(), (
+                f"the heavy line runs through the label {text.get_text()!r}"
+            )
+            checked += 1
+    assert checked >= 5, f"only {checked} panel d labels were checked"

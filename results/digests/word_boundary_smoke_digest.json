@@ -1,0 +1,873 @@
+{
+ "code_sha": "ea67718b9f9df063cda5367b5b9194e57f56e0f4",
+ "code_dirty": null,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/priors.py": "50828eeb89436415be394d6a6a0959913125c4a270968163904782d3d2ad05ab",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/replay.py": "a216a4fba91c8c3dfa09158a85fd172bad82b2199099e02308bdaddde0015a41",
+  "authorship/sequential.py": "aaded9d1a017ed3e0d0c4187ec88101973c86e7eb00ec48db1fcfbf3ed58503e",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/free_composition.py": "6302f580583ad566c71e3f537d0ce5bd06f32e207680a1ea675f7ba480078347",
+  "scripts/run_stats.py": "a85af86909b137ea373d95d2e468dc40071ab55fcbb5b5ac4cd7d55662c199f2",
+  "scripts/word_boundary_smoke_digest.py": "5bd0fc82b12a3609363f79b3b207bf14169706fc8628d5f2269a6276f56f7fe6"
+ },
+ "environment": {
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "scipy": "1.13.1",
+  "scikit_learn": "1.6.1",
+  "statsmodels": "0.14.6",
+  "pyarrow": "21.0.0",
+  "machine": "arm64",
+  "platform": "Darwin",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "created": "2026-12-14 08:04:38 EST",
+ "model": {
+  "name": "Qwen/Qwen2.5-32B",
+  "revision": "1818d35814b8319459f4bd55ed1ac8709630f003",
+  "device": "mps",
+  "dtype": "float16"
+ },
+ "smoke_run": {
+  "script": "scripts/remote/word_boundary_smoke.py",
+  "script_sha256": "876055285007832b5e9e8ba13f267f5f6aba97acd48be566f236caa2ef756905",
+  "staged_code_sha": "97ff884a89e6bcf5922173c9440fad596b714d89",
+  "output_sha256": "0b512ecc452b6c3b132b01f93f6b6f3f74ded9cab76426504e494c12fd3c66e6",
+  "ran_eastern": "2026-12-13 21:53 to about 22:03 EST",
+  "environment": "the pinned environment of this digest's build",
+  "torch": "2.8.0",
+  "transformers": "4.57.6"
+ },
+ "inputs": {
+  "prior_caches": [
+   {
+    "file": "prior_cache__Qwen_Qwen2.5-32B.parquet",
+    "folder": "cells",
+    "sha256": "a78c5f941fb8f852c0061c8f41793584305174b84f12c147b6f2729b0da186f7"
+   },
+   {
+    "file": "prior_cache__Qwen_Qwen2.5-32B.parquet",
+    "folder": "cells_secondary",
+    "sha256": "efafb607ca5515e6ec275e7e9d397b1ceb03644634cdc90cfb9e145113aff3fb"
+   }
+  ],
+  "rows": {
+   "file": "rows__conversational__Qwen_Qwen2.5-32B__swlda8__fixed__none__pass00.parquet",
+   "sha256": "6a961aaa507413827c13dd3c6edbd86a57ea4b5c2035dd90e002d04f9e1b5f85"
+  }
+ },
+ "definitions": {
+  "smoke_check": "a check of the word-boundary-aware projection on a sample of contexts, not the closed-loop replay: the contexts and the speller's emissions are those of the stored replay under the primary projection, and nothing downstream of the prior (fusion, emissions, accuracy) was recomputed",
+  "primary": "the replay's own prefix-locked scoring of the context as it stands (trailing space included), read from the stored prior cache",
+  "word_boundary_aware": "the context scored without its one trailing space, only tokens beginning with a space projected onto the character after it, the bare space token read one token ahead, renormalised over the 36 symbols",
+  "rank": "1 + the number of symbols with a higher probability (ties share a rank)",
+  "target_probability": "raw prior probability of the intended character, before the held-out prior temperature (which leaves ranks unchanged)",
+  "after_space_sample": "40 distinct contexts drawn without replacement (numpy default_rng(1), after the draws of the tokenizer and unchanged-scoring samples) from the contexts ending in a space whose text equals the message prefix (context_correct), first occurrence of each context, in the rows of the conversational targets under no correction, pass 0, reference prior with the headline decoder",
+  "not_ending_in_space_sample": "20 contexts drawn without replacement (the same generator, after the 500 contexts of the tokenizer check) from the sorted contexts not ending in a space of the merged stored prior caches; each was scored afresh by the word-boundary-aware scorer and compared with the cache",
+  "tokenizer_check": "for 500 contexts drawn first from the same sorted list, and k = 1, 2, 3 trailing spaces: the encoding of context + k spaces + word starts with the encoding of context + (k - 1) spaces, followed by a token beginning with a space and the word's first letter (words hello, the, x), or by the bare space token and the digit (word 5); counts of 500",
+  "per_context_word_boundary_aware": "the smoke output stored no boundary-aware prior per context: target_probability, target_rank and space_rank are missing (null); top3_stored holds the three most probable symbols for the 8 contexts it printed, null for the others"
+ },
+ "summary": {
+  "space_ranked_first": {
+   "n": 40,
+   "primary": 31,
+   "word_boundary_aware": 0
+  },
+  "target_ranked_first": {
+   "n": 40,
+   "primary": 0,
+   "word_boundary_aware": 11
+  },
+  "median_target_probability": {
+   "n": 40,
+   "primary": 2.8711680897686165e-05,
+   "word_boundary_aware": 0.1868145651875418
+  },
+  "median_space_probability_word_boundary_aware": 0.001528365107539292,
+  "not_ending_in_space_identical": {
+   "n": 20,
+   "identical": 20,
+   "max_abs_difference": 0.0
+  }
+ },
+ "after_space": {
+  "n": 40,
+  "contexts": [
+   {
+    "context": "HOW WAS ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 3,
+     "target_rank": 21,
+     "target_probability": 9.482859240961261e-06,
+     "top_symbol": "2"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "T",
+      "Y",
+      "I"
+     ]
+    }
+   },
+   {
+    "context": "HI DO I HAVE TO PAY TO ",
+    "target": "G",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 26,
+     "target_probability": 1.1148216799483635e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "U",
+      "G",
+      "A"
+     ]
+    }
+   },
+   {
+    "context": "I REALLY ENJOY YOUR CLASS BECAUSE IT ",
+    "target": "I",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 5,
+     "target_probability": 0.007170453201979399,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "I",
+      "H",
+      "M"
+     ]
+    }
+   },
+   {
+    "context": "CAN YOU BRING ",
+    "target": "M",
+    "primary": {
+     "space_rank": 3,
+     "target_rank": 27,
+     "target_probability": 3.3988101222348632e-06,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "T",
+      "M",
+      "A"
+     ]
+    }
+   },
+   {
+    "context": "WHY WERE ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 6,
+     "target_rank": 28,
+     "target_probability": 3.896365797118051e-06,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "T",
+      "Y",
+      "S"
+     ]
+    }
+   },
+   {
+    "context": "MAY I EMAIL ",
+    "target": "T",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 22,
+     "target_probability": 1.9673227143357508e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "Y",
+      "T",
+      "I"
+     ]
+    }
+   },
+   {
+    "context": "DUDE ",
+    "target": "W",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 31,
+     "target_probability": 6.513498192362022e-06,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "I",
+      "T",
+      "W"
+     ]
+    }
+   },
+   {
+    "context": "I HATE ",
+    "target": "T",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 21,
+     "target_probability": 3.473760443739593e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": [
+      "T",
+      "M",
+      "I"
+     ]
+    }
+   },
+   {
+    "context": "THERE ",
+    "target": "I",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 11,
+     "target_probability": 0.009327901527285576,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "THAT CAR ",
+    "target": "L",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 18,
+     "target_probability": 7.757055573165417e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I REALLY ENJOY YOUR ",
+    "target": "C",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 20,
+     "target_probability": 4.725408143713139e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "PLEASE READ LOUDLY I CANT ",
+    "target": "H",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 18,
+     "target_probability": 0.0001785570930223912,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I AM SO GLAD ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 24,
+     "target_probability": 1.5471154256374575e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I AM YOUR STUDENT ",
+    "target": "O",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 14,
+     "target_probability": 0.00032438497873954475,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "LETS ",
+    "target": "S",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 21,
+     "target_probability": 1.5405030353576876e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "DID YOU NEED ",
+    "target": "A",
+    "primary": {
+     "space_rank": 3,
+     "target_rank": 16,
+     "target_probability": 6.191169086378068e-05,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "BRO ",
+    "target": "D",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 28,
+     "target_probability": 1.0353171091992408e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "WHY DID YOU DO ",
+    "target": "T",
+    "primary": {
+     "space_rank": 10,
+     "target_rank": 22,
+     "target_probability": 2.193438149333815e-06,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "IF I DID GIVE ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 2,
+     "target_rank": 31,
+     "target_probability": 3.2421251034975285e-06,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "TRY ",
+    "target": "T",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 23,
+     "target_probability": 9.530374882160686e-06,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "DUDE WE ",
+    "target": "N",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 17,
+     "target_probability": 6.437404226744547e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "HOW ARE THINGS GOING ",
+    "target": "W",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 28,
+     "target_probability": 1.2142138984927442e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I HAVE A QUESTION ",
+    "target": "A",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 15,
+     "target_probability": 7.801473839208484e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "CAN YOU PLEASE TELL ME WHAT ",
+    "target": "T",
+    "primary": {
+     "space_rank": 4,
+     "target_rank": 23,
+     "target_probability": 4.561301466310397e-06,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "MARY I THINK ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 26,
+     "target_probability": 9.23635161598213e-06,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "YOU ARE SO HARD ",
+    "target": "W",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 22,
+     "target_probability": 3.2966636354103684e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "DO YOU WANT TO GO ",
+    "target": "O",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 11,
+     "target_probability": 0.0031611304730176926,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I REALLY ENJOY YOUR CLASS BECAUSE IT IS VERY ENGAGING ",
+    "target": "O",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 12,
+     "target_probability": 0.00023320199397858232,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "ILL BE THERE AROUND NOON TO TAKE YOU TO ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 26,
+     "target_probability": 3.2291012757923454e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "THE KIDS ARE DOING ",
+    "target": "F",
+    "primary": {
+     "space_rank": 6,
+     "target_rank": 27,
+     "target_probability": 7.496553735109046e-06,
+     "top_symbol": "2"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I HAVE A QUESTION ABOUT THE ",
+    "target": "A",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 17,
+     "target_probability": 6.899012805661187e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "I HOPE ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 24,
+     "target_probability": 1.0808839761011768e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "HOW OLD IS ",
+    "target": "S",
+    "primary": {
+     "space_rank": 8,
+     "target_rank": 22,
+     "target_probability": 1.0208300409431104e-05,
+     "top_symbol": "1"
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "ILL SEE ",
+    "target": "Y",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 19,
+     "target_probability": 3.485150955384597e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "WERE YOU ABLE TO GRADE THE ESSAYS THAT WERE DUE LAST ",
+    "target": "W",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 16,
+     "target_probability": 0.0002244312345283106,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "PLEASE READ LOUDLY I ",
+    "target": "C",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 19,
+     "target_probability": 6.278433284023777e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "MY BACK IS ",
+    "target": "S",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 20,
+     "target_probability": 4.2174506234005094e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "PLEASE ",
+    "target": "S",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 22,
+     "target_probability": 1.1210596312594134e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "WHEN ARE YOU LEAVING ",
+    "target": "F",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 25,
+     "target_probability": 2.5132349037448876e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   },
+   {
+    "context": "THANK YOU FOR ",
+    "target": "T",
+    "primary": {
+     "space_rank": 1,
+     "target_rank": 20,
+     "target_probability": 3.318187373224646e-05,
+     "top_symbol": " "
+    },
+    "word_boundary_aware": {
+     "space_rank": null,
+     "target_rank": null,
+     "target_probability": null,
+     "top3_stored": null
+    }
+   }
+  ],
+  "row_sums_word_boundary_aware": [
+   0.9999999999999998,
+   1.0000000000000002
+  ],
+  "seconds_per_context": 8.466
+ },
+ "not_ending_in_space": {
+  "n": 20,
+  "n_identical": 20,
+  "max_abs_difference": 0.0,
+  "seconds_per_context": 9.497,
+  "contexts": [
+   "WHL",
+   "MATYS",
+   "KASH",
+   "REYVD",
+   "GRIZE",
+   "N N",
+   "WI AR",
+   "489 4",
+   "R88",
+   "H291",
+   "H IIP",
+   "WHAT WAS       AV",
+   "ITS NICE TO SEE 1OU  ECIDED IN FAVOR OF IT 4UT I 4OULDVE TAKEN A 4IT 1",
+   "BNLTR",
+   "I 1LD V     PEI6E      P1 VJ         D 51E3 7N VJP1",
+   "CAN  OU   K",
+   "DXC  E",
+   "HGIH 1D 2H6M 8I77D",
+   "DELAIY",
+   "WE A I 8O 5S T  PLAN A PARTY FOR M"
+  ]
+ },
+ "tokenizer": {
+  "len_tokenizer": 151665,
+  "bare_space_token_id": 220,
+  "n_space_led_grid_tokens": 44978,
+  "space_led_tokens_per_symbol": {
+   "A": 2963,
+   "B": 2258,
+   "C": 4146,
+   "D": 2642,
+   "E": 1971,
+   "F": 1795,
+   "G": 1559,
+   "H": 1469,
+   "I": 1809,
+   "J": 559,
+   "K": 761,
+   "L": 1524,
+   "M": 2503,
+   "N": 1315,
+   "O": 1068,
+   "P": 3369,
+   "Q": 299,
+   "R": 2356,
+   "S": 4477,
+   "T": 2417,
+   "U": 871,
+   "V": 954,
+   "W": 1095,
+   "X": 124,
+   "Y": 270,
+   "Z": 208,
+   " ": 196,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0
+  },
+  "canonical_next_token_checks_of_500": {
+   "hello|1": 500,
+   "hello|2": 500,
+   "hello|3": 500,
+   "the|1": 500,
+   "the|2": 500,
+   "the|3": 500,
+   "x|1": 500,
+   "x|2": 500,
+   "x|3": 500,
+   "5|1": 500,
+   "5|2": 500,
+   "5|3": 500
+  }
+ },
+ "values_from_stored_outputs": true
+}

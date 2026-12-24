@@ -247,12 +247,106 @@ def prefix_locked_prior(
     return symbol_mass / total
 
 
+def build_space_led_projection(tokenizer, vocabulary_size: int) -> np.ndarray:
+    """Map every token that begins with a space onto the grid symbol of the character after
+    that space, folded as ``build_symbol_projection`` folds a token's first character (a space
+    stays a space; anything else is upper-cased and kept only when it is a grid symbol).
+
+    A token that does not begin with a space would continue the previous word, and the bare
+    space token carries no character after its space: both get an all-zero row (the bare space
+    is read one token ahead by ``word_boundary_prior``).
+    """
+    projection = np.zeros((vocabulary_size, N_SYMBOLS))
+    for token_id in range(vocabulary_size):
+        text = tokenizer.decode([token_id])
+        if len(text) < 2 or text[0] != " ":
+            continue
+        after = text[1]
+        symbol = " " if after == " " else after.upper()
+        if symbol in ALPHABET:
+            projection[token_id, symbol_index(symbol)] = 1.0
+    return projection
+
+
+def bare_space_token_id(tokenizer) -> int | None:
+    """The token that is exactly one space: a space encoded alone as one token that decodes back
+    to a space, or None when the tokenizer has no such token."""
+    ids = tokenizer.encode(" ", add_special_tokens=False)
+    if len(ids) == 1 and tokenizer.decode([int(ids[0])]) == " ":
+        return int(ids[0])
+    return None
+
+
+def word_boundary_prior(
+    context: str,
+    tokenizer,
+    model,
+    device,
+    seed_ids: list[int],
+    projection: np.ndarray,
+    space_led_projection: np.ndarray,
+    space_token_id: int | None,
+    casing: str = "lower",
+    frame: str | None = None,
+) -> np.ndarray:
+    """P(next character | context) read at the word boundary the tokenizer uses.
+
+    A context that does not end in a space is scored exactly as ``prefix_locked_prior`` scores
+    it (the same call). A byte-level BPE tokenizer carries a word's leading space inside the
+    word's token, so a context ending in a space is out of distribution: the model sees a bare
+    space token, which in its training text precedes digits, more spaces or line breaks, not
+    words. For such a context one trailing space is removed and the rest of the context is
+    encoded as ``prefix_locked_prior`` encodes any context (earlier spaces stay, as whitespace
+    tokens); one forward pass gives the next-token distribution there. Only tokens that begin
+    with a space are kept, each projected onto the character after its space
+    (``build_space_led_projection``); tokens that would continue the previous word are left
+    out. The bare space token is the one space-led token without a character after its space:
+    its probability is spread by the first character of the token after it (the same forward
+    pass, read one position later, so a digit after a space keeps the mass the tokenizer gives
+    it). The kept mass is renormalised over the 36 symbols (uniform when none is kept, as in
+    ``prefix_locked_prior``).
+    """
+    if not context.endswith(" "):
+        return prefix_locked_prior(
+            context, tokenizer, model, device, seed_ids, projection, casing=casing, frame=frame
+        )
+    if frame is not None and not frame.endswith("{prefix}"):
+        raise ValueError("a word-boundary-aware prior needs a frame that ends with {prefix}")
+    import torch
+
+    stripped = context[:-1]
+    text = stripped.lower() if casing == "lower" else stripped.upper()
+    if frame:
+        text = frame.format(prefix=text)
+    token_ids = seed_ids + (tokenizer.encode(text) if text else [])
+    look_ahead = space_token_id is not None
+    input_ids = torch.tensor([token_ids + ([int(space_token_id)] if look_ahead else [])], device=device)
+    with torch.no_grad():
+        logits = model(input_ids).logits[0]
+    before = torch.softmax(logits[-2 if look_ahead else -1].float(), dim=-1)
+    led = torch.as_tensor(space_led_projection, dtype=before.dtype, device=before.device)
+    symbol_mass = before @ led
+    if look_ahead:
+        after = torch.softmax(logits[-1].float(), dim=-1)
+        first = torch.as_tensor(projection, dtype=after.dtype, device=after.device)
+        symbol_mass = symbol_mass + before[int(space_token_id)] * (after @ first)
+    symbol_mass = symbol_mass.cpu().numpy().astype(float)
+    total = float(symbol_mass.sum())
+    if total <= 0:
+        return uniform_prior()
+    return symbol_mass / total
+
+
 class TransformerPrior:
     """Next-symbol prior from a causal language model.
 
     The context is presented in lower case because natural-language models are trained on
     mixed-case text; the speller alphabet is upper case, so predicted first characters are
     folded back to upper case. Casing can be switched for sensitivity analysis.
+
+    ``word_boundary_aware`` (default False) scores a context that ends in a space with
+    ``word_boundary_prior``; every other context is scored by ``prefix_locked_prior`` exactly as
+    without it.
     """
 
     def __init__(
@@ -262,6 +356,7 @@ class TransformerPrior:
         device: str | None = None,
         frame: str | None = None,
         dtype: str | None = None,
+        word_boundary_aware: bool = False,
     ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -270,6 +365,9 @@ class TransformerPrior:
             raise ValueError(f"unknown casing: {casing}")
         if frame is not None and "{prefix}" not in frame:
             raise ValueError("frame must contain a {prefix} placeholder")
+        if word_boundary_aware and frame is not None and not frame.endswith("{prefix}"):
+            raise ValueError("a word-boundary-aware prior needs a frame that ends with {prefix}")
+        self.word_boundary_aware = bool(word_boundary_aware)
         self.model_name = model_name
         self.name = model_name
         self.casing = casing
@@ -287,6 +385,9 @@ class TransformerPrior:
         )
         self._seed_ids = self._build_seed_ids()
         self._projection = self._build_projection()
+        if self.word_boundary_aware:
+            self._space_led_projection = build_space_led_projection(self.tokenizer, self._projection.shape[0])
+            self._space_token_id = bare_space_token_id(self.tokenizer)
         self._cache: dict[str, np.ndarray] = {}
 
     def _build_projection(self) -> "np.ndarray":
@@ -315,14 +416,35 @@ class TransformerPrior:
         exactly once and never re-tokenizes it per candidate.
         """
         if context not in self._cache:
-            self._cache[context] = prefix_locked_prior(
-                context, self.tokenizer, self.model, self.device,
-                self._seed_ids, self._projection, casing=self.casing, frame=self.frame,
-            )
+            if self.word_boundary_aware and context.endswith(" "):
+                self._cache[context] = word_boundary_prior(
+                    context, self.tokenizer, self.model, self.device, self._seed_ids, self._projection,
+                    self._space_led_projection, self._space_token_id, casing=self.casing, frame=self.frame,
+                )
+            else:
+                self._cache[context] = prefix_locked_prior(
+                    context, self.tokenizer, self.model, self.device,
+                    self._seed_ids, self._projection, casing=self.casing, frame=self.frame,
+                )
         return self._cache[context]
 
     def priors(self, contexts: list[str]) -> np.ndarray:
         return np.stack([self.prior(context) for context in contexts])
+
+    def first_character_prior(self, context: str) -> np.ndarray:
+        """The replay's standard prefix-locked first-character prior, also from a word-boundary-aware
+        instance, so that one loaded model gives both projections. A context that does not end in a
+        space has one value under both (``prior`` is called and its cached value shared); a context
+        ending in a space is scored by ``prefix_locked_prior`` exactly as a default instance scores it."""
+        if not (self.word_boundary_aware and context.endswith(" ")):
+            return self.prior(context)
+        cache = self.__dict__.setdefault("_first_character_cache", {})
+        if context not in cache:
+            cache[context] = prefix_locked_prior(
+                context, self.tokenizer, self.model, self.device,
+                self._seed_ids, self._projection, casing=self.casing, frame=self.frame,
+            )
+        return cache[context]
 
     def _legacy_full_sequence_prior(self, context: str) -> np.ndarray:
         """Score all 36 continuations as complete re-tokenized sequences (legacy method).

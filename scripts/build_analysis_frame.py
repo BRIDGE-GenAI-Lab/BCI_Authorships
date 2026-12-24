@@ -16,8 +16,11 @@ import numpy as np
 import pandas as pd
 
 PROJECT = Path(__file__).resolve().parents[1]
-COMPANION = PROJECT.parent / "study_bigp3_als_calibration"
 sys.path.insert(0, str(PROJECT))
+
+from authorship.paths import companion_root  # noqa: E402
+
+COMPANION = companion_root()
 sys.path.insert(0, str(COMPANION / "src"))
 
 from bigp3_als.edf import parse_source_path, select_edf_paths  # noqa: E402

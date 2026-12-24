@@ -5,13 +5,13 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-import matplotlib.lines as mlines  # noqa: E402
 from matplotlib import font_manager as _fm  # noqa: E402
 
 INK = "#1A1A1A"  # axes, text, main data
 KEY = "#2C5FAA"  # the one accent
 ERROR = "#C0392B"  # errors and the worse outcome only
 CONTEXT = "#9AA0A6"  # secondary data
+ACCENT2 = "#1B7340"  # a second accent
 ACCENT3 = "#C65102"  # a further accent
 MUTED = "#6B7280"  # notes and reference lines
 
@@ -87,9 +87,3 @@ def legend_below(fig, handles, labels, ncol=5, y=-0.02, fontsize=8):
     for txt in leg.get_texts():
         txt.set_fontweight('bold')
     return leg
-
-
-def swatch(color, marker='o', ls='-', lw=2.6):
-    """A bold colored line+marker handle for a horizontal legend row."""
-    return mlines.Line2D([], [], color=color, lw=lw, marker=marker, ms=7,
-                         mfc=color, mec='white', mew=0.6, ls=ls)

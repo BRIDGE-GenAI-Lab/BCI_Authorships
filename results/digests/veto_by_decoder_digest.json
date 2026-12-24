@@ -1,0 +1,199 @@
+{
+  "description": "Held-out veto (the neural decision replaces the fused one on a flagged reversal) for the logistic decoder (reproducing Table S34) and for SWLDA as an exploratory repeat on the same threshold grid",
+  "code_sha": "62f5d8fde548d8823c75a120073dd6c87d3399e8",
+  "code_dirty": false,
+  "code_files_sha256": {
+    "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+    "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+    "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+    "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+    "authorship/measures.py": "ef9fcb756ddadf77e6c874cc8eaaad27d586a670786cf71c2eb115be92556da7",
+    "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+    "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+    "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+    "authorship/strict_calibration.py": "59463cfe625f8c5d08e15ac7a1114635b3c7c3f37ec15ef404eed2a6d6c6f840",
+    "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+    "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+    "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+    "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+    "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+    "scripts/veto_by_decoder.py": "fab6e902c88d36e550193891c87ef43074f05fe181ceffbee423d6b550cebd98"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "statsmodels": "0.14.6",
+    "pyarrow": "21.0.0",
+    "machine": "arm64",
+    "platform": "Darwin",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "pinned": {
+      "pinned": {
+        "numpy": "2.0.2",
+        "scipy": "1.13.1",
+        "scikit-learn": "1.6.1",
+        "pandas": "2.3.3"
+      },
+      "mismatches": {},
+      "override": false
+    }
+  },
+  "stored_digests_sha256": {
+    "revision_digest.json": "1f11bd19854b1bdb0d20d3cc52f14998b97383552b05db2285b502e44c96b6f1"
+  },
+  "inputs_sha256": {
+    "selections.parquet": "4148760b870fd1a267e29559bab318e8b9cfdb9727ead734717bb4b0d37be283",
+    "priors.parquet": "9590ae0f49853fc3a3435fd931d3f194f0f18851f9c0d00efe2da7c8023030d7"
+  },
+  "basis": "reference prior Qwen/Qwen2.5-32B, held-out per-source calibrated equal-weight fusion",
+  "grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    "never"
+  ],
+  "by_decoder": {
+    "logistic": {
+      "thresholds_by_fold": [
+        0.3,
+        "never"
+      ],
+      "threshold_per_fold": [
+        0.3,
+        "never",
+        0.3,
+        0.3,
+        "never"
+      ],
+      "veto_accuracy": {
+        "estimate": 0.7334151378466532,
+        "ci_low": 0.6651484427224901,
+        "ci_high": 0.8002054815732542,
+        "bootstrap_replicates": 2000
+      },
+      "fused_accuracy": {
+        "estimate": 0.7344111670341718,
+        "ci_low": 0.6665671994651325,
+        "ci_high": 0.800642654619363,
+        "bootstrap_replicates": 2000
+      },
+      "difference": {
+        "estimate": -0.0009960291875185491,
+        "ci_low": -0.003745944756583054,
+        "ci_high": 0.001556880865391502,
+        "bootstrap_replicates": 2000
+      },
+      "n_selections": 3373,
+      "n_participants": 47,
+      "n_selections_replaced_by_the_neural_decision": 27,
+      "n_folds_choosing_never": 2,
+      "strict": {
+        "threshold_per_fold": [
+          0.3,
+          0.3,
+          0.3,
+          "never",
+          "never"
+        ],
+        "n_folds_choosing_never": 2,
+        "veto_accuracy": {
+          "estimate": 0.7349209280728651,
+          "ci_low": 0.665332260591533,
+          "ci_high": 0.8023421843247688,
+          "bootstrap_replicates": 2000
+        },
+        "fused_accuracy": {
+          "estimate": 0.7361448155763312,
+          "ci_low": 0.6678739361451348,
+          "ci_high": 0.8024146878507606,
+          "bootstrap_replicates": 2000
+        },
+        "difference": {
+          "estimate": -0.0012238875034659483,
+          "ci_low": -0.004718176902010666,
+          "ci_high": 0.0020237839386775557,
+          "bootstrap_replicates": 2000
+        }
+      }
+    },
+    "swlda8": {
+      "thresholds_by_fold": [
+        0.3
+      ],
+      "threshold_per_fold": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "veto_accuracy": {
+        "estimate": 0.8217531221512904,
+        "ci_low": 0.7662983064753078,
+        "ci_high": 0.8739236907756815,
+        "bootstrap_replicates": 2000
+      },
+      "fused_accuracy": {
+        "estimate": 0.8196831368913682,
+        "ci_low": 0.7631708080094138,
+        "ci_high": 0.872789501745074,
+        "bootstrap_replicates": 2000
+      },
+      "difference": {
+        "estimate": 0.0020699852599221505,
+        "ci_low": -0.0010356835738051938,
+        "ci_high": 0.0053290343915343924,
+        "bootstrap_replicates": 2000
+      },
+      "n_selections": 3373,
+      "n_participants": 47,
+      "n_selections_replaced_by_the_neural_decision": 46,
+      "n_folds_choosing_never": 0,
+      "strict": {
+        "threshold_per_fold": [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "n_folds_choosing_never": 0,
+        "veto_accuracy": {
+          "estimate": 0.8228760535933708,
+          "ci_low": 0.7669697985629955,
+          "ci_high": 0.8753076314581052,
+          "bootstrap_replicates": 2000
+        },
+        "fused_accuracy": {
+          "estimate": 0.8199993189086836,
+          "ci_low": 0.7644421450511075,
+          "ci_high": 0.8730769660389864,
+          "bootstrap_replicates": 2000
+        },
+        "difference": {
+          "estimate": 0.0028767346846870854,
+          "ci_low": -0.00021920238796781057,
+          "ci_high": 0.00614127248466829,
+          "bootstrap_replicates": 2000
+        }
+      }
+    }
+  },
+  "checks": {
+    "logistic_equals_revision_digest_heldout_veto": true,
+    "strict_columns_with_everyone_in_training_equal_the_stored_frame": true
+  },
+  "seconds": 749.5
+}
