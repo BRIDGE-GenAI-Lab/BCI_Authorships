@@ -1,0 +1,5241 @@
+{
+  "description": "Dual-source intervention: EEG replaced by another selection's of the same participant and condition, context replaced by a stored permuted context; Delta = R_P - R_N as an independent target for the prior share, with the cross-fitted partial Spearman of NCF given the conventional summaries (Q1)",
+  "code_sha": "bcaddfecff08b8744a0b3d5fc1211ce9bd96b925",
+  "code_files_sha256": {
+    "scripts/ncf_intervention.py": "cb4204264153729cf8ca20f68703b50163a8f00c6f3283962f6344ae423bab9e",
+    "scripts/ncf_counterfactual.py": "d31cb27572d64baa78212460d38f311a1352079ee8ae41f66087c7c7c7186963",
+    "authorship/source_shares.py": "e82aa33d78728d6ceb50f2663894beed36a05db26c7d3824e37132e2d5b069f4"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "machine": "arm64",
+    "interpreter": "python",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "workers": 2
+  },
+  "inputs_sha256": {
+    "selections.parquet": "4148760b870fd1a267e29559bab318e8b9cfdb9727ead734717bb4b0d37be283",
+    "selections_swlda8.parquet": "da85ca216d56d28b796af3f9550d43cc19810a0c61bc3da8f41b9f7f85013f9d",
+    "priors.parquet": "9590ae0f49853fc3a3435fd931d3f194f0f18851f9c0d00efe2da7c8023030d7",
+    "permuted_context_selections_stratified.parquet": "00ecb86027366b40ae67c074a9cb845694975cb575ed8e4d11eb3e84d1b16a19",
+    "flash_swlda8.parquet": "ae60baa660dadc5fbf53b7468a7184ea729309ee5269229a531d0d5fd3b1e692",
+    "flash_logistic.parquet": "6b8899786936deba0696dc00da359f00aa4bd8a6543db6f37e3d28c362b719fc"
+  },
+  "stored_digests_sha256": {
+    "measure_comparison_digest.json": "41fa73e55eeb79b1c2832f537a19781cae2465ade42c2972cafe1a8694301a5b",
+    "decoder_ladder_digest.json": "6e72c6e721ac8b69a0733b85bfbd0bae44e80a0f00ab994a9967e448b30d164b",
+    "stats_digest.json": "5d69c62395ec3003b3787ab7f1074347fcda5f3d67ef57fe2639d9fac9e5715c",
+    "dynamic_stopping_digest.json": "1e7fa1ca5b71ab6364e2e9e73b5624ef8146de9e129a35efb08547f0fee1e7c6",
+    "decoder_validity_digest.json": "77edd224aab001f0b2ffa56fad7692b8500a2e5d0f15c9f6b5b19341baef1118"
+  },
+  "basis": "reference prior Qwen/Qwen2.5-32B, held-out per-source calibration (participant-grouped 5 folds, seed 0), beta 1; static selections",
+  "decoders": [
+    "swlda8",
+    "logistic"
+  ],
+  "headline_decoder": "swlda8",
+  "definitions": {
+    "eeg_intervention": "R_N: the selection's calibrated neural posterior is replaced by the calibrated neural posterior of another static selection by the same participant in the same condition; 200 draws with replacement from that pool (never the selection itself; the pool includes selections excluded from the analysis because their context cannot be permuted), numpy default_rng(20260726), drawn in selection order, so both decoders use the same draws",
+    "language_intervention": "R_P: the selection's calibrated prior is replaced by the reference prior for each of the 200 stored stratified permuted contexts (seeds 0-199), raised to 1 / t_lm of the selection's own held-out prior temperature and renormalized (ncf_counterfactual)",
+    "change": "a draw changes the emission when the fused argmax at beta 1 differs from the emitted symbol (the fused argmax under both true sources); ties go to the lowest index",
+    "delta": "Delta = R_P - R_N, in [-1, 1]; positive when replacing the context changes the emission more often than replacing the EEG (prior-dominant). Caveat on intervention strength: the two replacements are not equally strong. Swapping the EEG for another selection's changes the emitted symbol in about 94% of draws (R_N), swapping the context for a permuted one in about 9-12% (R_P), so Delta is negative for about 97% of selections and its level mostly reflects that difference in strength; the analysis uses the rank of Delta across selections, and its sign is not read as which source carries the symbol",
+    "donor_draw_noise": "the EEG replacements are 200 random donors per selection, so R_N and Delta carry Monte Carlo noise from the donor draws that no interval here includes; a different draw of the donors moves the headline partial correlation (Q1) by about 0.008 (an independent re-derivation with its own donor draws gave 0.033 where this digest gives 0.041 for swlda8)",
+    "holm_input": "q1.holm_input names the p value that enters the Holm family (ncf_headlines): the two-sided bootstrap p of the refit check (q1.refit_check.refit_two_sided_p, 200 replicates with the residualisation models fitted again inside each replicate), not q1.two_sided_p, which holds the fitted models fixed and so understates the spread (a lower bound on the width of the interval)",
+    "shapley_identity": "with v(S) the probability that the emitted symbol is kept when the sources in S are kept and the others replaced: v({N, P}) = 1, v({P}) = 1 - R_N, v({N}) = 1 - R_P; the two-player Shapley values phi_P = [v({P}) - v({}) + v({N, P}) - v({N})] / 2 and phi_N = [v({N}) - v({}) + v({N, P}) - v({P})] / 2 give phi_P - phi_N = v({P}) - v({N}) = R_P - R_N = Delta for any v({})",
+    "sample": "static selections (study x condition cells of authorship.validity.STATIC_CELLS); dynamic selections never enter the analysis or a replacement pool",
+    "exclusions": "non-permutable: the selection has no stored permuted context (every position-0 selection and one singleton stratum), so R_P = 0 by construction; unreplaceable: no other static selection of the same participant and condition, so the EEG cannot be replaced; both are counted, and a selection may fall under both",
+    "ncf": "NCF from authorship.source_shares at beta 1 (the published NCF); the predictor is the prior share 1 - NCF; undefined (missing, not 0) when D(f || p) + D(f || n) <= 1e-12",
+    "conventional_set": "fused top-p and fused entropy (bits); neural top-p, neural entropy (bits) and neural support (neural probability of the emitted symbol); disagreement (neural argmax differs from the emitted symbol); prior support (calibrated prior probability of the emitted symbol), prior top-p and prior entropy (bits); number of stimulus sequences recorded",
+    "share_variants": "prior share = displacement of the fused posterior from the EEG over the sum of both displacements: KL (NCF), Jensen-Shannon divergence and Hellinger distance with f as first argument (measures.prior_share_variants), reverse KL D(n || f) / [D(n || f) + D(p || f)], and the log-odds share of the emitted symbol (measures.prior_share_variants 'logodds'); each is missing when its denominator is below 1e-12",
+    "orientation": "PREDICTOR_SIGN gives each predictor's expected direction (+1 = higher with more pull from the prior); oriented rho = sign x raw rho; comparisons between predictors use |rho| and record the observed sign",
+    "q1": "partial Spearman of the prior share with Delta given the conventional set: both residualised with HistGradientBoostingRegressor(random_state=0, one OpenMP thread) under participant-grouped 5-fold cross-fitting (sklearn GroupKFold, no shuffling), then the Spearman correlation of the out-of-fold residuals",
+    "partial_conventional": "the partial Spearman of each conventional predictor with Delta given the other nine and the prior share, computed the same way",
+    "auroc_prior_dominant": "AUROC of each oriented predictor for R_P > R_N (Delta > 0) against Delta <= 0",
+    "spearman_with_components": "point Spearman correlation of each predictor with R_P and with R_N separately, to show which intervention drives the ranking by Delta (no intervals)",
+    "bootstrap": "participant-cluster bootstrap with run_stats.cluster_bootstrap's draws (2000 replicates, seed 20260726; authorship.measures.replicate_draws, checked against cluster_bootstrap). Every statistic pools selections, so relabelling repeated draws changes none of them; all statistics use the same replicates, so differences are paired. Partial correlations are recomputed on each replicate from the cross-fitted residuals of the full sample (residualisation models held fixed); refit_check refits the residualisation on the first 200 replicates, grouping folds by the original participant so copies of a participant stay in one fold",
+    "two_sided_p": "2 x min(share of replicates <= 0, share of replicates >= 0), floored at 1 / (N + 1) (run_stats.two_sided_p against 0)",
+    "bootstrap_sensitivity": "R_N from a within-selection flash-sequence bootstrap: the selection's recorded sequences are resampled with replacement (200 draws, same number of sequences, numpy default_rng(20260726)), the evidence of the resampled flashes is summed as in authorship.flashes.posterior_path, the posterior is calibrated with the participant's held-out temperature for its 18-flash bin from dynamic_stopping_digest (calibration block; last bin beyond the fitted range), and fused with the selection's own calibrated prior; selections with a single sequence cannot be resampled and are excluded and counted"
+  },
+  "conventional_set": [
+    "fused_top_p",
+    "fused_entropy_bits",
+    "neural_top_p",
+    "neural_entropy_bits",
+    "neural_support",
+    "disagreement",
+    "prior_support",
+    "prior_top_p",
+    "prior_entropy_bits",
+    "n_sequences"
+  ],
+  "share_variants": [
+    "prior_share",
+    "prior_share_js",
+    "prior_share_hellinger",
+    "prior_share_reverse_kl",
+    "prior_share_logodds"
+  ],
+  "predictor_orientation": {
+    "prior_share": 1,
+    "fused_top_p": -1,
+    "fused_entropy_bits": 1,
+    "neural_top_p": -1,
+    "neural_entropy_bits": 1,
+    "neural_support": -1,
+    "disagreement": 1,
+    "prior_support": 1,
+    "prior_top_p": 1,
+    "prior_entropy_bits": -1,
+    "n_sequences": -1,
+    "prior_share_js": 1,
+    "prior_share_hellinger": 1,
+    "prior_share_reverse_kl": 1,
+    "prior_share_logodds": 1
+  },
+  "eligibility": {
+    "n_selections": 3373,
+    "n_dynamic_excluded": 1177,
+    "n_static": 2196,
+    "n_nonpermutable_excluded": 465,
+    "n_unreplaceable_excluded": 0,
+    "n_excluded_both_reasons": 0,
+    "n_excluded": 465,
+    "n_eligible": 1731,
+    "n_participants_eligible": 39,
+    "n_pools": 61,
+    "pool_size_min": 4,
+    "pool_size_median": 30.0,
+    "pool_size_max": 154
+  },
+  "by_decoder": {
+    "swlda8": {
+      "decoder": "swlda8",
+      "counts": {
+        "n_selections": 1731,
+        "n_participants": 39,
+        "n_conditions": 5,
+        "n_prior_draws": 200,
+        "n_neural_draws": 200,
+        "n_ncf_missing_in_sample": 0,
+        "n_ncf_missing_full_frame": 0,
+        "n_missing_by_share_variant": {
+          "prior_share": 0,
+          "prior_share_js": 0,
+          "prior_share_hellinger": 0,
+          "prior_share_reverse_kl": 0,
+          "prior_share_logodds": 0
+        },
+        "n_sequences_distribution": {
+          "1": 3,
+          "2": 14,
+          "3": 10,
+          "4": 10,
+          "5": 20,
+          "7": 1125,
+          "8": 10,
+          "10": 539
+        },
+        "by_cell": {
+          "StudyB/CB": 606,
+          "StudyF/Static": 300,
+          "StudyL/CB": 275,
+          "StudyL/CBCol": 275,
+          "StudyL/RC": 275
+        }
+      },
+      "delta": {
+        "mean_selection_weighted": -0.8489225880993646,
+        "mean_participant_weighted": {
+          "estimate": -0.8563305216393008,
+          "ci_low": -0.9013066345083783,
+          "ci_high": -0.805063540993956,
+          "bootstrap_replicates": 2000
+        },
+        "median": -0.94,
+        "quartiles": [
+          -0.97,
+          -0.875
+        ],
+        "n_positive_prior_dominant": 47,
+        "n_negative_eeg_dominant": 1680,
+        "n_zero": 4,
+        "share_positive": 0.027151935297515885,
+        "share_negative": 0.9705372616984402,
+        "share_zero": 0.002310803004043905,
+        "histogram": {
+          "edges": [
+            -1.0,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "counts": [
+            1161,
+            306,
+            43,
+            29,
+            28,
+            15,
+            28,
+            24,
+            25,
+            21,
+            31,
+            11,
+            3,
+            3,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "note": "numpy.histogram bins; the last bin includes 1"
+        }
+      },
+      "rates": {
+        "r_prior": {
+          "mean_selection_weighted": 0.08967648757943386,
+          "mean_participant_weighted": 0.0813824808361573,
+          "median": 0.0,
+          "share_zero": 0.7660311958405546,
+          "share_one": 0.006932409012131715
+        },
+        "r_neural": {
+          "mean_selection_weighted": 0.9385990756787984,
+          "mean_participant_weighted": 0.9377130024754583,
+          "median": 0.955,
+          "share_zero": 0.0,
+          "share_one": 0.20681686886192951
+        }
+      },
+      "spearman_with_components": {
+        "prior_share": {
+          "r_prior": 0.6821530011828513,
+          "r_neural": 0.020138756795537387
+        },
+        "fused_top_p": {
+          "r_prior": -0.6956910911827792,
+          "r_neural": -0.08622719587375335
+        },
+        "fused_entropy_bits": {
+          "r_prior": 0.6868079761220888,
+          "r_neural": 0.08293902748638014
+        },
+        "neural_top_p": {
+          "r_prior": -0.7017878547231322,
+          "r_neural": -0.026318588950773762
+        },
+        "neural_entropy_bits": {
+          "r_prior": 0.6906177725053336,
+          "r_neural": 0.02804379074793115
+        },
+        "neural_support": {
+          "r_prior": -0.708930008123359,
+          "r_neural": -0.020558055822872734
+        },
+        "disagreement": {
+          "r_prior": 0.6011769524695286,
+          "r_neural": -0.12421689623865889
+        },
+        "prior_support": {
+          "r_prior": 0.12903936325976628,
+          "r_neural": -0.29114485944536067
+        },
+        "prior_top_p": {
+          "r_prior": 0.10821442833619845,
+          "r_neural": 0.09594347305799675
+        },
+        "prior_entropy_bits": {
+          "r_prior": -0.09310898684326124,
+          "r_neural": -0.06337755276063127
+        },
+        "n_sequences": {
+          "r_prior": -0.2000521256754104,
+          "r_neural": -0.10934396407513564
+        },
+        "prior_share_js": {
+          "r_prior": 0.6792494773142788,
+          "r_neural": 0.016089602859316494
+        },
+        "prior_share_hellinger": {
+          "r_prior": 0.6789806343283582,
+          "r_neural": 0.015718005519171484
+        },
+        "prior_share_reverse_kl": {
+          "r_prior": 0.6744822616385754,
+          "r_neural": 0.012270169007929405
+        },
+        "prior_share_logodds": {
+          "r_prior": 0.2351757618225436,
+          "r_neural": -0.2895744031433231
+        }
+      },
+      "spearman_with_delta": {
+        "prior_share": {
+          "raw_rho": 0.3720537321652876,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.3720537321652876,
+          "observed_sign": 1,
+          "abs_rho": 0.3720537321652876,
+          "abs_rho_reference_minus_abs_rho": 0.0,
+          "raw_rho_interval": {
+            "estimate": 0.3720537321652876,
+            "ci_low": 0.19715264846765096,
+            "ci_high": 0.516493224601771,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.3720537321652876,
+            "ci_low": 0.19715264846765096,
+            "ci_high": 0.516493224601771,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "fused_top_p": {
+          "raw_rho": -0.3408548732809857,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.3408548732809857,
+          "observed_sign": -1,
+          "abs_rho": 0.3408548732809857,
+          "abs_rho_reference_minus_abs_rho": 0.031198858884301905,
+          "raw_rho_interval": {
+            "estimate": -0.3408548732809857,
+            "ci_low": -0.4841745433522625,
+            "ci_high": -0.15862074954098673,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.3408548732809857,
+            "ci_low": 0.15862074954098643,
+            "ci_high": 0.4841745433522621,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.031198858884301905,
+            "ci_low": 0.011850634747927396,
+            "ci_high": 0.057742885022474884,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "fused_entropy_bits": {
+          "raw_rho": 0.33389031782131756,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.33389031782131756,
+          "observed_sign": 1,
+          "abs_rho": 0.33389031782131756,
+          "abs_rho_reference_minus_abs_rho": 0.038163414343970026,
+          "raw_rho_interval": {
+            "estimate": 0.33389031782131756,
+            "ci_low": 0.1551595660520138,
+            "ci_high": 0.47519713951584863,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.33389031782131756,
+            "ci_low": 0.1551595660520138,
+            "ci_high": 0.47519713951584863,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.038163414343970026,
+            "ci_low": 0.01848635040236226,
+            "ci_high": 0.06385001729302119,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_top_p": {
+          "raw_rho": -0.3883617620476763,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.3883617620476763,
+          "observed_sign": -1,
+          "abs_rho": 0.3883617620476763,
+          "abs_rho_reference_minus_abs_rho": -0.01630802988238872,
+          "raw_rho_interval": {
+            "estimate": -0.3883617620476763,
+            "ci_low": -0.5310996245751419,
+            "ci_high": -0.21786467789027278,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.3883617620476763,
+            "ci_low": 0.21786467789027256,
+            "ci_high": 0.5310996245751418,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.01630802988238872,
+            "ci_low": -0.03541482705178465,
+            "ci_high": 0.002495780073920991,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_entropy_bits": {
+          "raw_rho": 0.3772030742036149,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.3772030742036149,
+          "observed_sign": 1,
+          "abs_rho": 0.3772030742036149,
+          "abs_rho_reference_minus_abs_rho": -0.005149342038327287,
+          "raw_rho_interval": {
+            "estimate": 0.3772030742036149,
+            "ci_low": 0.21003226434616173,
+            "ci_high": 0.514223146587857,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.3772030742036149,
+            "ci_low": 0.21003226434616173,
+            "ci_high": 0.514223146587857,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.005149342038327287,
+            "ci_low": -0.026236076798185435,
+            "ci_high": 0.01378509535469825,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_support": {
+          "raw_rho": -0.395682965599094,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.395682965599094,
+          "observed_sign": -1,
+          "abs_rho": 0.395682965599094,
+          "abs_rho_reference_minus_abs_rho": -0.023629233433806407,
+          "raw_rho_interval": {
+            "estimate": -0.395682965599094,
+            "ci_low": -0.5469143992699422,
+            "ci_high": -0.21939183745325783,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.395682965599094,
+            "ci_low": 0.2193918374532578,
+            "ci_high": 0.5469143992699422,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.023629233433806407,
+            "ci_low": -0.04398296116700169,
+            "ci_high": -0.003770125029166874,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "disagreement": {
+          "raw_rho": 0.4479743619934161,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.4479743619934161,
+          "observed_sign": 1,
+          "abs_rho": 0.4479743619934161,
+          "abs_rho_reference_minus_abs_rho": -0.07592062982812853,
+          "raw_rho_interval": {
+            "estimate": 0.4479743619934161,
+            "ci_low": 0.3272001370125648,
+            "ci_high": 0.5470191365210741,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.4479743619934161,
+            "ci_low": 0.3272001370125648,
+            "ci_high": 0.5470191365210741,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.07592062982812853,
+            "ci_low": -0.16298599800221242,
+            "ci_high": 0.003941306586099852,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_support": {
+          "raw_rho": 0.2748667169608848,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.2748667169608848,
+          "observed_sign": 1,
+          "abs_rho": 0.2748667169608848,
+          "abs_rho_reference_minus_abs_rho": 0.09718701520440276,
+          "raw_rho_interval": {
+            "estimate": 0.2748667169608848,
+            "ci_low": 0.20498621785938106,
+            "ci_high": 0.3573977531105454,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.2748667169608848,
+            "ci_low": 0.20498621785938106,
+            "ci_high": 0.3573977531105454,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.09718701520440276,
+            "ci_low": -0.06413268306345664,
+            "ci_high": 0.2273266685938986,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_top_p": {
+          "raw_rho": -0.041695119640116705,
+          "a_priori_sign": 1,
+          "oriented_rho": -0.041695119640116705,
+          "observed_sign": -1,
+          "abs_rho": 0.041695119640116705,
+          "abs_rho_reference_minus_abs_rho": 0.3303586125251709,
+          "raw_rho_interval": {
+            "estimate": -0.041695119640116705,
+            "ci_low": -0.13157787546908253,
+            "ci_high": 0.039916595864780094,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": -0.041695119640116705,
+            "ci_low": -0.13157787546908253,
+            "ci_high": 0.039916595864780094,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.3303586125251709,
+            "ci_low": 0.08322966008254318,
+            "ci_high": 0.49735853117988393,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_entropy_bits": {
+          "raw_rho": 0.01690562466696027,
+          "a_priori_sign": -1,
+          "oriented_rho": -0.01690562466696027,
+          "observed_sign": 1,
+          "abs_rho": 0.01690562466696027,
+          "abs_rho_reference_minus_abs_rho": 0.3551481074983273,
+          "raw_rho_interval": {
+            "estimate": 0.01690562466696027,
+            "ci_low": -0.048839010991135454,
+            "ci_high": 0.08768326482808164,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": -0.01690562466696027,
+            "ci_low": -0.08768326482808168,
+            "ci_high": 0.04883901099113545,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.3551481074983273,
+            "ci_low": 0.12876181892141358,
+            "ci_high": 0.488391444502991,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "n_sequences": {
+          "raw_rho": -0.024532048656054004,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.024532048656054004,
+          "observed_sign": -1,
+          "abs_rho": 0.024532048656054004,
+          "abs_rho_reference_minus_abs_rho": 0.34752168350923357,
+          "raw_rho_interval": {
+            "estimate": -0.024532048656054004,
+            "ci_low": -0.13336785901639847,
+            "ci_high": 0.08437866581028283,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.024532048656054004,
+            "ci_low": -0.08437866581028292,
+            "ci_high": 0.13336785901639847,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.34752168350923357,
+            "ci_low": 0.1467272698148428,
+            "ci_high": 0.444882773383912,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_js": {
+          "raw_rho": 0.37306256095939366,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.37306256095939366,
+          "observed_sign": 1,
+          "abs_rho": 0.37306256095939366,
+          "abs_rho_reference_minus_abs_rho": -0.0010088287941060758,
+          "raw_rho_interval": {
+            "estimate": 0.37306256095939366,
+            "ci_low": 0.2019990000930048,
+            "ci_high": 0.5149791813837321,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.37306256095939366,
+            "ci_low": 0.2019990000930048,
+            "ci_high": 0.5149791813837321,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.0010088287941060758,
+            "ci_low": -0.006144757908084648,
+            "ci_high": 0.003339385110023595,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_hellinger": {
+          "raw_rho": 0.3733131064866684,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.3733131064866684,
+          "observed_sign": 1,
+          "abs_rho": 0.3733131064866684,
+          "abs_rho_reference_minus_abs_rho": -0.0012593743213807906,
+          "raw_rho_interval": {
+            "estimate": 0.3733131064866684,
+            "ci_low": 0.2025613617440538,
+            "ci_high": 0.5152806028642211,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.3733131064866684,
+            "ci_low": 0.2025613617440538,
+            "ci_high": 0.5152806028642211,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.0012593743213807906,
+            "ci_low": -0.0066170556935246745,
+            "ci_high": 0.003077614489372983,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_reverse_kl": {
+          "raw_rho": 0.37355349103668833,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.37355349103668833,
+          "observed_sign": 1,
+          "abs_rho": 0.37355349103668833,
+          "abs_rho_reference_minus_abs_rho": -0.001499758871400747,
+          "raw_rho_interval": {
+            "estimate": 0.37355349103668833,
+            "ci_low": 0.20579901373454257,
+            "ci_high": 0.5113040942682744,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.37355349103668833,
+            "ci_low": 0.20579901373454257,
+            "ci_high": 0.5113040942682744,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.001499758871400747,
+            "ci_low": -0.012065974178876941,
+            "ci_high": 0.008371856583720983,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_logodds": {
+          "raw_rho": 0.3384052258317832,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.3384052258317832,
+          "observed_sign": 1,
+          "abs_rho": 0.3384052258317832,
+          "abs_rho_reference_minus_abs_rho": 0.03364850633350441,
+          "raw_rho_interval": {
+            "estimate": 0.3384052258317832,
+            "ci_low": 0.2516495153198054,
+            "ci_high": 0.4316578728966801,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.3384052258317832,
+            "ci_low": 0.2516495153198054,
+            "ci_high": 0.4316578728966801,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.03364850633350441,
+            "ci_low": -0.10405163271543476,
+            "ci_high": 0.1464093685678293,
+            "bootstrap_replicates": 2000
+          }
+        }
+      },
+      "auroc_prior_dominant": {
+        "n_prior_dominant": 47,
+        "n_not_prior_dominant": 1684,
+        "by_predictor": {
+          "prior_share": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9619699802900894,
+              "ci_low": 0.9366201357142069,
+              "ci_high": 0.9791266066425754,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_top_p": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.9351215444483751,
+              "ci_low": 0.9003190465495247,
+              "ci_high": 0.9644517507486687,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.026848435841714258,
+              "ci_low": 0.004362741052645144,
+              "ci_high": 0.049277064426951095,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_entropy_bits": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9315585990802042,
+              "ci_low": 0.8887591016872609,
+              "ci_high": 0.962564437365487,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.03041138120988518,
+              "ci_low": 0.008911376934539594,
+              "ci_high": 0.05778381280942903,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_top_p": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.9262520847020771,
+              "ci_low": 0.8710550816515535,
+              "ci_high": 0.962202332298593,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.035717895588012305,
+              "ci_low": 0.007905105275350533,
+              "ci_high": 0.07530163685617045,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_entropy_bits": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9319250012634558,
+              "ci_low": 0.8793905330564209,
+              "ci_high": 0.9645032324187953,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.03004497902663361,
+              "ci_low": 0.004745215026037819,
+              "ci_high": 0.06676297598796699,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_support": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.9806185879617931,
+              "ci_low": 0.9691067139093614,
+              "ci_high": 0.989805499790805,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": -0.018648607671703732,
+              "ci_low": -0.037120389557364575,
+              "ci_high": -0.007942559359063467,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "disagreement": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9433908626876232,
+              "ci_low": 0.9082292529142406,
+              "ci_high": 0.9731549938474159,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.018579117602466222,
+              "ci_low": -0.015262841538774616,
+              "ci_high": 0.053676338326763696,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_support": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.8673560923838884,
+              "ci_low": 0.801688179268043,
+              "ci_high": 0.9064583342231721,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.09461388790620096,
+              "ci_low": 0.06460742440903353,
+              "ci_high": 0.1524403170030511,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_top_p": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.6592143831808763,
+              "ci_low": 0.5612142149006293,
+              "ci_high": 0.7255573909682975,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.30275559710921307,
+              "ci_low": 0.23983710914563547,
+              "ci_high": 0.3906906823181966,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_entropy_bits": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.6440655480871279,
+              "ci_low": 0.5397300878353729,
+              "ci_high": 0.7282981607907293,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.3179044322029615,
+              "ci_low": 0.2330217632997331,
+              "ci_high": 0.4176244356055341,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "n_sequences": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.5288257441754688,
+              "ci_low": 0.39703856258884296,
+              "ci_high": 0.6111190360710411,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.4331442361146206,
+              "ci_low": 0.33824599897231594,
+              "ci_high": 0.46403051868494033,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_js": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9581417092030121,
+              "ci_low": 0.9307599114927295,
+              "ci_high": 0.9771017877356678,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.003828271087077284,
+              "ci_low": 0.0016972135063320487,
+              "ci_high": 0.006976218265632913,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_hellinger": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9576742305554151,
+              "ci_low": 0.930319329983353,
+              "ci_high": 0.9769082726237605,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.004295749734674281,
+              "ci_low": 0.0019178946846179156,
+              "ci_high": 0.007712978003335797,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_reverse_kl": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9494996715014908,
+              "ci_low": 0.9194886887661771,
+              "ci_high": 0.972489424934982,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.01247030878859856,
+              "ci_low": 0.004789984124781229,
+              "ci_high": 0.022144726469440445,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_logodds": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9483246576034771,
+              "ci_low": 0.8914592072251114,
+              "ci_high": 0.9803311480991654,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.013645322686612338,
+              "ci_low": -0.009721170850586644,
+              "ci_high": 0.061281144897797735,
+              "bootstrap_replicates": 2000
+            }
+          }
+        }
+      },
+      "q1": {
+        "covariates": [
+          "fused_top_p",
+          "fused_entropy_bits",
+          "neural_top_p",
+          "neural_entropy_bits",
+          "neural_support",
+          "disagreement",
+          "prior_support",
+          "prior_top_p",
+          "prior_entropy_bits",
+          "n_sequences"
+        ],
+        "n_selections": 1731,
+        "n_participants": 39,
+        "raw_rho": {
+          "estimate": 0.04078604660465008,
+          "ci_low": -0.009077786589658132,
+          "ci_high": 0.09143707132348354,
+          "bootstrap_replicates": 2000
+        },
+        "a_priori_sign": 1,
+        "oriented_rho": 0.04078604660465008,
+        "oriented_rho_interval": {
+          "estimate": 0.04078604660465008,
+          "ci_low": -0.009077786589658132,
+          "ci_high": 0.09143707132348354,
+          "bootstrap_replicates": 2000
+        },
+        "observed_sign": 1,
+        "abs_rho": 0.04078604660465008,
+        "two_sided_p": 0.119,
+        "n_ncf_missing_excluded": 0,
+        "statistic": "cross-fitted partial Spearman of the prior share (1 - NCF) with Delta given the conventional set",
+        "refit_check": {
+          "n_replicates": 200,
+          "replicates": "the first 200 of the 2000 run_stats.cluster_bootstrap draws",
+          "refit_mean": 0.03558390393645611,
+          "refit_sd": 0.0470800792789137,
+          "fixed_residual_sd_same_replicates": 0.02678232961349491,
+          "fixed_residual_sd_all_replicates": 0.02551878308672617,
+          "sd_ratio_refit_over_fixed_same_replicates": 1.7578784205236309,
+          "refit_percentile_interval": {
+            "estimate": 0.04078604660465008,
+            "ci_low": -0.06390698213561642,
+            "ci_high": 0.12342655023054079,
+            "bootstrap_replicates": 200
+          },
+          "refit_two_sided_p": 0.44,
+          "seconds": 459.4
+        },
+        "holm_input": {
+          "p_two_sided": 0.44,
+          "path": "q1.refit_check.refit_two_sided_p",
+          "source": "refit check, 200 replicates with the residualisation models fitted again inside each replicate; not q1.two_sided_p, which holds the fitted models fixed"
+        }
+      },
+      "partial_conventional": {
+        "fused_top_p": {
+          "covariates": [
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.037562267825557626,
+            "ci_low": -0.1098595224479982,
+            "ci_high": 0.03811297343388066,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.037562267825557626,
+          "oriented_rho_interval": {
+            "estimate": 0.037562267825557626,
+            "ci_low": -0.03811297343388068,
+            "ci_high": 0.10985952244799818,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.037562267825557626,
+          "two_sided_p": 0.312,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.003223778779092454,
+            "ci_low": -0.07945636361450359,
+            "ci_high": 0.06753488549033038,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "fused_entropy_bits": {
+          "covariates": [
+            "fused_top_p",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.017833980443957734,
+            "ci_low": -0.06915890278673632,
+            "ci_high": 0.03498587417977988,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": -0.017833980443957734,
+          "oriented_rho_interval": {
+            "estimate": -0.017833980443957734,
+            "ci_low": -0.06915890278673632,
+            "ci_high": 0.03498587417977988,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.017833980443957734,
+          "two_sided_p": 0.522,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.022952066160692345,
+            "ci_low": -0.041363389864000975,
+            "ci_high": 0.06953116735268121,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_top_p": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.026268707563721416,
+            "ci_low": -0.03238632005196171,
+            "ci_high": 0.0842248096657788,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": -0.026268707563721416,
+          "oriented_rho_interval": {
+            "estimate": -0.026268707563721416,
+            "ci_low": -0.08422480966577882,
+            "ci_high": 0.032386320051961695,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.026268707563721416,
+          "two_sided_p": 0.386,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.014517339040928664,
+            "ci_low": -0.04837427054331094,
+            "ci_high": 0.06224571203799082,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_entropy_bits": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.03939656232980577,
+            "ci_low": -0.09613671700220176,
+            "ci_high": 0.025144869817601553,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": -0.03939656232980577,
+          "oriented_rho_interval": {
+            "estimate": -0.03939656232980577,
+            "ci_low": -0.09613671700220176,
+            "ci_high": 0.025144869817601553,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.03939656232980577,
+          "two_sided_p": 0.254,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.0013894842748443104,
+            "ci_low": -0.06876205481505093,
+            "ci_high": 0.06672077193522516,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_support": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.055887176076997745,
+            "ci_low": -0.12571967310647403,
+            "ci_high": 0.01679068143916439,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.055887176076997745,
+          "oriented_rho_interval": {
+            "estimate": 0.055887176076997745,
+            "ci_low": -0.016790681439164453,
+            "ci_high": 0.125719673106474,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.055887176076997745,
+          "two_sided_p": 0.126,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.015101129472347666,
+            "ci_low": -0.1043471309523702,
+            "ci_high": 0.0676695300018218,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "disagreement": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.01755280032024954,
+            "ci_low": -0.05083439759334899,
+            "ci_high": 0.08262616012989867,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.01755280032024954,
+          "oriented_rho_interval": {
+            "estimate": 0.01755280032024954,
+            "ci_low": -0.05083439759334899,
+            "ci_high": 0.08262616012989867,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.01755280032024954,
+          "two_sided_p": 0.625,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.02323324628440054,
+            "ci_low": -0.06697230579665588,
+            "ci_high": 0.07326572217373394,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_support": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.029708288853608194,
+            "ci_low": -0.03327774361964362,
+            "ci_high": 0.09638567750962831,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.029708288853608194,
+          "oriented_rho_interval": {
+            "estimate": 0.029708288853608194,
+            "ci_low": -0.03327774361964362,
+            "ci_high": 0.09638567750962831,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.029708288853608194,
+          "two_sided_p": 0.315,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.011077757751041886,
+            "ci_low": -0.07886033101798057,
+            "ci_high": 0.07595487067104566,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_top_p": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.030574472181172044,
+            "ci_low": -0.016812568371152047,
+            "ci_high": 0.08414713927411503,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.030574472181172044,
+          "oriented_rho_interval": {
+            "estimate": 0.030574472181172044,
+            "ci_low": -0.016812568371152047,
+            "ci_high": 0.08414713927411503,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.030574472181172044,
+          "two_sided_p": 0.209,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.010211574423478035,
+            "ci_low": -0.06516172550990883,
+            "ci_high": 0.07408884202483475,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_entropy_bits": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.0006096457686443459,
+            "ci_low": -0.06398883879635905,
+            "ci_high": 0.06306861828815997,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.0006096457686443459,
+          "oriented_rho_interval": {
+            "estimate": 0.0006096457686443459,
+            "ci_low": -0.06306861828816009,
+            "ci_high": 0.063988838796359,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.0006096457686443459,
+          "two_sided_p": 0.971,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.04017640083600573,
+            "ci_low": -0.04895927469582074,
+            "ci_high": 0.07487983029996349,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "n_sequences": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.07801308666252936,
+            "ci_low": -0.14548923960985308,
+            "ci_high": -0.014493082011630323,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.07801308666252936,
+          "oriented_rho_interval": {
+            "estimate": 0.07801308666252936,
+            "ci_low": 0.014493082011630291,
+            "ci_high": 0.14548923960985297,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.07801308666252936,
+          "two_sided_p": 0.02,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.03722704005787928,
+            "ci_low": -0.12649288162019287,
+            "ci_high": 0.047419194612366614,
+            "bootstrap_replicates": 2000
+          }
+        }
+      },
+      "divergence_variants": {
+        "prior_share": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.04078604660465008,
+            "ci_low": -0.009077786589658132,
+            "ci_high": 0.09143707132348354,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.04078604660465008,
+          "oriented_rho_interval": {
+            "estimate": 0.04078604660465008,
+            "ci_low": -0.009077786589658132,
+            "ci_high": 0.09143707132348354,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.04078604660465008,
+          "two_sided_p": 0.119,
+          "n_missing_excluded": 0
+        },
+        "prior_share_js": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.04564740603441872,
+            "ci_low": -0.003473486474658722,
+            "ci_high": 0.09518889409653955,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.04564740603441872,
+          "oriented_rho_interval": {
+            "estimate": 0.04564740603441872,
+            "ci_low": -0.003473486474658722,
+            "ci_high": 0.09518889409653955,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.04564740603441872,
+          "two_sided_p": 0.071,
+          "n_missing_excluded": 0
+        },
+        "prior_share_hellinger": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.04526102733334327,
+            "ci_low": -0.012519129249701309,
+            "ci_high": 0.10147303792807388,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.04526102733334327,
+          "oriented_rho_interval": {
+            "estimate": 0.04526102733334327,
+            "ci_low": -0.012519129249701309,
+            "ci_high": 0.10147303792807388,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.04526102733334327,
+          "two_sided_p": 0.126,
+          "n_missing_excluded": 0
+        },
+        "prior_share_reverse_kl": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.025241829886485843,
+            "ci_low": -0.025843080843421528,
+            "ci_high": 0.07313577129850225,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.025241829886485843,
+          "oriented_rho_interval": {
+            "estimate": 0.025241829886485843,
+            "ci_low": -0.025843080843421528,
+            "ci_high": 0.07313577129850225,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.025241829886485843,
+          "two_sided_p": 0.318,
+          "n_missing_excluded": 0
+        },
+        "prior_share_logodds": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.05401186152915357,
+            "ci_low": -0.010329717415308816,
+            "ci_high": 0.12047423083371775,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.05401186152915357,
+          "oriented_rho_interval": {
+            "estimate": 0.05401186152915357,
+            "ci_low": -0.010329717415308816,
+            "ci_high": 0.12047423083371775,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.05401186152915357,
+          "two_sided_p": 0.107,
+          "n_missing_excluded": 0
+        }
+      },
+      "bootstrap_sensitivity": {
+        "counts": {
+          "n_selections": 1728,
+          "n_participants": 39,
+          "n_single_sequence_excluded": 3,
+          "n_draws": 200,
+          "n_unresampled_differs_from_emission": 15,
+          "unresampled_differs_note": "the unresampled posterior at its per-bin temperature, fused with the selection's prior, against the emission of the main frame (per-selection held-out temperature)"
+        },
+        "delta": {
+          "mean_selection_weighted": -0.08532696759259259,
+          "mean_participant_weighted": {
+            "estimate": -0.09009744187895799,
+            "ci_low": -0.115798755805291,
+            "ci_high": -0.06390672674633713,
+            "bootstrap_replicates": 2000
+          },
+          "median": -0.015,
+          "quartiles": [
+            -0.15,
+            0.0
+          ],
+          "n_positive_prior_dominant": 143,
+          "n_negative_eeg_dominant": 1042,
+          "n_zero": 543,
+          "share_positive": 0.08275462962962964,
+          "share_negative": 0.6030092592592593,
+          "share_zero": 0.3142361111111111,
+          "histogram": {
+            "edges": [
+              -1.0,
+              -0.9,
+              -0.8,
+              -0.7,
+              -0.6,
+              -0.5,
+              -0.4,
+              -0.3,
+              -0.2,
+              -0.1,
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "counts": [
+              0,
+              3,
+              8,
+              27,
+              47,
+              71,
+              99,
+              115,
+              149,
+              523,
+              571,
+              30,
+              25,
+              18,
+              23,
+              11,
+              3,
+              2,
+              3,
+              0
+            ],
+            "note": "numpy.histogram bins; the last bin includes 1"
+          }
+        },
+        "rates": {
+          "r_prior": {
+            "mean_selection_weighted": 0.08953703703703704,
+            "mean_participant_weighted": 0.08126751839034624,
+            "median": 0.0,
+            "share_zero": 0.7673611111111112,
+            "share_one": 0.006944444444444444
+          },
+          "r_neural_bootstrap": {
+            "mean_selection_weighted": 0.17486400462962962,
+            "mean_participant_weighted": 0.1713649602693042,
+            "median": 0.035,
+            "share_zero": 0.31712962962962965,
+            "share_one": 0.0
+          }
+        },
+        "spearman_delta_vs_delta_bootstrap": 0.1403720069712476,
+        "spearman_r_neural_vs_r_neural_bootstrap": 0.10043715819824188,
+        "spearman_with_delta": {
+          "prior_share": {
+            "raw_rho": -0.37227464491864326,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.37227464491864326,
+            "observed_sign": -1,
+            "abs_rho": 0.37227464491864326,
+            "abs_rho_reference_minus_abs_rho": 0.0,
+            "raw_rho_interval": {
+              "estimate": -0.37227464491864326,
+              "ci_low": -0.5147763542343725,
+              "ci_high": -0.19643785234759847,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.37227464491864326,
+              "ci_low": -0.5147763542343725,
+              "ci_high": -0.19643785234759847,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_top_p": {
+            "raw_rho": 0.4413691175793145,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.4413691175793145,
+            "observed_sign": 1,
+            "abs_rho": 0.4413691175793145,
+            "abs_rho_reference_minus_abs_rho": -0.06909447266067126,
+            "raw_rho_interval": {
+              "estimate": 0.4413691175793145,
+              "ci_low": 0.28271787736922915,
+              "ci_high": 0.5795904548402807,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.4413691175793145,
+              "ci_low": -0.5795904548402807,
+              "ci_high": -0.2827178773692292,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.06909447266067126,
+              "ci_low": -0.1042286459001239,
+              "ci_high": -0.04590551437808662,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_entropy_bits": {
+            "raw_rho": -0.4400289478938685,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.4400289478938685,
+            "observed_sign": -1,
+            "abs_rho": 0.4400289478938685,
+            "abs_rho_reference_minus_abs_rho": -0.06775430297522522,
+            "raw_rho_interval": {
+              "estimate": -0.4400289478938685,
+              "ci_low": -0.5770881361725796,
+              "ci_high": -0.28039192116081196,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.4400289478938685,
+              "ci_low": -0.5770881361725796,
+              "ci_high": -0.28039192116081196,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.06775430297522522,
+              "ci_low": -0.1038182824480503,
+              "ci_high": -0.04453117624295599,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_top_p": {
+            "raw_rho": 0.41668792284854567,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.41668792284854567,
+            "observed_sign": 1,
+            "abs_rho": 0.41668792284854567,
+            "abs_rho_reference_minus_abs_rho": -0.044413277929902406,
+            "raw_rho_interval": {
+              "estimate": 0.41668792284854567,
+              "ci_low": 0.2444876659967497,
+              "ci_high": 0.5623600958204021,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.41668792284854567,
+              "ci_low": -0.5623600958204023,
+              "ci_high": -0.2444876659967497,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.044413277929902406,
+              "ci_low": -0.05785987779856024,
+              "ci_high": -0.03333528599573079,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_entropy_bits": {
+            "raw_rho": -0.4205531008552379,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.4205531008552379,
+            "observed_sign": -1,
+            "abs_rho": 0.4205531008552379,
+            "abs_rho_reference_minus_abs_rho": -0.04827845593659463,
+            "raw_rho_interval": {
+              "estimate": -0.4205531008552379,
+              "ci_low": -0.5640595217762607,
+              "ci_high": -0.2525702055784382,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.4205531008552379,
+              "ci_low": -0.5640595217762607,
+              "ci_high": -0.2525702055784382,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.04827845593659463,
+              "ci_low": -0.06374243988796241,
+              "ci_high": -0.03643768029495075,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_support": {
+            "raw_rho": 0.39746703379272585,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.39746703379272585,
+            "observed_sign": 1,
+            "abs_rho": 0.39746703379272585,
+            "abs_rho_reference_minus_abs_rho": -0.025192388874082594,
+            "raw_rho_interval": {
+              "estimate": 0.39746703379272585,
+              "ci_low": 0.21436939913559006,
+              "ci_high": 0.5513609786202645,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.39746703379272585,
+              "ci_low": -0.5513609786202646,
+              "ci_high": -0.21436939913559008,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.025192388874082594,
+              "ci_low": -0.04327251069688314,
+              "ci_high": -0.010195298727101317,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "disagreement": {
+            "raw_rho": 0.17141611268813758,
+            "a_priori_sign": 1,
+            "oriented_rho": 0.17141611268813758,
+            "observed_sign": 1,
+            "abs_rho": 0.17141611268813758,
+            "abs_rho_reference_minus_abs_rho": 0.20085853223050568,
+            "raw_rho_interval": {
+              "estimate": 0.17141611268813758,
+              "ci_low": 0.058334011700662006,
+              "ci_high": 0.2849244764570622,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.17141611268813758,
+              "ci_low": 0.058334011700662006,
+              "ci_high": 0.2849244764570622,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.20085853223050568,
+              "ci_low": -0.07486533455921891,
+              "ci_high": 0.4455915754041111,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_support": {
+            "raw_rho": 0.26249075337790434,
+            "a_priori_sign": 1,
+            "oriented_rho": 0.26249075337790434,
+            "observed_sign": 1,
+            "abs_rho": 0.26249075337790434,
+            "abs_rho_reference_minus_abs_rho": 0.10978389154073892,
+            "raw_rho_interval": {
+              "estimate": 0.26249075337790434,
+              "ci_low": 0.18430421717131798,
+              "ci_high": 0.34408646918147995,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.26249075337790434,
+              "ci_low": 0.18430421717131798,
+              "ci_high": 0.34408646918147995,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.10978389154073892,
+              "ci_low": -0.13836740696898006,
+              "ci_high": 0.31745362599434745,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_top_p": {
+            "raw_rho": -0.003708182718578398,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.003708182718578398,
+            "observed_sign": -1,
+            "abs_rho": 0.003708182718578398,
+            "abs_rho_reference_minus_abs_rho": 0.36856646220006484,
+            "raw_rho_interval": {
+              "estimate": -0.003708182718578398,
+              "ci_low": -0.05963501085333375,
+              "ci_high": 0.05170679448486082,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.003708182718578398,
+              "ci_low": -0.05963501085333375,
+              "ci_high": 0.05170679448486082,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.36856646220006484,
+              "ci_low": 0.1670358935779616,
+              "ci_high": 0.4926900437554582,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_entropy_bits": {
+            "raw_rho": -0.06677200936487135,
+            "a_priori_sign": -1,
+            "oriented_rho": 0.06677200936487135,
+            "observed_sign": -1,
+            "abs_rho": 0.06677200936487135,
+            "abs_rho_reference_minus_abs_rho": 0.3055026355537719,
+            "raw_rho_interval": {
+              "estimate": -0.06677200936487135,
+              "ci_low": -0.12654483435923014,
+              "ci_high": -0.011108650185959402,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.06677200936487135,
+              "ci_low": 0.011108650185959353,
+              "ci_high": 0.1265448343592301,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.3055026355537719,
+              "ci_low": 0.10602295698232178,
+              "ci_high": 0.46789278677922536,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "n_sequences": {
+            "raw_rho": 0.03866945380542693,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.03866945380542693,
+            "observed_sign": 1,
+            "abs_rho": 0.03866945380542693,
+            "abs_rho_reference_minus_abs_rho": 0.33360519111321635,
+            "raw_rho_interval": {
+              "estimate": 0.03866945380542693,
+              "ci_low": -0.1013758062187562,
+              "ci_high": 0.15064553686985097,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.03866945380542693,
+              "ci_low": -0.150645536869851,
+              "ci_high": 0.10137580621875616,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.33360519111321635,
+              "ci_low": 0.12944397689715814,
+              "ci_high": 0.47689187447426845,
+              "bootstrap_replicates": 2000
+            }
+          }
+        },
+        "auroc_prior_dominant": {
+          "n_prior_dominant": 143,
+          "n_not_prior_dominant": 1585,
+          "by_predictor": {
+            "prior_share": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.9577860625179238,
+                "ci_low": 0.9312753604421798,
+                "ci_high": 0.9783184333836915,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "fused_top_p": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.9215194899737487,
+                "ci_low": 0.8759138449676849,
+                "ci_high": 0.9604778993095948,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.03626657254417509,
+                "ci_low": 0.012224336986525969,
+                "ci_high": 0.0635435647803019,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "fused_entropy_bits": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.918951710749818,
+                "ci_low": 0.870280261622008,
+                "ci_high": 0.9594168767271939,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.03883435176810579,
+                "ci_low": 0.01603636009535206,
+                "ci_high": 0.0670509972278902,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "neural_top_p": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.9411396174803115,
+                "ci_low": 0.9058365926609592,
+                "ci_high": 0.9697074608353131,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.016646445037612256,
+                "ci_low": 0.003973622014760083,
+                "ci_high": 0.031033863560392592,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "neural_entropy_bits": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.9347598773466281,
+                "ci_low": 0.8963268523535587,
+                "ci_high": 0.9652774298914505,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.02302618517129562,
+                "ci_low": 0.009377084457262144,
+                "ci_high": 0.04113462738059657,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "neural_support": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.9656217599435265,
+                "ci_low": 0.9428629442886257,
+                "ci_high": 0.984481005798485,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": -0.00783569742560275,
+                "ci_low": -0.017372220710905686,
+                "ci_high": -0.0008208410061366822,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "disagreement": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.8224680682093931,
+                "ci_low": 0.7651467470549864,
+                "ci_high": 0.8950596325243384,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.13531799430853064,
+                "ci_low": 0.07517681235516228,
+                "ci_high": 0.18186654951370917,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "prior_support": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.7610729964042267,
+                "ci_low": 0.7131849103107518,
+                "ci_high": 0.7921933672326886,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.1967130661136971,
+                "ci_low": 0.16544776553478666,
+                "ci_high": 0.2389687985114019,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "prior_top_p": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.594151904877457,
+                "ci_low": 0.5586012421847312,
+                "ci_high": 0.6355000210334296,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.3636341576404668,
+                "ci_low": 0.32140687956620273,
+                "ci_high": 0.402724327574344,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "prior_entropy_bits": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.607180516644239,
+                "ci_low": 0.5500330778733845,
+                "ci_high": 0.6598650221612072,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.35060554587368475,
+                "ci_low": 0.29809571051959927,
+                "ci_high": 0.4176369041830472,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "n_sequences": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.5904127418323002,
+                "ci_low": 0.5199264143797215,
+                "ci_high": 0.6504110486302894,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.36737332068562356,
+                "ci_low": 0.30749133247904775,
+                "ci_high": 0.43871329069994036,
+                "bootstrap_replicates": 2000
+              }
+            }
+          }
+        },
+        "q1": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1728,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.015737611536542497,
+            "ci_low": -0.03318458696888489,
+            "ci_high": 0.0685218601491648,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.015737611536542497,
+          "oriented_rho_interval": {
+            "estimate": 0.015737611536542497,
+            "ci_low": -0.03318458696888489,
+            "ci_high": 0.0685218601491648,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.015737611536542497,
+          "two_sided_p": 0.538
+        },
+        "temperatures": {
+          "source": "dynamic_stopping_digest.calibration.swlda8",
+          "stored_full_path_vs_stored_posterior_max_abs_difference": 2.3425705819590803e-14
+        },
+        "sequence_evidence_vs_stored_posterior_max_abs_difference": 2.6145752229922437e-14
+      },
+      "figure_support": {
+        "histogram2d": {
+          "prior_share_edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0
+          ],
+          "delta_edges": [
+            -1.0,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "counts": [
+            [
+              1052,
+              262,
+              13,
+              4,
+              9,
+              1,
+              5,
+              2,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              49,
+              22,
+              8,
+              9,
+              7,
+              4,
+              5,
+              2,
+              4,
+              2,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              30,
+              4,
+              7,
+              4,
+              3,
+              1,
+              3,
+              6,
+              1,
+              2,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              10,
+              5,
+              3,
+              1,
+              3,
+              3,
+              5,
+              7,
+              3,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              1,
+              4,
+              5,
+              3,
+              2,
+              1,
+              1,
+              8,
+              2,
+              3,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              1,
+              2,
+              2,
+              4,
+              1,
+              1,
+              3,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              3,
+              1,
+              1,
+              1,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              2,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "note": "numpy.histogram2d; rows are prior-share bins, columns Delta bins"
+        },
+        "by_prior_share_quintile": [
+          {
+            "quintile": 1,
+            "prior_share_low": 3.2871618399488156e-06,
+            "prior_share_high": 1.5363278969560135e-05,
+            "n_selections": 346,
+            "n_participants": 28,
+            "mean_delta": -0.9385404624277457
+          },
+          {
+            "quintile": 2,
+            "prior_share_low": 1.537970208576045e-05,
+            "prior_share_high": 5.331146774201212e-05,
+            "n_selections": 346,
+            "n_participants": 31,
+            "mean_delta": -0.9461705202312138
+          },
+          {
+            "quintile": 3,
+            "prior_share_low": 5.374752591891241e-05,
+            "prior_share_high": 0.0031811901042433366,
+            "n_selections": 347,
+            "n_participants": 34,
+            "mean_delta": -0.9485590778097984
+          },
+          {
+            "quintile": 4,
+            "prior_share_low": 0.00319810310282731,
+            "prior_share_high": 0.06150123624612258,
+            "n_selections": 345,
+            "n_participants": 33,
+            "mean_delta": -0.8848985507246375
+          },
+          {
+            "quintile": 5,
+            "prior_share_low": 0.06157248133607063,
+            "prior_share_high": 0.9414555356938865,
+            "n_selections": 347,
+            "n_participants": 24,
+            "mean_delta": -0.5271902017291067
+          }
+        ]
+      },
+      "checks": {
+        "measure_comparison_frame": {
+          "full_frame_prior_share_participant_mean": 0.07791832712279664,
+          "measure_comparison_digest_value": 0.07791832712279664,
+          "abs_difference": 0.0,
+          "n_reversals": 400,
+          "measure_comparison_digest_n_reversals": 400
+        },
+        "table_s29_permutation_control": {
+          "source": "decoder_ladder_digest.by_decoder.swlda8.permutation_control.strata.full",
+          "n_permutable": 2710,
+          "real_ncf_mean": 0.9057939429267476,
+          "stored_real_ncf_mean": 0.9057939429267476,
+          "real_phantom_mean": 0.04095940959409594,
+          "stored_real_phantom_mean": 0.04095940959409594,
+          "null_phantom_mean": 0.022381918819188194,
+          "stored_null_phantom_mean": 0.022381918819188194,
+          "null_ncf_mean": 0.9079510846963319,
+          "stored_null_ncf_mean": 0.9079510846963319,
+          "null_ncf_abs_difference": 0.0,
+          "exact": "real means and null phantom mean equal bitwise; null NCF mean within 1e-12"
+        },
+        "source_shares_bit_identical_to_frame": true,
+        "bootstrap_seconds": 65.8,
+        "bootstrap_matches_run_stats_cluster_bootstrap": true,
+        "prior_rates_equal_ncf_counterfactual_flips": true,
+        "emitted_equal_calibrated_frame": true
+      },
+      "seconds": 684.2
+    },
+    "logistic": {
+      "decoder": "logistic",
+      "counts": {
+        "n_selections": 1731,
+        "n_participants": 39,
+        "n_conditions": 5,
+        "n_prior_draws": 200,
+        "n_neural_draws": 200,
+        "n_ncf_missing_in_sample": 0,
+        "n_ncf_missing_full_frame": 0,
+        "n_missing_by_share_variant": {
+          "prior_share": 0,
+          "prior_share_js": 0,
+          "prior_share_hellinger": 0,
+          "prior_share_reverse_kl": 0,
+          "prior_share_logodds": 0
+        },
+        "n_sequences_distribution": {
+          "1": 3,
+          "2": 14,
+          "3": 10,
+          "4": 10,
+          "5": 20,
+          "7": 1125,
+          "8": 10,
+          "10": 539
+        },
+        "by_cell": {
+          "StudyB/CB": 606,
+          "StudyF/Static": 300,
+          "StudyL/CB": 275,
+          "StudyL/CBCol": 275,
+          "StudyL/RC": 275
+        }
+      },
+      "delta": {
+        "mean_selection_weighted": -0.8152021952628539,
+        "mean_participant_weighted": {
+          "estimate": -0.8438941442200965,
+          "ci_low": -0.884832258078061,
+          "ci_high": -0.7958156799636308,
+          "bootstrap_replicates": 2000
+        },
+        "median": -0.925,
+        "quartiles": [
+          -0.965,
+          -0.845
+        ],
+        "n_positive_prior_dominant": 49,
+        "n_negative_eeg_dominant": 1679,
+        "n_zero": 3,
+        "share_positive": 0.02830733679953784,
+        "share_negative": 0.9699595609474292,
+        "share_zero": 0.0017331022530329288,
+        "histogram": {
+          "edges": [
+            -1.0,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "counts": [
+            1038,
+            322,
+            59,
+            55,
+            39,
+            33,
+            34,
+            32,
+            37,
+            30,
+            28,
+            14,
+            4,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "note": "numpy.histogram bins; the last bin includes 1"
+        }
+      },
+      "rates": {
+        "r_prior": {
+          "mean_selection_weighted": 0.12282784517619874,
+          "mean_participant_weighted": 0.0989563810319114,
+          "median": 0.0,
+          "share_zero": 0.6689774696707106,
+          "share_one": 0.007510109763142692
+        },
+        "r_neural": {
+          "mean_selection_weighted": 0.9380300404390526,
+          "mean_participant_weighted": 0.942850525252008,
+          "median": 0.95,
+          "share_zero": 0.0,
+          "share_one": 0.1975736568457539
+        }
+      },
+      "spearman_with_components": {
+        "prior_share": {
+          "r_prior": 0.7550225397038346,
+          "r_neural": -0.0025003802725003547
+        },
+        "fused_top_p": {
+          "r_prior": -0.7651482149196132,
+          "r_neural": -0.11154373272350179
+        },
+        "fused_entropy_bits": {
+          "r_prior": 0.7562025363338082,
+          "r_neural": 0.1057998728692599
+        },
+        "neural_top_p": {
+          "r_prior": -0.7769605292329815,
+          "r_neural": -0.007118018576927597
+        },
+        "neural_entropy_bits": {
+          "r_prior": 0.7663684017265333,
+          "r_neural": 0.01073257210220756
+        },
+        "neural_support": {
+          "r_prior": -0.7874175632378213,
+          "r_neural": 0.0022646612576475086
+        },
+        "disagreement": {
+          "r_prior": 0.5901894436137797,
+          "r_neural": -0.13209999982302148
+        },
+        "prior_support": {
+          "r_prior": 0.16913956529848068,
+          "r_neural": -0.3578492408723139
+        },
+        "prior_top_p": {
+          "r_prior": 0.08089884811969,
+          "r_neural": 0.05088022515167972
+        },
+        "prior_entropy_bits": {
+          "r_prior": -0.12118231341480994,
+          "r_neural": 0.02453747877545611
+        },
+        "n_sequences": {
+          "r_prior": -0.30126433505965355,
+          "r_neural": -0.07840049408025
+        },
+        "prior_share_js": {
+          "r_prior": 0.7509013550990288,
+          "r_neural": -0.007703633140310554
+        },
+        "prior_share_hellinger": {
+          "r_prior": 0.7516370868922282,
+          "r_neural": -0.007234857051973513
+        },
+        "prior_share_reverse_kl": {
+          "r_prior": 0.7501079727910385,
+          "r_neural": -0.009390056961411824
+        },
+        "prior_share_logodds": {
+          "r_prior": 0.3094805120802616,
+          "r_neural": -0.35121336194267266
+        }
+      },
+      "spearman_with_delta": {
+        "prior_share": {
+          "raw_rho": 0.5057470898948102,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.5057470898948102,
+          "observed_sign": 1,
+          "abs_rho": 0.5057470898948102,
+          "abs_rho_reference_minus_abs_rho": 0.0,
+          "raw_rho_interval": {
+            "estimate": 0.5057470898948102,
+            "ci_low": 0.29909460647463215,
+            "ci_high": 0.6603927017700325,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5057470898948102,
+            "ci_low": 0.29909460647463215,
+            "ci_high": 0.6603927017700325,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "fused_top_p": {
+          "raw_rho": -0.46324793145218346,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.46324793145218346,
+          "observed_sign": -1,
+          "abs_rho": 0.46324793145218346,
+          "abs_rho_reference_minus_abs_rho": 0.04249915844262675,
+          "raw_rho_interval": {
+            "estimate": -0.46324793145218346,
+            "ci_low": -0.6136650868259791,
+            "ci_high": -0.24531094586565014,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.46324793145218346,
+            "ci_low": 0.2453109458656501,
+            "ci_high": 0.613665086825979,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.04249915844262675,
+            "ci_low": 0.018248254250997565,
+            "ci_high": 0.07150179257763908,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "fused_entropy_bits": {
+          "raw_rho": 0.4539012295584408,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.4539012295584408,
+          "observed_sign": 1,
+          "abs_rho": 0.4539012295584408,
+          "abs_rho_reference_minus_abs_rho": 0.0518458603363694,
+          "raw_rho_interval": {
+            "estimate": 0.4539012295584408,
+            "ci_low": 0.2353811687046401,
+            "ci_high": 0.6058919114647513,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.4539012295584408,
+            "ci_low": 0.2353811687046401,
+            "ci_high": 0.6058919114647513,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.0518458603363694,
+            "ci_low": 0.02538199565598696,
+            "ci_high": 0.0831974046601684,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_top_p": {
+          "raw_rho": -0.5334502382345595,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.5334502382345595,
+          "observed_sign": -1,
+          "abs_rho": 0.5334502382345595,
+          "abs_rho_reference_minus_abs_rho": -0.027703148339749295,
+          "raw_rho_interval": {
+            "estimate": -0.5334502382345595,
+            "ci_low": -0.6774728211325723,
+            "ci_high": -0.3387654579372155,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5334502382345595,
+            "ci_low": 0.3387654579372155,
+            "ci_high": 0.6774728211325722,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.027703148339749295,
+            "ci_low": -0.05238255264223985,
+            "ci_high": -0.007877184273953992,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_entropy_bits": {
+          "raw_rho": 0.5205561200969927,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.5205561200969927,
+          "observed_sign": 1,
+          "abs_rho": 0.5205561200969927,
+          "abs_rho_reference_minus_abs_rho": -0.014809030202182494,
+          "raw_rho_interval": {
+            "estimate": 0.5205561200969927,
+            "ci_low": 0.3251449830265709,
+            "ci_high": 0.6623600562396851,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5205561200969927,
+            "ci_low": 0.3251449830265709,
+            "ci_high": 0.6623600562396851,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.014809030202182494,
+            "ci_low": -0.04171164313571237,
+            "ci_high": 0.006567572125543169,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_support": {
+          "raw_rho": -0.5432619008628233,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.5432619008628233,
+          "observed_sign": -1,
+          "abs_rho": 0.5432619008628233,
+          "abs_rho_reference_minus_abs_rho": -0.037514810968013124,
+          "raw_rho_interval": {
+            "estimate": -0.5432619008628233,
+            "ci_low": -0.6961568996128655,
+            "ci_high": -0.34469700320447805,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5432619008628233,
+            "ci_low": 0.34469700320447805,
+            "ci_high": 0.6961568996128654,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.037514810968013124,
+            "ci_low": -0.06057568145255083,
+            "ci_high": -0.017320666702929463,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "disagreement": {
+          "raw_rho": 0.4930524095537184,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.4930524095537184,
+          "observed_sign": 1,
+          "abs_rho": 0.4930524095537184,
+          "abs_rho_reference_minus_abs_rho": 0.012694680341091835,
+          "raw_rho_interval": {
+            "estimate": 0.4930524095537184,
+            "ci_low": 0.38203723308914067,
+            "ci_high": 0.5683863391534391,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.4930524095537184,
+            "ci_low": 0.38203723308914067,
+            "ci_high": 0.5683863391534391,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.012694680341091835,
+            "ci_low": -0.09291264139273714,
+            "ci_high": 0.09584197296005445,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_support": {
+          "raw_rho": 0.31435372079786095,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.31435372079786095,
+          "observed_sign": 1,
+          "abs_rho": 0.31435372079786095,
+          "abs_rho_reference_minus_abs_rho": 0.19139336909694926,
+          "raw_rho_interval": {
+            "estimate": 0.31435372079786095,
+            "ci_low": 0.2393357645712686,
+            "ci_high": 0.38141458083748436,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.31435372079786095,
+            "ci_low": 0.2393357645712686,
+            "ci_high": 0.38141458083748436,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.19139336909694926,
+            "ci_low": 0.006710163691621639,
+            "ci_high": 0.32219654438174944,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_top_p": {
+          "raw_rho": -0.02891460101805475,
+          "a_priori_sign": 1,
+          "oriented_rho": -0.02891460101805475,
+          "observed_sign": -1,
+          "abs_rho": 0.02891460101805475,
+          "abs_rho_reference_minus_abs_rho": 0.47683248887675544,
+          "raw_rho_interval": {
+            "estimate": -0.02891460101805475,
+            "ci_low": -0.11122195193640012,
+            "ci_high": 0.033219556952754865,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": -0.02891460101805475,
+            "ci_low": -0.11122195193640012,
+            "ci_high": 0.033219556952754865,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.47683248887675544,
+            "ci_low": 0.21507034095909125,
+            "ci_high": 0.6404619780142471,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_entropy_bits": {
+          "raw_rho": -0.05379946012297053,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.05379946012297053,
+          "observed_sign": -1,
+          "abs_rho": 0.05379946012297053,
+          "abs_rho_reference_minus_abs_rho": 0.45194762977183967,
+          "raw_rho_interval": {
+            "estimate": -0.05379946012297053,
+            "ci_low": -0.13876946749550487,
+            "ci_high": 0.0354569236042289,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.05379946012297053,
+            "ci_low": -0.03545692360422892,
+            "ci_high": 0.13876946749550487,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.45194762977183967,
+            "ci_low": 0.26213651947504335,
+            "ci_high": 0.5789365147916627,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "n_sequences": {
+          "raw_rho": -0.14124332921381197,
+          "a_priori_sign": -1,
+          "oriented_rho": 0.14124332921381197,
+          "observed_sign": -1,
+          "abs_rho": 0.14124332921381197,
+          "abs_rho_reference_minus_abs_rho": 0.3645037606809982,
+          "raw_rho_interval": {
+            "estimate": -0.14124332921381197,
+            "ci_low": -0.27457087161071986,
+            "ci_high": -0.0014328723992179378,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.14124332921381197,
+            "ci_low": 0.0014328723992178645,
+            "ci_high": 0.27457087161071986,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.3645037606809982,
+            "ci_low": 0.21004360272376293,
+            "ci_high": 0.4907566519061616,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_js": {
+          "raw_rho": 0.5062317915738406,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.5062317915738406,
+          "observed_sign": 1,
+          "abs_rho": 0.5062317915738406,
+          "abs_rho_reference_minus_abs_rho": -0.00048470167903036376,
+          "raw_rho_interval": {
+            "estimate": 0.5062317915738406,
+            "ci_low": 0.30321874713133773,
+            "ci_high": 0.6574720775122979,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5062317915738406,
+            "ci_low": 0.30321874713133773,
+            "ci_high": 0.6574720775122979,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.00048470167903036376,
+            "ci_low": -0.006549665991292424,
+            "ci_high": 0.004588846580918237,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_hellinger": {
+          "raw_rho": 0.5067091821196841,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.5067091821196841,
+          "observed_sign": 1,
+          "abs_rho": 0.5067091821196841,
+          "abs_rho_reference_minus_abs_rho": -0.0009620922248738673,
+          "raw_rho_interval": {
+            "estimate": 0.5067091821196841,
+            "ci_low": 0.3032030176486917,
+            "ci_high": 0.6582468615719352,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5067091821196841,
+            "ci_low": 0.3032030176486917,
+            "ci_high": 0.6582468615719352,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.0009620922248738673,
+            "ci_low": -0.006661658737423139,
+            "ci_high": 0.0038053757765316235,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_reverse_kl": {
+          "raw_rho": 0.5080269854071889,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.5080269854071889,
+          "observed_sign": 1,
+          "abs_rho": 0.5080269854071889,
+          "abs_rho_reference_minus_abs_rho": -0.002279895512378727,
+          "raw_rho_interval": {
+            "estimate": 0.5080269854071889,
+            "ci_low": 0.30767618872160435,
+            "ci_high": 0.6585662997239258,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.5080269854071889,
+            "ci_low": 0.30767618872160435,
+            "ci_high": 0.6585662997239258,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": -0.002279895512378727,
+            "ci_low": -0.01268147807707059,
+            "ci_high": 0.007801425392636145,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_share_logodds": {
+          "raw_rho": 0.40927811064790687,
+          "a_priori_sign": 1,
+          "oriented_rho": 0.40927811064790687,
+          "observed_sign": 1,
+          "abs_rho": 0.40927811064790687,
+          "abs_rho_reference_minus_abs_rho": 0.09646897924690334,
+          "raw_rho_interval": {
+            "estimate": 0.40927811064790687,
+            "ci_low": 0.30521781063218323,
+            "ci_high": 0.49544384437449945,
+            "bootstrap_replicates": 2000
+          },
+          "oriented_rho_interval": {
+            "estimate": 0.40927811064790687,
+            "ci_low": 0.30521781063218323,
+            "ci_high": 0.49544384437449945,
+            "bootstrap_replicates": 2000
+          },
+          "abs_rho_ncf_minus_abs_rho_interval": {
+            "estimate": 0.09646897924690334,
+            "ci_low": -0.0478222372672753,
+            "ci_high": 0.19699928835569466,
+            "bootstrap_replicates": 2000
+          }
+        }
+      },
+      "auroc_prior_dominant": {
+        "n_prior_dominant": 49,
+        "n_not_prior_dominant": 1682,
+        "by_predictor": {
+          "prior_share": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9289839598146036,
+              "ci_low": 0.8948377802081745,
+              "ci_high": 0.9572790609581511,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_top_p": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.9030430245820088,
+              "ci_low": 0.8463811485436827,
+              "ci_high": 0.9425375847046122,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.025940935232594775,
+              "ci_low": -0.0031034346184958036,
+              "ci_high": 0.06764666591179913,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_entropy_bits": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.8839573879492344,
+              "ci_low": 0.8121445770781909,
+              "ci_high": 0.9278013980568995,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.04502657186536918,
+              "ci_low": 0.017723408102596476,
+              "ci_high": 0.09942593020279228,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_top_p": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.8723215802373268,
+              "ci_low": 0.790736870937124,
+              "ci_high": 0.9191894795849708,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.05666237957727682,
+              "ci_low": 0.02603488744226567,
+              "ci_high": 0.1238009308851346,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_entropy_bits": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.8697371933315537,
+              "ci_low": 0.7877065948757125,
+              "ci_high": 0.9160901792646506,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.05924676648304983,
+              "ci_low": 0.029713659925727755,
+              "ci_high": 0.12563321262736818,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_support": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.9626052561333689,
+              "ci_low": 0.9340731583686832,
+              "ci_high": 0.981988335149797,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": -0.033621296318765315,
+              "ci_low": -0.054062482318555254,
+              "ci_high": -0.012733856975542227,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "disagreement": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9137021039093401,
+              "ci_low": 0.8681661836807045,
+              "ci_high": 0.9487032908200105,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.01528185590526343,
+              "ci_low": -0.014757730465539706,
+              "ci_high": 0.053106859505664766,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_support": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.814288140940086,
+              "ci_low": 0.7265184294871795,
+              "ci_high": 0.863811851155092,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.11469581887451763,
+              "ci_low": 0.06079461399296281,
+              "ci_high": 0.20622133086728242,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_top_p": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.6297107427989032,
+              "ci_low": 0.52684149913915,
+              "ci_high": 0.7132290633549988,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.2992732170157004,
+              "ci_low": 0.22083146623569913,
+              "ci_high": 0.39923508489511783,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_entropy_bits": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.6555303453129171,
+              "ci_low": 0.566589926170625,
+              "ci_high": 0.7412514307999827,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.2734536145016865,
+              "ci_low": 0.19822906406513116,
+              "ci_high": 0.3620736293702059,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "n_sequences": {
+            "a_priori_sign": -1,
+            "oriented_auroc": {
+              "estimate": 0.5622133514523526,
+              "ci_low": 0.43612721516313063,
+              "ci_high": 0.648783611321818,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.36677060836225095,
+              "ci_low": 0.2750456347688468,
+              "ci_high": 0.4344612776012741,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_js": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9226867917202553,
+              "ci_low": 0.8850844036605587,
+              "ci_high": 0.9529659188388404,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.006297168094348327,
+              "ci_low": 0.003547445847442107,
+              "ci_high": 0.009945291413818018,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_hellinger": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9216554636123176,
+              "ci_low": 0.8834677456135998,
+              "ci_high": 0.9521543055638637,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.007328496202285928,
+              "ci_low": 0.004307886845439995,
+              "ci_high": 0.011812180867392654,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_reverse_kl": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.910007522628552,
+              "ci_low": 0.8676975856745593,
+              "ci_high": 0.942981195831121,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.018976437186051576,
+              "ci_low": 0.010864267033451109,
+              "ci_high": 0.0325275833522724,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_share_logodds": {
+            "a_priori_sign": 1,
+            "oriented_auroc": {
+              "estimate": 0.9071683370137591,
+              "ci_low": 0.8304232842226197,
+              "ci_high": 0.9509412641433272,
+              "bootstrap_replicates": 2000
+            },
+            "auroc_distance_ncf_minus": {
+              "estimate": 0.02181562280084448,
+              "ci_low": -0.02089866952552289,
+              "ci_high": 0.09395603469951033,
+              "bootstrap_replicates": 2000
+            }
+          }
+        }
+      },
+      "q1": {
+        "covariates": [
+          "fused_top_p",
+          "fused_entropy_bits",
+          "neural_top_p",
+          "neural_entropy_bits",
+          "neural_support",
+          "disagreement",
+          "prior_support",
+          "prior_top_p",
+          "prior_entropy_bits",
+          "n_sequences"
+        ],
+        "n_selections": 1731,
+        "n_participants": 39,
+        "raw_rho": {
+          "estimate": 0.03004189515381044,
+          "ci_low": -0.032426369727361855,
+          "ci_high": 0.08049794808922732,
+          "bootstrap_replicates": 2000
+        },
+        "a_priori_sign": 1,
+        "oriented_rho": 0.03004189515381044,
+        "oriented_rho_interval": {
+          "estimate": 0.03004189515381044,
+          "ci_low": -0.032426369727361855,
+          "ci_high": 0.08049794808922732,
+          "bootstrap_replicates": 2000
+        },
+        "observed_sign": 1,
+        "abs_rho": 0.03004189515381044,
+        "two_sided_p": 0.356,
+        "n_ncf_missing_excluded": 0,
+        "statistic": "cross-fitted partial Spearman of the prior share (1 - NCF) with Delta given the conventional set",
+        "refit_check": {
+          "n_replicates": 200,
+          "replicates": "the first 200 of the 2000 run_stats.cluster_bootstrap draws",
+          "refit_mean": 0.0470799804220408,
+          "refit_sd": 0.03723554755177813,
+          "fixed_residual_sd_same_replicates": 0.029669875219250942,
+          "fixed_residual_sd_all_replicates": 0.029441873706867582,
+          "sd_ratio_refit_over_fixed_same_replicates": 1.2549950842940618,
+          "refit_percentile_interval": {
+            "estimate": 0.03004189515381044,
+            "ci_low": -0.01652087585772015,
+            "ci_high": 0.12113276546610804,
+            "bootstrap_replicates": 200
+          },
+          "refit_two_sided_p": 0.2,
+          "seconds": 480.3
+        },
+        "holm_input": {
+          "p_two_sided": 0.2,
+          "path": "q1.refit_check.refit_two_sided_p",
+          "source": "refit check, 200 replicates with the residualisation models fitted again inside each replicate; not q1.two_sided_p, which holds the fitted models fixed"
+        }
+      },
+      "partial_conventional": {
+        "fused_top_p": {
+          "covariates": [
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.11534789166183447,
+            "ci_low": -0.17669883735182731,
+            "ci_high": -0.0467035629698538,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.11534789166183447,
+          "oriented_rho_interval": {
+            "estimate": 0.11534789166183447,
+            "ci_low": 0.04670356296985373,
+            "ci_high": 0.17669883735182731,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.11534789166183447,
+          "two_sided_p": 0.002,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.08530599650802403,
+            "ci_low": -0.15313351902082897,
+            "ci_high": -0.0004090709430644216,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "fused_entropy_bits": {
+          "covariates": [
+            "fused_top_p",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.04868842828744459,
+            "ci_low": -0.10455364526088232,
+            "ci_high": 0.009745224179451556,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": -0.04868842828744459,
+          "oriented_rho_interval": {
+            "estimate": -0.04868842828744459,
+            "ci_low": -0.10455364526088232,
+            "ci_high": 0.009745224179451556,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.04868842828744459,
+          "two_sided_p": 0.102,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.01864653313363415,
+            "ci_low": -0.08353879033065116,
+            "ci_high": 0.055310084928329055,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_top_p": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.05821109311794055,
+            "ci_low": 0.021438109333293553,
+            "ci_high": 0.09849672670898321,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": -0.05821109311794055,
+          "oriented_rho_interval": {
+            "estimate": -0.05821109311794055,
+            "ci_low": -0.09849672670898321,
+            "ci_high": -0.021438109333293615,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.05821109311794055,
+          "two_sided_p": 0.002,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.028169197964130113,
+            "ci_low": -0.08237107352682586,
+            "ci_high": 0.038262660113011625,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_entropy_bits": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.008028698379384507,
+            "ci_low": -0.06258943252100044,
+            "ci_high": 0.041083684356876427,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": -0.008028698379384507,
+          "oriented_rho_interval": {
+            "estimate": -0.008028698379384507,
+            "ci_low": -0.06258943252100044,
+            "ci_high": 0.041083684356876427,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.008028698379384507,
+          "two_sided_p": 0.779,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.022013196774425932,
+            "ci_low": -0.046847261527791624,
+            "ci_high": 0.06797385498077009,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "neural_support": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.057969403901073836,
+            "ci_low": -0.10849574650579935,
+            "ci_high": 0.0034409933014952912,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.057969403901073836,
+          "oriented_rho_interval": {
+            "estimate": 0.057969403901073836,
+            "ci_low": -0.003440993301495292,
+            "ci_high": 0.10849574650579931,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.057969403901073836,
+          "two_sided_p": 0.057,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.027927508747263397,
+            "ci_low": -0.08863747261979858,
+            "ci_high": 0.043935514939793675,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "disagreement": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.033741795248312154,
+            "ci_low": -0.008801586272192874,
+            "ci_high": 0.07726637671931343,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.033741795248312154,
+          "oriented_rho_interval": {
+            "estimate": 0.033741795248312154,
+            "ci_low": -0.008801586272192874,
+            "ci_high": 0.07726637671931343,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.033741795248312154,
+          "two_sided_p": 0.127,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.0036999000945017145,
+            "ci_low": -0.054951049879758226,
+            "ci_high": 0.05813522142108845,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_support": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.04207079603696157,
+            "ci_low": -0.022735236137976064,
+            "ci_high": 0.10644401096281984,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.04207079603696157,
+          "oriented_rho_interval": {
+            "estimate": 0.04207079603696157,
+            "ci_low": -0.022735236137976064,
+            "ci_high": 0.10644401096281984,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.04207079603696157,
+          "two_sided_p": 0.217,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.012028900883151134,
+            "ci_low": -0.084885604182721,
+            "ci_high": 0.05679798086195736,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_top_p": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_entropy_bits",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.002097579148571406,
+            "ci_low": -0.05345745418808719,
+            "ci_high": 0.04725650536689227,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": -0.002097579148571406,
+          "oriented_rho_interval": {
+            "estimate": -0.002097579148571406,
+            "ci_low": -0.05345745418808719,
+            "ci_high": 0.04725650536689227,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.002097579148571406,
+          "two_sided_p": 0.935,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.02794431600523903,
+            "ci_low": -0.03883847971686049,
+            "ci_high": 0.06789029978106206,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "prior_entropy_bits": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "n_sequences",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": -0.051531006501918025,
+            "ci_low": -0.11091690978927796,
+            "ci_high": 0.0030710318495304487,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": 0.051531006501918025,
+          "oriented_rho_interval": {
+            "estimate": 0.051531006501918025,
+            "ci_low": -0.003071031849530457,
+            "ci_high": 0.11091690978927789,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": -1,
+          "abs_rho": 0.051531006501918025,
+          "two_sided_p": 0.066,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": -0.021489111348107586,
+            "ci_low": -0.08715885598217382,
+            "ci_high": 0.05003764532581923,
+            "bootstrap_replicates": 2000
+          }
+        },
+        "n_sequences": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "prior_share"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.009431863911849222,
+            "ci_low": -0.058291311239680774,
+            "ci_high": 0.07506869735761033,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": -1,
+          "oriented_rho": -0.009431863911849222,
+          "oriented_rho_interval": {
+            "estimate": -0.009431863911849222,
+            "ci_low": -0.0750686973576104,
+            "ci_high": 0.05829131123968073,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.009431863911849222,
+          "two_sided_p": 0.834,
+          "abs_partial_ncf_minus_abs_partial": {
+            "estimate": 0.020610031241961216,
+            "ci_low": -0.05578226932912064,
+            "ci_high": 0.06498017243257757,
+            "bootstrap_replicates": 2000
+          }
+        }
+      },
+      "divergence_variants": {
+        "prior_share": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.03004189515381044,
+            "ci_low": -0.032426369727361855,
+            "ci_high": 0.08049794808922732,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.03004189515381044,
+          "oriented_rho_interval": {
+            "estimate": 0.03004189515381044,
+            "ci_low": -0.032426369727361855,
+            "ci_high": 0.08049794808922732,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.03004189515381044,
+          "two_sided_p": 0.356,
+          "n_missing_excluded": 0
+        },
+        "prior_share_js": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.046100216614112954,
+            "ci_low": -0.02041515036754416,
+            "ci_high": 0.0996215176556674,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.046100216614112954,
+          "oriented_rho_interval": {
+            "estimate": 0.046100216614112954,
+            "ci_low": -0.02041515036754416,
+            "ci_high": 0.0996215176556674,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.046100216614112954,
+          "two_sided_p": 0.183,
+          "n_missing_excluded": 0
+        },
+        "prior_share_hellinger": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.04094374333917338,
+            "ci_low": -0.023891095822348708,
+            "ci_high": 0.09672079235482171,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.04094374333917338,
+          "oriented_rho_interval": {
+            "estimate": 0.04094374333917338,
+            "ci_low": -0.023891095822348708,
+            "ci_high": 0.09672079235482171,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.04094374333917338,
+          "two_sided_p": 0.213,
+          "n_missing_excluded": 0
+        },
+        "prior_share_reverse_kl": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.034839251442946806,
+            "ci_low": -0.020071755399941323,
+            "ci_high": 0.08501854433313691,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.034839251442946806,
+          "oriented_rho_interval": {
+            "estimate": 0.034839251442946806,
+            "ci_low": -0.020071755399941323,
+            "ci_high": 0.08501854433313691,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.034839251442946806,
+          "two_sided_p": 0.222,
+          "n_missing_excluded": 0
+        },
+        "prior_share_logodds": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1731,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.005781658427497757,
+            "ci_low": -0.06337887235118062,
+            "ci_high": 0.0736984505155892,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.005781658427497757,
+          "oriented_rho_interval": {
+            "estimate": 0.005781658427497757,
+            "ci_low": -0.06337887235118062,
+            "ci_high": 0.0736984505155892,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.005781658427497757,
+          "two_sided_p": 0.873,
+          "n_missing_excluded": 0
+        }
+      },
+      "bootstrap_sensitivity": {
+        "counts": {
+          "n_selections": 1728,
+          "n_participants": 39,
+          "n_single_sequence_excluded": 3,
+          "n_draws": 200,
+          "n_unresampled_differs_from_emission": 16,
+          "unresampled_differs_note": "the unresampled posterior at its per-bin temperature, fused with the selection's prior, against the emission of the main frame (per-selection held-out temperature)"
+        },
+        "delta": {
+          "mean_selection_weighted": -0.10940393518518521,
+          "mean_participant_weighted": {
+            "estimate": -0.13696898537876517,
+            "ci_low": -0.1763753853460342,
+            "ci_high": -0.09900383794348179,
+            "bootstrap_replicates": 2000
+          },
+          "median": -0.045,
+          "quartiles": [
+            -0.22,
+            0.0
+          ],
+          "n_positive_prior_dominant": 196,
+          "n_negative_eeg_dominant": 1190,
+          "n_zero": 342,
+          "share_positive": 0.11342592592592593,
+          "share_negative": 0.6886574074074074,
+          "share_zero": 0.19791666666666666,
+          "histogram": {
+            "edges": [
+              -1.0,
+              -0.9,
+              -0.8,
+              -0.7,
+              -0.6,
+              -0.5,
+              -0.4,
+              -0.3,
+              -0.2,
+              -0.1,
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "counts": [
+              0,
+              4,
+              16,
+              26,
+              63,
+              83,
+              105,
+              163,
+              225,
+              505,
+              397,
+              39,
+              41,
+              31,
+              17,
+              10,
+              2,
+              1,
+              0,
+              0
+            ],
+            "note": "numpy.histogram bins; the last bin includes 1"
+          }
+        },
+        "rates": {
+          "r_prior": {
+            "mean_selection_weighted": 0.12252893518518519,
+            "mean_participant_weighted": 0.09876854707687562,
+            "median": 0.0,
+            "share_zero": 0.6695601851851852,
+            "share_one": 0.007523148148148148
+          },
+          "r_neural_bootstrap": {
+            "mean_selection_weighted": 0.23193287037037036,
+            "mean_participant_weighted": 0.23573753245564083,
+            "median": 0.125,
+            "share_zero": 0.19502314814814814,
+            "share_one": 0.0005787037037037037
+          }
+        },
+        "spearman_delta_vs_delta_bootstrap": 0.17199147477969617,
+        "spearman_r_neural_vs_r_neural_bootstrap": 0.06816918840086157,
+        "spearman_with_delta": {
+          "prior_share": {
+            "raw_rho": -0.21473116343122534,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.21473116343122534,
+            "observed_sign": -1,
+            "abs_rho": 0.21473116343122534,
+            "abs_rho_reference_minus_abs_rho": 0.0,
+            "raw_rho_interval": {
+              "estimate": -0.21473116343122534,
+              "ci_low": -0.41991363866677023,
+              "ci_high": -0.011423870193165802,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.21473116343122534,
+              "ci_low": -0.41991363866677023,
+              "ci_high": -0.011423870193165802,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_top_p": {
+            "raw_rho": 0.29736993280533736,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.29736993280533736,
+            "observed_sign": 1,
+            "abs_rho": 0.29736993280533736,
+            "abs_rho_reference_minus_abs_rho": -0.08263876937411202,
+            "raw_rho_interval": {
+              "estimate": 0.29736993280533736,
+              "ci_low": 0.11256303688849485,
+              "ci_high": 0.4880043560895693,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.29736993280533736,
+              "ci_low": -0.4880043560895694,
+              "ci_high": -0.112563036888495,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.08263876937411202,
+              "ci_low": -0.12728566239246478,
+              "ci_high": -0.04512808985328054,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "fused_entropy_bits": {
+            "raw_rho": -0.28881623740081364,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.28881623740081364,
+            "observed_sign": -1,
+            "abs_rho": 0.28881623740081364,
+            "abs_rho_reference_minus_abs_rho": -0.0740850739695883,
+            "raw_rho_interval": {
+              "estimate": -0.28881623740081364,
+              "ci_low": -0.48485754785808843,
+              "ci_high": -0.09842588297298667,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.28881623740081364,
+              "ci_low": -0.48485754785808843,
+              "ci_high": -0.09842588297298667,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.0740850739695883,
+              "ci_low": -0.1202555936904547,
+              "ci_high": -0.03765552066588296,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_top_p": {
+            "raw_rho": 0.26026400096045593,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.26026400096045593,
+            "observed_sign": 1,
+            "abs_rho": 0.26026400096045593,
+            "abs_rho_reference_minus_abs_rho": -0.045532837529230596,
+            "raw_rho_interval": {
+              "estimate": 0.26026400096045593,
+              "ci_low": 0.0551160199110755,
+              "ci_high": 0.469367024663011,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.26026400096045593,
+              "ci_low": -0.469367024663011,
+              "ci_high": -0.05511601991107563,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.045532837529230596,
+              "ci_low": -0.07018526463723106,
+              "ci_high": -0.02453761399675944,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_entropy_bits": {
+            "raw_rho": -0.25737109303115224,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.25737109303115224,
+            "observed_sign": -1,
+            "abs_rho": 0.25737109303115224,
+            "abs_rho_reference_minus_abs_rho": -0.04263992959992691,
+            "raw_rho_interval": {
+              "estimate": -0.25737109303115224,
+              "ci_low": -0.46870944528503256,
+              "ci_high": -0.053925838281843164,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.25737109303115224,
+              "ci_low": -0.46870944528503256,
+              "ci_high": -0.053925838281843164,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.04263992959992691,
+              "ci_low": -0.06827411578809782,
+              "ci_high": -0.02342158982520494,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "neural_support": {
+            "raw_rho": 0.24124442661156184,
+            "a_priori_sign": -1,
+            "oriented_rho": -0.24124442661156184,
+            "observed_sign": 1,
+            "abs_rho": 0.24124442661156184,
+            "abs_rho_reference_minus_abs_rho": -0.026513263180336505,
+            "raw_rho_interval": {
+              "estimate": 0.24124442661156184,
+              "ci_low": 0.027755715684571507,
+              "ci_high": 0.45811908743056456,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.24124442661156184,
+              "ci_low": -0.4581190874305646,
+              "ci_high": -0.027755715684571632,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.026513263180336505,
+              "ci_low": -0.05292863271449225,
+              "ci_high": -0.0037984374854274257,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "disagreement": {
+            "raw_rho": 0.1784991261232739,
+            "a_priori_sign": 1,
+            "oriented_rho": 0.1784991261232739,
+            "observed_sign": 1,
+            "abs_rho": 0.1784991261232739,
+            "abs_rho_reference_minus_abs_rho": 0.03623203730795144,
+            "raw_rho_interval": {
+              "estimate": 0.1784991261232739,
+              "ci_low": 0.06789730297086982,
+              "ci_high": 0.25563435662142336,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.1784991261232739,
+              "ci_low": 0.06789730297086982,
+              "ci_high": 0.25563435662142336,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.03623203730795144,
+              "ci_low": -0.21966892935634413,
+              "ci_high": 0.34570473292401754,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_support": {
+            "raw_rho": 0.24565524524578947,
+            "a_priori_sign": 1,
+            "oriented_rho": 0.24565524524578947,
+            "observed_sign": 1,
+            "abs_rho": 0.24565524524578947,
+            "abs_rho_reference_minus_abs_rho": -0.03092408181456413,
+            "raw_rho_interval": {
+              "estimate": 0.24565524524578947,
+              "ci_low": 0.16182059450069156,
+              "ci_high": 0.32415690992458973,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.24565524524578947,
+              "ci_low": 0.16182059450069156,
+              "ci_high": 0.32415690992458973,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": -0.03092408181456413,
+              "ci_low": -0.2851181231146751,
+              "ci_high": 0.2438774392320552,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_top_p": {
+            "raw_rho": -0.012468924373849445,
+            "a_priori_sign": 1,
+            "oriented_rho": -0.012468924373849445,
+            "observed_sign": -1,
+            "abs_rho": 0.012468924373849445,
+            "abs_rho_reference_minus_abs_rho": 0.2022622390573759,
+            "raw_rho_interval": {
+              "estimate": -0.012468924373849445,
+              "ci_low": -0.06962475905002723,
+              "ci_high": 0.034622258232178724,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": -0.012468924373849445,
+              "ci_low": -0.06962475905002723,
+              "ci_high": 0.034622258232178724,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.2022622390573759,
+              "ci_low": 0.007953591662876049,
+              "ci_high": 0.3876899710236863,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "prior_entropy_bits": {
+            "raw_rho": -0.09687499798827787,
+            "a_priori_sign": -1,
+            "oriented_rho": 0.09687499798827787,
+            "observed_sign": -1,
+            "abs_rho": 0.09687499798827787,
+            "abs_rho_reference_minus_abs_rho": 0.11785616544294747,
+            "raw_rho_interval": {
+              "estimate": -0.09687499798827787,
+              "ci_low": -0.15350820820456454,
+              "ci_high": -0.028704996237277482,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.09687499798827787,
+              "ci_low": 0.028704996237277455,
+              "ci_high": 0.15350820820456448,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.11785616544294747,
+              "ci_low": -0.0974343332515017,
+              "ci_high": 0.3639305839601731,
+              "bootstrap_replicates": 2000
+            }
+          },
+          "n_sequences": {
+            "raw_rho": -0.01174287464623093,
+            "a_priori_sign": -1,
+            "oriented_rho": 0.01174287464623093,
+            "observed_sign": -1,
+            "abs_rho": 0.01174287464623093,
+            "abs_rho_reference_minus_abs_rho": 0.20298828878499442,
+            "raw_rho_interval": {
+              "estimate": -0.01174287464623093,
+              "ci_low": -0.1438028476592149,
+              "ci_high": 0.1244018856830908,
+              "bootstrap_replicates": 2000
+            },
+            "oriented_rho_interval": {
+              "estimate": 0.01174287464623093,
+              "ci_low": -0.12440188568309081,
+              "ci_high": 0.14380284765921486,
+              "bootstrap_replicates": 2000
+            },
+            "abs_rho_ncf_minus_abs_rho_interval": {
+              "estimate": 0.20298828878499442,
+              "ci_low": -0.05201625967105298,
+              "ci_high": 0.37584014411933986,
+              "bootstrap_replicates": 2000
+            }
+          }
+        },
+        "auroc_prior_dominant": {
+          "n_prior_dominant": 196,
+          "n_not_prior_dominant": 1532,
+          "by_predictor": {
+            "prior_share": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.9204021687003783,
+                "ci_low": 0.888272952192903,
+                "ci_high": 0.9436740762401828,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "fused_top_p": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.880931288964672,
+                "ci_low": 0.8271573179465488,
+                "ci_high": 0.923417667248638,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.03947087973570629,
+                "ci_low": 0.01400407891457737,
+                "ci_high": 0.06660274049973561,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "fused_entropy_bits": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.8814707998081739,
+                "ci_low": 0.8241462674540341,
+                "ci_high": 0.9241143387971287,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.03893136889220439,
+                "ci_low": 0.016100784409519026,
+                "ci_high": 0.06822905257489104,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "neural_top_p": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.9104778334310225,
+                "ci_low": 0.8678664369594613,
+                "ci_high": 0.9401920951692117,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.009924335269355766,
+                "ci_low": -0.004567131897975113,
+                "ci_high": 0.02728455797081736,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "neural_entropy_bits": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.9069277188682261,
+                "ci_low": 0.861147344850208,
+                "ci_high": 0.9367552114495677,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.01347444983215218,
+                "ci_low": 0.0024025971849866963,
+                "ci_high": 0.031299083170337215,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "neural_support": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.9294139979751692,
+                "ci_low": 0.8975756781379032,
+                "ci_high": 0.9541968697648083,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": -0.009011829274790939,
+                "ci_low": -0.02208179979531948,
+                "ci_high": -0.00028668540726414814,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "disagreement": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.7579727713539725,
+                "ci_low": 0.7351426187275997,
+                "ci_high": 0.788140843075302,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.16242939734640582,
+                "ci_low": 0.13190546328334418,
+                "ci_high": 0.18436378019493346,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "prior_support": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.7293770314914477,
+                "ci_low": 0.6913397594948933,
+                "ci_high": 0.7561289301085169,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.19102513720893055,
+                "ci_low": 0.14352546409410358,
+                "ci_high": 0.24290360229618155,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "prior_top_p": {
+              "a_priori_sign": 1,
+              "oriented_auroc": {
+                "estimate": 0.5401369425054617,
+                "ci_low": 0.504254106798874,
+                "ci_high": 0.5826805695375987,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.38026522619491654,
+                "ci_low": 0.3281824075100504,
+                "ci_high": 0.4199732806689805,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "prior_entropy_bits": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.6305316513028187,
+                "ci_low": 0.5852932697541762,
+                "ci_high": 0.6746935567708942,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.28987051739755954,
+                "ci_low": 0.23664856497617442,
+                "ci_high": 0.34587554630638007,
+                "bootstrap_replicates": 2000
+              }
+            },
+            "n_sequences": {
+              "a_priori_sign": -1,
+              "oriented_auroc": {
+                "estimate": 0.6189971092875792,
+                "ci_low": 0.5456689536987647,
+                "ci_high": 0.6818491746189996,
+                "bootstrap_replicates": 2000
+              },
+              "auroc_distance_ncf_minus": {
+                "estimate": 0.30140505941279905,
+                "ci_low": 0.23965212573034655,
+                "ci_high": 0.3746571730664135,
+                "bootstrap_replicates": 2000
+              }
+            }
+          }
+        },
+        "q1": {
+          "covariates": [
+            "fused_top_p",
+            "fused_entropy_bits",
+            "neural_top_p",
+            "neural_entropy_bits",
+            "neural_support",
+            "disagreement",
+            "prior_support",
+            "prior_top_p",
+            "prior_entropy_bits",
+            "n_sequences"
+          ],
+          "n_selections": 1728,
+          "n_participants": 39,
+          "raw_rho": {
+            "estimate": 0.024085184413418715,
+            "ci_low": -0.031944631424968506,
+            "ci_high": 0.07082218640040003,
+            "bootstrap_replicates": 2000
+          },
+          "a_priori_sign": 1,
+          "oriented_rho": 0.024085184413418715,
+          "oriented_rho_interval": {
+            "estimate": 0.024085184413418715,
+            "ci_low": -0.031944631424968506,
+            "ci_high": 0.07082218640040003,
+            "bootstrap_replicates": 2000
+          },
+          "observed_sign": 1,
+          "abs_rho": 0.024085184413418715,
+          "two_sided_p": 0.352
+        },
+        "temperatures": {
+          "source": "dynamic_stopping_digest.calibration.logistic",
+          "stored_full_path_vs_stored_posterior_max_abs_difference": 1.4432899320127035e-15
+        },
+        "sequence_evidence_vs_stored_posterior_max_abs_difference": 1.4432899320127035e-15
+      },
+      "figure_support": {
+        "histogram2d": {
+          "prior_share_edges": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0
+          ],
+          "delta_edges": [
+            -1.0,
+            -0.9,
+            -0.8,
+            -0.7,
+            -0.6,
+            -0.5,
+            -0.4,
+            -0.3,
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "counts": [
+            [
+              905,
+              229,
+              14,
+              9,
+              3,
+              1,
+              4,
+              2,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              70,
+              30,
+              12,
+              13,
+              4,
+              5,
+              3,
+              1,
+              4,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              36,
+              30,
+              9,
+              9,
+              12,
+              8,
+              6,
+              4,
+              1,
+              2,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              14,
+              8,
+              5,
+              7,
+              2,
+              3,
+              9,
+              4,
+              4,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              11,
+              4,
+              5,
+              4,
+              4,
+              3,
+              4,
+              3,
+              4,
+              3,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              3,
+              3,
+              5,
+              4,
+              3,
+              6,
+              1,
+              3,
+              1,
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              4,
+              2,
+              1,
+              6,
+              2,
+              1,
+              4,
+              2,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              1,
+              1,
+              3,
+              2,
+              5,
+              5,
+              3,
+              3,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              1,
+              0,
+              2,
+              3,
+              5,
+              5,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              2,
+              2,
+              2,
+              3,
+              4,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              3,
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "note": "numpy.histogram2d; rows are prior-share bins, columns Delta bins"
+        },
+        "by_prior_share_quintile": [
+          {
+            "quintile": 1,
+            "prior_share_low": 0.00011721117246332735,
+            "prior_share_high": 0.0007746726186078634,
+            "n_selections": 346,
+            "n_participants": 27,
+            "mean_delta": -0.9345953757225434
+          },
+          {
+            "quintile": 2,
+            "prior_share_low": 0.0007747328057113867,
+            "prior_share_high": 0.002313583444426004,
+            "n_selections": 341,
+            "n_participants": 32,
+            "mean_delta": -0.9459237536656891
+          },
+          {
+            "quintile": 3,
+            "prior_share_low": 0.0023313804699488516,
+            "prior_share_high": 0.024123490546778092,
+            "n_selections": 352,
+            "n_participants": 34,
+            "mean_delta": -0.9347585227272727
+          },
+          {
+            "quintile": 4,
+            "prior_share_low": 0.02417484772757561,
+            "prior_share_high": 0.1272875973314257,
+            "n_selections": 345,
+            "n_participants": 32,
+            "mean_delta": -0.8086811594202898
+          },
+          {
+            "quintile": 5,
+            "prior_share_low": 0.12763231623511873,
+            "prior_share_high": 0.7941544249208562,
+            "n_selections": 347,
+            "n_participants": 25,
+            "mean_delta": -0.4528962536023054
+          }
+        ]
+      },
+      "checks": {
+        "measure_comparison_frame": {
+          "full_frame_prior_share_participant_mean": 0.08564425129001019,
+          "measure_comparison_digest_value": 0.08564425129001019,
+          "abs_difference": 0.0,
+          "n_reversals": 553,
+          "measure_comparison_digest_n_reversals": 553,
+          "fold_temperatures_equal_stats_digest": true
+        },
+        "table_s29_permutation_control": {
+          "source": "decoder_ladder_digest.by_decoder.logistic.permutation_control.strata.full",
+          "n_permutable": 2710,
+          "real_ncf_mean": 0.8972028984539689,
+          "stored_real_ncf_mean": 0.8972028984539689,
+          "real_phantom_mean": 0.05571955719557196,
+          "stored_real_phantom_mean": 0.05571955719557196,
+          "null_phantom_mean": 0.033374538745387455,
+          "stored_null_phantom_mean": 0.033374538745387455,
+          "null_ncf_mean": 0.9006199583817162,
+          "stored_null_ncf_mean": 0.9006199583817162,
+          "null_ncf_abs_difference": 0.0,
+          "exact": "real means and null phantom mean equal bitwise; null NCF mean within 1e-12"
+        },
+        "source_shares_bit_identical_to_frame": true,
+        "bootstrap_seconds": 66.7,
+        "bootstrap_matches_run_stats_cluster_bootstrap": true,
+        "prior_rates_equal_ncf_counterfactual_flips": true,
+        "emitted_equal_calibrated_frame": true
+      },
+      "seconds": 719.6
+    }
+  },
+  "seconds": 1404.8
+}

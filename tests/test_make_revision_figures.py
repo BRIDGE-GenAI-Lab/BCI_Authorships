@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.text import Text  # noqa: E402
 
+import make_r2_figures as r2  # noqa: E402
 import make_revision_figures  # noqa: E402
 from make_revision_figures import efigure5, efigure6, figure1_panel_d_rows  # noqa: E402
 
@@ -21,76 +22,84 @@ PROJECT = Path(__file__).resolve().parents[1]
 OUTPUT = PROJECT / "output"
 STATS_DIGEST = OUTPUT / "stats_digest.json"
 REVISION_DIGEST = OUTPUT / "revision_digest.json"
+LADDER_DIGEST = PROJECT / "results" / "digests" / "decoder_ladder_digest.json"
+VALIDITY_DIGEST = PROJECT / "results" / "digests" / "decoder_validity_digest.json"
 
 
-def test_panel_d_rows_cover_reference_fidelity_and_range():
-    stats = {"calibrated_primary_analysis": {
+@pytest.fixture(autouse=True)
+def _house_style():
+    """Measure inside the figures' own style: a generic font family resolves when text is
+    measured, so outside it the same text is laid out in the default font."""
+    with r2.house_style():
+        yield
+
+
+def _ladder(estimates=None):
+    """A minimal decoder-ladder digest: only the headline decoder's reference-prior block."""
+    block = estimates or {
+        "prior_share": {"estimate": 0.078, "ci_low": 0.050, "ci_high": 0.112},
+        "phantom_agreement": {"estimate": 0.032, "ci_low": 0.021, "ci_high": 0.044},
+    }
+    return {"headline_decoder": "swlda8",
+            "by_decoder": {"swlda8": {"strata": {"full": {"reference_prior": block}}}}}
+
+
+def _stats():
+    return {"calibrated_primary_analysis": {
         "ncf": {"estimate": 0.914, "ci_low": 0.896, "ci_high": 0.934},
         "phantom_agreement": {"estimate": 0.044, "ci_low": 0.035, "ci_high": 0.053}}}
-    revision = {
-        "fidelity_restricted": {"archive_agreement_ge_0.90": {
-            "prior_share": {"estimate": 0.05, "ci_low": 0.03, "ci_high": 0.07},
-            "phantom_agreement": {"estimate": 0.02, "ci_low": 0.01, "ci_high": 0.03}}},
-        "decoder_strength": {"original": {"ladder_summary": {
-            "ncf": {"median": 0.919, "min": 0.895, "max": 0.971},
-            "phantom_agreement": {"median": 0.043, "min": 0.021, "max": 0.052}}}},
-    }
-    rows = figure1_panel_d_rows(stats, revision)
+
+
+def _revision():
+    return {"decoder_strength": {"original": {"ladder_summary": {
+        "ncf": {"median": 0.919, "min": 0.895, "max": 0.971},
+        "phantom_agreement": {"median": 0.043, "min": 0.021, "max": 0.052}}}}}
+
+
+def test_panel_d_rows_cover_the_logistic_reference_the_swlda_reconstruction_and_the_range():
+    rows = figure1_panel_d_rows(_stats(), _revision(), _ladder())
     prior_share = [r for r in rows if r["measure"] == "prior_share"]
     assert [r["kind"] for r in prior_share] == ["ci", "ci", "range"]
     assert abs(prior_share[0]["estimate"] - 0.086) < 1e-9
     assert abs(prior_share[2]["low"] - 0.029) < 1e-9 and abs(prior_share[2]["high"] - 0.105) < 1e-9
+    # the middle row is the SWLDA reconstruction's own block, passed through unswapped
+    assert prior_share[1]["estimate"] == pytest.approx(0.078)
+    assert prior_share[1]["low"] == pytest.approx(0.050)
+    assert prior_share[1]["high"] == pytest.approx(0.112)
+    assert "SWLDA" in prior_share[1]["label"] and "rebuilt" in prior_share[1]["label"]
+    assert "Logistic" in prior_share[0]["label"] and "Figures 2 to 4" in prior_share[0]["label"]
+    assert "archive agreement" not in " ".join(r["label"] for r in rows)
+    assert not any("headline" in r["label"].lower() for r in rows)
 
 
 def test_panel_d_rows_phantom_agreement_bounds_are_not_swapped():
     """Phantom agreement is not a complement of anything stored in the digest, unlike prior
     share (NCF's complement): its own ci_low/ci_high already bracket its own estimate, so the
     row builder must pass them through unswapped."""
-    stats = {"calibrated_primary_analysis": {
-        "ncf": {"estimate": 0.914, "ci_low": 0.896, "ci_high": 0.934},
-        "phantom_agreement": {"estimate": 0.044, "ci_low": 0.035, "ci_high": 0.053}}}
-    revision = {
-        "fidelity_restricted": {"archive_agreement_ge_0.90": {
-            "prior_share": {"estimate": 0.05, "ci_low": 0.03, "ci_high": 0.07},
-            "phantom_agreement": {"estimate": 0.02, "ci_low": 0.01, "ci_high": 0.03}}},
-        "decoder_strength": {"original": {"ladder_summary": {
-            "ncf": {"median": 0.919, "min": 0.895, "max": 0.971},
-            "phantom_agreement": {"median": 0.043, "min": 0.021, "max": 0.052}}}},
-    }
-    rows = figure1_panel_d_rows(stats, revision)
+    rows = figure1_panel_d_rows(_stats(), _revision(), _ladder())
     phantom = [r for r in rows if r["measure"] == "phantom_agreement"]
     assert [r["kind"] for r in phantom] == ["ci", "ci", "range"]
     reference = phantom[0]
     assert reference["estimate"] == pytest.approx(0.044)
     assert reference["low"] == pytest.approx(0.035) and reference["high"] == pytest.approx(0.053)
+    assert phantom[1]["estimate"] == pytest.approx(0.032)
     range_row = phantom[2]
     assert range_row["low"] == pytest.approx(0.021) and range_row["high"] == pytest.approx(0.052)
     for row in phantom:
         assert row["low"] < row["estimate"] < row["high"]
 
 
-def test_panel_d_rows_fall_back_to_the_lower_fidelity_threshold_when_090_is_none():
-    """fidelity_restricted_estimates() (scripts/revision_analyses.py) stores None for a
-    threshold when no sessions clear it. Panel d has to fall back to >=0.80 rather than crash
-    or silently draw an empty row."""
-    stats = {"calibrated_primary_analysis": {
-        "ncf": {"estimate": 0.914, "ci_low": 0.896, "ci_high": 0.934},
-        "phantom_agreement": {"estimate": 0.044, "ci_low": 0.035, "ci_high": 0.053}}}
-    revision = {
-        "fidelity_restricted": {
-            "archive_agreement_ge_0.90": None,
-            "archive_agreement_ge_0.80": {
-                "prior_share": {"estimate": 0.06, "ci_low": 0.04, "ci_high": 0.08},
-                "phantom_agreement": {"estimate": 0.025, "ci_low": 0.015, "ci_high": 0.035}},
-        },
-        "decoder_strength": {"original": {"ladder_summary": {
-            "ncf": {"median": 0.919, "min": 0.895, "max": 0.971},
-            "phantom_agreement": {"median": 0.043, "min": 0.021, "max": 0.052}}}},
-    }
-    rows = figure1_panel_d_rows(stats, revision)
-    prior_share = [r for r in rows if r["measure"] == "prior_share"]
-    assert prior_share[1]["estimate"] == pytest.approx(0.06)
-    assert "0.80" in prior_share[1]["label"]
+def test_panel_d_reads_the_headline_decoder_the_ladder_digest_names():
+    """The reconstruction row follows the ladder digest's own headline_decoder key rather than a
+    decoder name typed here: point it at another decoder's block and the row follows."""
+    ladder = _ladder()
+    ladder["headline_decoder"] = "swlda16"
+    ladder["by_decoder"]["swlda16"] = {"strata": {"full": {"reference_prior": {
+        "prior_share": {"estimate": 0.068, "ci_low": 0.046, "ci_high": 0.094},
+        "phantom_agreement": {"estimate": 0.033, "ci_low": 0.022, "ci_high": 0.045}}}}}
+    rows = figure1_panel_d_rows(_stats(), _revision(), ladder)
+    assert [r["estimate"] for r in rows if r["label"].startswith("SWLDA")] == pytest.approx(
+        [0.068, 0.033])
 
 
 NEURAL_21 = [
@@ -120,29 +129,28 @@ def test_panel_d_rows_reject_a_stale_ladder_summary():
             for name in NEURAL_21
         }},
     }
-    revision = {
-        "fidelity_restricted": {"archive_agreement_ge_0.90": {
-            "prior_share": {"estimate": 0.05, "ci_low": 0.03, "ci_high": 0.07},
-            "phantom_agreement": {"estimate": 0.02, "ci_low": 0.01, "ci_high": 0.03}}},
-        # Deliberately stale: every per-prior estimate above is 0.92/0.04, so the true median
-        # is 0.92/0.04, not the 0.919/0.043 this stored summary claims.
-        "decoder_strength": {"original": {"ladder_summary": {
-            "ncf": {"median": 0.919, "min": 0.895, "max": 0.971},
-            "phantom_agreement": {"median": 0.043, "min": 0.021, "max": 0.052}}}},
-    }
+    # Deliberately stale: every per-prior estimate above is 0.92/0.04, so the true median
+    # is 0.92/0.04, not the 0.919/0.043 this stored summary claims.
+    revision = _revision()
     with pytest.raises(RuntimeError, match="ladder range recomputed"):
-        figure1_panel_d_rows(stats, revision)
+        figure1_panel_d_rows(stats, revision, _ladder())
 
 
 def test_panel_d_rows_accept_the_real_digest_pair():
     """The one check that matters beyond the fixtures above: the row builder runs clean, with
     its recomputation guard active, against the actual committed digests."""
-    if not STATS_DIGEST.exists() or not REVISION_DIGEST.exists():
+    if not STATS_DIGEST.exists() or not REVISION_DIGEST.exists() or not LADDER_DIGEST.exists():
         pytest.skip("output digests have not been generated")
     stats = json.loads(STATS_DIGEST.read_text())
     revision = json.loads(REVISION_DIGEST.read_text())
-    rows = figure1_panel_d_rows(stats, revision)
+    ladder = json.loads(LADDER_DIGEST.read_text())
+    rows = figure1_panel_d_rows(stats, revision, ladder)
     assert len(rows) == 6
+    middle = [r for r in rows if r["label"].startswith("SWLDA")]
+    assert len(middle) == 2
+    block = ladder["by_decoder"][ladder["headline_decoder"]]["strata"]["full"]["reference_prior"]
+    assert middle[0]["estimate"] == pytest.approx(block["prior_share"]["estimate"])
+    assert middle[1]["estimate"] == pytest.approx(block["phantom_agreement"]["estimate"])
     for row in rows:
         assert row["low"] <= row["estimate"] <= row["high"]
         assert row["kind"] in ("ci", "range")
@@ -153,6 +161,13 @@ def digests():
     if not STATS_DIGEST.exists() or not REVISION_DIGEST.exists():
         pytest.skip("output digests have not been generated")
     return json.loads(STATS_DIGEST.read_text()), json.loads(REVISION_DIGEST.read_text())
+
+
+@pytest.fixture(scope="module")
+def ladder_digests():
+    if not LADDER_DIGEST.exists() or not VALIDITY_DIGEST.exists():
+        pytest.skip("results/digests has not been populated")
+    return json.loads(LADDER_DIGEST.read_text()), json.loads(VALIDITY_DIGEST.read_text())
 
 
 def _measure(fig):
@@ -186,32 +201,34 @@ def test_efigure5_clears_the_double_column_and_the_font_floor(digests, monkeypat
     assert min(sizes) >= 6.0, f"eFigure5's smallest type is {min(sizes):.2f} pt"
 
 
-def test_efigure6_clears_the_double_column_and_the_font_floor(digests, monkeypatch):
-    _, revision = digests
+def test_efigure6_clears_the_double_column_and_the_font_floor(ladder_digests, monkeypatch):
     captured = _capture(monkeypatch)
-    efigure6(revision, "unused")
+    efigure6(*ladder_digests, "unused")
     sizes, width_mm = _measure(captured["fig"])
     plt.close(captured["fig"])
-    assert width_mm <= 183.0, f"eFigure6 renders {width_mm:.1f} mm wide"
+    assert width_mm <= 180.0, f"eFigure6 renders {width_mm:.1f} mm wide"
     assert min(sizes) >= 6.0, f"eFigure6's smallest type is {min(sizes):.2f} pt"
 
 
-def test_efigure6_draws_no_line_connecting_the_three_decoders(digests, monkeypatch):
-    """The three decoders' CIs overlap, so this figure must not imply a monotonic trend across them. A
-    connecting `ax.plot` line across the three decoder x-positions would draw exactly that
-    trend; decoder points here are drawn only through `errorbar`, whose own zero-length
-    connector never spans more than one x. This checks the rendered figure directly: no Line2D
-    in either panel visits more than one of the three decoder x-positions in sequence."""
-    _, revision = digests
-    captured = _capture(monkeypatch)
-    efigure6(revision, "unused")
-    fig = captured["fig"]
-
-    decoder_x = sorted(
-        100 * revision["decoder_strength"][name]["reference_prior"]["neural_correct"]["estimate"]
-        for name in make_revision_figures.DECODER_ORDER
+def _decoder_x_positions(ladder):
+    return sorted(
+        100 * ladder["by_decoder"][name]["strata"]["full"]["reference_prior"][
+            "neural_correct"]["estimate"]
+        for name in r2.DECODER_ORDER
     )
 
+
+def test_efigure6_draws_no_line_connecting_the_decoders(ladder_digests, monkeypatch):
+    """The decoders' intervals overlap, so this figure must not imply a monotonic trend across
+    them. A connecting `ax.plot` line across the decoder x-positions would draw exactly that
+    trend; decoder points here are drawn only through `errorbar`, whose own zero-length
+    connector never spans more than one x. This checks the rendered figure directly: no Line2D
+    in any panel visits more than one of the decoder x-positions in sequence."""
+    ladder, _ = ladder_digests
+    captured = _capture(monkeypatch)
+    efigure6(*ladder_digests, "unused")
+    fig = captured["fig"]
+    decoder_x = _decoder_x_positions(ladder)
     for axes in fig.axes:
         for line in axes.get_lines():
             xdata = np.asarray(line.get_xdata(), dtype=float)
@@ -219,42 +236,35 @@ def test_efigure6_draws_no_line_connecting_the_three_decoders(digests, monkeypat
                 continue
             hits = sum(any(abs(x - dx) < 1e-6 for x in xdata) for dx in decoder_x)
             assert hits < 2, (
-                f"a line in {axes} visits {hits} of the 3 decoder x-positions in sequence, "
-                "which draws a trend across decoders that the estimates do not support"
+                f"a line in {axes} visits {hits} of the {len(decoder_x)} decoder x-positions "
+                "in sequence, which draws a trend across decoders"
             )
     plt.close(fig)
 
 
-def test_efigure6_plots_only_the_three_decoders_no_tertile_reference_points(digests, monkeypatch):
-    """The calibration-AUC tertile points (grey, open markers) are not drawn in
-    any panel: they have no neural-only accuracy of their own to plot on this figure's
-    shared x-axis, and mixing calibration AUC into an axis labelled accuracy would put two
-    different quantities on one scale. This checks the rendered figure has exactly 3 point
-    series (the 3 decoders) in each of the 3 panels, not 6, and that CONTEXT grey never appears
-    as a marker or line colour anywhere in the figure."""
-    _, revision = digests
+def test_efigure6_plots_all_six_decoders_in_each_panel_from_the_ladder_digest(
+        ladder_digests, monkeypatch):
+    """Every decoder of the ladder digest is a point with its own interval in each of the four
+    panels, at the digest's own estimate (nothing typed here), and CONTEXT grey never appears as
+    a marker or line colour."""
+    ladder, _ = ladder_digests
     captured = _capture(monkeypatch)
-    efigure6(revision, "unused")
+    efigure6(*ladder_digests, "unused")
     fig = captured["fig"]
-
-    assert len(fig.axes) == 3, f"expected 3 panels, found {len(fig.axes)}"
-    for axes in fig.axes:
-        assert len(axes.containers) == 3, (
-            f"expected 3 point series (one per decoder) in {axes}, found "
-            f"{len(axes.containers)} -- a tertile reference point may have crept back in"
-        )
-
+    assert len(fig.axes) == 4, f"expected 4 panels, found {len(fig.axes)}"
+    measures = ("prior_share", "phantom_agreement", "rescue_rate", "capture_rate")
+    for axes, measure in zip(fig.axes, measures):
+        assert len(axes.containers) == len(r2.DECODER_ORDER) == 6
+        for container, name in zip(axes.containers, r2.DECODER_ORDER):
+            block = ladder["by_decoder"][name]["strata"]["full"]["reference_prior"]
+            x, y = (float(v[0]) for v in container[0].get_data())
+            assert x == pytest.approx(100 * block["neural_correct"]["estimate"])
+            assert y == pytest.approx(100 * block[measure]["estimate"])
     from make_revision_figures import CONTEXT
 
     for axes in fig.axes:
         for container in axes.containers:
-            colour = container[0].get_color()
-            assert colour != CONTEXT, f"a CONTEXT-grey point series is still drawn in {axes}"
-        for line in axes.get_lines():
-            if line.get_marker() not in (None, "None", ""):
-                assert line.get_markerfacecolor() != CONTEXT, (
-                    f"a CONTEXT-grey marker is still drawn in {axes}"
-                )
+            assert container[0].get_color() != CONTEXT
     plt.close(fig)
 
 
@@ -266,36 +276,80 @@ def _figure_texts(fig):
     return texts
 
 
-def test_revision_figures_carry_no_en_or_em_dash(digests, monkeypatch):
+def test_revision_figures_carry_no_en_or_em_dash(digests, ladder_digests, monkeypatch):
     """House style: no en or em dashes in figure artwork (ranges read "to" or use a hyphen)."""
     stats, revision = digests
-    assert not any(ch in row["label"] for row in figure1_panel_d_rows(stats, revision)
-                   for ch in "–—")
-    for draw in (efigure5, efigure6):
+    ladder, validity = ladder_digests
+    assert not any(ch in row["label"]
+                   for row in figure1_panel_d_rows(stats, revision, ladder) for ch in "–—")
+    drawings = (("efigure5", lambda: efigure5(revision, "unused")),
+                ("efigure6", lambda: efigure6(ladder, validity, "unused")))
+    for name, draw in drawings:
         captured = _capture(monkeypatch)
-        draw(revision, "unused")
+        draw()
         texts = _figure_texts(captured["fig"])
         plt.close(captured["fig"])
         dashed = [t for t in texts if "–" in t or "—" in t]
-        assert not dashed, f"{draw.__name__} has dashed text: {dashed}"
+        assert not dashed, f"{name} has dashed text: {dashed}"
 
 
-def test_efigure6_names_eegnet_as_in_the_text_and_labels_each_decoder_at_its_point(
-        digests, monkeypatch):
-    """The legend and labels use "EEGNet-8,2", the name used in the text, and each
-    decoder's panel-a label sits level with its own estimate, beside its own marker."""
-    _, revision = digests
+def test_efigure6_names_every_decoder_in_plain_words_in_its_legend(ladder_digests, monkeypatch):
+    """The legend uses the names the manuscript uses ("EEGNet-8,2", "SWLDA, 8 channels") and
+    never a decoder key ("swlda8") or the retired "Original decoder"."""
     captured = _capture(monkeypatch)
-    efigure6(revision, "unused")
+    efigure6(*ladder_digests, "unused")
     fig = captured["fig"]
     texts = _figure_texts(fig)
-    assert "EEGNet-8,2" in texts
+    for name in r2.DECODER_ORDER:
+        assert r2.DECODER_NAME[name] in texts
     assert "EEGNet" not in texts
-    ax_a = fig.axes[0]
-    for name in make_revision_figures.DECODER_ORDER:
-        block = revision["decoder_strength"][name]["reference_prior"]
-        label = [a for a in ax_a.texts if a.get_text() == make_revision_figures.DECODER_LABEL[name]]
-        assert len(label) == 1
-        assert label[0].xy == pytest.approx(
-            (100 * block["neural_correct"]["estimate"], 100 * block["prior_share"]["estimate"]))
+    assert not any("Original decoder" in t or "swlda" in t for t in texts)
     plt.close(fig)
+
+
+def test_efigure6_legend_markers_match_no_panel_colour(ladder_digests, monkeypatch):
+    """Marker shape names the decoder and colour names the measure, which differs between the
+    panels, so the legend's markers are neutral grey and cannot be read as one panel's colour."""
+    captured = _capture(monkeypatch)
+    efigure6(*ladder_digests, "unused")
+    fig = captured["fig"]
+    (legend,) = fig.legends
+    panel_colours = {make_revision_figures.ACCENT3, make_revision_figures.INK}
+    for handle in legend.get_lines():
+        if handle.get_marker() in (None, "None", ""):
+            continue
+        assert handle.get_markeredgecolor() == make_revision_figures.MUTED
+        assert handle.get_markerfacecolor() in (make_revision_figures.MUTED, "none")
+        assert handle.get_markeredgecolor() not in panel_colours
+    names = {t.get_text().replace("\n", " ") for t in legend.get_texts()}
+    assert r2.DECODER_NAME["swlda8"] in names
+    plt.close(fig)
+
+
+def test_main_writes_efigure6_where_its_committed_copy_lives(tmp_path, monkeypatch):
+    """main() with no argument writes eFigure 6 to results/figures (the folder the committed
+    copy is in) and eFigure 5 to output/figures as before; with an output folder it writes both
+    there. Run against temporary folders so nothing committed is touched."""
+    if not REVISION_DIGEST.exists() or not LADDER_DIGEST.exists():
+        pytest.skip("digests have not been generated")
+    output_folder, results_folder = tmp_path / "output_figures", tmp_path / "results_figures"
+    monkeypatch.setattr(make_revision_figures, "FIGURES", output_folder)
+    monkeypatch.setattr(r2, "FIGURES", results_folder)
+    make_revision_figures.main()
+    assert (results_folder / "eFigure6.png").exists() and (results_folder / "eFigure6.pdf").exists()
+    assert (output_folder / "eFigure5.png").exists()
+    assert not (output_folder / "eFigure6.png").exists()
+    both = tmp_path / "both"
+    make_revision_figures.main(both)
+    for name in ("eFigure5.png", "eFigure5.pdf", "eFigure6.png", "eFigure6.pdf"):
+        assert (both / name).exists(), name
+
+
+def test_panel_d_row_labels_use_the_plain_decoder_names():
+    """Figure 1d names the two decoder rows with the words every other new figure uses."""
+    rows = figure1_panel_d_rows(_stats(), _revision(), _ladder())
+    labels = [r["label"] for r in rows if r["measure"] == "prior_share"]
+    assert labels[0].replace("\n", " ").startswith(r2.DECODER_NAME["logistic"])
+    assert labels[1].replace("\n", " ") == r2.DECODER_NAME["swlda8"]
+    assert labels[1].replace("\n", " ") == "SWLDA 8 channels (online classifier rebuilt)"
+    assert len(labels[0].split("\n")) == len(labels[1].split("\n")) == 2

@@ -2,7 +2,7 @@
 estimates, and attribution under stronger decoders.
 
 Reads the intermediates run_stats.py reads and writes output/revision_digest.json.
-Never writes output/stats_digest.json: the primary analysis stays frozen.
+Never writes output/stats_digest.json: the primary analysis is not changed.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Figure 1 panel d's rows, and two supplementary figures (eFigure 5 and eFigure 6).
+"""Figure 1 panel d's rows, and supplementary figures S5 and S6.
 
 eFigure 5 profiles the confirmation-triage question: what a reversal's margin band
 contains (helped by the prior, harmed by it, or neither), and what a confirmation policy built
@@ -38,15 +38,14 @@ sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(KIT))
 
 import make_figures  # noqa: E402
+import make_r2_figures as r2  # noqa: E402
 from hochberg_kit import (  # noqa: E402
     ACCENT3,
     CONTEXT,
     ERROR,
     INK,
-    KEY,
     MUTED,
     apply_style,
-    legend_below,
     panel,
     save,
 )
@@ -88,29 +87,28 @@ def _neural_ladder_summary(stats_digest: dict) -> dict:
     return summary
 
 
-def figure1_panel_d_rows(stats_digest: dict, revision_digest: dict) -> list[dict]:
+def figure1_panel_d_rows(stats_digest: dict, revision_digest: dict,
+                         ladder_digest: dict) -> list[dict]:
     """The rows Figure 1 panel d plots, per co-primary measure (prior share, phantom
-    agreement): the reference prior's full-cohort estimate, the highest-fidelity archive
-    subset, and the range across the full 21-model neural ladder.
+    agreement): the logistic decoder's reference-prior estimate in the full cohort, the same
+    prior and cohort under the SWLDA reconstruction of the archived online classifier (the
+    headline decoder of the decoder-ladder digest), and the range across the full 21-model
+    neural ladder under the logistic decoder.
 
     Returns one dict per row: measure ("prior_share" | "phantom_agreement"), label, estimate,
     low, high, kind ("ci" for a point with a 95% interval, "range" for a median with a
-    min-max bar). Prior share is not a digest key on the reference row; it is NCF's
-    complement, so its interval ends swap (low = 1 - ncf's ci_high) the way any complement's
-    do. The fidelity-restricted and ladder blocks already carry prior_share as its own key
-    (revision_analyses.outcome_block computes it once, the same way), so no swap is needed
-    there except for the range row, whose source (ladder_summary) only carries ncf.
+    min-max bar). Prior share is not a digest key on the logistic decoder's reference row; it
+    is NCF's complement, so its interval ends swap (low = 1 - ncf's ci_high) the way any
+    complement's do. The decoder-ladder block already carries prior_share as its own key (the
+    ladder analysis computes it once, the same way), so no swap is needed there; the range
+    row's source (ladder_summary) only carries ncf, so it swaps again.
     """
     calibrated_primary = stats_digest["calibrated_primary_analysis"]
     ncf = calibrated_primary["ncf"]
     phantom = calibrated_primary["phantom_agreement"]
 
-    fidelity_all = revision_digest["fidelity_restricted"]
-    fidelity = fidelity_all.get("archive_agreement_ge_0.90")
-    fidelity_threshold = "0.90"
-    if fidelity is None:
-        fidelity = fidelity_all["archive_agreement_ge_0.80"]
-        fidelity_threshold = "0.80"
+    headline = ladder_digest["headline_decoder"]
+    reconstruction = ladder_digest["by_decoder"][headline]["strata"]["full"]["reference_prior"]
 
     ladder = revision_digest["decoder_strength"]["original"]["ladder_summary"]
     if "sensitivity" in stats_digest and "prior_ladder_calibrated" in stats_digest.get(
@@ -129,12 +127,14 @@ def figure1_panel_d_rows(stats_digest: dict, revision_digest: dict) -> list[dict
                         f"ladder_summary reports {stored:.6g}."
                     )
 
-    fidelity_label = f"Highest-fidelity subset (archive agreement ≥ {fidelity_threshold})"
-    reference_label = "Reference prior (Qwen2.5-32B), full cohort"
+    # The decoders carry the plain names every other new figure uses (r2.DECODER_NAME); a long
+    # name wraps at its bracket so that both rows are two bold lines.
+    reference_label = f"{r2.DECODER_NAME['logistic']}\n(decoder in Figures 2 to 4)"
+    reconstruction_label = r2.DECODER_NAME[headline].replace(" (", "\n(", 1)
     range_label = "21 neural language models, median (min to max)"
 
     rows: list[dict] = []
-    for measure, complement, headline in (
+    for measure, complement, headline_block in (
         ("prior_share", True, ncf),
         ("phantom_agreement", False, phantom),
     ):
@@ -142,19 +142,20 @@ def figure1_panel_d_rows(stats_digest: dict, revision_digest: dict) -> list[dict
             "measure": measure,
             "label": reference_label,
             "kind": "ci",
-            "estimate": (1 - headline["estimate"]) if complement else headline["estimate"],
-            "low": (1 - headline["ci_high"]) if complement else headline["ci_low"],
-            "high": (1 - headline["ci_low"]) if complement else headline["ci_high"],
+            "estimate": (1 - headline_block["estimate"]) if complement
+            else headline_block["estimate"],
+            "low": (1 - headline_block["ci_high"]) if complement else headline_block["ci_low"],
+            "high": (1 - headline_block["ci_low"]) if complement else headline_block["ci_high"],
         })
 
-        fidelity_block = fidelity[measure]
+        reconstruction_block = reconstruction[measure]
         rows.append({
             "measure": measure,
-            "label": fidelity_label,
+            "label": reconstruction_label,
             "kind": "ci",
-            "estimate": fidelity_block["estimate"],
-            "low": fidelity_block["ci_low"],
-            "high": fidelity_block["ci_high"],
+            "estimate": reconstruction_block["estimate"],
+            "low": reconstruction_block["ci_low"],
+            "high": reconstruction_block["ci_high"],
         })
 
         ladder_block = ladder["ncf"] if measure == "prior_share" else ladder[measure]
@@ -292,163 +293,110 @@ def efigure5(revision_digest: dict, path) -> None:
 
 
 # ---------------------------------------------------------------------------- eFigure 6
-EFIGURE6_SIZE = (7.2, 9.0)
-DECODER_ORDER = ("original", "xdawn_riemann", "eegnet")
-DECODER_LABEL = {
-    "original": "Original decoder",
-    "xdawn_riemann": "xDAWN-Riemannian",
-    "eegnet": "EEGNet-8,2",
-}
-DECODER_MARKER = {"original": "o", "xdawn_riemann": "s", "eegnet": "^"}
-# Each decoder's name sits level with its own estimate, immediately beside its own marker:
-# the original decoder and EEGNet-8,2 to the right, xDAWN-Riemannian to the left, so that the
-# two stronger decoders' labels point away from each other across the 2.5-point gap between
-# them. Anchoring the labels at the whisker ends would leave the xDAWN-Riemannian label
-# floating above and left of its own whisker, far enough from the square that readers could
-# not tell which point it named.
-DECODER_LABEL_STYLE = {
-    "original": {"anchor": "estimate", "xytext": (8, 0), "ha": "left", "va": "center"},
-    "xdawn_riemann": {"anchor": "estimate", "xytext": (-8, 0), "ha": "right", "va": "center"},
-    "eegnet": {"anchor": "estimate", "xytext": (8, 0), "ha": "left", "va": "center"},
-}
+@r2._styled
+def efigure6(ladder_digest: dict, validity_digest: dict, path) -> None:
+    """Every neural decoder's prior influence, against its own neural-only accuracy.
 
+    One point per decoder (logistic, xDAWN-Riemannian, EEGNet-8,2, the pool of the three, and
+    SWLDA with 8 and with 16 channels) at its own reference-prior neural-only accuracy,
+    participant-weighted (decoder_ladder_digest.by_decoder.<name>.strata.full.reference_prior):
+    panel a plots the prior's share of posterior displacement, panel b phantom agreement, panel
+    c the rescue rate and panel d the capture rate, each with its 95% interval. Phantom
+    agreement and prior capture are rates over every selection; the rescue rate is phantom
+    agreement per neural error and the capture rate is prior capture per neural-correct
+    selection, so neither is bounded by the neural error rate the way phantom agreement is. The
+    dashed line in panel b is that bound (phantom agreement cannot exceed 1 minus the neural
+    accuracy), a ceiling implied by arithmetic and not a fitted trend. The archived online
+    system's own accuracy, with its 95% interval, is the vertical reference in every panel.
 
-def _draw_point(ax, x, block, measure, colour, marker, ms=6.5, open_marker=False):
-    estimate = 100 * block[measure]["estimate"]
-    low = 100 * block[measure]["ci_low"]
-    high = 100 * block[measure]["ci_high"]
-    ax.errorbar(
-        [x], [estimate], yerr=[[estimate - low], [high - estimate]], fmt=marker, ms=ms,
-        color=colour, ecolor=colour, elinewidth=1.2, capsize=2.6, zorder=4,
-        mfc=("white" if open_marker else colour), mec=(colour if open_marker else "white"),
-        mew=(1.1 if open_marker else 0.7),
-    )
-
-
-def efigure6(revision_digest: dict, path) -> None:
-    """Decoder-strength profile of the prior's contribution.
-
-    One point per decoder (original, xDAWN-Riemannian, EEGNet) at its own reference-prior
-    neural-only accuracy, participant-weighted (decoder_strength.<name>.reference_prior.
-    neural_correct in output/revision_digest.json): panel a plots prior share of posterior
-    displacement, panel b plots phantom agreement, panel c plots rescue rate. Both are the
-    language model's own contribution to a wrong neural decision, but on different
-    denominators (phantom agreement is a rate over every selection; rescue rate is a rate over
-    only the selections where the neural decoder was wrong, so it is not bounded by the neural
-    error rate the way phantom agreement is), which is why they were split into their own
-    panels rather than sharing one axis and one ceiling line: the ceiling drawn in panel b
-    bounds phantom agreement only, and drawing rescue rate on the same axis would put points
-    near a line that says nothing about them. Marker shape
-    carries decoder identity in every panel (circle/square/triangle); marker colour carries
-    the measure (ACCENT3, vermilion, for the prior's contribution in panels a-b; INK, charcoal,
-    for rescue rate in panel c, the fused rule's own recovery of an error).
-
-    The three calibration-AUC tertile points from output/stats_digest.json's
-    secondary.calibrated.by_decoder_quality (the same low/mid/high split Figure 2 draws) are
-    not plotted: that digest block carries no neural-only accuracy figure for those three
-    tertiles, so plotting them alongside the three decoders would put a calibration-AUC value
-    and a neural-accuracy value, two different quantities, on one shared x-axis labelled as
-    accuracy. This figure shows only the three decoders, all on the one basis the x-axis
-    states.
-
-    Overlapping marginal intervals are not a test of a decoder difference (the same
-    participants and selections are scored under every decoder); the participant-paired
-    contrasts in eTable 36 are. Three decoders do not define a trend, so this figure draws
-    no line connecting them; the dashed line in panel b is a
-    ceiling implied by arithmetic (phantom agreement cannot exceed the neural error rate,
-    1 - accuracy), not a fitted trend, and its label sits in the panel's empty top-right
-    corner rather than on the line itself.
+    Marker shape carries the decoder (the legend names all six); marker colour carries the
+    measure: ACCENT3 for the prior's own contribution in panels a and b, INK for the two
+    conditional rates in panels c and d. Overlapping marginal intervals are not a test of a
+    decoder difference (every decoder is scored on the same participants and selections); the
+    participant-paired contrasts in the decoder-ladder digest are. Six decoders do not define a
+    trend, so no line connects them. Plain decoder names are r2.DECODER_NAME.
     """
-    apply_style()
-    decoders = revision_digest["decoder_strength"]
+    points = r2.ladder_points(ladder_digest)
+    online = r2.online_accuracy(validity_digest)
 
-    fig, (ax_a, ax_b, ax_c) = plt.subplots(3, 1, figsize=EFIGURE6_SIZE, sharex=True)
-    panel(ax_a, "a")
-    panel(ax_b, "b")
-    panel(ax_c, "c")
+    def build(fig, size):
+        left, width, height, pitch = 0.78, 5.95, 1.34, 1.78
+        specs = [
+            ("prior_share", ACCENT3, "Prior share of posterior\ndisplacement (%)"),
+            ("phantom_agreement", ACCENT3, "Phantom agreement\n(% of selections)"),
+            ("rescue_rate", INK, "Rescue rate\n(% of neural errors)"),
+            ("capture_rate", INK, "Capture rate\n(% of neural-correct)"),
+        ]
+        xmin, xmax = 68.0, 88.0
+        for index, (measure, colour, ylabel) in enumerate(specs):
+            top = 0.30 + index * pitch
+            ax = r2._axes_in(fig, size, left, top, width, height)
+            for decoder in r2.DECODER_ORDER:
+                x = points[decoder]["neural_correct"][0]
+                est, low, high = points[decoder][measure]
+                ax.errorbar([x], [est], yerr=[[est - low], [high - est]],
+                            **r2._marker_kwargs(colour, decoder, 4.4))
+            ax.axvspan(online[1], online[2], color=CONTEXT, alpha=0.10, lw=0, zorder=1)
+            ax.axvline(online[0], color=MUTED, lw=0.8, ls=(0, (3, 2)), zorder=2)
+            ax.set_xlim(xmin, xmax)
+            ax.set_xticks([70, 75, 80, 85])
+            top_limit = max(p[measure][2] for p in points.values()) * 1.18
+            if measure == "phantom_agreement":
+                line_x = np.linspace(xmin, xmax, 50)
+                ax.plot(line_x, 100 - line_x, ls=(0, (4, 3)), lw=0.9, color=MUTED, zorder=1)
+                ax.text(0.985, 0.93, "ceiling: phantom agreement cannot exceed\n"
+                        "the neural error rate", transform=ax.transAxes, fontsize=6.3,
+                        color=MUTED, ha="right", va="top")
+                top_limit = 100 - xmin + 2
+            ax.set_ylim(0, top_limit)
+            ax.set_ylabel(ylabel)
+            if index == len(specs) - 1:
+                ax.set_xlabel("Neural-only accuracy (%), participant-weighted")
+            else:
+                ax.tick_params(labelbottom=False)
+            r2._grid(ax)
+            r2._letter(fig, size, 0.02, top - 0.06, "abcd"[index])
+        # Marker shape names the decoder and colour names the measure, which differs between
+        # panels (vermilion in a and b, charcoal in c and d), so the legend's markers are
+        # neutral grey, as in Figure 5, and match no panel's measure colour.
+        handles = [
+            Line2D([], [], marker=r2.DECODER_MARKER[d], color=MUTED, ls="",
+                   ms=r2.marker_size(d, 4.4),
+                   mfc="none" if d in r2.DECODER_OPEN else MUTED, mec=MUTED,
+                   mew=0.9 if d in r2.DECODER_OPEN else 0.4,
+                   label=r2.DECODER_NAME[d])
+            for d in r2.DECODER_ORDER
+        ] + [Line2D([], [], color=MUTED, lw=0.8, ls=(0, (3, 2)),
+                    label=f"Archived online system (accuracy {online[0]:.1f}%, "
+                          f"95% CI {online[1]:.1f} to {online[2]:.1f})")]
+        legend_y = 0.30 + (len(specs) - 1) * pitch + height + 0.52
+        fig.legend(handles=handles, loc="upper left", ncol=3, frameon=False,
+                   fontsize=r2.NOTE_PT, bbox_to_anchor=(left / size[0], 1 - legend_y / size[1]),
+                   columnspacing=1.6, handletextpad=0.5, labelspacing=0.4, borderaxespad=0)
+        return legend_y + 0.62
 
-    decoder_x = {}
-    prior_share_bounds = []
-    for name in DECODER_ORDER:
-        block = decoders[name]["reference_prior"]
-        x = 100 * block["neural_correct"]["estimate"]
-        decoder_x[name] = x
-        marker = DECODER_MARKER[name]
-        _draw_point(ax_a, x, block, "prior_share", ACCENT3, marker)
-        prior_share_bounds.append(100 * block["prior_share"]["ci_low"])
-        prior_share_bounds.append(100 * block["prior_share"]["ci_high"])
-        style = DECODER_LABEL_STYLE[name]
-        anchor_y = 100 * block["prior_share"][style["anchor"]]
-        ax_a.annotate(DECODER_LABEL[name], (x, anchor_y), textcoords="offset points",
-                      xytext=style["xytext"], ha=style["ha"], va=style["va"], fontsize=6.2,
-                      color=INK)
-        _draw_point(ax_b, x, block, "phantom_agreement", ACCENT3, marker)
-        _draw_point(ax_c, x, block, "rescue_rate", INK, marker)
-
-    # Explicit, generous margin rather than matplotlib's default autoscale (~5% of the data
-    # range): with only the 3 decoders' own CIs setting panel a's range, that default margin
-    # leaves EEGNet's own label -- anchored just past its ci_low, the panel's lowest point --
-    # close enough to the axis's own bottom spine that the label sits on top of it.
-    y_lo, y_hi = min(prior_share_bounds), max(prior_share_bounds)
-    y_pad = 0.22 * (y_hi - y_lo)
-    ax_a.set_ylim(y_lo - y_pad, y_hi + y_pad)
-
-    # Padded from just the 3 decoders' own x values: a wider fixed padding would leave the 3
-    # decoders bunched in the middle of a mostly empty axis.
-    xmin, xmax = min(decoder_x.values()) - 4, max(decoder_x.values()) + 4
-    line_x = np.linspace(xmin, xmax, 50)
-    ax_b.plot(line_x, 100 - line_x, ls=(0, (4, 3)), lw=0.9, color=MUTED, zorder=1)
-    # Anchored in the panel's own empty top-right corner (axes fraction, not a data point on
-    # or near the line) rather than at the line's own right end: a label placed there and
-    # offset upward still sat inside the line's swept area, since the line's slope is steep
-    # enough in data units that a modest vertical offset does not clear it over the label's
-    # own width. The corner is empty in every rendering because every point in this panel
-    # sits at 0-40% on the y-axis, well under the line there.
-    ax_b.text(0.985, 0.95, "ceiling: phantom agreement\ncannot exceed the neural error rate",
-              transform=ax_b.transAxes, fontsize=6.2, color=MUTED, ha="right", va="top")
-
-    ax_a.set_xlim(xmin, xmax)
-    ax_a.set_ylabel("prior share of posterior\ndisplacement (%)", fontsize=7.4)
-    ax_a.grid(color="#E5E7EB", lw=0.6, zorder=0)
-    ax_a.set_axisbelow(True)
-    # Top-left corner: empty in every rendering (the leftmost decoder's own dot and label sit
-    # well to the right of it); in panel c, EEGNet's own error bar would cross it.
-    ax_a.text(0.02, 0.97,
-              "prior influence persisted under both stronger decoders;\n"
-              "paired differences in eTable 36",
-              transform=ax_a.transAxes, fontsize=6.4, color=MUTED, ha="left", va="top")
-
-    ax_b.set_ylabel("phantom agreement (%)", fontsize=7.4)
-    ax_b.grid(color="#E5E7EB", lw=0.6, zorder=0)
-    ax_b.set_axisbelow(True)
-
-    ax_c.set_ylabel("rescue rate (%)", fontsize=7.4)
-    ax_c.set_xlabel("neural-only accuracy (%), participant-weighted", fontsize=7.4)
-    ax_c.grid(color="#E5E7EB", lw=0.6, zorder=0)
-    ax_c.set_axisbelow(True)
-
-    handles = [
-        Line2D([], [], marker=DECODER_MARKER[n], color=ACCENT3, mfc=ACCENT3, mec="white",
-               mew=0.7, ls="", ms=6.5, label=DECODER_LABEL[n])
-        for n in DECODER_ORDER
-    ] + [
-        Line2D([], [], marker="o", color=INK, mfc=INK, mec="white", mew=0.7, ls="", ms=6.5,
-               label="rescue rate (charcoal, panel c)"),
-    ]
-    legend_below(fig, handles, [h.get_label() for h in handles], ncol=2, y=-0.010,
-                 fontsize=6.4)
-
-    fig.subplots_adjust(hspace=0.16, top=0.97, bottom=0.145, left=0.13, right=0.97)
-    save(fig, str(path))
+    save(r2._fit(build), str(path))
 
 
-def main() -> None:
+def main(out_dir=None) -> None:
+    """Write eFigure 5 and eFigure 6. With no argument eFigure 5 goes to output/figures, as
+    before, and eFigure 6 to results/figures, where its committed copy lives; `out_dir`
+    (a folder, or --out-dir on the command line) puts both in one place instead."""
     revision_digest = json.loads((OUTPUT / "revision_digest.json").read_text())
-    FIGURES.mkdir(parents=True, exist_ok=True)
-    efigure5(revision_digest, FIGURES / "eFigure5")
-    efigure6(revision_digest, FIGURES / "eFigure6")
-    print("revision figures written to", FIGURES)
+    ladder_digest = json.loads((r2.DIGESTS / "decoder_ladder_digest.json").read_text())
+    validity_digest = json.loads((r2.DIGESTS / "decoder_validity_digest.json").read_text())
+    folder5 = Path(out_dir) if out_dir else FIGURES
+    folder6 = Path(out_dir) if out_dir else r2.FIGURES
+    folder5.mkdir(parents=True, exist_ok=True)
+    folder6.mkdir(parents=True, exist_ok=True)
+    efigure5(revision_digest, folder5 / "eFigure5")
+    efigure6(ladder_digest, validity_digest, folder6 / "eFigure6")
+    print("eFigure5 written to", folder5, "and eFigure6 to", folder6)
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--out-dir", default=None, help="write both figures to this folder")
+    main(parser.parse_args().out_dir)

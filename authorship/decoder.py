@@ -20,7 +20,9 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-_COMPANION_SRC = Path(__file__).resolve().parents[2] / "study_bigp3_als_calibration" / "src"
+from authorship.paths import companion_root
+
+_COMPANION_SRC = companion_root() / "src"
 if str(_COMPANION_SRC) not in sys.path:
     sys.path.insert(0, str(_COMPANION_SRC))
 

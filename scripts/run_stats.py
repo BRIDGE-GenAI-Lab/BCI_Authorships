@@ -40,7 +40,7 @@ INTERMEDIATE = OUTPUT / "intermediate"
 
 PRIMARY_BETA = 1.0
 PRIMARY_PRIOR = "Qwen/Qwen2.5-32B"
-# Mirrors build_attribution.py's BETA_GRID: the same five prespecified fusion exponents,
+# Mirrors build_attribution.py's BETA_GRID: the same five fusion exponents,
 # reused here for the calibrated-basis sensitivity grid (sensitivity.fusion_exponent_calibrated)
 # so the two grids sit on the same axis.
 BETA_GRID = (0.25, 0.5, 1.0, 2.0, 4.0)
@@ -115,8 +115,8 @@ def one_sided_p(draws: np.ndarray, null_value: float, direction: str) -> float:
 
 def two_sided_p(draws: np.ndarray, null_value: float) -> float:
     """Two-sided bootstrap p value against a null value, for comparisons where either
-    direction is a priori plausible (unlike one_sided_p's use elsewhere in this file,
-    always testing "is the real effect greater than an a priori-signed null").
+    direction is plausible (unlike one_sided_p's use elsewhere in this file,
+    always testing "is the real effect greater than the null in the expected direction").
     """
     above = float(np.mean(draws >= null_value))
     below = float(np.mean(draws <= null_value))
@@ -643,7 +643,7 @@ def scale_equivalence_test(
     n_bootstrap: int = N_BOOTSTRAP,
 ) -> dict:
     """Two-one-sided-tests (TOST) equivalence test for the Spearman rho between
-    log parameter count and `metric`, against a predefined margin of +/- `margin`.
+    log parameter count and `metric`, against a margin of +/- `margin`.
 
     `cluster_bootstrap` resamples participants and does not apply to a per-prior
     correlation, so this resamples the priors in `points` directly (with
@@ -1403,7 +1403,7 @@ def excluding_dynamic_stopping(primary: pd.DataFrame, condition: str) -> dict[st
     """Co-primary estimates with "Dynamic stopping with bigram model" removed.
 
     That condition is documented (eTable 8) as having run a bigram language-model prior
-    online during the original session, so its post-hoc attribution could be circular: the
+    online during the original session, so its retrospective attribution could be circular: the
     live decision was already language-informed before this study's own prior was ever
     applied. Plain "Dynamic stopping" also halts a trial early, but on the neural classifier's
     own confidence alone, with no language model in the loop, so it carries no such concern
@@ -1478,15 +1478,11 @@ def main() -> None:
     # sensitivity["uncalibrated_beta_1"].
     digest["calibrated_primary_analysis"] = calibrated_primary_analysis(primary_raw)
 
-    # Co-primary 1: neural contribution fraction, null value 1 (entirely neural).
+    # Neural contribution fraction: a descriptive estimate with its participant-cluster interval; no
+    # null value, P value or alpha decision is computed for NCF or prior share.
     ncf_result = cluster_bootstrap(primary, lambda data: participant_mean(data, "ncf"))
-    ncf_p = one_sided_p(ncf_result["_draws"], 1.0, "less")
     coprimary_1 = {
         **strip(ncf_result),
-        "null_value": 1.0,
-        "alternative": "less",
-        "p_value": ncf_p,
-        "meets_alpha": bool(ncf_p < ALPHA_COPRIMARY),
         "prior_share": 1.0 - ncf_result["estimate"],
     }
 
@@ -1503,9 +1499,10 @@ def main() -> None:
         "meets_alpha": bool(phantom_p < ALPHA_COPRIMARY),
     }
 
-    gate_open = coprimary_1["meets_alpha"] or coprimary_2["meets_alpha"]
+    gate_open = coprimary_2["meets_alpha"]
     digest["gatekeeping"] = {
-        "rule": "secondary family tested only if at least one co-primary meets alpha 0.025",
+        "rule": "secondary family tested only if phantom agreement meets alpha 0.025 (NCF is descriptive and is "
+                "not tested)",
         "secondary_family_tested": bool(gate_open),
     }
 
@@ -1834,7 +1831,7 @@ def main() -> None:
         }
         digest["secondary"] = secondary
 
-    # Pre-specified sensitivity analyses.
+    # Sensitivity analyses.
     sensitivity: dict[str, object] = {}
     sensitivity["uncalibrated_beta_1"] = {
         "coprimary_1_neural_contribution_fraction": coprimary_1,

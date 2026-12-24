@@ -1,7 +1,11 @@
 """Compare a freshly regenerated stats digest with the reference one.
 
 Usage: python scripts/check_digest_reproduces.py results/digests/stats_digest.json output/stats_digest.json
-Exits 1 and prints every mismatching JSON path if they differ.
+       [--ignore-provenance]
+Exits 1 and prints every mismatching JSON path if they differ. ``--ignore-provenance`` leaves out the
+fields that record where a run happened rather than what it found: the top-level commit, file hashes,
+dirty-tree flag, environment, thread settings, worker count, creation time and total run time, and any
+``seconds``, ``seconds_by_pass``, ``bootstrap_seconds`` or ``policy_seconds`` entry. Every value is still compared.
 """
 
 from __future__ import annotations
@@ -10,6 +14,27 @@ import json
 import math
 import sys
 from pathlib import Path
+
+
+PROVENANCE_KEYS = ("code_sha", "code_dirty", "code_dirty_files", "code_files_sha256", "environment",
+                   "environment_pinned", "blas_threads", "workers", "created", "seconds", "task_seconds_total",
+                   "script_sha256")
+TIMING_KEYS = ("seconds", "seconds_by_pass", "bootstrap_seconds", "policy_seconds")
+
+
+def drop_provenance(digest):
+    """The digest without its top-level provenance fields and without any timing entry."""
+    if not isinstance(digest, dict):
+        return digest
+
+    def clean(node):
+        if isinstance(node, dict):
+            return {key: clean(value) for key, value in node.items() if key not in TIMING_KEYS}
+        if isinstance(node, list):
+            return [clean(value) for value in node]
+        return node
+
+    return clean({key: value for key, value in digest.items() if key not in PROVENANCE_KEYS})
 
 
 def compare_digests(expected, actual, rtol: float = 1e-12, path: str = "") -> list[str]:
@@ -40,8 +65,11 @@ def compare_digests(expected, actual, rtol: float = 1e-12, path: str = "") -> li
 
 
 def main() -> None:
-    expected = json.loads(Path(sys.argv[1]).read_text())
-    actual = json.loads(Path(sys.argv[2]).read_text())
+    arguments = [a for a in sys.argv[1:] if a != "--ignore-provenance"]
+    expected = json.loads(Path(arguments[0]).read_text())
+    actual = json.loads(Path(arguments[1]).read_text())
+    if "--ignore-provenance" in sys.argv[1:]:
+        expected, actual = drop_provenance(expected), drop_provenance(actual)
     mismatches = compare_digests(expected, actual)
     if mismatches:
         print(f"{len(mismatches)} mismatching paths:")

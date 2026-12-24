@@ -1,0 +1,3867 @@
+{
+  "description": "Calibration sensitivity of the source attribution (each source's held-out temperature scaled by 0.8 and 1.25, independently) and Holm's adjustment across the three headline questions of the construct-validity analysis",
+  "code_sha": "74e5f135a5b215386560f4f12ff67cf7ff37cad0",
+  "code_files_sha256": {
+    "scripts/ncf_headlines.py": "26936b77d58f0c1bf702a412d315a14974245766e2d506211b6e09ebf92eaa70"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "machine": "arm64",
+    "interpreter": "python",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "workers": 2
+  },
+  "environment_matches_stored_digests": {
+    "python": true,
+    "numpy": true,
+    "pandas": true,
+    "scipy": true,
+    "scikit_learn": true,
+    "machine": true
+  },
+  "inputs_sha256": {
+    "selections.parquet": "4148760b870fd1a267e29559bab318e8b9cfdb9727ead734717bb4b0d37be283",
+    "selections_swlda8.parquet": "da85ca216d56d28b796af3f9550d43cc19810a0c61bc3da8f41b9f7f85013f9d",
+    "priors.parquet": "9590ae0f49853fc3a3435fd931d3f194f0f18851f9c0d00efe2da7c8023030d7",
+    "flash_swlda8.parquet": "ae60baa660dadc5fbf53b7468a7184ea729309ee5269229a531d0d5fd3b1e692",
+    "flash_logistic.parquet": "6b8899786936deba0696dc00da359f00aa4bd8a6543db6f37e3d28c362b719fc"
+  },
+  "stored_digests_sha256": {
+    "decoder_ladder_digest.json": "6e72c6e721ac8b69a0733b85bfbd0bae44e80a0f00ab994a9967e448b30d164b",
+    "measure_comparison_digest.json": "41fa73e55eeb79b1c2832f537a19781cae2465ade42c2972cafe1a8694301a5b",
+    "ncf_intervention_digest.json": "70b45f4683e828c6e124272de081f75e9b4b7662cb3082d2f9578c35d773bc96",
+    "stopping_arms_digest.json": "06aee5da2ccfd12ce8ce4a8254c12485f8176b0fe2076c7680edb948b308fdc6",
+    "decoder_validity_digest.json": "77edd224aab001f0b2ffa56fad7692b8500a2e5d0f15c9f6b5b19341baef1118"
+  },
+  "basis": "reference prior Qwen/Qwen2.5-32B, held-out per-source calibration (participant-grouped 5 folds, seed 0), beta 1",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20260726,
+    "cluster": "study_participant_id",
+    "draws": "run_stats.cluster_bootstrap draws (same generator and order)"
+  },
+  "decoders": [
+    "swlda8",
+    "logistic"
+  ],
+  "headline_decoder": "swlda8",
+  "definitions": {
+    "holm": "Holm's step-down adjustment across the three headline questions (Q1, Q2, Q3) only: with the p values sorted ascending, adjusted p(i) = max over j <= i of min(1, (m - j + 1) p(j)), m = 3; every other result in this digest is an estimate with its interval",
+    "holm_inputs": "each raw two-sided bootstrap p is read from the digest that holds it (paths in holm.tests.<Q>.source); where a headline carries a check that refits its fitted models inside the replicates, that check's p is the one entering the family, with the interval beside it from the same check; the interval with the fitted models held fixed is recorded as fixed_model_interval",
+    "temperature_scaling": "the held-out temperature T of a source in each calibration fold (fitted on the other folds' participants) is multiplied by the scale s, so the calibrated posterior is p^(1 / (s T)) renormalized and floored at 1e-12, as authorship.calibration; s < 1 sharpens a source and s > 1 flattens it; the neural and prior scales are crossed (0.8 and 1.25 each), four combinations; temperatures are not refitted at the scaled values; the unscaled primary is s = 1 for both",
+    "scaling_check": "each scaled frame is checked against the unscaled primary and the run stops on any difference: every row's temperatures are the primary's times the scales; the raw posteriors are unchanged; every calibrated posterior is rebuilt from the scaled temperatures; the key columns and participants equal the primary's, so the per-selection NCF of the two frames pair by position; and the split-flash frame's odd-half fold temperatures are the primary split's times the same scales, in the same folds",
+    "co_primary": "prior share = 1 - NCF and phantom agreement, participant-weighted (run_stats.participant_mean), participant-cluster bootstrap (run_stats.cluster_bootstrap), decoder_ladder's computation on the full cohort; NCF is undefined (missing, never 0 or 1) when both divergence terms are <= 1e-12, those selections leave a participant's mean and are counted in n_ncf_missing",
+    "spearman_ncf_with_unscaled": "Spearman correlation of per-selection NCF with the unscaled primary's NCF over selections where both are defined (counts of the others given); interval: participant-cluster bootstrap",
+    "auroc": "AUROC of sign * signal for each outcome, signs as measure_comparison (neural_top_p -1, neural_entropy_bits +1, disagreement +1, prior_share +1), same participant draws and row order as measure_comparison's single-signal draws; auroc_minus_prior_share = AUROC of the signal minus AUROC of the prior share (positive: the signal separates the outcome better); selections with an undefined prior share are dropped and counted; neural confidence is neural_top_p",
+    "outcomes": "fused_error (the fused emission is not the target character), prior_capture, phantom_agreement, and split_flash_contradiction (label-free; signals from the odd sequences of usable flashes, outcome = the even-sequence neural argmax differs from the odd-sequence fused emission), as measure_comparison; the split-flash frame is rebuilt at each scale with that scale's temperatures fitted on the odd-sequence posteriors"
+  },
+  "holm": {
+    "method": "Holm step-down across the three headline questions",
+    "family": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "family_size": 3,
+    "alpha": 0.05,
+    "tests": {
+      "Q1": {
+        "description": {
+          "n_selections": 1731,
+          "n_participants": 39,
+          "statistic": "cross-fitted partial Spearman of the prior share (1 - NCF) with Delta given the conventional set"
+        },
+        "estimate": 0.04078604660465008,
+        "ci_low": -0.06390698213561642,
+        "ci_high": 0.12342655023054079,
+        "interval_replicates": 200,
+        "raw_two_sided_p": 0.44,
+        "source": {
+          "p": "ncf_intervention_digest.by_decoder.swlda8.q1.refit_check.refit_two_sided_p",
+          "interval": "ncf_intervention_digest.by_decoder.swlda8.q1.refit_check.refit_percentile_interval",
+          "fixed_model_interval": "ncf_intervention_digest.by_decoder.swlda8.q1.oriented_rho_interval"
+        },
+        "fixed_model_interval": {
+          "estimate": 0.04078604660465008,
+          "ci_low": -0.009077786589658132,
+          "ci_high": 0.09143707132348354,
+          "bootstrap_replicates": 2000
+        },
+        "holm_adjusted_p": 1.0
+      },
+      "Q2": {
+        "description": {
+          "contrast": "P8v-P7v",
+          "prior": "ngram5_kn",
+          "decoder": "swlda8",
+          "scope": "true_choice_on_permuted",
+          "metric": "accuracy",
+          "scheme": "fixed participant folds",
+          "model": "unweighted logistic commit models, extended threshold grid"
+        },
+        "estimate": -0.0003392562603090621,
+        "ci_low": -0.034977528594979004,
+        "ci_high": 0.0339213524809334,
+        "interval_replicates": 200,
+        "raw_two_sided_p": 0.99,
+        "source": {
+          "p": "stopping_arms_digest.headlines.Q2.holm_input.p_two_sided",
+          "interval": "stopping_arms_digest.headlines.Q2.refit_check",
+          "fixed_model_interval": "stopping_arms_digest.headlines.Q2"
+        },
+        "fixed_model_interval": {
+          "estimate": -0.0003392562603090621,
+          "ci_low": -0.027987493769546862,
+          "ci_high": 0.040772211954112604,
+          "bootstrap_replicates": 2000
+        },
+        "holm_adjusted_p": 1.0
+      },
+      "Q3": {
+        "description": {
+          "contrast": "P4v-P3v",
+          "prior": "ngram5_kn",
+          "decoder": "swlda8",
+          "scope": "true_choice_on_permuted",
+          "metric": "accuracy",
+          "scheme": "fixed participant folds"
+        },
+        "estimate": -0.00172068368593159,
+        "ci_low": -0.0402001294224126,
+        "ci_high": 0.03135137015696279,
+        "interval_replicates": 2000,
+        "raw_two_sided_p": 0.693,
+        "source": {
+          "p": "stopping_arms_digest.headlines.Q3.holm_input.p_two_sided",
+          "interval": "stopping_arms_digest.headlines.Q3"
+        },
+        "holm_adjusted_p": 1.0
+      }
+    },
+    "n_adjusted_p_below_alpha": 0
+  },
+  "calibration_sensitivity": {
+    "scales": [
+      0.8,
+      1.25
+    ],
+    "combinations": [
+      "neural_0.8_prior_0.8",
+      "neural_0.8_prior_1.25",
+      "neural_1.25_prior_0.8",
+      "neural_1.25_prior_1.25"
+    ],
+    "signals": [
+      "neural_top_p",
+      "neural_entropy_bits",
+      "disagreement",
+      "prior_share"
+    ],
+    "outcomes": [
+      "fused_error",
+      "prior_capture",
+      "phantom_agreement",
+      "split_flash_contradiction"
+    ],
+    "by_decoder": {
+      "swlda8": {
+        "unscaled": {
+          "neural_scale": 1.0,
+          "prior_scale": 1.0,
+          "fold_temperatures": [
+            {
+              "t_neural": 2.1205204336411625,
+              "t_lm": 2.39760516072639,
+              "n_held_out": 673
+            },
+            {
+              "t_neural": 2.2127816699760077,
+              "t_lm": 2.3843015376892516,
+              "n_held_out": 672
+            },
+            {
+              "t_neural": 2.14170637662532,
+              "t_lm": 2.402513287371441,
+              "n_held_out": 670
+            },
+            {
+              "t_neural": 2.236925649190936,
+              "t_lm": 2.414658251751864,
+              "n_held_out": 682
+            },
+            {
+              "t_neural": 2.1672730461817262,
+              "t_lm": 2.3946196774389,
+              "n_held_out": 676
+            }
+          ],
+          "co_primary": {
+            "prior_share": {
+              "estimate": 0.07791832712279664,
+              "ci_low": 0.04979034553700223,
+              "ci_high": 0.11175649772105878,
+              "bootstrap_replicates": 2000
+            },
+            "phantom_agreement": {
+              "estimate": 0.032160826248987855,
+              "ci_low": 0.021217601515931654,
+              "ci_high": 0.04420302200781465,
+              "bootstrap_replicates": 2000
+            },
+            "n_selections": 3373,
+            "n_participants": 47,
+            "n_ncf_missing": 0
+          },
+          "auroc": {
+            "fused_error": {
+              "n": 3373,
+              "n_positive": 608,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.8835252688683736,
+                    "ci_low": 0.8498002583309934,
+                    "ci_high": 0.912579543366791,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.6410755314391718,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.031639918625678165,
+                    "ci_low": 0.02245203455992808,
+                    "ci_high": 0.04238873674757837,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.8624884005900827,
+                    "ci_low": 0.8240524806822591,
+                    "ci_high": 0.8964293851069515,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.6107090929642532,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.010603050347387288,
+                    "ci_low": 0.00420778967934467,
+                    "ci_high": 0.01770938189229051,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.7055537379842011,
+                    "ci_low": 0.6613729635186223,
+                    "ci_high": 0.7519230334101854,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.41362975939933216,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.14633161225849434,
+                    "ci_low": -0.17975925950877472,
+                    "ci_high": -0.1146949373940869,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8518853502426954,
+                    "ci_low": 0.8119980319050906,
+                    "ci_high": 0.8881748209758252,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.5830228022277839
+                }
+              }
+            },
+            "prior_capture": {
+              "n": 3373,
+              "n_positive": 61,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.8177169953274729,
+                    "ci_low": 0.7541852502825778,
+                    "ci_high": 0.873479860899034,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.04551405569793033,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.04487407935376575,
+                    "ci_low": -0.07772755830220905,
+                    "ci_high": -0.013074618828084984,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.7929585412211926,
+                    "ci_low": 0.7296881255452963,
+                    "ci_high": 0.851319868498868,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.040698608315567986,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.06963253346004605,
+                    "ci_low": -0.10108708727520195,
+                    "ci_high": -0.038590085215881,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.948822463768116,
+                    "ci_low": 0.9228374131714121,
+                    "ci_high": 0.9698697166915594,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.1525,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.08623138908687733,
+                    "ci_low": 0.056008577666113606,
+                    "ci_high": 0.11920098373515564,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8625910746812386,
+                    "ci_low": 0.8108453414487372,
+                    "ci_high": 0.908395416677875,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.06336572692588542
+                }
+              }
+            },
+            "phantom_agreement": {
+              "n": 3373,
+              "n_positive": 123,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.8763101938711695,
+                    "ci_low": 0.8351870679542516,
+                    "ci_high": 0.9122435962957828,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.14754896741704468,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.01391369606003745,
+                    "ci_low": -0.03390272711642079,
+                    "ci_high": 0.00535452141962362,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.8417711069418388,
+                    "ci_low": 0.7913769430748396,
+                    "ci_high": 0.8826669498726621,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.1226221785893354,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.04845278298936817,
+                    "ci_low": -0.07571818148202333,
+                    "ci_high": -0.028947669478500228,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.9573846153846154,
+                    "ci_low": 0.9343261189224258,
+                    "ci_high": 0.9750330049988933,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.3075,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.06716072545340845,
+                    "ci_low": 0.04179868598960827,
+                    "ci_high": 0.0955174980340429,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8902238899312069,
+                    "ci_low": 0.8470203631417162,
+                    "ci_high": 0.9281485934241466,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.16293453231515878
+                }
+              }
+            },
+            "split_flash_contradiction": {
+              "n": 3246,
+              "n_positive": 1602,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.8572148637196204,
+                    "ci_low": 0.8208993467913261,
+                    "ci_high": 0.8864058314038028,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.8105071719677441,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.01763135952322359,
+                    "ci_low": 0.011345132825957744,
+                    "ci_high": 0.025273553812534218,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.8570548219834696,
+                    "ci_low": 0.8199394136601362,
+                    "ci_high": 0.886492016295653,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.8193210921819997,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.017471317787072782,
+                    "ci_low": 0.0119232353823296,
+                    "ci_high": 0.02429432890093993,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.7084449638681576,
+                    "ci_low": 0.6780680510882681,
+                    "ci_high": 0.7370306120845691,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.6716679291144696,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.13113854032823924,
+                    "ci_low": -0.1585103374390388,
+                    "ci_high": -0.10131862035537637,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8395835041963968,
+                    "ci_low": 0.7986123329388565,
+                    "ci_high": 0.8718907280526768,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.7988158721596488
+                }
+              }
+            }
+          },
+          "split_flash": {
+            "n_selections_used": 3246,
+            "n_participants": 47,
+            "n_without_usable_odd_flash": 127,
+            "n_without_usable_even_flash": 0,
+            "n_excluded_even_top_two_exact_tie": 0,
+            "median_usable_flashes_odd": 54.0,
+            "median_usable_flashes_even": 72.0,
+            "outcome_rate_selection_weighted": 0.49353049907578556,
+            "outcome_rate_participant_weighted": 0.48098646076864465,
+            "odd_half_fold_temperatures": [
+              {
+                "t_neural": 1.7666219087798245,
+                "t_lm": 2.3639019298040482,
+                "n_held_out": 649
+              },
+              {
+                "t_neural": 1.717883125061834,
+                "t_lm": 2.3849050197374773,
+                "n_held_out": 649
+              },
+              {
+                "t_neural": 1.7287916349567272,
+                "t_lm": 2.3814710472423366,
+                "n_held_out": 646
+              },
+              {
+                "t_neural": 1.7708026291912389,
+                "t_lm": 2.392243203043848,
+                "n_held_out": 649
+              },
+              {
+                "t_neural": 1.6688542877813377,
+                "t_lm": 2.365184274839312,
+                "n_held_out": 653
+              }
+            ]
+          }
+        },
+        "combinations": {
+          "neural_0.8_prior_0.8": {
+            "neural_scale": 0.8,
+            "prior_scale": 0.8,
+            "fold_temperatures": [
+              {
+                "t_neural": 1.69641634691293,
+                "t_lm": 1.918084128581112,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 1.7702253359808062,
+                "t_lm": 1.9074412301514014,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 1.713365101300256,
+                "t_lm": 1.922010629897153,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 1.789540519352749,
+                "t_lm": 1.9317266014014913,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 1.733818436945381,
+                "t_lm": 1.9156957419511202,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.07706404854987316,
+                "ci_low": 0.048796996573934555,
+                "ci_high": 0.11124921037933318,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.032160826248987855,
+                "ci_low": 0.021217601515931654,
+                "ci_high": 0.04420302200781465,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9973332663101849,
+              "ci_low": 0.9965587698098244,
+              "ci_high": 0.9977133906514346,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 608,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8889374345674314,
+                      "ci_low": 0.8554221193987038,
+                      "ci_high": 0.917100306275974,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6488269907528996,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.02631876368135533,
+                      "ci_low": 0.018140346178819752,
+                      "ci_high": 0.03595547860500212,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8750333111259161,
+                      "ci_low": 0.8395331947368373,
+                      "ci_high": 0.9061016330141247,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6288454450421072,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.012414640239840069,
+                      "ci_low": 0.0060484485862324746,
+                      "ci_high": 0.019694942050124842,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7055537379842011,
+                      "ci_low": 0.6613729635186223,
+                      "ci_high": 0.7519230334101854,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.41362975939933216,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.15706493290187495,
+                      "ci_low": -0.1910743934380699,
+                      "ci_high": -0.1267201098087689,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.862618670886076,
+                      "ci_low": 0.824163613204791,
+                      "ci_high": 0.8966982953015384,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5969040022471578
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 61,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8228151975924606,
+                      "ci_low": 0.758442624661217,
+                      "ci_high": 0.877663741908325,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.04655294964763491,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.058797616219212756,
+                      "ci_low": -0.09393834740658615,
+                      "ci_high": -0.026244733571874658,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8080007127583748,
+                      "ci_low": 0.7460723011202058,
+                      "ci_high": 0.8662080355286904,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.04325774363983786,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.07361210105329852,
+                      "ci_low": -0.10698224991431014,
+                      "ci_high": -0.04058850804553367,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.948822463768116,
+                      "ci_low": 0.9228374131714121,
+                      "ci_high": 0.9698697166915594,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1525,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.06720964995644263,
+                      "ci_low": 0.04114394781828448,
+                      "ci_high": 0.09680538286255516,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8816128138116733,
+                      "ci_low": 0.8306807891421213,
+                      "ci_high": 0.9242177392618169,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.07291213639819957
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 123,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8847104440275172,
+                      "ci_low": 0.8454877701117165,
+                      "ci_high": 0.9193685726258873,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1537073898300605,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.020097560975609663,
+                      "ci_low": -0.038570545702709715,
+                      "ci_high": -0.0013838936543347647,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8557498436522828,
+                      "ci_low": 0.8082007324050162,
+                      "ci_high": 0.8954601097836056,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.13003244532257516,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.049058161350844065,
+                      "ci_low": -0.07514990978288888,
+                      "ci_high": -0.02975653332347992,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9573846153846154,
+                      "ci_low": 0.9343261189224258,
+                      "ci_high": 0.9750330049988933,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.3075,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.05257661038148853,
+                      "ci_low": 0.031496398781616856,
+                      "ci_high": 0.07533213335376178,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.9048080050031269,
+                      "ci_low": 0.8645995030437557,
+                      "ci_high": 0.9395264038362555,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.17921932685597697
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3246,
+                "n_positive": 1602,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8559499075061283,
+                      "ci_low": 0.8191687285909558,
+                      "ci_high": 0.8854294367818658,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8091030068125948,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.01430655415523796,
+                      "ci_low": 0.00812458919726516,
+                      "ci_high": 0.02151991268716848,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8590757523290533,
+                      "ci_low": 0.8232771515244264,
+                      "ci_high": 0.8883704979370401,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8208967527031614,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.017432398978162955,
+                      "ci_low": 0.011594762887897384,
+                      "ci_high": 0.024500051797698628,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7084449638681576,
+                      "ci_low": 0.6780680510882681,
+                      "ci_high": 0.7370306120845691,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6716679291144696,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.13319838948273277,
+                      "ci_low": -0.1607696565780341,
+                      "ci_high": -0.10375323690308424,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8416433533508904,
+                      "ci_low": 0.8016749791993515,
+                      "ci_high": 0.8735699305819834,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.7990729640399027
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3246,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 127,
+              "n_without_usable_even_flash": 0,
+              "n_excluded_even_top_two_exact_tie": 0,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.49353049907578556,
+              "outcome_rate_participant_weighted": 0.48098646076864465,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 1.4132975270238597,
+                  "t_lm": 1.8911215438432387,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 1.3743065000494674,
+                  "t_lm": 1.907924015789982,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 1.3830333079653818,
+                  "t_lm": 1.9051768377938694,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 1.4166421033529912,
+                  "t_lm": 1.9137945624350785,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 1.3350834302250703,
+                  "t_lm": 1.8921474198714496,
+                  "n_held_out": 653
+                }
+              ]
+            }
+          },
+          "neural_0.8_prior_1.25": {
+            "neural_scale": 0.8,
+            "prior_scale": 1.25,
+            "fold_temperatures": [
+              {
+                "t_neural": 1.69641634691293,
+                "t_lm": 2.9970064509079872,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 1.7702253359808062,
+                "t_lm": 2.9803769221115646,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 1.713365101300256,
+                "t_lm": 3.0031416092143015,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 1.789540519352749,
+                "t_lm": 3.0183228146898298,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 1.733818436945381,
+                "t_lm": 2.993274596798625,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.044111157380562926,
+                "ci_low": 0.02507360770510972,
+                "ci_high": 0.06939642395993906,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.022535660580064513,
+                "ci_low": 0.01421895674365366,
+                "ci_high": 0.03156599671963327,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9957990488151628,
+              "ci_low": 0.993891623607065,
+              "ci_high": 0.9966776248781312,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 607,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8915797379571426,
+                      "ci_low": 0.8585233530821214,
+                      "ci_high": 0.9189351291719278,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6634570475680593,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.03258680065421382,
+                      "ci_low": 0.022777952042946643,
+                      "ci_high": 0.04383195243336012,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8770311656845121,
+                      "ci_low": 0.8414982980497884,
+                      "ci_high": 0.9076144602386679,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6398909364072785,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.01803822838158331,
+                      "ci_low": 0.010679988054056063,
+                      "ci_high": 0.02652501447310767,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6455423053053018,
+                      "ci_low": 0.6001174466584173,
+                      "ci_high": 0.6912682753519571,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.344696122958613,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.21345063199762704,
+                      "ci_low": -0.24613938204835736,
+                      "ci_high": -0.18333648384727894,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8589929373029288,
+                      "ci_low": 0.8199772529741187,
+                      "ci_high": 0.8945823757044986,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5929185445577522
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 25,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8520908004778973,
+                      "ci_low": 0.7912883177931672,
+                      "ci_high": 0.9066423816910302,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.024042105025737153,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.006403823178016688,
+                      "ci_low": -0.04666335912064118,
+                      "ci_high": 0.03956225610897515,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8078972520908004,
+                      "ci_low": 0.7424408426909843,
+                      "ci_high": 0.8715646347885897,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.01868122599835474,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.05059737156511357,
+                      "ci_low": -0.09012160107246317,
+                      "ci_high": -0.004929796740594572,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9613201911589008,
+                      "ci_low": 0.9399283162015336,
+                      "ci_high": 0.9780920891083706,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.0880281690140845,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.10282556750298677,
+                      "ci_low": 0.060031676622554084,
+                      "ci_high": 0.14723491789907506,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.858494623655914,
+                      "ci_low": 0.7997240969309702,
+                      "ci_high": 0.9112050520978363,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.027618897326897915
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 88,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8958834924588348,
+                      "ci_low": 0.8589908676249194,
+                      "ci_high": 0.9288462232861527,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.12723570097323753,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.014054932890549487,
+                      "ci_low": -0.035253131517124135,
+                      "ci_high": 0.006836801367125714,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8570326553203265,
+                      "ci_low": 0.8107423980338954,
+                      "ci_high": 0.8957510316490874,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.10236108473459964,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.05290577002905783,
+                      "ci_low": -0.08295285179430653,
+                      "ci_high": -0.03120582494446211,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9701674277016743,
+                      "ci_low": 0.9517930796179215,
+                      "ci_high": 0.9838501830323676,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.30985915492957744,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.060229002352290006,
+                      "ci_low": 0.03603287127877289,
+                      "ci_high": 0.08655472713593898,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.9099384253493843,
+                      "ci_low": 0.8679230943560152,
+                      "ci_high": 0.9450730674698739,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.14365205580188628
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3246,
+                "n_positive": 1577,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8530151636789027,
+                      "ci_low": 0.8162719038921232,
+                      "ci_high": 0.882203041963947,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.802484062063216,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.020780292498555175,
+                      "ci_low": 0.013493438002091481,
+                      "ci_high": 0.030013449812140616,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8558846403874145,
+                      "ci_low": 0.8196245824169353,
+                      "ci_high": 0.8850990589590009,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.81385070457683,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.023649769207066962,
+                      "ci_low": 0.0167993669141883,
+                      "ci_high": 0.03274088071116869,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6558677711698232,
+                      "ci_low": 0.6241535597534918,
+                      "ci_high": 0.6853256121652151,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6170097114434564,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.17636710001052436,
+                      "ci_low": -0.20545137785787262,
+                      "ci_high": -0.14233798709064835,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8322348711803476,
+                      "ci_low": 0.7903939078973881,
+                      "ci_high": 0.8655239352481658,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.784066790966035
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3246,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 127,
+              "n_without_usable_even_flash": 0,
+              "n_excluded_even_top_two_exact_tie": 0,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.48582871226124463,
+              "outcome_rate_participant_weighted": 0.471039043454092,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 1.4132975270238597,
+                  "t_lm": 2.95487741225506,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 1.3743065000494674,
+                  "t_lm": 2.9811312746718466,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 1.3830333079653818,
+                  "t_lm": 2.9768388090529205,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 1.4166421033529912,
+                  "t_lm": 2.99030400380481,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 1.3350834302250703,
+                  "t_lm": 2.95648034354914,
+                  "n_held_out": 653
+                }
+              ]
+            }
+          },
+          "neural_1.25_prior_0.8": {
+            "neural_scale": 1.25,
+            "prior_scale": 0.8,
+            "fold_temperatures": [
+              {
+                "t_neural": 2.6506505420514532,
+                "t_lm": 1.918084128581112,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 2.7659770874700094,
+                "t_lm": 1.9074412301514014,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 2.67713297078165,
+                "t_lm": 1.922010629897153,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 2.79615706148867,
+                "t_lm": 1.9317266014014913,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 2.709091307727158,
+                "t_lm": 1.9156957419511202,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.1362187771004374,
+                "ci_low": 0.09584112204856347,
+                "ci_high": 0.1809214774008071,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.04078113330213445,
+                "ci_low": 0.028747079939528495,
+                "ci_high": 0.05434034889685964,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9937339962626724,
+              "ci_low": 0.9916250592686683,
+              "ci_high": 0.9947516575954477,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 668,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8745788460048479,
+                      "ci_low": 0.838127338710177,
+                      "ci_high": 0.9053441231049347,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6450188103146215,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.015459838179463614,
+                      "ci_low": 0.005735376585051697,
+                      "ci_high": 0.025379521733491655,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8533650812976635,
+                      "ci_low": 0.8137500008628377,
+                      "ci_high": 0.8887921499837192,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6152440828981708,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.005753926527720776,
+                      "ci_low": -0.01787522193469072,
+                      "ci_high": 0.0036104577777158506,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7838356558601836,
+                      "ci_low": 0.7491630453523187,
+                      "ci_high": 0.819086877039035,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5332346004595026,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.07528335196520075,
+                      "ci_low": -0.10662863033717365,
+                      "ci_high": -0.04724374403126822,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8591190078253843,
+                      "ci_low": 0.8230034900733881,
+                      "ci_high": 0.8921086049600561,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6234240978170499
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 147,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.7671596847046321,
+                      "ci_low": 0.7024408792744188,
+                      "ci_high": 0.827090588910214,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.08298986626143909,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.09180721265567593,
+                      "ci_low": -0.12034702165637569,
+                      "ci_high": -0.06515052044714513,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7653166660340516,
+                      "ci_low": 0.6984645740041113,
+                      "ci_high": 0.8265042951328835,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.08321133362958104,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.0936502313262565,
+                      "ci_low": -0.12093953284954631,
+                      "ci_high": -0.06731772495839673,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.93521388716677,
+                      "ci_low": 0.9050027689449877,
+                      "ci_high": 0.9604361681669658,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.26017699115044246,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.07624698980646194,
+                      "ci_low": 0.04882311424134371,
+                      "ci_high": 0.1062788873678549,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8589668973603081,
+                      "ci_low": 0.8036224178395863,
+                      "ci_high": 0.9083122665177624,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.13452796900758554
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 149,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8452753676286908,
+                      "ci_low": 0.801825706607267,
+                      "ci_high": 0.8840462902480969,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.14167818646172248,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.015875064532782646,
+                      "ci_low": -0.0362053333640439,
+                      "ci_high": 0.003938117481211652,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8130048128965643,
+                      "ci_low": 0.7634200001386556,
+                      "ci_high": 0.8551226244885863,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.12009873954248629,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.04814561926490912,
+                      "ci_low": -0.07307807464077302,
+                      "ci_high": -0.029333063812091383,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.935483870967742,
+                      "ci_low": 0.9084203336235552,
+                      "ci_high": 0.9569954729184118,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.26371681415929205,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.07433343880626853,
+                      "ci_low": 0.0505981754667208,
+                      "ci_high": 0.10114002333115428,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8611504321614735,
+                      "ci_low": 0.8160893083995767,
+                      "ci_high": 0.9006054340345577,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1533911999239247
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3246,
+                "n_positive": 1637,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8631075657581269,
+                      "ci_low": 0.8290777195331277,
+                      "ci_high": 0.8898381884690586,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8227400324548441,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.012196589662683333,
+                      "ci_low": 0.006271878484659837,
+                      "ci_high": 0.01898908259189724,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8606348377122728,
+                      "ci_low": 0.8263914917724996,
+                      "ci_high": 0.8879884055237318,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8295127166614831,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.009723861616829255,
+                      "ci_low": 0.0044457968836768445,
+                      "ci_high": 0.015901717210632563,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7544362366089039,
+                      "ci_low": 0.7277935683998564,
+                      "ci_high": 0.7791815186276809,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.719938772775401,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.09647473948653962,
+                      "ci_low": -0.11841615800771962,
+                      "ci_high": -0.07161259690069917,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8509109760954435,
+                      "ci_low": 0.8139790699406131,
+                      "ci_high": 0.8798299054669144,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8199239283540207
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3246,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 127,
+              "n_without_usable_even_flash": 0,
+              "n_excluded_even_top_two_exact_tie": 0,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.5043130006161429,
+              "outcome_rate_participant_weighted": 0.4914057696118484,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 2.208277385974781,
+                  "t_lm": 1.8911215438432387,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 2.1473539063272926,
+                  "t_lm": 1.907924015789982,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 2.160989543695909,
+                  "t_lm": 1.9051768377938694,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 2.2135032864890487,
+                  "t_lm": 1.9137945624350785,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 2.086067859726672,
+                  "t_lm": 1.8921474198714496,
+                  "n_held_out": 653
+                }
+              ]
+            }
+          },
+          "neural_1.25_prior_1.25": {
+            "neural_scale": 1.25,
+            "prior_scale": 1.25,
+            "fold_temperatures": [
+              {
+                "t_neural": 2.6506505420514532,
+                "t_lm": 2.9970064509079872,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 2.7659770874700094,
+                "t_lm": 2.9803769221115646,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 2.67713297078165,
+                "t_lm": 3.0031416092143015,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 2.79615706148867,
+                "t_lm": 3.0183228146898298,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 2.709091307727158,
+                "t_lm": 2.993274596798625,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.07910857577103476,
+                "ci_low": 0.05141780388343207,
+                "ci_high": 0.11235156379752277,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.032160826248987855,
+                "ci_low": 0.021217601515931654,
+                "ci_high": 0.04420302200781465,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9969784496266094,
+              "ci_low": 0.9961792213787892,
+              "ci_high": 0.9973673598420406,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 608,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8760900471114494,
+                      "ci_low": 0.8406910646536739,
+                      "ci_high": 0.9063177753838229,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6307357686054484,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.03706338631388595,
+                      "ci_low": 0.027100349114994364,
+                      "ci_high": 0.04877034341818205,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8495387003902161,
+                      "ci_low": 0.8082296643055834,
+                      "ci_high": 0.8867894648257677,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5925542054916197,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.010512039592652567,
+                      "ci_low": 0.004423444475524424,
+                      "ci_high": 0.017074559448210964,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7055537379842011,
+                      "ci_low": 0.6613729635186223,
+                      "ci_high": 0.7519230334101854,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.41362975939933216,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.13347292281336243,
+                      "ci_low": -0.16697869500888027,
+                      "ci_high": -0.10177715908745882,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8390266607975635,
+                      "ci_low": 0.796955400472822,
+                      "ci_high": 0.8779355838143276,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5666990547688924
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 61,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8100696919299913,
+                      "ci_low": 0.7458828183945592,
+                      "ci_high": 0.8675114039567315,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.04394294365778134,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.02871822285578518,
+                      "ci_low": -0.05886654106394506,
+                      "ci_high": 0.00133123937166243,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7778965708402629,
+                      "ci_low": 0.7136482854924572,
+                      "ci_high": 0.8393663410415145,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.03844435828861409,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.060891343945513654,
+                      "ci_low": -0.08904436182184776,
+                      "ci_high": -0.03183752367392896,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.948822463768116,
+                      "ci_low": 0.9228374131714121,
+                      "ci_high": 0.9698697166915594,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1525,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.11003454898233944,
+                      "ci_low": 0.07416251145980232,
+                      "ci_high": 0.14795750195651494,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8387879147857765,
+                      "ci_low": 0.7829831711683027,
+                      "ci_high": 0.8868877561944736,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.05472097331657712
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 123,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8662338961851158,
+                      "ci_low": 0.8225537819997275,
+                      "ci_high": 0.9032758586052809,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.14179277437979915,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.007592245153220545,
+                      "ci_low": -0.02859632554981082,
+                      "ci_high": 0.013107526239777293,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8291507191994997,
+                      "ci_low": 0.7767548116818171,
+                      "ci_high": 0.8719937926664206,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.11609351087137633,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.044675422138836685,
+                      "ci_low": -0.07104700709694071,
+                      "ci_high": -0.026114285753582968,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9573846153846154,
+                      "ci_low": 0.9343261189224258,
+                      "ci_high": 0.9750330049988933,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.3075,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.08355847404627903,
+                      "ci_low": 0.05335770467178917,
+                      "ci_high": 0.11772417928995636,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8738261413383364,
+                      "ci_low": 0.8276746727845095,
+                      "ci_high": 0.914821704039794,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.14816797962163528
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3246,
+                "n_positive": 1602,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8573147236878474,
+                      "ci_low": 0.8211136122034716,
+                      "ci_high": 0.8865344230518577,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8108833730150142,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.02034656345018837,
+                      "ci_low": 0.01380801707895939,
+                      "ci_high": 0.028241725051822535,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8533024792610209,
+                      "ci_low": 0.8153498553528554,
+                      "ci_high": 0.8829297172164813,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.816560525926924,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.0163343190233618,
+                      "ci_low": 0.01128575228378977,
+                      "ci_high": 0.02272230308548024,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7084449638681576,
+                      "ci_low": 0.6780680510882681,
+                      "ci_high": 0.7370306120845691,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6716679291144696,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.1285231963695015,
+                      "ci_low": -0.15527293998064054,
+                      "ci_high": -0.0981736807215078,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8369681602376591,
+                      "ci_low": 0.7960366955547823,
+                      "ci_high": 0.8696387954739904,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.7978392542833035
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3246,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 127,
+              "n_without_usable_even_flash": 0,
+              "n_excluded_even_top_two_exact_tie": 0,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.49353049907578556,
+              "outcome_rate_participant_weighted": 0.48098646076864465,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 2.208277385974781,
+                  "t_lm": 2.95487741225506,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 2.1473539063272926,
+                  "t_lm": 2.9811312746718466,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 2.160989543695909,
+                  "t_lm": 2.9768388090529205,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 2.2135032864890487,
+                  "t_lm": 2.99030400380481,
+                  "n_held_out": 649
+                },
+                {
+                  "t_neural": 2.086067859726672,
+                  "t_lm": 2.95648034354914,
+                  "n_held_out": 653
+                }
+              ]
+            }
+          }
+        },
+        "checks": {
+          "unscaled_reproduces_stored_digests": {
+            "n_values_compared": 190,
+            "n_mismatches": 0,
+            "intervals_compared": true,
+            "compared_with": [
+              "decoder_ladder_digest.json",
+              "measure_comparison_digest.json"
+            ]
+          },
+          "scaling_applied": {
+            "neural_0.8_prior_0.8": {
+              "neural_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ],
+              "prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                0.8,
+                0.8000000000000002
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ]
+            },
+            "neural_0.8_prior_1.25": {
+              "neural_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ],
+              "prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                0.8,
+                0.8000000000000002
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ]
+            },
+            "neural_1.25_prior_0.8": {
+              "neural_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                1.25,
+                1.2500000000000002
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ]
+            },
+            "neural_1.25_prior_1.25": {
+              "neural_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                1.25,
+                1.2500000000000002
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ]
+            }
+          }
+        },
+        "seconds": 884.4
+      },
+      "logistic": {
+        "unscaled": {
+          "neural_scale": 1.0,
+          "prior_scale": 1.0,
+          "fold_temperatures": [
+            {
+              "t_neural": 3.0676320058595126,
+              "t_lm": 2.39760516072639,
+              "n_held_out": 673
+            },
+            {
+              "t_neural": 2.917806204462408,
+              "t_lm": 2.3843015376892516,
+              "n_held_out": 672
+            },
+            {
+              "t_neural": 3.1162641062276455,
+              "t_lm": 2.402513287371441,
+              "n_held_out": 670
+            },
+            {
+              "t_neural": 3.2938507315235164,
+              "t_lm": 2.414658251751864,
+              "n_held_out": 682
+            },
+            {
+              "t_neural": 3.2027964388921424,
+              "t_lm": 2.3946196774389,
+              "n_held_out": 676
+            }
+          ],
+          "co_primary": {
+            "prior_share": {
+              "estimate": 0.08564425129001019,
+              "ci_low": 0.0629008988727339,
+              "ci_high": 0.10976768048315312,
+              "bootstrap_replicates": 2000
+            },
+            "phantom_agreement": {
+              "estimate": 0.04431587669497745,
+              "ci_low": 0.033636254498413405,
+              "ci_high": 0.05543696445298868,
+              "bootstrap_replicates": 2000
+            },
+            "n_selections": 3373,
+            "n_participants": 47,
+            "n_ncf_missing": 0
+          },
+          "auroc": {
+            "fused_error": {
+              "n": 3373,
+              "n_positive": 885,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.8624130288662416,
+                    "ci_low": 0.8273597949188808,
+                    "ci_high": 0.894628643766097,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.644602326979842,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.032117554090141165,
+                    "ci_low": 0.022440781039490355,
+                    "ci_high": 0.04347207026015719,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.8485480589314586,
+                    "ci_low": 0.810055272810249,
+                    "ci_high": 0.8835916365215047,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.6153707920484501,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.01825258415535813,
+                    "ci_low": 0.010122995155657297,
+                    "ci_high": 0.02686126259864381,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.6852839391792468,
+                    "ci_low": 0.6546010985980822,
+                    "ci_high": 0.7174323315975101,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.45366566703502054,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.14501153559685365,
+                    "ci_low": -0.1762174828528531,
+                    "ci_high": -0.11349361563694282,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8302954747761004,
+                    "ci_low": 0.7867081558914157,
+                    "ci_high": 0.8693497996846029,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.5737739242734881
+                }
+              }
+            },
+            "prior_capture": {
+              "n": 3373,
+              "n_positive": 100,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.7829819737244118,
+                    "ci_low": 0.7330430853138334,
+                    "ci_high": 0.832952719322632,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.0654713276078351,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.046306141154903835,
+                    "ci_low": -0.08627313515264122,
+                    "ci_high": -0.008218292852315248,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.7710724106324474,
+                    "ci_low": 0.7192017358293991,
+                    "ci_high": 0.8210052165081541,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.0634242338213128,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.05821570424686828,
+                    "ci_low": -0.09676218631922194,
+                    "ci_high": -0.021862772675949084,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.9307974335472045,
+                    "ci_low": 0.9112515901024557,
+                    "ci_high": 0.9489710330116672,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.18083182640144665,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.10150931866788881,
+                    "ci_low": 0.07487762473570508,
+                    "ci_high": 0.13103696915268437,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8292881148793156,
+                    "ci_low": 0.7890359725347692,
+                    "ci_high": 0.8697976247776085,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.08721711666892386
+                }
+              }
+            },
+            "phantom_agreement": {
+              "n": 3373,
+              "n_positive": 166,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.82837618011804,
+                    "ci_low": 0.7819352019129293,
+                    "ci_high": 0.8692062264631637,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.1365145380795326,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.013596011736374813,
+                    "ci_low": -0.04932432759402931,
+                    "ci_high": 0.016956805760138288,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.7948557560456982,
+                    "ci_low": 0.7496936374933044,
+                    "ci_high": 0.8364234104111623,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.11740661474802574,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.047116435808716606,
+                    "ci_low": -0.07759075248168669,
+                    "ci_high": -0.02035399445206264,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.9396632366697849,
+                    "ci_low": 0.921487429124651,
+                    "ci_high": 0.9561373853322628,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.30018083182640143,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.09769104481537005,
+                    "ci_low": 0.07319940532620536,
+                    "ci_high": 0.12182085817775475,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8419721918544149,
+                    "ci_low": 0.8073021340589929,
+                    "ci_high": 0.8772167595899545,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.17073116203745028
+                }
+              }
+            },
+            "split_flash_contradiction": {
+              "n": 3190,
+              "n_positive": 1892,
+              "n_dropped_missing_prior_share": 0,
+              "single_signal": {
+                "neural_top_p": {
+                  "auroc": {
+                    "estimate": 0.8275363463712264,
+                    "ci_low": 0.7828596941227842,
+                    "ci_high": 0.8630254823973713,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.8305430930197186,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.012845017704909312,
+                    "ci_low": 0.003564309680003355,
+                    "ci_high": 0.02182517147996255,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "neural_entropy_bits": {
+                  "auroc": {
+                    "estimate": 0.8226322737534082,
+                    "ci_low": 0.7751840564960184,
+                    "ci_high": 0.861155565330108,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.8292633345063168,
+                  "auroc_minus_prior_share": {
+                    "estimate": 0.00794094508709109,
+                    "ci_low": -0.0006465997258213452,
+                    "ci_high": 0.01641488240782296,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "disagreement": {
+                  "auroc": {
+                    "estimate": 0.6860644282796431,
+                    "ci_low": 0.6614774363088299,
+                    "ci_high": 0.7096656512545387,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.7228902613024506,
+                  "auroc_minus_prior_share": {
+                    "estimate": -0.12862690038667401,
+                    "ci_low": -0.15400591838985617,
+                    "ci_high": -0.10015739994432594,
+                    "bootstrap_replicates": 2000
+                  }
+                },
+                "prior_share": {
+                  "auroc": {
+                    "estimate": 0.8146913286663171,
+                    "ci_low": 0.7684833399939136,
+                    "ci_high": 0.852260382615884,
+                    "bootstrap_replicates": 2000
+                  },
+                  "auprc": 0.8206495367264866
+                }
+              }
+            }
+          },
+          "split_flash": {
+            "n_selections_used": 3190,
+            "n_participants": 47,
+            "n_without_usable_odd_flash": 133,
+            "n_without_usable_even_flash": 6,
+            "n_excluded_even_top_two_exact_tie": 44,
+            "median_usable_flashes_odd": 54.0,
+            "median_usable_flashes_even": 72.0,
+            "outcome_rate_selection_weighted": 0.593103448275862,
+            "outcome_rate_participant_weighted": 0.5830950396761276,
+            "odd_half_fold_temperatures": [
+              {
+                "t_neural": 2.878702071135128,
+                "t_lm": 2.359021676851318,
+                "n_held_out": 646
+              },
+              {
+                "t_neural": 2.726918881266875,
+                "t_lm": 2.3753645333701745,
+                "n_held_out": 638
+              },
+              {
+                "t_neural": 2.571414851308892,
+                "t_lm": 2.3822909443141285,
+                "n_held_out": 637
+              },
+              {
+                "t_neural": 2.8702976547639603,
+                "t_lm": 2.382837091927245,
+                "n_held_out": 634
+              },
+              {
+                "t_neural": 2.7972275986760957,
+                "t_lm": 2.358927851830955,
+                "n_held_out": 635
+              }
+            ]
+          }
+        },
+        "combinations": {
+          "neural_0.8_prior_0.8": {
+            "neural_scale": 0.8,
+            "prior_scale": 0.8,
+            "fold_temperatures": [
+              {
+                "t_neural": 2.4541056046876104,
+                "t_lm": 1.918084128581112,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 2.3342449635699265,
+                "t_lm": 1.9074412301514014,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 2.4930112849821167,
+                "t_lm": 1.922010629897153,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 2.6350805852188133,
+                "t_lm": 1.9317266014014913,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 2.562237151113714,
+                "t_lm": 1.9156957419511202,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.08815259741581435,
+                "ci_low": 0.06409366304757061,
+                "ci_high": 0.11357984519402524,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.04431587669497745,
+                "ci_low": 0.033636254498413405,
+                "ci_high": 0.05543696445298868,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9965908481359782,
+              "ci_low": 0.9958387149510615,
+              "ci_high": 0.9969165930929184,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 885,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8641676658128508,
+                      "ci_low": 0.8295477443596244,
+                      "ci_high": 0.8960044029483063,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6473444293451064,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.02421271822260962,
+                      "ci_low": 0.015087914894263763,
+                      "ci_high": 0.034938371087575956,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.856380683779316,
+                      "ci_low": 0.8199905890466943,
+                      "ci_high": 0.8896565051429443,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6310321890940979,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.016425736189074835,
+                      "ci_low": 0.008242755980130623,
+                      "ci_high": 0.025415267338709528,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6852839391792468,
+                      "ci_low": 0.6546010985980822,
+                      "ci_high": 0.7174323315975101,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.45366566703502054,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.15467100841099435,
+                      "ci_low": -0.18473153715657128,
+                      "ci_high": -0.12422837552571112,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8399549475902411,
+                      "ci_low": 0.7976404481845967,
+                      "ci_high": 0.877168493828799,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5875717944199697
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 100,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.7856003666361135,
+                      "ci_low": 0.7365678287979326,
+                      "ci_high": 0.8357237301860774,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.0658503186145293,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.06021692636724729,
+                      "ci_low": -0.10154978042632416,
+                      "ci_high": -0.02106580789244398,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7762389245340665,
+                      "ci_low": 0.7240088679508649,
+                      "ci_high": 0.8266213178586144,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.06412132749304333,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.06957836846929433,
+                      "ci_low": -0.11089690885418312,
+                      "ci_high": -0.030842141028110077,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9307974335472045,
+                      "ci_low": 0.9112515901024557,
+                      "ci_high": 0.9489710330116672,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.18083182640144665,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.08498014054384362,
+                      "ci_low": 0.05953704979786182,
+                      "ci_high": 0.11349476404100524,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8458172930033608,
+                      "ci_low": 0.8069899477578751,
+                      "ci_high": 0.8839484757738463,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.09677111732828358
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 166,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8355742896750706,
+                      "ci_low": 0.7896241407450184,
+                      "ci_high": 0.876807057755469,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1413457320340539,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.024532179231425366,
+                      "ci_low": -0.06053729814497684,
+                      "ci_high": 0.005964700186334534,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8069903561862042,
+                      "ci_low": 0.7609489303165774,
+                      "ci_high": 0.8485021877718741,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.12192075858589081,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.05311611272029182,
+                      "ci_low": -0.08516558276663344,
+                      "ci_high": -0.025500959910692594,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9396632366697849,
+                      "ci_low": 0.921487429124651,
+                      "ci_high": 0.9561373853322628,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.30018083182640143,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.0795567677632889,
+                      "ci_low": 0.05718232665946807,
+                      "ci_high": 0.10179487438055211,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.860106468906496,
+                      "ci_low": 0.8276532360297568,
+                      "ci_high": 0.8933362694304648,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.18718805125892513
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3190,
+                "n_positive": 1892,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8274526674636862,
+                      "ci_low": 0.7831877030214415,
+                      "ci_high": 0.8621760936610037,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8303555761067769,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.008714618684787512,
+                      "ci_low": -4.379294231489632e-05,
+                      "ci_high": 0.016668842113713604,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8264169628343492,
+                      "ci_low": 0.7806253937114116,
+                      "ci_high": 0.8633565647575585,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8315945536681282,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.007678914055450514,
+                      "ci_low": -0.0008305935652298755,
+                      "ci_high": 0.01582811591483604,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6860644282796431,
+                      "ci_low": 0.6614774363088299,
+                      "ci_high": 0.7096656512545387,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.7228902613024506,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.13267362049925557,
+                      "ci_low": -0.15655106936991958,
+                      "ci_high": -0.10622475471068117,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8187380487788987,
+                      "ci_low": 0.7741284958924808,
+                      "ci_high": 0.8550624229730038,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8232840003213031
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3190,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 133,
+              "n_without_usable_even_flash": 6,
+              "n_excluded_even_top_two_exact_tie": 44,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.593103448275862,
+              "outcome_rate_participant_weighted": 0.5830950396761276,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 2.3029616569081024,
+                  "t_lm": 1.8872173414810545,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 2.1815351050135,
+                  "t_lm": 1.9002916266961396,
+                  "n_held_out": 638
+                },
+                {
+                  "t_neural": 2.057131881047114,
+                  "t_lm": 1.9058327554513028,
+                  "n_held_out": 637
+                },
+                {
+                  "t_neural": 2.296238123811168,
+                  "t_lm": 1.9062696735417959,
+                  "n_held_out": 634
+                },
+                {
+                  "t_neural": 2.2377820789408767,
+                  "t_lm": 1.8871422814647643,
+                  "n_held_out": 635
+                }
+              ]
+            }
+          },
+          "neural_0.8_prior_1.25": {
+            "neural_scale": 0.8,
+            "prior_scale": 1.25,
+            "fold_temperatures": [
+              {
+                "t_neural": 2.4541056046876104,
+                "t_lm": 2.9970064509079872,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 2.3342449635699265,
+                "t_lm": 2.9803769221115646,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 2.4930112849821167,
+                "t_lm": 3.0031416092143015,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 2.6350805852188133,
+                "t_lm": 3.0183228146898298,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 2.562237151113714,
+                "t_lm": 2.993274596798625,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.04401807390848289,
+                "ci_low": 0.030859189143968097,
+                "ci_high": 0.05787963892063647,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.03533831568871778,
+                "ci_low": 0.026911753664844953,
+                "ci_high": 0.04464058698031063,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9938070426404565,
+              "ci_low": 0.9919937811889783,
+              "ci_high": 0.994575072786995,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 871,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8620261081605439,
+                      "ci_low": 0.8262727375506036,
+                      "ci_high": 0.8949065714751052,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6349365299225374,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.03362201169030332,
+                      "ci_low": 0.02327260641021906,
+                      "ci_high": 0.045976962189512104,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8538824508705322,
+                      "ci_low": 0.81675093252055,
+                      "ci_high": 0.8884823198366194,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6193620723615165,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.02547835440029156,
+                      "ci_low": 0.016617827941270716,
+                      "ci_high": 0.03664789650147357,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6159862007064841,
+                      "ci_low": 0.5893003629627709,
+                      "ci_high": 0.6450908200862701,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.3705259625096675,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.21241789576375647,
+                      "ci_low": -0.24627001132088155,
+                      "ci_high": -0.1779632193316909,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8284040964702406,
+                      "ci_low": 0.7840591330468942,
+                      "ci_high": 0.8685001245489824,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.555193021549053
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 52,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8136045676696083,
+                      "ci_low": 0.7666748261425991,
+                      "ci_high": 0.8560894049373918,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.043665580416475704,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.025073541333703986,
+                      "ci_low": -0.06523440359727357,
+                      "ci_high": 0.010942860731639813,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7906619878164594,
+                      "ci_low": 0.7322555892496898,
+                      "ci_high": 0.8394829074681116,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.03971315972440076,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.048016121186852945,
+                      "ci_low": -0.09310974465559242,
+                      "ci_high": -0.00938049868213163,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9506172839506173,
+                      "ci_low": 0.9363181720775501,
+                      "ci_high": 0.963868143191898,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1368421052631579,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.11193917494730499,
+                      "ci_low": 0.07990722239351103,
+                      "ci_high": 0.14749794279314019,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8386781090033123,
+                      "ci_low": 0.7947223457621102,
+                      "ci_high": 0.8809932726574804,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.053973542536789376
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 132,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8558525707553786,
+                      "ci_low": 0.8135746938732387,
+                      "ci_high": 0.8945501536578958,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1368453089632847,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.01755210232532045,
+                      "ci_low": -0.047808987990144845,
+                      "ci_high": 0.010106339897037268,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8195889783362784,
+                      "ci_low": 0.7771645034633881,
+                      "ci_high": 0.8591398551718609,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.11077855803658777,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.053815694744420606,
+                      "ci_low": -0.08240475837564294,
+                      "ci_high": -0.02860592548771506,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9617402036408517,
+                      "ci_low": 0.9478610943137424,
+                      "ci_high": 0.9736842105263158,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.3473684210526316,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.08833553056015264,
+                      "ci_low": 0.06528588439839664,
+                      "ci_high": 0.11229036336099615,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.873404673080699,
+                      "ci_low": 0.8429659560706796,
+                      "ci_high": 0.9042161551402755,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.18068720271732622
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3190,
+                "n_positive": 1887,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8280636060194545,
+                      "ci_low": 0.7827787320602182,
+                      "ci_high": 0.8646253679048863,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8308196088969508,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.013182452462846217,
+                      "ci_low": 0.005759753834339557,
+                      "ci_high": 0.020408759230887853,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8266212128791696,
+                      "ci_low": 0.7795498484316256,
+                      "ci_high": 0.8644284006630907,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8310437103528362,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.01174005932256128,
+                      "ci_low": 0.00412056715818476,
+                      "ci_high": 0.019362320043583566,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6446675785080371,
+                      "ci_low": 0.6203533342820947,
+                      "ci_high": 0.6695893633515735,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.692379978833997,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.17021357504857115,
+                      "ci_low": -0.19678203458908416,
+                      "ci_high": -0.13991080780589032,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8148811535566083,
+                      "ci_low": 0.7688455865883592,
+                      "ci_high": 0.8527473849853097,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8190305970324828
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3190,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 133,
+              "n_without_usable_even_flash": 6,
+              "n_excluded_even_top_two_exact_tie": 44,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.5915360501567398,
+              "outcome_rate_participant_weighted": 0.5880686033450379,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 2.3029616569081024,
+                  "t_lm": 2.9487770960641475,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 2.1815351050135,
+                  "t_lm": 2.969205666712718,
+                  "n_held_out": 638
+                },
+                {
+                  "t_neural": 2.057131881047114,
+                  "t_lm": 2.9778636803926606,
+                  "n_held_out": 637
+                },
+                {
+                  "t_neural": 2.296238123811168,
+                  "t_lm": 2.978546364909056,
+                  "n_held_out": 634
+                },
+                {
+                  "t_neural": 2.2377820789408767,
+                  "t_lm": 2.948659814788694,
+                  "n_held_out": 635
+                }
+              ]
+            }
+          },
+          "neural_1.25_prior_0.8": {
+            "neural_scale": 1.25,
+            "prior_scale": 0.8,
+            "fold_temperatures": [
+              {
+                "t_neural": 3.8345400073243905,
+                "t_lm": 1.918084128581112,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 3.64725775557801,
+                "t_lm": 1.9074412301514014,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 3.895330132784557,
+                "t_lm": 1.922010629897153,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 4.1173134144043955,
+                "t_lm": 1.9317266014014913,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 4.003495548615178,
+                "t_lm": 1.9156957419511202,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.1592488948413476,
+                "ci_low": 0.12334517728884381,
+                "ci_high": 0.19706076667562375,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.054169380699964347,
+                "ci_low": 0.041779125501094236,
+                "ci_high": 0.06633645331267327,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9893183150965278,
+              "ci_low": 0.9863843028456399,
+              "ci_high": 0.9910627478224333,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 940,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8651426310220287,
+                      "ci_low": 0.829457562814305,
+                      "ci_high": 0.8952771460495266,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6636294781025425,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.026401386957700446,
+                      "ci_low": 0.015665749783795285,
+                      "ci_high": 0.037813754566354475,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8477348252310868,
+                      "ci_low": 0.8082497991055575,
+                      "ci_high": 0.8815499149052535,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6286893161941846,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.008993581166758524,
+                      "ci_low": -0.002100279900440219,
+                      "ci_high": 0.020200462118905565,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7549332756163042,
+                      "ci_low": 0.7189565084187214,
+                      "ci_high": 0.7922386786366873,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5504748297369135,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.08380796844802407,
+                      "ci_low": -0.1127927120050062,
+                      "ci_high": -0.055446864422461224,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8387412440643283,
+                      "ci_low": 0.7969823978077634,
+                      "ci_high": 0.8738132129335859,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.618883301766527
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 185,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.7638594052019397,
+                      "ci_low": 0.7086563154725272,
+                      "ci_high": 0.8174587284776887,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.10722734320745561,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.05889823323951304,
+                      "ci_low": -0.08674874638425126,
+                      "ci_high": -0.031100172278006936,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7617162331716911,
+                      "ci_low": 0.7057923373196825,
+                      "ci_high": 0.8132193757871206,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1103019807667268,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.06104140526976165,
+                      "ci_low": -0.08731385348295786,
+                      "ci_high": -0.03649876654198032,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9112296110414053,
+                      "ci_low": 0.8856850857543249,
+                      "ci_high": 0.9349929973282927,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.24633821571238348,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.08847197259995254,
+                      "ci_low": 0.06488794887471856,
+                      "ci_high": 0.11367157602852966,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8227576384414528,
+                      "ci_low": 0.7802849911160876,
+                      "ci_high": 0.8634746737072289,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.15063973231555286
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 196,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8060887244416182,
+                      "ci_low": 0.7595476865512345,
+                      "ci_high": 0.8486849692930847,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.14442198533314557,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.004008402227746455,
+                      "ci_low": -0.03980904701848498,
+                      "ci_high": 0.0281095063617176,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7732506600373861,
+                      "ci_low": 0.7262421430321515,
+                      "ci_high": 0.815955762661971,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.12866859882509243,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.03684646663197855,
+                      "ci_low": -0.06975419244014543,
+                      "ci_high": -0.009810617961079267,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9126534466477809,
+                      "ci_low": 0.8889451717842225,
+                      "ci_high": 0.9343695890619033,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.2609853528628495,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.1025563199784163,
+                      "ci_low": 0.07984212458100313,
+                      "ci_high": 0.12564022999433522,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8100971266693646,
+                      "ci_low": 0.7762612224964652,
+                      "ci_high": 0.8455375418940622,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.15958313945237712
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3190,
+                "n_positive": 1940,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8371915463917525,
+                      "ci_low": 0.7953136966916267,
+                      "ci_high": 0.8705127186110982,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8452982865811042,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.007729484536082354,
+                      "ci_low": -0.0015177989315963453,
+                      "ci_high": 0.016503651358086742,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.830519381443299,
+                      "ci_low": 0.7863391962453451,
+                      "ci_high": 0.8664031313005484,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8436465975733713,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.00105731958762878,
+                      "ci_low": -0.006977128518232481,
+                      "ci_high": 0.00867671886175567,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.7388164948453608,
+                      "ci_low": 0.7145477556455975,
+                      "ci_high": 0.761578165968271,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.7718298779980486,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.09064556701030935,
+                      "ci_low": -0.11209122717240128,
+                      "ci_high": -0.0677490531080658,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8294620618556702,
+                      "ci_low": 0.7882284100640696,
+                      "ci_high": 0.8632951033234604,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8427711833119569
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3190,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 133,
+              "n_without_usable_even_flash": 6,
+              "n_excluded_even_top_two_exact_tie": 44,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.6081504702194357,
+              "outcome_rate_participant_weighted": 0.5968662393595628,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 3.5983775889189102,
+                  "t_lm": 1.8872173414810545,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 3.408648601583594,
+                  "t_lm": 1.9002916266961396,
+                  "n_held_out": 638
+                },
+                {
+                  "t_neural": 3.2142685641361153,
+                  "t_lm": 1.9058327554513028,
+                  "n_held_out": 637
+                },
+                {
+                  "t_neural": 3.58787206845495,
+                  "t_lm": 1.9062696735417959,
+                  "n_held_out": 634
+                },
+                {
+                  "t_neural": 3.4965344983451194,
+                  "t_lm": 1.8871422814647643,
+                  "n_held_out": 635
+                }
+              ]
+            }
+          },
+          "neural_1.25_prior_1.25": {
+            "neural_scale": 1.25,
+            "prior_scale": 1.25,
+            "fold_temperatures": [
+              {
+                "t_neural": 3.8345400073243905,
+                "t_lm": 2.9970064509079872,
+                "n_held_out": 673
+              },
+              {
+                "t_neural": 3.64725775557801,
+                "t_lm": 2.9803769221115646,
+                "n_held_out": 672
+              },
+              {
+                "t_neural": 3.895330132784557,
+                "t_lm": 3.0031416092143015,
+                "n_held_out": 670
+              },
+              {
+                "t_neural": 4.1173134144043955,
+                "t_lm": 3.0183228146898298,
+                "n_held_out": 682
+              },
+              {
+                "t_neural": 4.003495548615178,
+                "t_lm": 2.993274596798625,
+                "n_held_out": 676
+              }
+            ],
+            "co_primary": {
+              "prior_share": {
+                "estimate": 0.08460885785701429,
+                "ci_low": 0.0628318336041529,
+                "ci_high": 0.10750192089070756,
+                "bootstrap_replicates": 2000
+              },
+              "phantom_agreement": {
+                "estimate": 0.04431587669497745,
+                "ci_low": 0.033636254498413405,
+                "ci_high": 0.05543696445298868,
+                "bootstrap_replicates": 2000
+              },
+              "n_selections": 3373,
+              "n_participants": 47,
+              "n_ncf_missing": 0
+            },
+            "spearman_ncf_with_unscaled": {
+              "estimate": 0.9960999236076604,
+              "ci_low": 0.9951864853017927,
+              "ci_high": 0.9965369703100994,
+              "bootstrap_replicates": 2000,
+              "n_pairs": 3373,
+              "n_missing_in_scaled": 0,
+              "n_missing_in_primary": 0,
+              "n_missing_in_either": 0
+            },
+            "auroc": {
+              "fused_error": {
+                "n": 3373,
+                "n_positive": 885,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8592491416425964,
+                      "ci_low": 0.8235114077368456,
+                      "ci_high": 0.8919686876807572,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.6391795784082999,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.04047018911112332,
+                      "ci_low": 0.029878435935855943,
+                      "ci_high": 0.05278458111177259,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8394424310134976,
+                      "ci_low": 0.7986051520083295,
+                      "ci_high": 0.8763306798811112,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5986512224263574,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.020663478482024544,
+                      "ci_low": 0.01231364908656012,
+                      "ci_high": 0.029455879858508414,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6852839391792468,
+                      "ci_low": 0.6546010985980822,
+                      "ci_high": 0.7174323315975101,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.45366566703502054,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.13349501335222624,
+                      "ci_low": -0.1659595046642944,
+                      "ci_high": -0.10060691474552176,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.818778952531473,
+                      "ci_low": 0.7730049688838665,
+                      "ci_high": 0.859033124856584,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.5561205143323584
+                  }
+                }
+              },
+              "prior_capture": {
+                "n": 3373,
+                "n_positive": 100,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.7794439352276199,
+                      "ci_low": 0.7284274337306408,
+                      "ci_high": 0.8293390964266869,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.06499534498974018,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.033201955392606175,
+                      "ci_low": -0.07193885110410553,
+                      "ci_high": 0.0040632989168984755,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7662511457378551,
+                      "ci_low": 0.7150203440055449,
+                      "ci_high": 0.8158659335986415,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.06281837769521724,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.04639474488237094,
+                      "ci_low": -0.08248743524586886,
+                      "ci_high": -0.010984338894366832,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9307974335472045,
+                      "ci_low": 0.9112515901024557,
+                      "ci_high": 0.9489710330116672,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.18083182640144665,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.11815154292697838,
+                      "ci_low": 0.0894755937413288,
+                      "ci_high": 0.14956715002163956,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8126458906202261,
+                      "ci_low": 0.7698662369010097,
+                      "ci_high": 0.8557697615014064,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.08007852806853451
+                  }
+                }
+              },
+              "phantom_agreement": {
+                "n": 3373,
+                "n_positive": 166,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8202839421296035,
+                      "ci_low": 0.7739557388046723,
+                      "ci_high": 0.861061377186564,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1322177534872601,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.0030561910880191334,
+                      "ci_low": -0.03808462747391519,
+                      "ci_high": 0.02730923569355074,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.7832752901221349,
+                      "ci_low": 0.7388846773960573,
+                      "ci_high": 0.8249729215477505,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.1134036237349893,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.040064843095487745,
+                      "ci_low": -0.0701998921779075,
+                      "ci_high": -0.014216282096673949,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.9396632366697849,
+                      "ci_low": 0.921487429124651,
+                      "ci_high": 0.9561373853322628,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.30018083182640143,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.11632310345216224,
+                      "ci_low": 0.09013404031237696,
+                      "ci_high": 0.14238110438806478,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8233401332176227,
+                      "ci_low": 0.7873873565693053,
+                      "ci_high": 0.8592861204010238,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.15634587661021626
+                  }
+                }
+              },
+              "split_flash_contradiction": {
+                "n": 3190,
+                "n_positive": 1892,
+                "n_dropped_missing_prior_share": 0,
+                "single_signal": {
+                  "neural_top_p": {
+                    "auroc": {
+                      "estimate": 0.8267893441528192,
+                      "ci_low": 0.7817519202914027,
+                      "ci_high": 0.863358031469488,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8300820486684977,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.017488077282662884,
+                      "ci_low": 0.0076465858509295465,
+                      "ci_high": 0.02778006327842801,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "neural_entropy_bits": {
+                    "auroc": {
+                      "estimate": 0.8177907058183511,
+                      "ci_low": 0.7691974370094863,
+                      "ci_high": 0.8576663773154223,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8260053988318486,
+                    "auroc_minus_prior_share": {
+                      "estimate": 0.00848943894819476,
+                      "ci_low": 0.0002184916537627674,
+                      "ci_high": 0.017022780643925043,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "disagreement": {
+                    "auroc": {
+                      "estimate": 0.6860644282796431,
+                      "ci_low": 0.6614774363088299,
+                      "ci_high": 0.7096656512545387,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.7228902613024506,
+                    "auroc_minus_prior_share": {
+                      "estimate": -0.12323683859051326,
+                      "ci_low": -0.1498159720937857,
+                      "ci_high": -0.09318835498329095,
+                      "bootstrap_replicates": 2000
+                    }
+                  },
+                  "prior_share": {
+                    "auroc": {
+                      "estimate": 0.8093012668701564,
+                      "ci_low": 0.761357750892479,
+                      "ci_high": 0.8484541589044085,
+                      "bootstrap_replicates": 2000
+                    },
+                    "auprc": 0.8170811960170792
+                  }
+                }
+              }
+            },
+            "split_flash": {
+              "n_selections_used": 3190,
+              "n_participants": 47,
+              "n_without_usable_odd_flash": 133,
+              "n_without_usable_even_flash": 6,
+              "n_excluded_even_top_two_exact_tie": 44,
+              "median_usable_flashes_odd": 54.0,
+              "median_usable_flashes_even": 72.0,
+              "outcome_rate_selection_weighted": 0.593103448275862,
+              "outcome_rate_participant_weighted": 0.5830950396761276,
+              "odd_half_fold_temperatures": [
+                {
+                  "t_neural": 3.5983775889189102,
+                  "t_lm": 2.9487770960641475,
+                  "n_held_out": 646
+                },
+                {
+                  "t_neural": 3.408648601583594,
+                  "t_lm": 2.969205666712718,
+                  "n_held_out": 638
+                },
+                {
+                  "t_neural": 3.2142685641361153,
+                  "t_lm": 2.9778636803926606,
+                  "n_held_out": 637
+                },
+                {
+                  "t_neural": 3.58787206845495,
+                  "t_lm": 2.978546364909056,
+                  "n_held_out": 634
+                },
+                {
+                  "t_neural": 3.4965344983451194,
+                  "t_lm": 2.948659814788694,
+                  "n_held_out": 635
+                }
+              ]
+            }
+          }
+        },
+        "checks": {
+          "unscaled_reproduces_stored_digests": {
+            "n_values_compared": 190,
+            "n_mismatches": 0,
+            "intervals_compared": true,
+            "compared_with": [
+              "decoder_ladder_digest.json",
+              "measure_comparison_digest.json"
+            ]
+          },
+          "scaling_applied": {
+            "neural_0.8_prior_0.8": {
+              "neural_temperature_ratio_min_max": [
+                0.8,
+                0.8000000000000002
+              ],
+              "prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                0.7999999999999999,
+                0.8000000000000002
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ]
+            },
+            "neural_0.8_prior_1.25": {
+              "neural_temperature_ratio_min_max": [
+                0.8,
+                0.8000000000000002
+              ],
+              "prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                0.7999999999999999,
+                0.8000000000000002
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ]
+            },
+            "neural_1.25_prior_0.8": {
+              "neural_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                0.8,
+                0.8
+              ]
+            },
+            "neural_1.25_prior_1.25": {
+              "neural_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "raw_posteriors_unchanged": true,
+              "calibrated_rows_rebuilt_from_scaled_temperatures": true,
+              "rows_aligned_with_primary": true,
+              "split_flash_folds_match_primary_split": true,
+              "split_flash_neural_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ],
+              "split_flash_prior_temperature_ratio_min_max": [
+                1.25,
+                1.25
+              ]
+            }
+          }
+        },
+        "seconds": 882.3
+      }
+    },
+    "summary": {
+      "swlda8": {
+        "n_combinations": 4,
+        "prior_share_estimate_min_max": [
+          0.044111157380562926,
+          0.1362187771004374
+        ],
+        "phantom_agreement_estimate_min_max": [
+          0.022535660580064513,
+          0.04078113330213445
+        ],
+        "unscaled_prior_share_estimate": 0.07791832712279664,
+        "unscaled_phantom_agreement_estimate": 0.032160826248987855,
+        "spearman_ncf_with_unscaled_min_max": [
+          0.9937339962626724,
+          0.9973332663101849
+        ],
+        "n_ncf_missing_max": 0,
+        "auroc_contrasts": {
+          "n_contrasts": 48,
+          "contrast": "AUROC of neural confidence, neural entropy or disagreement minus AUROC of the prior share, for each of the four outcomes, in each combination",
+          "n_sign_differs_from_unscaled": 1,
+          "n_interval_excludes_zero_differs_from_unscaled": 4
+        }
+      },
+      "logistic": {
+        "n_combinations": 4,
+        "prior_share_estimate_min_max": [
+          0.04401807390848289,
+          0.1592488948413476
+        ],
+        "phantom_agreement_estimate_min_max": [
+          0.03533831568871778,
+          0.054169380699964347
+        ],
+        "unscaled_prior_share_estimate": 0.08564425129001019,
+        "unscaled_phantom_agreement_estimate": 0.04431587669497745,
+        "spearman_ncf_with_unscaled_min_max": [
+          0.9893183150965278,
+          0.9965908481359782
+        ],
+        "n_ncf_missing_max": 0,
+        "auroc_contrasts": {
+          "n_contrasts": 48,
+          "contrast": "AUROC of neural confidence, neural entropy or disagreement minus AUROC of the prior share, for each of the four outcomes, in each combination",
+          "n_sign_differs_from_unscaled": 0,
+          "n_interval_excludes_zero_differs_from_unscaled": 7
+        }
+      }
+    },
+    "checks": {
+      "unscaled_reproduces_stored_digests": {
+        "n_values_compared": 380,
+        "n_mismatches": 0,
+        "by_decoder": {
+          "swlda8": {
+            "n_values_compared": 190,
+            "n_mismatches": 0,
+            "intervals_compared": true,
+            "compared_with": [
+              "decoder_ladder_digest.json",
+              "measure_comparison_digest.json"
+            ]
+          },
+          "logistic": {
+            "n_values_compared": 190,
+            "n_mismatches": 0,
+            "intervals_compared": true,
+            "compared_with": [
+              "decoder_ladder_digest.json",
+              "measure_comparison_digest.json"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seconds": 892.4
+}

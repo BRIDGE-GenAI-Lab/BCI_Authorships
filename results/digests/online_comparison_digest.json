@@ -1,0 +1,517 @@
+{
+  "description": "Accuracy of the archived online decisions, of the reconstructed neural-only decoder and of the reconstructed fused decoder (reference prior, calibrated) on the same selections, with the three paired differences, participant-weighted, for all selections, the static collection and the dynamic collection",
+  "code_sha": "14e0e4eabf9c6ccdfdf0103ec368fc77531944ca",
+  "code_dirty": false,
+  "code_files_sha256": {
+    "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+    "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+    "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+    "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+    "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+    "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+    "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+    "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+    "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+    "scripts/online_comparison.py": "51720fba96fec35e6bbb3d91309b976b18a479ae144cb20fad357572c380168e",
+    "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+    "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+    "scripts/run_stats.py": "a85af86909b137ea373d95d2e468dc40071ab55fcbb5b5ac4cd7d55662c199f2"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "statsmodels": "0.14.6",
+    "pyarrow": "21.0.0",
+    "machine": "arm64",
+    "platform": "Darwin",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "pinned": {
+      "pinned": {
+        "numpy": "2.0.2",
+        "scipy": "1.13.1",
+        "scikit-learn": "1.6.1",
+        "pandas": "2.3.3"
+      },
+      "mismatches": {},
+      "override": false
+    }
+  },
+  "inputs_sha256": {
+    "selections.parquet": "4148760b870fd1a267e29559bab318e8b9cfdb9727ead734717bb4b0d37be283",
+    "selections_swlda8.parquet": "da85ca216d56d28b796af3f9550d43cc19810a0c61bc3da8f41b9f7f85013f9d",
+    "priors.parquet": "9590ae0f49853fc3a3435fd931d3f194f0f18851f9c0d00efe2da7c8023030d7"
+  },
+  "stored_digests_sha256": {
+    "decoder_ladder_digest.json": "6e72c6e721ac8b69a0733b85bfbd0bae44e80a0f00ab994a9967e448b30d164b",
+    "decoder_validity_digest.json": "77edd224aab001f0b2ffa56fad7692b8500a2e5d0f15c9f6b5b19341baef1118"
+  },
+  "basis": "reference prior Qwen/Qwen2.5-32B, held-out per-source calibrated equal-weight fusion (participant-grouped 5 folds, seed 0, beta 1)",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20260726,
+    "cluster": "study_participant_id",
+    "draws": "run_stats.cluster_bootstrap (participants relabelled per draw); the three accuracies and three differences of a cell read the same draws (authorship.validity.bootstrap_statistics)",
+    "weighting": "participant-weighted (mean of participant means)"
+  },
+  "decoders": [
+    "swlda8",
+    "logistic"
+  ],
+  "collections": [
+    "all",
+    "static",
+    "dynamic"
+  ],
+  "units": {
+    "accuracy": "percent, participant-weighted",
+    "paired": "percentage points, participant-weighted",
+    "unweighted": "percent of selections"
+  },
+  "definitions": {
+    "archived": "the archived online decision (archive_selected_symbol) equals the target character",
+    "neural": "the argmax of the reconstructed decoder's own posterior equals the target character",
+    "fused": "the argmax of the reconstructed decoder fused with the reference prior (held-out per-source calibrated, beta 1) equals the target character",
+    "paired": "per participant, the mean over its selections of one 0/1 indicator minus another, then the participant-weighted mean (equal to the difference of the participant-weighted accuracies)",
+    "unweighted": "the share of selections, every selection counted once",
+    "n_excluded": "selections whose archived symbol is missing, left out of every arm of the collection",
+    "n_online_bigram": "selections of the Study F DynBigram condition, where the online speller used a bigram prior, so the archived decision is not neural-only",
+    "collection": "authorship.validity.collection_stratum: static = StudyB CB, StudyF Static, StudyL CB/CBCol/RC; dynamic = StudyF Dyn/DynBigram, StudyN Dry/Wet; all = both"
+  },
+  "accuracy": {
+    "swlda8": {
+      "all": {
+        "archived": {
+          "estimate": 81.53987010316001,
+          "ci_low": 75.5750129214618,
+          "ci_high": 86.92882890302019,
+          "bootstrap_replicates": 2000
+        },
+        "neural": {
+          "estimate": 80.52427464006965,
+          "ci_low": 74.4240032809704,
+          "ci_high": 86.18408405839634,
+          "bootstrap_replicates": 2000
+        },
+        "fused": {
+          "estimate": 81.96831368913682,
+          "ci_low": 76.31708080094138,
+          "ci_high": 87.2789501745074,
+          "bootstrap_replicates": 2000
+        },
+        "n_selections": 3373,
+        "n_participants": 47,
+        "n_excluded": 0,
+        "n_online_bigram": 348,
+        "n_correct": {
+          "archived": 2763,
+          "neural": 2703,
+          "fused": 2765
+        }
+      },
+      "static": {
+        "archived": {
+          "estimate": 84.60632112271456,
+          "ci_low": 77.88071946268667,
+          "ci_high": 90.72121992306418,
+          "bootstrap_replicates": 2000
+        },
+        "neural": {
+          "estimate": 84.68042300676689,
+          "ci_low": 78.07660336179684,
+          "ci_high": 90.51900452398448,
+          "bootstrap_replicates": 2000
+        },
+        "fused": {
+          "estimate": 85.9384106172135,
+          "ci_low": 80.13392350825633,
+          "ci_high": 91.3360532874448,
+          "bootstrap_replicates": 2000
+        },
+        "n_selections": 2196,
+        "n_participants": 39,
+        "n_excluded": 0,
+        "n_online_bigram": 0,
+        "n_correct": {
+          "archived": 1891,
+          "neural": 1862,
+          "fused": 1892
+        }
+      },
+      "dynamic": {
+        "archived": {
+          "estimate": 73.13257114704687,
+          "ci_low": 62.24635389497478,
+          "ci_high": 82.5986332087173,
+          "bootstrap_replicates": 2000
+        },
+        "neural": {
+          "estimate": 70.25411729637081,
+          "ci_low": 58.715976414039794,
+          "ci_high": 80.37290564373897,
+          "bootstrap_replicates": 2000
+        },
+        "fused": {
+          "estimate": 72.97882976873588,
+          "ci_low": 62.67022583029039,
+          "ci_high": 82.43950508607199,
+          "bootstrap_replicates": 2000
+        },
+        "n_selections": 1177,
+        "n_participants": 18,
+        "n_excluded": 0,
+        "n_online_bigram": 348,
+        "n_correct": {
+          "archived": 872,
+          "neural": 841,
+          "fused": 873
+        }
+      }
+    },
+    "logistic": {
+      "all": {
+        "archived": {
+          "estimate": 81.53987010316001,
+          "ci_low": 75.5750129214618,
+          "ci_high": 86.92882890302019,
+          "bootstrap_replicates": 2000
+        },
+        "neural": {
+          "estimate": 71.64902995017135,
+          "ci_low": 64.56479051258164,
+          "ci_high": 78.54170603196894,
+          "bootstrap_replicates": 2000
+        },
+        "fused": {
+          "estimate": 73.44111670341718,
+          "ci_low": 66.65671994651325,
+          "ci_high": 80.0642654619363,
+          "bootstrap_replicates": 2000
+        },
+        "n_selections": 3373,
+        "n_participants": 47,
+        "n_excluded": 0,
+        "n_online_bigram": 348,
+        "n_correct": {
+          "archived": 2763,
+          "neural": 2422,
+          "fused": 2488
+        }
+      },
+      "static": {
+        "archived": {
+          "estimate": 84.60632112271456,
+          "ci_low": 77.88071946268667,
+          "ci_high": 90.72121992306418,
+          "bootstrap_replicates": 2000
+        },
+        "neural": {
+          "estimate": 78.65439263883191,
+          "ci_low": 70.47039925145799,
+          "ci_high": 86.25857738809086,
+          "bootstrap_replicates": 2000
+        },
+        "fused": {
+          "estimate": 79.40014485332222,
+          "ci_low": 71.40933545909893,
+          "ci_high": 86.82974918708032,
+          "bootstrap_replicates": 2000
+        },
+        "n_selections": 2196,
+        "n_participants": 39,
+        "n_excluded": 0,
+        "n_online_bigram": 0,
+        "n_correct": {
+          "archived": 1891,
+          "neural": 1764,
+          "fused": 1785
+        }
+      },
+      "dynamic": {
+        "archived": {
+          "estimate": 73.13257114704687,
+          "ci_low": 62.24635389497478,
+          "ci_high": 82.5986332087173,
+          "bootstrap_replicates": 2000
+        },
+        "neural": {
+          "estimate": 54.92949466345398,
+          "ci_low": 43.68078325922613,
+          "ci_high": 65.10415036515387,
+          "bootstrap_replicates": 2000
+        },
+        "fused": {
+          "estimate": 58.81979117503374,
+          "ci_low": 48.216213174106365,
+          "ci_high": 67.89111132846462,
+          "bootstrap_replicates": 2000
+        },
+        "n_selections": 1177,
+        "n_participants": 18,
+        "n_excluded": 0,
+        "n_online_bigram": 348,
+        "n_correct": {
+          "archived": 872,
+          "neural": 658,
+          "fused": 703
+        }
+      }
+    }
+  },
+  "paired": {
+    "swlda8": {
+      "all": {
+        "fused_minus_archived": {
+          "estimate": 0.4284435859768246,
+          "ci_low": -2.0330049432778763,
+          "ci_high": 3.2265255014267127,
+          "bootstrap_replicates": 2000
+        },
+        "neural_minus_archived": {
+          "estimate": -1.015595463090357,
+          "ci_low": -3.468338881066628,
+          "ci_high": 1.7389042559603158,
+          "bootstrap_replicates": 2000
+        },
+        "fused_minus_neural": {
+          "estimate": 1.444039049067181,
+          "ci_low": 0.4689814495784644,
+          "ci_high": 2.548461454846634,
+          "bootstrap_replicates": 2000
+        }
+      },
+      "static": {
+        "fused_minus_archived": {
+          "estimate": 1.3320894944989492,
+          "ci_low": -0.961251639840088,
+          "ci_high": 4.715790579353294,
+          "bootstrap_replicates": 2000
+        },
+        "neural_minus_archived": {
+          "estimate": 0.07410188405232267,
+          "ci_low": -1.9542097238199028,
+          "ci_high": 3.3181812980230827,
+          "bootstrap_replicates": 2000
+        },
+        "fused_minus_neural": {
+          "estimate": 1.257987610446627,
+          "ci_low": 0.17976862239157324,
+          "ci_high": 2.5266310040900177,
+          "bootstrap_replicates": 2000
+        }
+      },
+      "dynamic": {
+        "fused_minus_archived": {
+          "estimate": -0.15374137831101847,
+          "ci_low": -4.490432823277112,
+          "ci_high": 3.447903987712281,
+          "bootstrap_replicates": 2000
+        },
+        "neural_minus_archived": {
+          "estimate": -2.878453850676073,
+          "ci_low": -6.988003380364491,
+          "ci_high": 0.23173868312757048,
+          "bootstrap_replicates": 2000
+        },
+        "fused_minus_neural": {
+          "estimate": 2.724712472365055,
+          "ci_low": 0.9545855379188712,
+          "ci_high": 4.70880064336637,
+          "bootstrap_replicates": 2000
+        }
+      }
+    },
+    "logistic": {
+      "all": {
+        "fused_minus_archived": {
+          "estimate": -8.098753399742805,
+          "ci_low": -11.070802617099606,
+          "ci_high": -5.508591339438274,
+          "bootstrap_replicates": 2000
+        },
+        "neural_minus_archived": {
+          "estimate": -9.890840152988641,
+          "ci_low": -13.239110866664824,
+          "ci_high": -6.897549219900546,
+          "bootstrap_replicates": 2000
+        },
+        "fused_minus_neural": {
+          "estimate": 1.7920867532458373,
+          "ci_low": 0.8860987854823773,
+          "ci_high": 2.7391944389679046,
+          "bootstrap_replicates": 2000
+        }
+      },
+      "static": {
+        "fused_minus_archived": {
+          "estimate": -5.206176269392353,
+          "ci_low": -7.81675632581084,
+          "ci_high": -2.896595772728215,
+          "bootstrap_replicates": 2000
+        },
+        "neural_minus_archived": {
+          "estimate": -5.9519284838826545,
+          "ci_low": -9.018658326143225,
+          "ci_high": -3.2977681052530063,
+          "bootstrap_replicates": 2000
+        },
+        "fused_minus_neural": {
+          "estimate": 0.7457522144903006,
+          "ci_low": -0.05099454808757144,
+          "ci_high": 1.5496701772197383,
+          "bootstrap_replicates": 2000
+        }
+      },
+      "dynamic": {
+        "fused_minus_archived": {
+          "estimate": -14.312779972013148,
+          "ci_low": -19.708910355134922,
+          "ci_high": -9.332099075937105,
+          "bootstrap_replicates": 2000
+        },
+        "neural_minus_archived": {
+          "estimate": -18.203076483592913,
+          "ci_low": -24.509149029982364,
+          "ci_high": -12.58770990138361,
+          "bootstrap_replicates": 2000
+        },
+        "fused_minus_neural": {
+          "estimate": 3.8902965115797667,
+          "ci_low": 1.8309985944473424,
+          "ci_high": 6.044273873694844,
+          "bootstrap_replicates": 2000
+        }
+      }
+    }
+  },
+  "unweighted": {
+    "swlda8": {
+      "all": {
+        "archived": 81.91520901274829,
+        "neural": 80.13637711236288,
+        "fused": 81.97450340942781
+      },
+      "static": {
+        "archived": 86.11111111111111,
+        "neural": 84.79052823315118,
+        "fused": 86.15664845173042
+      },
+      "dynamic": {
+        "archived": 74.08666100254885,
+        "neural": 71.45284621920136,
+        "fused": 74.17162276975361
+      }
+    },
+    "logistic": {
+      "all": {
+        "archived": 81.91520901274829,
+        "neural": 71.8055143788912,
+        "fused": 73.76222946931516
+      },
+      "static": {
+        "archived": 86.11111111111111,
+        "neural": 80.32786885245902,
+        "fused": 81.28415300546447
+      },
+      "dynamic": {
+        "archived": 74.08666100254885,
+        "neural": 55.90484282073067,
+        "fused": 59.72812234494478
+      }
+    }
+  },
+  "checks": {
+    "reproduces_decoder_ladder_and_validity_digests": {
+      "swlda8": {
+        "n_values_compared": 34,
+        "n_mismatches": 0,
+        "max_abs_difference": 0.0,
+        "intervals_compared": true,
+        "compared_with": [
+          "decoder_ladder_digest.json",
+          "decoder_validity_digest.json"
+        ],
+        "archived_accuracy_interval_other_bootstrap_design": {
+          "static": {
+            "this_digest": [
+              77.88071946268667,
+              90.72121992306418
+            ],
+            "decoder_validity_digest": [
+              78.01694010354493,
+              90.58094073595848
+            ]
+          },
+          "dynamic": {
+            "this_digest": [
+              62.24635389497478,
+              82.5986332087173
+            ],
+            "decoder_validity_digest": [
+              62.813106587870294,
+              82.8710826210826
+            ]
+          }
+        }
+      },
+      "logistic": {
+        "n_values_compared": 34,
+        "n_mismatches": 0,
+        "max_abs_difference": 0.0,
+        "intervals_compared": true,
+        "compared_with": [
+          "decoder_ladder_digest.json",
+          "decoder_validity_digest.json"
+        ],
+        "archived_accuracy_interval_other_bootstrap_design": {
+          "static": {
+            "this_digest": [
+              77.88071946268667,
+              90.72121992306418
+            ],
+            "decoder_validity_digest": [
+              78.01694010354493,
+              90.58094073595848
+            ]
+          },
+          "dynamic": {
+            "this_digest": [
+              62.24635389497478,
+              82.5986332087173
+            ],
+            "decoder_validity_digest": [
+              62.813106587870294,
+              82.8710826210826
+            ]
+          }
+        }
+      }
+    },
+    "online_bigram_selections": {
+      "n": 348,
+      "expected": 348
+    },
+    "static_fused_minus_neural_swlda8": {
+      "this_digest": {
+        "estimate": 1.257987610446627,
+        "ci_low": 0.17976862239157324,
+        "ci_high": 2.5266310040900177
+      },
+      "decoder_ladder_digest": {
+        "estimate": 1.257987610446627,
+        "ci_low": 0.17976862239157324,
+        "ci_high": 2.5266310040900177
+      },
+      "units": "percentage points"
+    }
+  },
+  "seconds": 240.9
+}

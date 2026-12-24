@@ -1,0 +1,1900 @@
+{
+ "aim": 0.02,
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/level_control.py": "9aafc4f2965e4a8a7309187355d61992995257c29cc44cdd8e95773a376bee46",
+  "authorship/message_cells.py": "434073fba3bb36de489acd361519019a6c08572f2d2881222cf10abed0a2fa1e",
+  "authorship/neural_language.py": "435852acf3551ae2470bb96179cde75ef79c114df7eda1f5cad569f21c63dfd1",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "0b9755eed0b68f63b6b56390cfec1df859c48c5d03ab2e1b7c8b957a140bdc74",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/share_level.py": "b8fcfd1ae816e744198f618219da385b70e1609a63424953e29595c1b7fb7a82",
+  "scripts/share_level_by_eeg.py": "89cf6fea379e45dfd04ecf4985e9be6f8c5d2b7d818741f95d5f4c1fbf07c299"
+ },
+ "code_sha": "dc6ae7b514971d6caaa6a8f1edee9447b0520da6",
+ "description": "What setting the weight gives at each amount of EEG, and for the rebuilt online classifier with all recorded flashes.\n\nSpellers, rules, levels and curves are those of ``share_level.py`` (everyday messages, 2% aim); nothing is learned for a\ngroup. Here the accuracy gain over the EEG alone and the letters lost to the language model are averaged over the spellers\nthat share an amount of EEG, and over the spellers of the rebuilt online classifier (SWLDA) with all recorded flashes, for the\nn-gram orders and for the four language models that had no part in the learning. The average over all spellers is checked\nagainst the digests of ``share_level.py``. Intervals resample participants in the half that sets the level and in the half\nthat uses it.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "replicates": 2000,
+ "results": {
+  "ngram_orders": {
+   "1": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.07200517145449446,
+      "ci_low": 0.05016214941403348,
+      "estimate": 0.06281546452324105
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0007970910540554389,
+      "ci_low": -0.006193315473443931,
+      "estimate": -0.0030814068439798115
+     },
+     "loss": {
+      "ci_high": 0.026123090561642123,
+      "ci_low": 0.01518483354886647,
+      "estimate": 0.02025069757153113
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.07189316666765956,
+      "ci_low": 0.05135877535923961,
+      "estimate": 0.06276161061472402
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.000785609030759181,
+      "ci_low": -0.005079262633831799,
+      "estimate": -0.0031352607524968434
+     },
+     "loss": {
+      "ci_high": 0.025602829448411475,
+      "ci_low": 0.015255524203658995,
+      "estimate": 0.01972201622866413
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.48522098557795523,
+     "ci_low": 0.3576920709868243,
+     "estimate": 0.42134249779564936
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.07991360373172314,
+      "ci_low": 0.065636848037728,
+      "estimate": 0.07297669732216852
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.015459620385976272,
+      "ci_low": 0.0020475084515952377,
+      "estimate": 0.0070798259549476605
+     },
+     "loss": {
+      "ci_high": 0.047163519386021625,
+      "ci_low": 0.02896611356516921,
+      "estimate": 0.03693508672545289
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.07447438031465914,
+      "ci_low": 0.05522734119335603,
+      "estimate": 0.06589687136722086
+     },
+     "loss": {
+      "ci_high": 0.02633425221857869,
+      "ci_low": 0.01697875011352718,
+      "estimate": 0.021412954474491763
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.07459054575371486,
+      "ci_low": 0.055299201238129585,
+      "estimate": 0.06624699150449102
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.002714251081991339,
+      "ci_low": -0.0017812986980411363,
+      "estimate": 0.0003501201372701629
+     },
+     "loss": {
+      "ci_high": 0.031225054660084316,
+      "ci_low": 0.01904100707456086,
+      "estimate": 0.0246409507118712
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.07195920237153543,
+      "ci_low": 0.052279793042959426,
+      "estimate": 0.06331263527121303
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.002087456627628169,
+      "ci_low": -0.006809161931962125,
+      "estimate": -0.0025842360960078303
+     },
+     "loss": {
+      "ci_high": 0.026318409541067133,
+      "ci_low": 0.0150455871101143,
+      "estimate": 0.019837596880577915
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.027219593967681803,
+      "ci_low": 0.00482098732743208,
+      "estimate": 0.01654195515833256
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.036315102795769424,
+      "ci_low": -0.06154519862351885,
+      "estimate": -0.0493549162088883
+     },
+     "loss": {
+      "ci_high": 0.12893243660853754,
+      "ci_low": 0.10295677633439825,
+      "estimate": 0.11561297400093588
+     }
+    }
+   },
+   "2": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.061544499582489025,
+      "ci_low": 0.04717003062490814,
+      "estimate": 0.05460750908356268
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0005663221684348033,
+      "ci_low": -0.0025199456356663043,
+      "estimate": -0.001597280768786749
+     },
+     "loss": {
+      "ci_high": 0.025843008378830093,
+      "ci_low": 0.017926757246964926,
+      "estimate": 0.021820016563027924
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.061953937350689874,
+      "ci_low": 0.04688989080356653,
+      "estimate": 0.05471518069892413
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0003828751499943826,
+      "ci_low": -0.002965296365430261,
+      "estimate": -0.001489609153425303
+     },
+     "loss": {
+      "ci_high": 0.02480809214194107,
+      "ci_low": 0.016870029969254685,
+      "estimate": 0.020618014801430003
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.6539472035199542,
+     "ci_low": 0.5089278153436863,
+     "estimate": 0.5826079887047021
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.06328022062624056,
+      "ci_low": 0.04921509449839551,
+      "estimate": 0.05577322591629495
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.005080475466542707,
+      "ci_low": -0.003263827393412415,
+      "estimate": -0.00043156393605447985
+     },
+     "loss": {
+      "ci_high": 0.033307495392020665,
+      "ci_low": 0.018117042652006983,
+      "estimate": 0.024656247934679423
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.06298700028712519,
+      "ci_low": 0.04875089892090844,
+      "estimate": 0.05620478985234943
+     },
+     "loss": {
+      "ci_high": 0.025486234442661997,
+      "ci_low": 0.01803539410018788,
+      "estimate": 0.021735602836904594
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.06081649345129397,
+      "ci_low": 0.04687287049011693,
+      "estimate": 0.053969234663279346
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.000690665367485436,
+      "ci_low": -0.00319877208192215,
+      "estimate": -0.002235555189070086
+     },
+     "loss": {
+      "ci_high": 0.027741063673150882,
+      "ci_low": 0.019016212649061424,
+      "estimate": 0.023430016615007956
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.06227857508299076,
+      "ci_low": 0.04871399084561684,
+      "estimate": 0.055542569545325424
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0018805072911100389,
+      "ci_low": -0.002348847107581472,
+      "estimate": -0.0006622203070240085
+     },
+     "loss": {
+      "ci_high": 0.02563880482471644,
+      "ci_low": 0.017752156676994094,
+      "estimate": 0.021547916437121548
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.02147704424460464,
+      "ci_low": 0.002812603390322119,
+      "estimate": 0.012240425050273672
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.03352493673430795,
+      "ci_low": -0.05413714222576259,
+      "estimate": -0.04396436480207576
+     },
+     "loss": {
+      "ci_high": 0.1083382650032626,
+      "ci_low": 0.0798648904649411,
+      "estimate": 0.09379459470091853
+     }
+    }
+   },
+   "3": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.06112725575451121,
+      "ci_low": 0.044405595191168996,
+      "estimate": 0.053110355059637654
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.00017183266276179433,
+      "ci_low": -0.002086572743651198,
+      "estimate": -0.0010845639652346528
+     },
+     "loss": {
+      "ci_high": 0.024146713315765633,
+      "ci_low": 0.016647023000876292,
+      "estimate": 0.02040603748672442
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.06143956675377549,
+      "ci_low": 0.04490671748543572,
+      "estimate": 0.05375124149011154
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00019305471425275456,
+      "ci_low": -0.001465216149937143,
+      "estimate": -0.0004436775347607669
+     },
+     "loss": {
+      "ci_high": 0.023769335598541986,
+      "ci_low": 0.01581791606374719,
+      "estimate": 0.019540008137698763
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.7312101021877607,
+     "ci_low": 0.5840428454124922,
+     "estimate": 0.6581781501363113
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.06051743345250545,
+      "ci_low": 0.04374376083581748,
+      "estimate": 0.0518714255831327
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.001295209648503926,
+      "ci_low": -0.004742725639889874,
+      "estimate": -0.002323493441739606
+     },
+     "loss": {
+      "ci_high": 0.02386155462765419,
+      "ci_low": 0.01252060353681817,
+      "estimate": 0.017423365609590378
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.06203865347387833,
+      "ci_low": 0.04561661249994392,
+      "estimate": 0.05419491902487231
+     },
+     "loss": {
+      "ci_high": 0.022561886415580042,
+      "ci_low": 0.016105854564947328,
+      "estimate": 0.01933174101119754
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.0599615102892412,
+      "ci_low": 0.04352749487536507,
+      "estimate": 0.05181042595345399
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0011229402003064871,
+      "ci_low": -0.0035608579015273057,
+      "estimate": -0.002384493071418317
+     },
+     "loss": {
+      "ci_high": 0.024883415681673064,
+      "ci_low": 0.017169450514219285,
+      "estimate": 0.021169062499658258
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.06152951392262118,
+      "ci_low": 0.0452206969786992,
+      "estimate": 0.053242968775627605
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0009981201382025869,
+      "ci_low": -0.002120955437289813,
+      "estimate": -0.0009519502492447013
+     },
+     "loss": {
+      "ci_high": 0.022407996144384563,
+      "ci_low": 0.015499381192319176,
+      "estimate": 0.018539071983472172
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.022496479945816324,
+      "ci_low": 0.0033050381445227576,
+      "estimate": 0.01252390736965238
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.03260553339311093,
+      "ci_low": -0.05032874857841883,
+      "estimate": -0.04167101165521993
+     },
+     "loss": {
+      "ci_high": 0.09320581541078943,
+      "ci_low": 0.06435904881978417,
+      "estimate": 0.07876819974647943
+     }
+    }
+   },
+   "5": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.05066828255822365,
+      "ci_low": 0.033134067080287107,
+      "estimate": 0.04249923458090778
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.00017852073365939782,
+      "ci_low": -0.0034375945121161806,
+      "estimate": -0.0013766268746625218
+     },
+     "loss": {
+      "ci_high": 0.023775942359577196,
+      "ci_low": 0.016841486090697598,
+      "estimate": 0.020462530538782622
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.05120217076659434,
+      "ci_low": 0.033128681554388875,
+      "estimate": 0.04289482592575317
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -2.7637999205896175e-05,
+      "ci_low": -0.0033982293349302645,
+      "estimate": -0.0009810355298171258
+     },
+     "loss": {
+      "ci_high": 0.024376950942966293,
+      "ci_low": 0.01654527545743168,
+      "estimate": 0.020390813894405998
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.8070860469834618,
+     "ci_low": 0.6772161948230875,
+     "estimate": 0.7428284023718973
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.04864011058003579,
+      "ci_low": 0.03390185314078474,
+      "estimate": 0.041249947648201966
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 3.8517497354492535e-05,
+      "ci_low": -0.004899760765040769,
+      "estimate": -0.0026259138073683325
+     },
+     "loss": {
+      "ci_high": 0.01711070087168948,
+      "ci_low": 0.007877984333239956,
+      "estimate": 0.011881049575062854
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.05171121234619938,
+      "ci_low": 0.03501450732777346,
+      "estimate": 0.0438758614555703
+     },
+     "loss": {
+      "ci_high": 0.020663060667651147,
+      "ci_low": 0.015392112596893048,
+      "estimate": 0.018334775155232633
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.04935650800187982,
+      "ci_low": 0.03284879513050136,
+      "estimate": 0.04161702515914223
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0011504354061250101,
+      "ci_low": -0.00372989879994386,
+      "estimate": -0.0022588362964280698
+     },
+     "loss": {
+      "ci_high": 0.02283241816044439,
+      "ci_low": 0.01649356601339881,
+      "estimate": 0.019995676884008932
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.05181944470184124,
+      "ci_low": 0.0346570264850471,
+      "estimate": 0.04390594691719504
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0008264530238859081,
+      "ci_low": -0.001561739458489704,
+      "estimate": 3.0085461624744514e-05
+     },
+     "loss": {
+      "ci_high": 0.022916940195011504,
+      "ci_low": 0.015616694972236741,
+      "estimate": 0.01904227752141793
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.01419543406321266,
+      "ci_low": 0.00021535564367087208,
+      "estimate": 0.007250098993279614
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.026510852706466224,
+      "ci_low": -0.04606330009499917,
+      "estimate": -0.036625762462290684
+     },
+     "loss": {
+      "ci_high": 0.07975097398007815,
+      "ci_low": 0.05113692698302555,
+      "estimate": 0.06534479064580861
+     }
+    }
+   },
+   "99": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.04225345889562453,
+      "ci_low": 0.023352302427732972,
+      "estimate": 0.03324570914251557
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0007925601787796779,
+      "ci_low": -0.004567175002096297,
+      "estimate": -0.0025667866194870465
+     },
+     "loss": {
+      "ci_high": 0.025777714531037162,
+      "ci_low": 0.016499914862759046,
+      "estimate": 0.02165012648553614
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.042326879148400685,
+      "ci_low": 0.023261359801177623,
+      "estimate": 0.03345819997859868
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0006619845710744855,
+      "ci_low": -0.004730499849072037,
+      "estimate": -0.0023542957834039313
+     },
+     "loss": {
+      "ci_high": 0.026138529028650062,
+      "ci_low": 0.016974437513805982,
+      "estimate": 0.021881018754033026
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.8574189355126536,
+     "ci_low": 0.7385219068970285,
+     "estimate": 0.799750530379086
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.04192844043160738,
+      "ci_low": 0.02739524195482692,
+      "estimate": 0.03453301955303741
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00185957094917439,
+      "ci_low": -0.0038605408005287526,
+      "estimate": -0.001279476208965201
+     },
+     "loss": {
+      "ci_high": 0.013653619489254134,
+      "ci_low": 0.005442935537721241,
+      "estimate": 0.008983099530814088
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.04381436680479175,
+      "ci_low": 0.02674519527310685,
+      "estimate": 0.035812495762002614
+     },
+     "loss": {
+      "ci_high": 0.021340874084372116,
+      "ci_low": 0.014397988601647219,
+      "estimate": 0.018290041817574612
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.04166879487400025,
+      "ci_low": 0.024333450663112353,
+      "estimate": 0.033147817976887074
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.00099925279464791,
+      "ci_low": -0.00380767920300083,
+      "estimate": -0.0026646777851155393
+     },
+     "loss": {
+      "ci_high": 0.02371272947046371,
+      "ci_low": 0.015454520691600438,
+      "estimate": 0.02041101594827643
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.04366316128176764,
+      "ci_low": 0.024607217332510586,
+      "estimate": 0.03502191059919836
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0005161293155652501,
+      "ci_low": -0.0031348000447500935,
+      "estimate": -0.0007905851628042526
+     },
+     "loss": {
+      "ci_high": 0.025244342261274713,
+      "ci_low": 0.015270232094420485,
+      "estimate": 0.020443033379711102
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.014747361067219474,
+      "ci_low": 0.0004275161961683604,
+      "estimate": 0.007520197358267061
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.017852495905669032,
+      "ci_low": -0.03759747887595528,
+      "estimate": -0.028292298403735552
+     },
+     "loss": {
+      "ci_high": 0.06736354688456342,
+      "ci_low": 0.03901551487614745,
+      "estimate": 0.05319537884430074
+     }
+    }
+   },
+   "all": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.05428997962105841,
+      "ci_low": 0.043333877174037264,
+      "estimate": 0.049255654477972935
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0011165348723210663,
+      "ci_low": -0.0029324128237990933,
+      "estimate": -0.0019413330144301688
+     },
+     "loss": {
+      "ci_high": 0.02376627709664985,
+      "ci_low": 0.017793165100446613,
+      "estimate": 0.020917881729120444
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.054479637282761596,
+      "ci_low": 0.043595651236266006,
+      "estimate": 0.04951621174162231
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0009526267147228213,
+      "ci_low": -0.0026349595671632383,
+      "estimate": -0.0016807757507807941
+     },
+     "loss": {
+      "ci_high": 0.023748257788979595,
+      "ci_low": 0.017175568206299466,
+      "estimate": 0.020430374363246386
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.7046359977091828,
+     "ci_low": 0.576292845235692,
+     "estimate": 0.6409415138775292
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.05611415068649482,
+      "ci_low": 0.04639008226924135,
+      "estimate": 0.0512808632045671
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0037622973133685763,
+      "ci_low": -0.00195336535836151,
+      "estimate": 8.387571216399853e-05
+     },
+     "loss": {
+      "ci_high": 0.026289481840816843,
+      "ci_low": 0.015169756727076636,
+      "estimate": 0.01997576987511993
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.055895949255725656,
+      "ci_low": 0.04551935765781376,
+      "estimate": 0.051196987492403104
+     },
+     "loss": {
+      "ci_high": 0.022314574076277776,
+      "ci_low": 0.016976443363270456,
+      "estimate": 0.019821023059080227
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.05446551920162099,
+      "ci_low": 0.04369777094585614,
+      "estimate": 0.049358299051450734
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0007361479124180719,
+      "ci_low": -0.002720267427614892,
+      "estimate": -0.0018386884409523699
+     },
+     "loss": {
+      "ci_high": 0.024819852626842945,
+      "ci_low": 0.018556515595271664,
+      "estimate": 0.021929344531764556
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.05545796675023097,
+      "ci_low": 0.04441313939851623,
+      "estimate": 0.05020520622171188
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0007109926559580207,
+      "ci_low": -0.0024985948014617,
+      "estimate": -0.0009917812706912235
+     },
+     "loss": {
+      "ci_high": 0.02297315156912809,
+      "ci_low": 0.01717960668508853,
+      "estimate": 0.019881979240460132
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.017425663039705733,
+      "ci_low": 0.004929598859788121,
+      "estimate": 0.011215316785961058
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.032462212471157964,
+      "ci_low": -0.047362079393101185,
+      "estimate": -0.03998167070644205
+     },
+     "loss": {
+      "ci_high": 0.09230978566260388,
+      "ci_low": 0.07013761462460337,
+      "estimate": 0.08134318758768863
+     }
+    }
+   },
+   "online_classifier": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.04052175230293926,
+      "ci_low": 0.018098721885851748,
+      "estimate": 0.02967929036727061
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -4.503094091065186e-05,
+      "ci_low": -0.005107932963050629,
+      "estimate": -0.0013507828869844252
+     },
+     "loss": {
+      "ci_high": 0.027810732985171,
+      "ci_low": 0.015303056128487608,
+      "estimate": 0.021549085889533543
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.04079346232591083,
+      "ci_low": 0.01592880159462868,
+      "estimate": 0.028086146078905194
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0005849635145452517,
+      "ci_low": -0.007250883783849308,
+      "estimate": -0.0029439271753498412
+     },
+     "loss": {
+      "ci_high": 0.030629825569517342,
+      "ci_low": 0.017742795829946686,
+      "estimate": 0.02464547201815488
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.8659607343746012,
+     "ci_low": 0.750206603318436,
+     "estimate": 0.8098116702575444
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.041884431000309884,
+      "ci_low": 0.024464286177287495,
+      "estimate": 0.03306444588844717
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.005098631261424857,
+      "ci_low": -0.0022269859650652347,
+      "estimate": 0.0020343726341921324
+     },
+     "loss": {
+      "ci_high": 0.015445198569158105,
+      "ci_low": 0.004785771471964792,
+      "estimate": 0.009094931140033671
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.04259166153092841,
+      "ci_low": 0.021069354453522492,
+      "estimate": 0.031030073254255035
+     },
+     "loss": {
+      "ci_high": 0.024356130845169157,
+      "ci_low": 0.014262157856619806,
+      "estimate": 0.019924991692814403
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.04023022537920683,
+      "ci_low": 0.019158054527927307,
+      "estimate": 0.029345856285256544
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -4.119639417213729e-05,
+      "ci_low": -0.004068903156917654,
+      "estimate": -0.0016842169689984914
+     },
+     "loss": {
+      "ci_high": 0.02558164556768702,
+      "ci_low": 0.014814270766546822,
+      "estimate": 0.020750653061438563
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.04228285474736205,
+      "ci_low": 0.019036997109802598,
+      "estimate": 0.031110410600561727
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0015835081404588396,
+      "ci_low": -0.004199293460019638,
+      "estimate": 8.033734630669143e-05
+     },
+     "loss": {
+      "ci_high": 0.028020326835408265,
+      "ci_low": 0.013161982503225382,
+      "estimate": 0.019947098934000426
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.010421658999336985,
+      "ci_low": -0.018136718021319997,
+      "estimate": -0.003401148938426598
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.020980819111443085,
+      "ci_low": -0.04952526975924565,
+      "estimate": -0.03443122219268163
+     },
+     "loss": {
+      "ci_high": 0.07821243101653663,
+      "ci_low": 0.042692231666995664,
+      "estimate": 0.060439613925571824
+     }
+    }
+   }
+  },
+  "other_language_models": {
+   "1": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.030382421684278463,
+      "ci_low": 0.018831543925250407,
+      "estimate": 0.023622563476694024
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.022613600983211586,
+      "ci_low": -0.03355072635507314,
+      "estimate": -0.029686546615062655
+     },
+     "loss": {
+      "ci_high": 0.01638020848582066,
+      "ci_low": 0.005821552703788248,
+      "estimate": 0.009510303916067801
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.04064309202540338,
+      "ci_low": 0.024997204907227795,
+      "estimate": 0.03308993272684519
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.015588396595614253,
+      "ci_low": -0.023996281400127346,
+      "estimate": -0.020219177364911488
+     },
+     "loss": {
+      "ci_high": 0.020109023051587405,
+      "ci_low": 0.008348324870817003,
+      "estimate": 0.012830675286484124
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.44270861522348315,
+     "ci_low": 0.3243686587288975,
+     "estimate": 0.3830304513725754
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.04545610051838279,
+      "ci_low": 0.02977360480612981,
+      "estimate": 0.037198498018527426
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.008845360027008153,
+      "ci_low": -0.0212941557861699,
+      "estimate": -0.016110612073229252
+     },
+     "loss": {
+      "ci_high": 0.02450784750306652,
+      "ci_low": 0.009959474434956466,
+      "estimate": 0.01550591440796187
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.06090146097388026,
+      "ci_low": 0.04397510523873816,
+      "estimate": 0.05330911009175668
+     },
+     "loss": {
+      "ci_high": 0.03331097780633414,
+      "ci_low": 0.01792036105634491,
+      "estimate": 0.024918808773873403
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.06908456414485106,
+      "ci_low": 0.05422586375989035,
+      "estimate": 0.06175048031524854
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.01562518066552799,
+      "ci_low": 0.0033771084570089925,
+      "estimate": 0.00844137022349186
+     },
+     "loss": {
+      "ci_high": 0.04704377418942458,
+      "ci_low": 0.026448378495208428,
+      "estimate": 0.03535112740421642
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.03888951187107194,
+      "ci_low": 0.018825520207073048,
+      "estimate": 0.023145039244373083
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.012855321037909163,
+      "ci_low": -0.03474849780258144,
+      "estimate": -0.030164070847383595
+     },
+     "loss": {
+      "ci_high": 0.020426321860080282,
+      "ci_low": 0.005589893597309273,
+      "estimate": 0.00936735524116095
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.050765968142414845,
+      "ci_low": 0.022357872025828916,
+      "estimate": 0.03446265253798418
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0035527272690024023,
+      "ci_low": -0.029428633990256338,
+      "estimate": -0.018846457553772497
+     },
+     "loss": {
+      "ci_high": 0.035193009667987905,
+      "ci_low": 0.007506274936943055,
+      "estimate": 0.014317371727646546
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.06771397978221008,
+      "ci_low": 0.051923629313368136,
+      "estimate": 0.05980098591588136
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.014840200760540078,
+      "ci_low": 0.0004987317101422522,
+      "estimate": 0.006491875824124679
+     },
+     "loss": {
+      "ci_high": 0.06896437655537388,
+      "ci_low": 0.0490529837032971,
+      "estimate": 0.05822452980467144
+     }
+    }
+   },
+   "2": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.024344736296219183,
+      "ci_low": 0.015551989742760928,
+      "estimate": 0.019957574459520615
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.01704452303506491,
+      "ci_low": -0.028679999236164343,
+      "estimate": -0.023464718567031147
+     },
+     "loss": {
+      "ci_high": 0.009804907428415655,
+      "ci_low": 0.005306431230971746,
+      "estimate": 0.007346643436744351
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.03521177645634169,
+      "ci_low": 0.023855359376673987,
+      "estimate": 0.02977663243510634
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.007628595516248552,
+      "ci_low": -0.019077914501865294,
+      "estimate": -0.01364566059144542
+     },
+     "loss": {
+      "ci_high": 0.016281661096522123,
+      "ci_low": 0.008925295125197935,
+      "estimate": 0.012153379670281225
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.6105303818716993,
+     "ci_low": 0.46632910737604955,
+     "estimate": 0.5392809640311697
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.030937220839834568,
+      "ci_low": 0.01983050382421072,
+      "estimate": 0.024747613794306924
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0125405404274412,
+      "ci_low": -0.02233674608368507,
+      "estimate": -0.018674679232244838
+     },
+     "loss": {
+      "ci_high": 0.013108320311040573,
+      "ci_low": 0.006540860730006953,
+      "estimate": 0.00927988123810691
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.04945785915327721,
+      "ci_low": 0.035631710940866965,
+      "estimate": 0.04342229302655176
+     },
+     "loss": {
+      "ci_high": 0.035874373526815787,
+      "ci_low": 0.02116929364920049,
+      "estimate": 0.02868377696581499
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.05076664100806285,
+      "ci_low": 0.03655045301368344,
+      "estimate": 0.04372901126457518
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.003676113893797412,
+      "ci_low": -0.0022519421208080054,
+      "estimate": 0.0003067182380234179
+     },
+     "loss": {
+      "ci_high": 0.032991827681302585,
+      "ci_low": 0.018346883418913138,
+      "estimate": 0.024759564589794548
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.021873937157156183,
+      "ci_low": 0.012760889034781236,
+      "estimate": 0.015684959532847244
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.02003084591349259,
+      "ci_low": -0.03186812073323737,
+      "estimate": -0.027737333493704518
+     },
+     "loss": {
+      "ci_high": 0.008412265765194996,
+      "ci_low": 0.0040000325467142,
+      "estimate": 0.005543474004603312
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.04370930622316464,
+      "ci_low": 0.025433439752362317,
+      "estimate": 0.037350074573767676
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.000919193842917593,
+      "ci_low": -0.01744794661506698,
+      "estimate": -0.006072218452784085
+     },
+     "loss": {
+      "ci_high": 0.03600376942069496,
+      "ci_low": 0.012518679273952872,
+      "estimate": 0.02162147351829595
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.05082662053400619,
+      "ci_low": 0.03426187085121179,
+      "estimate": 0.042615104901695455
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0033241358719674177,
+      "ci_low": -0.0031813579371094075,
+      "estimate": -0.0008071881248563062
+     },
+     "loss": {
+      "ci_high": 0.05358598247531332,
+      "ci_low": 0.0360985781581764,
+      "estimate": 0.04449738099763731
+     }
+    }
+   },
+   "3": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.031273040415363704,
+      "ci_low": 0.01876287369416889,
+      "estimate": 0.024732097803666073
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.010990404042138316,
+      "ci_low": -0.023750953882135502,
+      "estimate": -0.017555500974424668
+     },
+     "loss": {
+      "ci_high": 0.008737566977014203,
+      "ci_low": 0.004526476450824252,
+      "estimate": 0.006450771153113838
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.04241380023439687,
+      "ci_low": 0.028328242989871837,
+      "estimate": 0.035484727008714745
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0017840585881279485,
+      "ci_low": -0.012529048337568103,
+      "estimate": -0.0068028717693759955
+     },
+     "loss": {
+      "ci_high": 0.014229571687689195,
+      "ci_low": 0.00810743446397415,
+      "estimate": 0.010796635069778111
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.6881512784835385,
+     "ci_low": 0.5386870125994117,
+     "estimate": 0.612682945839067
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.032293806614769764,
+      "ci_low": 0.018536756188463954,
+      "estimate": 0.024790392397780296
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.011504231297916086,
+      "ci_low": -0.02245415192206364,
+      "estimate": -0.017497206380310444
+     },
+     "loss": {
+      "ci_high": 0.009328907156038643,
+      "ci_low": 0.004456923911589975,
+      "estimate": 0.006510389602970455
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.05180173462105911,
+      "ci_low": 0.032734442466256036,
+      "estimate": 0.04228759877809074
+     },
+     "loss": {
+      "ci_high": 0.03034339332348026,
+      "ci_low": 0.017737124468607562,
+      "estimate": 0.024179177042068154
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.05174669830806923,
+      "ci_low": 0.033378969309216265,
+      "estimate": 0.042298554301887066
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00333717522293118,
+      "ci_low": -0.003045778958402655,
+      "estimate": 1.095552379632575e-05
+     },
+     "loss": {
+      "ci_high": 0.022341663685648674,
+      "ci_low": 0.012419149575305056,
+      "estimate": 0.016757960766861337
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.024326680432541076,
+      "ci_low": 0.01370406931228055,
+      "estimate": 0.01839033545843139
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.016509164618438356,
+      "ci_low": -0.030100379800174798,
+      "estimate": -0.02389726331965935
+     },
+     "loss": {
+      "ci_high": 0.006961008173255066,
+      "ci_low": 0.0029888851684068264,
+      "estimate": 0.004615333188345549
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.04959635088343183,
+      "ci_low": 0.028249204893887398,
+      "estimate": 0.041785522439092455
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0020351402845775013,
+      "ci_low": -0.01097218783940992,
+      "estimate": -0.0005020763389982849
+     },
+     "loss": {
+      "ci_high": 0.03852039111891576,
+      "ci_low": 0.013380152218507347,
+      "estimate": 0.022673241549633575
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.053506577751118126,
+      "ci_low": 0.03268925037932821,
+      "estimate": 0.04279926818049245
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00432381441116988,
+      "ci_low": -0.0016697719018741494,
+      "estimate": 0.0005116694024017085
+     },
+     "loss": {
+      "ci_high": 0.03805223875696906,
+      "ci_low": 0.025494494439323983,
+      "estimate": 0.03169547352910283
+     }
+    }
+   },
+   "5": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.026109471318522984,
+      "ci_low": 0.01918925985017985,
+      "estimate": 0.022759620377695425
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0011531798507570816,
+      "ci_low": -0.012539654433331786,
+      "estimate": -0.00719768566694521
+     },
+     "loss": {
+      "ci_high": 0.007883490770694068,
+      "ci_low": 0.0048848112776597894,
+      "estimate": 0.006366238740693954
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.03370202753779888,
+      "ci_low": 0.02420202652596017,
+      "estimate": 0.029319315452396848
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.003633434198268757,
+      "ci_low": -0.004546933858699517,
+      "estimate": -0.0006379905922437867
+     },
+     "loss": {
+      "ci_high": 0.015319672480353578,
+      "ci_low": 0.009368277883870443,
+      "estimate": 0.01209012455848214
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.7714025092321447,
+     "ci_low": 0.6392791572333706,
+     "estimate": 0.7057065309370527
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.024120429000666004,
+      "ci_low": 0.015106067547546434,
+      "estimate": 0.019204440585750625
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.004889079146064049,
+      "ci_low": -0.015306715000959462,
+      "estimate": -0.01075286545889001
+     },
+     "loss": {
+      "ci_high": 0.006897368779892391,
+      "ci_low": 0.0032767348791913403,
+      "estimate": 0.004828004681043942
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.0364517509240623,
+      "ci_low": 0.02276702595379497,
+      "estimate": 0.029957306044640634
+     },
+     "loss": {
+      "ci_high": 0.031182299235976003,
+      "ci_low": 0.01698173818342184,
+      "estimate": 0.02427345160527499
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.03786451244189571,
+      "ci_low": 0.026146969090299375,
+      "estimate": 0.032034427765967974
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.005910825626590467,
+      "ci_low": -0.0010733484623682778,
+      "estimate": 0.0020771217213273394
+     },
+     "loss": {
+      "ci_high": 0.018503940466902485,
+      "ci_low": 0.010015724085882572,
+      "estimate": 0.013772185046716593
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.020702746189406002,
+      "ci_low": 0.014202572407109919,
+      "estimate": 0.017426620343287375
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.005441919377331827,
+      "ci_low": -0.018395066068447426,
+      "estimate": -0.01253068570135326
+     },
+     "loss": {
+      "ci_high": 0.0051235588385627065,
+      "ci_low": 0.0028171181555770295,
+      "estimate": 0.003909858184217322
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.03551091408828034,
+      "ci_low": 0.011682207517354383,
+      "estimate": 0.026861072422800163
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00219876244487062,
+      "ci_low": -0.015489926079164386,
+      "estimate": -0.003096233621840472
+     },
+     "loss": {
+      "ci_high": 0.04563479516118405,
+      "ci_low": 0.01831818554553225,
+      "estimate": 0.030728143329850806
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.03650373098806576,
+      "ci_low": 0.024148779709386895,
+      "estimate": 0.03011427599420996
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00393602835981893,
+      "ci_low": -0.0022402174449300824,
+      "estimate": 0.0001569699495693258
+     },
+     "loss": {
+      "ci_high": 0.03312251856873239,
+      "ci_low": 0.020687015618968563,
+      "estimate": 0.026698580044790872
+     }
+    }
+   },
+   "99": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.02588365520720365,
+      "ci_low": 0.018543316513194505,
+      "estimate": 0.022316633689804924
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.004170891348967027,
+      "ci_low": -0.008418423034197655,
+      "estimate": -0.0023185977135438823
+     },
+     "loss": {
+      "ci_high": 0.0068914910329310455,
+      "ci_low": 0.00421666573381356,
+      "estimate": 0.005552848516504753
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.03195169159141431,
+      "ci_low": 0.020080921294435734,
+      "estimate": 0.026727165828362175
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00643441813304362,
+      "ci_low": -0.002048275229420086,
+      "estimate": 0.0020919344250133684
+     },
+     "loss": {
+      "ci_high": 0.015800440582861255,
+      "ci_low": 0.008503227811429656,
+      "estimate": 0.01182575335009826
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.8244383289319757,
+     "ci_low": 0.7031517874412415,
+     "estimate": 0.7647977681956541
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.021293483742690435,
+      "ci_low": 0.012453587154350106,
+      "estimate": 0.016290404432364104
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0013906475910492528,
+      "ci_low": -0.014194718164678115,
+      "estimate": -0.008344826970984702
+     },
+     "loss": {
+      "ci_high": 0.004359255006213504,
+      "ci_low": 0.0019968566008764063,
+      "estimate": 0.0029432160399369333
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.03221784287223347,
+      "ci_low": 0.016426774582739407,
+      "estimate": 0.024635231403348806
+     },
+     "loss": {
+      "ci_high": 0.028996189964926436,
+      "ci_low": 0.013984533612770958,
+      "estimate": 0.022081020825910604
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.03434460328870365,
+      "ci_low": 0.021481353962087227,
+      "estimate": 0.02779943780888293
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.007842648418765526,
+      "ci_low": -0.0008850449455614571,
+      "estimate": 0.003164206405534123
+     },
+     "loss": {
+      "ci_high": 0.014103796099772619,
+      "ci_low": 0.006458924605811513,
+      "estimate": 0.009785201033906302
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.019966810140136536,
+      "ci_low": 0.013958921259771625,
+      "estimate": 0.016913092137066855
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0005844799563043221,
+      "ci_low": -0.01450437342811358,
+      "estimate": -0.007722139266281951
+     },
+     "loss": {
+      "ci_high": 0.004016426447060611,
+      "ci_low": 0.002416265455837963,
+      "estimate": 0.0031941420226759016
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.029702080527993967,
+      "ci_low": 0.00047768708988403486,
+      "estimate": 0.015422878228077148
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0017311522972295096,
+      "ci_low": -0.02166911867130045,
+      "estimate": -0.009212353175271658
+     },
+     "loss": {
+      "ci_high": 0.05047847241263445,
+      "ci_low": 0.01960975884104392,
+      "estimate": 0.03605807125701094
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.03370447796533489,
+      "ci_low": 0.02019105386694883,
+      "estimate": 0.027003981601581496
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.006149644347417437,
+      "ci_low": -0.0005423889104451598,
+      "estimate": 0.00236875019823269
+     },
+     "loss": {
+      "ci_high": 0.025590641001942072,
+      "ci_low": 0.0148136144538596,
+      "estimate": 0.02015966119139295
+     }
+    }
+   },
+   "all": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.02564581657446491,
+      "ci_low": 0.02013336347342741,
+      "estimate": 0.02267769796147621
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.01191749881808195,
+      "ci_low": -0.019115265972002804,
+      "estimate": -0.016044609907401513
+     },
+     "loss": {
+      "ci_high": 0.008927433115954168,
+      "ci_low": 0.005638738691251523,
+      "estimate": 0.007045361152624939
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.03392729036218982,
+      "ci_low": 0.027352578728552596,
+      "estimate": 0.030879554690285062
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.004685000990692298,
+      "ci_low": -0.010834651388211537,
+      "estimate": -0.007842753178592662
+     },
+     "loss": {
+      "ci_high": 0.014947860335504699,
+      "ci_low": 0.0096994075905766,
+      "estimate": 0.011939313587024773
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.6651840893872027,
+     "ci_low": 0.5372448180243631,
+     "estimate": 0.6010997320751038
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.029226298837510725,
+      "ci_low": 0.020802230939040527,
+      "estimate": 0.024446269845745876
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.009559371477800596,
+      "ci_low": -0.0173518617400099,
+      "estimate": -0.014276038023131848
+     },
+     "loss": {
+      "ci_high": 0.010684679063100923,
+      "ci_low": 0.005712321705773891,
+      "estimate": 0.007813481194004022
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.042419909575228405,
+      "ci_low": 0.03418151462538499,
+      "estimate": 0.038722307868877724
+     },
+     "loss": {
+      "ci_high": 0.030292877381769306,
+      "ci_low": 0.019092262875902537,
+      "estimate": 0.02482724704258843
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.045898882945986895,
+      "ci_low": 0.036977003484919786,
+      "estimate": 0.04152238229131234
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.005890602557055711,
+      "ci_low": 0.00023296222956746153,
+      "estimate": 0.0028000744224346147
+     },
+     "loss": {
+      "ci_high": 0.02590705099952178,
+      "ci_low": 0.015665726507796494,
+      "estimate": 0.02008520776829904
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.02356397039899064,
+      "ci_low": 0.016101357775561632,
+      "estimate": 0.01831200934320119
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.014284793378491858,
+      "ci_low": -0.02307321137216315,
+      "estimate": -0.020410298525676534
+     },
+     "loss": {
+      "ci_high": 0.008203798478505721,
+      "ci_low": 0.004132252088777504,
+      "estimate": 0.005326032528200608
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.036735882191846175,
+      "ci_low": 0.02328703231261906,
+      "estimate": 0.03117644004034433
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": -0.0027119708475239574,
+      "ci_low": -0.013604623057225651,
+      "estimate": -0.007545867828533396
+     },
+     "loss": {
+      "ci_high": 0.03783495668133362,
+      "ci_low": 0.016078764560579367,
+      "estimate": 0.025079660276487566
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.045175007661024294,
+      "ci_low": 0.035776381215315796,
+      "estimate": 0.040466723318772144
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0048546785283985145,
+      "ci_low": -0.00015391861189541895,
+      "estimate": 0.0017444154498944195
+     },
+     "loss": {
+      "ci_high": 0.04177439322929722,
+      "ci_low": 0.031164556877357575,
+      "estimate": 0.03625512511351908
+     }
+    }
+   },
+   "online_classifier": {
+    "confidence_fitted": {
+     "gain": {
+      "ci_high": 0.02563507348163955,
+      "ci_low": 0.015295088293801879,
+      "estimate": 0.02077460588588645
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.008048382343106973,
+      "ci_low": -0.006206113996045885,
+      "estimate": 0.001237644048559819
+     },
+     "loss": {
+      "ci_high": 0.007296902684855132,
+      "ci_low": 0.003335298457667709,
+      "estimate": 0.005218668703124636
+     }
+    },
+    "disagreement_fitted": {
+     "gain": {
+      "ci_high": 0.030445914348859245,
+      "ci_low": 0.014526668742149315,
+      "estimate": 0.023459037405499622
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.008055759477638631,
+      "ci_low": -0.0007283903982107497,
+      "estimate": 0.003922075568172992
+     },
+     "loss": {
+      "ci_high": 0.01688585359501885,
+      "ci_low": 0.007027704655912415,
+      "estimate": 0.011473066785433746
+     }
+    },
+    "eeg_alone": {
+     "ci_high": 0.8652949684426949,
+     "ci_low": 0.7500631899929339,
+     "estimate": 0.8090033745172307
+    },
+    "fixed_weight": {
+     "gain": {
+      "ci_high": 0.020308244313062582,
+      "ci_low": 0.010433506996760156,
+      "estimate": 0.014950121864438198
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0035962389183159865,
+      "ci_low": -0.011938985632701854,
+      "estimate": -0.004586839972888432
+     },
+     "loss": {
+      "ci_high": 0.004045977244031547,
+      "ci_low": 0.0011838326456866666,
+      "estimate": 0.002279828835865556
+     }
+    },
+    "ncf_share_fitted": {
+     "gain": {
+      "ci_high": 0.02917639826103289,
+      "ci_low": 0.00965721403708374,
+      "estimate": 0.01953696183732663
+     },
+     "loss": {
+      "ci_high": 0.027935618466555786,
+      "ci_low": 0.01201614220270554,
+      "estimate": 0.02046763667289008
+     }
+    },
+    "own_fixed_weight": {
+     "gain": {
+      "ci_high": 0.031193996987214173,
+      "ci_low": 0.01649625279097982,
+      "estimate": 0.023663665430976866
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.00941067829046447,
+      "ci_low": -0.0003810756092837895,
+      "estimate": 0.0041267035936502355
+     },
+     "loss": {
+      "ci_high": 0.012826518576462848,
+      "ci_low": 0.004686351648932927,
+      "estimate": 0.008023740166333598
+     }
+    },
+    "posterior_entropy_fitted": {
+     "gain": {
+      "ci_high": 0.020550230691821398,
+      "ci_low": 0.01238086995276968,
+      "estimate": 0.016559946552551053
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.004715292369539162,
+      "ci_low": -0.011228680402269686,
+      "estimate": -0.0029770152847755776
+     },
+     "loss": {
+      "ci_high": 0.004334376242897981,
+      "ci_low": 0.0016250013464004945,
+      "estimate": 0.002924899134876418
+     }
+    },
+    "three_measures_fitted": {
+     "gain": {
+      "ci_high": 0.026462356783310586,
+      "ci_low": -0.009282992677604834,
+      "estimate": 0.008828523890580586
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.0015553524203379355,
+      "ci_low": -0.02590254000392203,
+      "estimate": -0.010708437946746044
+     },
+     "loss": {
+      "ci_high": 0.050945076728182576,
+      "ci_low": 0.016644983667090687,
+      "estimate": 0.03421052981219201
+     }
+    },
+    "usual_fusion": {
+     "gain": {
+      "ci_high": 0.03021331339675946,
+      "ci_low": 0.014600596380001142,
+      "estimate": 0.022153670039683868
+     },
+     "gain_minus_ncf_curve": {
+      "ci_high": 0.007480709165034607,
+      "ci_low": -0.0013251656144635774,
+      "estimate": 0.0026167082023572374
+     },
+     "loss": {
+      "ci_high": 0.02379710050213855,
+      "ci_low": 0.011940129362144801,
+      "estimate": 0.017505307592366036
+     }
+    }
+   }
+  }
+ },
+ "seed": 20260726,
+ "spellers": {
+  "ngram_orders": {
+   "1": 36,
+   "2": 36,
+   "3": 36,
+   "5": 36,
+   "99": 36,
+   "all": 180,
+   "online_classifier": 6
+  },
+  "other_language_models": {
+   "1": 16,
+   "2": 16,
+   "3": 16,
+   "5": 16,
+   "99": 16,
+   "all": 80,
+   "online_classifier": 8
+  }
+ }
+}

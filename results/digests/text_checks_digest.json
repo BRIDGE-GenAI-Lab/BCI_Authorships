@@ -1,0 +1,321 @@
+{
+ "description": "Values the manuscript text quotes that no analysis digest carries, computed from the frames the analysis digests use. Added by scripts/text_checks.py; stats_digest.json and revision_digest.json are not changed.",
+ "code_sha": "f3cc9171e4d027071c79af27975ca6f9e70591f9",
+ "script_sha256": "b82188fe0acd5fbe4c5974188ddcc48a03ded852ac3bfb8f081e27fd2a162f2e",
+ "environment": {
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "scipy": "1.13.1",
+  "scikit_learn": "1.6.1",
+  "statsmodels": "0.14.6",
+  "pyarrow": "21.0.0",
+  "machine": "arm64",
+  "platform": "Darwin",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "blas_threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "inputs_sha256": {
+  "selections.parquet": "4148760b870fd1a267e29559bab318e8b9cfdb9727ead734717bb4b0d37be283",
+  "priors.parquet": "9590ae0f49853fc3a3435fd931d3f194f0f18851f9c0d00efe2da7c8023030d7"
+ },
+ "unweighted_median_prior_share": {
+  "value": 0.028975494431044524,
+  "percent_rounded_1dp": 2.9,
+  "definition": "Unweighted median, over every selection (each weighted equally), of the per-selection prior share 1 - NCF. Decoder: logistic. Prior: Qwen/Qwen2.5-32B (the reference prior). Fusion: calibrated equal-weight fusion at beta = 1, with held-out temperatures fitted on participant-grouped folds (5 folds, seed 0): revision_analyses.load_calibrated_primary, which calls run_stats.calibrated_attribution_frame. The participant-weighted mean of the same quantity is revision_digest.full_cohort_outcomes.prior_share.",
+  "n_selections": 3373,
+  "n_participants": 47,
+  "unweighted_mean_prior_share": 0.08973523428137341,
+  "participant_weighted_mean_prior_share": 0.08564425129001019,
+  "decoder": "logistic",
+  "prior": "Qwen/Qwen2.5-32B",
+  "fusion": "calibrated equal-weight, beta = 1, participant-grouped 5-fold temperatures, seed 0"
+ },
+ "reproduction_check": {
+  "tolerance": 1e-12,
+  "all_pass": true,
+  "checks": [
+   {
+    "quantity": "participant-weighted mean prior share (1 - NCF)",
+    "recomputed": 0.08564425129001019,
+    "stored": 0.08564425129001019,
+    "stored_path": "revision_digest.full_cohort_outcomes.prior_share.estimate",
+    "abs_difference": 0.0,
+    "tolerance": 1e-12,
+    "passes": true
+   },
+   {
+    "quantity": "participant-weighted mean NCF",
+    "recomputed": 0.9143557487099897,
+    "stored": 0.9143557487099897,
+    "stored_path": "stats_digest.calibrated_primary_analysis.ncf.estimate",
+    "abs_difference": 0.0,
+    "tolerance": 1e-12,
+    "passes": true
+   }
+  ]
+ },
+ "permutation_control_cells": {
+  "definition": "Cells are decoder x stratum entries of decoder_ladder_digest.by_decoder.<decoder>.permutation_control.strata.<stratum>.permuted_context_null. The phantom-agreement arm uses the upper-tail p value (mean(null >= real)); the NCF arm uses the lower-tail p value (mean(null <= real)); both are one-sided.",
+  "n_cells": 18,
+  "n_cells_phantom_agreement_above_every_draw": 18,
+  "n_cells_ncf_lower_tail_p_at_least_0_05": 6,
+  "n_cells_ncf_lower_tail_p_below_0_05": 12,
+  "cells_ncf_lower_tail_p_at_least_0_05": [
+   "logistic/static",
+   "pool/online_ge_70",
+   "pool/static",
+   "swlda16/online_ge_70",
+   "swlda16/static",
+   "swlda8/online_ge_70"
+  ],
+  "n_permutations": [
+   200
+  ]
+ },
+ "constants": {
+  "n_symbols": {
+   "value": 36,
+   "description": "symbols on the speller grid (the chance level is 1/N, and N - 1 enters ITR and BCI-Utility)",
+   "source": "imported",
+   "module": "authorship.attribution",
+   "attribute": "N_SYMBOLS"
+  },
+  "seconds_per_flash": {
+   "value": 0.25,
+   "description": "seconds per flash in the replay and confirmation timing",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "SECONDS_PER_FLASH"
+  },
+  "pause_seconds": {
+   "value": 3.5,
+   "description": "seconds of pause between selections in the replay",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "PAUSE_SECONDS"
+  },
+  "flashes_per_bin": {
+   "value": 18,
+   "description": "flashes per calibration bin of the replay (one checkerboard sequence)",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "FLASHES_PER_BIN"
+  },
+  "n_calibration_folds": {
+   "value": 5,
+   "description": "participant-grouped folds of the held-out temperature calibration",
+   "source": "imported",
+   "module": "authorship.calibration",
+   "attribute": "calibrated_fusion_frame",
+   "parameter": "n_folds"
+  },
+  "n_veto_folds": {
+   "value": 5,
+   "description": "participant folds of the held-out veto",
+   "source": "imported",
+   "module": "revision_analyses",
+   "attribute": "heldout_veto",
+   "parameter": "n_folds"
+  },
+  "n_nested_folds": {
+   "value": 5,
+   "description": "participant folds of the nested threshold choice in the replay",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "N_FOLDS"
+  },
+  "resample_hz": {
+   "value": 128.0,
+   "description": "rate to which the analysis decoders' epochs are resampled, with anti-aliasing",
+   "source": "imported",
+   "module": "authorship.strong_decoders",
+   "attribute": "TARGET_HZ"
+  },
+  "artifact_threshold_uv": {
+   "value": 150.0,
+   "description": "peak-to-peak rejection limit of the analysis epochs, in microvolts",
+   "source": "literal (read from the file; not imported)",
+   "reason": "the module imports mne, which the pinned environment does not carry",
+   "file": "../study_bigp3_als_calibration/src/bigp3_als/features.py",
+   "line": 31,
+   "text": "ARTIFACT_THRESHOLD_UV = 150.0"
+  },
+  "n_priors": {
+   "value": 25,
+   "description": "language priors in the ladder (uniform, the n-gram priors and the neural models)",
+   "source": "literal (read from the file; not imported)",
+   "reason": "the module imports authorship.priors, which needs torch and transformers",
+   "file": "scripts/build_priors.py",
+   "line": 37,
+   "counted": "len(LADDER)",
+   "text": "LADDER = ["
+  },
+  "n_neural_language_models": {
+   "value": 21,
+   "description": "neural language models of the ladder",
+   "source": "imported",
+   "module": "decoder_ladder",
+   "attribute": "N_NEURAL_LANGUAGE_MODELS"
+  },
+  "bootstrap_replicates": {
+   "value": 2000,
+   "description": "participant-cluster bootstrap replicates",
+   "source": "imported",
+   "module": "run_stats",
+   "attribute": "N_BOOTSTRAP"
+  },
+  "epoch_ms": {
+   "value": 800,
+   "description": "length in milliseconds of the window each flash is scored over",
+   "source": "imported",
+   "module": "authorship.validity",
+   "attribute": "EPOCH_MS"
+  },
+  "flash_onset_interval_ms": {
+   "value": 250,
+   "description": "milliseconds between flash onsets",
+   "source": "imported",
+   "module": "authorship.validity",
+   "attribute": "FLASH_ONSET_INTERVAL_MS"
+  },
+  "decision_lag_flashes": {
+   "value": 3,
+   "description": "flashes that start before a flash's posterior exists",
+   "source": "imported",
+   "module": "authorship.validity",
+   "attribute": "DECISION_LAG_FLASHES"
+  },
+  "confident_neural_p": {
+   "value": 0.5,
+   "description": "neural top probability from which a neural decision is called confident",
+   "source": "imported",
+   "module": "revision_analyses",
+   "attribute": "CONFIDENT_NEURAL_P"
+  },
+  "n_online_channels": {
+   "value": 8,
+   "description": "EEG channels of the online classifier (swlda8)",
+   "source": "literal (read from the file; not imported)",
+   "reason": "the module imports mne, which the pinned environment does not carry",
+   "file": "authorship/swlda.py",
+   "line": 51,
+   "counted": "len(ONLINE_CHANNELS)",
+   "text": "ONLINE_CHANNELS = (\"EEG_Fz\", \"EEG_Cz\", \"EEG_P3\", \"EEG_Pz\", \"EEG_P4\", \"EEG_PO7\", \"EEG_PO8\", \"EEG_Oz\")"
+  },
+  "n_shared_channels": {
+   "value": 16,
+   "description": "EEG channels shared by every session (swlda16 and the other analysis decoders)",
+   "source": "literal (read from the file; not imported)",
+   "reason": "the module imports mne, which the pinned environment does not carry",
+   "file": "../study_bigp3_als_calibration/src/bigp3_als/edf.py",
+   "line": 13,
+   "counted": "len(SHARED_EEG_CHANNELS)",
+   "text": "SHARED_EEG_CHANNELS = ("
+  },
+  "permutation_seed_start": {
+   "value": 0,
+   "description": "first seed of the stored stratified context-permutation draws (draw k uses seed k)",
+   "source": "imported",
+   "module": "decoder_ladder",
+   "attribute": "PERMUTATION_SEED_START"
+  },
+  "dynamic_permutation_seed_start": {
+   "value": 0,
+   "description": "first seed of the permuted-context draws used in the replay",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "PERMUTATION_SEED_START"
+  },
+  "dynamic_permuted_draws": {
+   "value": 20,
+   "description": "permuted-context draws used in the replay",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "N_PERMUTED_DRAWS"
+  },
+  "reliable_share": {
+   "value": 0.95,
+   "description": "share of bootstrap replicates that must reach a matched-speed target for it to be reported",
+   "source": "imported",
+   "module": "dynamic_stopping",
+   "attribute": "RELIABLE_SHARE"
+  },
+  "identity_temperature": {
+   "value": 1.0,
+   "description": "temperature 1, which leaves a distribution unchanged",
+   "source": "imported",
+   "module": "authorship.calibration",
+   "attribute": "mean_negative_log_likelihood",
+   "parameter": "temperature"
+  },
+  "notice_probability_lower": {
+   "value": 0.8,
+   "description": "lower probability that the user notices an error in the confirmation scenarios (the other is 1.0)",
+   "source": "imported",
+   "module": "authorship.confirmation",
+   "attribute": "NOTICE_PROBABILITIES",
+   "index": 1
+  },
+  "utility_chance_accuracy": {
+   "value": 0.5,
+   "description": "accuracy below which BCI-Utility is set to zero",
+   "source": "literal (read from the file; not imported)",
+   "reason": "an expression inside utility_vector, not a module attribute",
+   "file": "scripts/dynamic_stopping.py",
+   "line": 605,
+   "text": "return np.where(p > 0.5, (2.0 * p - 1.0) * np.log2(N_SYMBOLS - 1), 0.0) * 60.0 / s"
+  },
+  "utility_accuracy_scale": {
+   "value": 2.0,
+   "description": "factor of accuracy in the (2p - 1) of BCI-Utility",
+   "source": "literal (read from the file; not imported)",
+   "reason": "an expression inside utility_vector, not a module attribute",
+   "file": "scripts/dynamic_stopping.py",
+   "line": 605,
+   "text": "return np.where(p > 0.5, (2.0 * p - 1.0) * np.log2(N_SYMBOLS - 1), 0.0) * 60.0 / s"
+  },
+  "utility_accuracy_offset": {
+   "value": 1.0,
+   "description": "constant subtracted in the (2p - 1) of BCI-Utility",
+   "source": "literal (read from the file; not imported)",
+   "reason": "an expression inside utility_vector, not a module attribute",
+   "file": "scripts/dynamic_stopping.py",
+   "line": 605,
+   "text": "return np.where(p > 0.5, (2.0 * p - 1.0) * np.log2(N_SYMBOLS - 1), 0.0) * 60.0 / s"
+  }
+ },
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/confirmation.py": "7c1095cd8a03e35948b10bbcc5ed8d0da96a4c326100ed6f8cb1592100ff288a",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/measures.py": "ef9fcb756ddadf77e6c874cc8eaaad27d586a670786cf71c2eb115be92556da7",
+  "authorship/paths.py": "2ccbc65c57cccd18e0cb2f3eacad060b6e00dd74114eb6e7080bcc28909e16b7",
+  "authorship/priors.py": "50828eeb89436415be394d6a6a0959913125c4a270968163904782d3d2ad05ab",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/sequential.py": "aaded9d1a017ed3e0d0c4187ec88101973c86e7eb00ec48db1fcfbf3ed58503e",
+  "authorship/strong_decoders.py": "ee0e6166eb9ebe392f3f2f2492e7bd6344b0f032272e17d1e1e3574b701cb8d7",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/build_permuted_context_prior.py": "807fa1da51f7f13caf007fa29c9e5bbfcaa69d34f792471cafc1363c2a38da5a",
+  "scripts/decoder_ladder.py": "efb6f69ca8a9003a2ec622085dbba41402852850c79108be789c697e8724a112",
+  "scripts/decoder_validity.py": "84e787647993ea0549353b16ac51dd9c9ed283319b8fb2973bb15d33405906e2",
+  "scripts/dynamic_stopping.py": "31ac09963a0fda959c9e4469efb98ffcaeb0bc8dc4c849b09c9c73a0a55d40b4",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "a85af86909b137ea373d95d2e468dc40071ab55fcbb5b5ac4cd7d55662c199f2",
+  "scripts/text_checks.py": "b82188fe0acd5fbe4c5974188ddcc48a03ded852ac3bfb8f081e27fd2a162f2e"
+ },
+ "code_dirty": false
+}

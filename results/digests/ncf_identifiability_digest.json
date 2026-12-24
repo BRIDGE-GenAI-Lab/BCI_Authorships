@@ -1,0 +1,485 @@
+{
+  "description": "Whether NCF is a function of the conventional summaries: a matched-summary counterexample, the properties of the tempered source shares, the path identity, the share of NCF variance the conventional summaries explain, and the two absolute terms",
+  "code_sha": "bcaddfecff08b8744a0b3d5fc1211ce9bd96b925",
+  "code_files_sha256": {
+    "scripts/ncf_identifiability.py": "ad730ab8c17d5477423b0a639524690f4983bea6065e12cc81b3f7626a85a41e",
+    "authorship/source_shares.py": "e82aa33d78728d6ceb50f2663894beed36a05db26c7d3824e37132e2d5b069f4"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "machine": "arm64",
+    "interpreter": "python",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "inputs_sha256": {
+    "selections.parquet": "4148760b870fd1a267e29559bab318e8b9cfdb9727ead734717bb4b0d37be283",
+    "selections_swlda8.parquet": "da85ca216d56d28b796af3f9550d43cc19810a0c61bc3da8f41b9f7f85013f9d",
+    "priors.parquet": "9590ae0f49853fc3a3435fd931d3f194f0f18851f9c0d00efe2da7c8023030d7"
+  },
+  "stored_digests_sha256": {
+    "measure_comparison_digest.json": "41fa73e55eeb79b1c2832f537a19781cae2465ade42c2972cafe1a8694301a5b",
+    "decoder_validity_digest.json": "77edd224aab001f0b2ffa56fad7692b8500a2e5d0f15c9f6b5b19341baef1118"
+  },
+  "basis": "reference prior Qwen/Qwen2.5-32B, held-out per-source calibration (participant-grouped 5 folds, seed 0), beta 1",
+  "decoders": [
+    "swlda8",
+    "logistic"
+  ],
+  "headline_decoder": "swlda8",
+  "definitions": {
+    "fused": "f = n^beta p / sum(n^beta p), with n the calibrated neural posterior and p the calibrated prior",
+    "reference": "q = n^beta / sum(n^beta), the neural term as it enters the fusion (q = n at beta 1)",
+    "ncf": "D(f || p) / [D(f || p) + D(f || q)], Kullback-Leibler divergences in bits, rows floored at 1e-12; equal to the published NCF at beta 1",
+    "prior_share": "1 - NCF",
+    "d_fused_prior_bits": "D(f || p): how far the neural term moved the fused posterior away from the prior (bits)",
+    "d_fused_reference_bits": "D(f || q): how far the prior moved the fused posterior away from the neural term (bits)",
+    "undefined": "NCF and the prior share are missing (not 0 or 1) when D(f || p) + D(f || q) <= 1e-12",
+    "path_identity": "with f_t proportional to q p^t, t in [0, 1], natural logs: D(f || q) = integral of t Var_{f_t}[ln p] dt, and D(f || p) = integral of t Var_{g_t}[ln q] dt with g_t proportional to p q^t; psi(t) = ln sum(q p^t) has psi' = E[ln p] and psi'' = Var[ln p], so D(f_1 || f_0) = psi'(1) - psi(1) + psi(0) = integral of t psi''(t) dt",
+    "conventional_summaries": "per selection, from n, p and f: neural_top_p, neural_entropy_bits, neural_margin, neural_support, disagreement, reversal_margin, prior_top_p, prior_entropy_bits, fused_top_p, fused_entropy_bits, fused_margin (measures.signal_table without the prior share, plus the fused entropy and the fused top-two margin)"
+  },
+  "methods": {
+    "explained_variance": "NCF regressed on the conventional summaries with HistGradientBoostingRegressor(random_state=0) in participant-grouped 5-fold cross-fitting (sklearn GroupKFold, no shuffling); R^2 = 1 - sum((y - yhat)^2) / sum((y - mean y)^2) over the pooled out-of-fold predictions of every selection with a defined NCF; share_not_explained = 1 - R^2. Interval: participant-cluster bootstrap (run_stats.cluster_bootstrap, 2000 replicates, seed 20260726) of the same R^2 on the out-of-fold predictions, models not refitted. The interval holds the fitted models fixed and pools selections (R^2 is not participant-weighted), so it is narrower than an interval that also refits the models on each replicate.",
+    "absolute_terms": "participant-weighted mean (run_stats.participant_mean) with a participant-cluster bootstrap interval (run_stats.cluster_bootstrap, 2000 replicates, seed 20260726); selection median and IQR (25th, 75th percentiles) over all selections with a defined value."
+  },
+  "counterexample": {
+    "neural_weights": [
+      32,
+      1,
+      4,
+      8,
+      16
+    ],
+    "neural": [
+      0.5245901639344263,
+      0.01639344262295082,
+      0.06557377049180328,
+      0.13114754098360656,
+      0.26229508196721313
+    ],
+    "beta": 1.0,
+    "A": {
+      "prior_weights": [
+        32,
+        16,
+        1,
+        4,
+        8
+      ],
+      "prior": [
+        0.5245901639344263,
+        0.26229508196721313,
+        0.01639344262295082,
+        0.06557377049180328,
+        0.13114754098360656
+      ],
+      "fused": [
+        0.8504983388704319,
+        0.013289036544850504,
+        0.0033222591362126255,
+        0.026578073089701008,
+        0.10631229235880406
+      ],
+      "conventional_summaries": {
+        "neural_top_p": 0.5245901639344263,
+        "neural_entropy_bits": 1.7340160260874764,
+        "neural_margin": 0.26229508196721313,
+        "neural_support": 0.5245901639344263,
+        "disagreement": 0,
+        "reversal_margin": 0.0,
+        "prior_top_p": 0.5245901639344263,
+        "prior_entropy_bits": 1.7340160260874764,
+        "fused_top_p": 0.8504983388704319,
+        "fused_entropy_bits": 0.7917592116434231,
+        "fused_margin": 0.7441860465116279
+      },
+      "ncf": 0.551656005755105,
+      "prior_share": 0.448343994244895,
+      "d_fused_prior_bits": 0.4612372621320878,
+      "d_fused_reference_bits": 0.37485852459055957,
+      "path_identity_max_abs_error_nats": 0.0
+    },
+    "B": {
+      "prior_weights": [
+        32,
+        4,
+        8,
+        16,
+        1
+      ],
+      "prior": [
+        0.5245901639344263,
+        0.06557377049180328,
+        0.13114754098360656,
+        0.26229508196721313,
+        0.01639344262295082
+      ],
+      "fused": [
+        0.8504983388704319,
+        0.0033222591362126255,
+        0.026578073089701008,
+        0.10631229235880406,
+        0.013289036544850504
+      ],
+      "conventional_summaries": {
+        "neural_top_p": 0.5245901639344263,
+        "neural_entropy_bits": 1.7340160260874764,
+        "neural_margin": 0.26229508196721313,
+        "neural_support": 0.5245901639344263,
+        "disagreement": 0,
+        "reversal_margin": 0.0,
+        "prior_top_p": 0.5245901639344263,
+        "prior_entropy_bits": 1.7340160260874764,
+        "fused_top_p": 0.8504983388704319,
+        "fused_entropy_bits": 0.7917592116434231,
+        "fused_margin": 0.7441860465116279
+      },
+      "ncf": 0.448343994244895,
+      "prior_share": 0.551656005755105,
+      "d_fused_prior_bits": 0.37485852459055957,
+      "d_fused_reference_bits": 0.4612372621320878,
+      "path_identity_max_abs_error_nats": 0.0
+    },
+    "max_abs_difference_conventional_summaries": 0.0,
+    "ncf_A_minus_B": 0.10331201151020997,
+    "note": "Both priors are permutations of the neural weights, so neural and prior entropy match; the fused weights n p are a permutation of each other with the same top symbol, so every fused summary matches and neither prior changes the emitted symbol.",
+    "swap_note": "B is A with the neural and prior terms swapped, up to a relabelling of the symbols: relabelling the symbols so that A's prior becomes the neural weights turns the neural weights into B's prior, so the pair (neural, B) is the pair (neural, A) with its two sources exchanged. NCF is 1 - NCF when the sources are exchanged, so NCF_B = 1 - NCF_A and the two divergence terms trade places. The example uses that exchange; every conventional summary matches because the two priors have the same sorted weights and the same top symbol."
+  },
+  "properties": {
+    "rows": "1000 pairs of 36-symbol rows, neural and prior each Dirichlet(0.5), numpy default_rng(0); identical sources use a Dirichlet(5) prior with the neural term p^(1/beta) renormalized",
+    "betas": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "beta_one_vs_attribution_row_max_abs_difference": 0.0,
+    "beta_one_prior_share_bit_identical_to_measures": true,
+    "uniform_prior_max_abs_prior_share": {
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "1.0": 3.2729374765949615e-13,
+      "2.0": 0.0,
+      "4.0": 0.0
+    },
+    "uniform_neural_max_abs_ncf": {
+      "0.25": 1.2500602081075249e-15,
+      "0.5": 1.0349300142541697e-15,
+      "1.0": 1.306699252532485e-15,
+      "2.0": 1.239930933929772e-15,
+      "4.0": 1.3160295529275617e-15
+    },
+    "identical_sources_max_abs_ncf_minus_half": {
+      "0.25": 3.164135620181696e-15,
+      "0.5": 3.0531133177191805e-15,
+      "1.0": 2.4424906541753444e-15,
+      "2.0": 3.0531133177191805e-15,
+      "4.0": 2.9976021664879227e-15
+    },
+    "swap_max_abs_ncf_sum_minus_one": 2.220446049250313e-16,
+    "both_flat_ncf_missing": {
+      "0.25": true,
+      "0.5": true,
+      "1.0": true,
+      "2.0": true,
+      "4.0": true
+    }
+  },
+  "path_identity": {
+    "n_pairs": 100,
+    "seed": 0,
+    "n_symbols": 36,
+    "beta": 1.0,
+    "draws": "neural rows then prior rows, each Dirichlet(1) (uniform on the simplex), numpy default_rng(seed); at beta 1 q = n, and the identity holds for any reference q",
+    "lhs": "D(f || q) and D(f || p) in nats (the digest's bits times ln 2)",
+    "rhs": "path_integral_divergence(q, p) and path_integral_divergence(p, q): scipy quad, limit 200",
+    "max_abs_error_nats": 6.661338147750939e-16,
+    "max_abs_error_d_fused_reference_nats": 6.661338147750939e-16,
+    "max_abs_error_d_fused_prior_nats": 6.106226635438361e-16,
+    "term_range_nats": [
+      0.16414298499727362,
+      0.7395724081880874
+    ],
+    "smallest_probability": 1.0979081620742728e-06
+  },
+  "explained_variance": {
+    "swlda8": {
+      "features": [
+        "neural_top_p",
+        "neural_entropy_bits",
+        "neural_margin",
+        "neural_support",
+        "disagreement",
+        "reversal_margin",
+        "prior_top_p",
+        "prior_entropy_bits",
+        "fused_top_p",
+        "fused_entropy_bits",
+        "fused_margin"
+      ],
+      "n_selections_used": 3373,
+      "n_ncf_missing_excluded": 0,
+      "n_participants": 47,
+      "n_folds": 5,
+      "r2": {
+        "estimate": 0.953727016436637,
+        "ci_low": 0.9165549688140742,
+        "ci_high": 0.9670828735227986,
+        "bootstrap_replicates": 2000
+      },
+      "share_not_explained": {
+        "estimate": 0.04627298356336296,
+        "ci_low": 0.032917126477201374,
+        "ci_high": 0.08344503118592578,
+        "bootstrap_replicates": 2000
+      },
+      "ncf_variance": 0.026465633586573917,
+      "residual_sd": 0.03499491145788943
+    },
+    "logistic": {
+      "features": [
+        "neural_top_p",
+        "neural_entropy_bits",
+        "neural_margin",
+        "neural_support",
+        "disagreement",
+        "reversal_margin",
+        "prior_top_p",
+        "prior_entropy_bits",
+        "fused_top_p",
+        "fused_entropy_bits",
+        "fused_margin"
+      ],
+      "n_selections_used": 3373,
+      "n_ncf_missing_excluded": 0,
+      "n_participants": 47,
+      "n_folds": 5,
+      "r2": {
+        "estimate": 0.9170689186542843,
+        "ci_low": 0.9001569226472891,
+        "ci_high": 0.9318595447740644,
+        "bootstrap_replicates": 2000
+      },
+      "share_not_explained": {
+        "estimate": 0.0829310813457157,
+        "ci_low": 0.06814045522593563,
+        "ci_high": 0.09984307735271093,
+        "bootstrap_replicates": 2000
+      },
+      "ncf_variance": 0.0176470335774044,
+      "residual_sd": 0.03825555616009655
+    }
+  },
+  "absolute_terms": {
+    "swlda8": {
+      "d_fused_reference_bits": {
+        "participant_weighted_mean": {
+          "estimate": 0.13610084387106064,
+          "ci_low": 0.10186552062502331,
+          "ci_high": 0.17110414082459507,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 0.04563736115982437,
+        "selection_iqr": [
+          0.00018581120597197773,
+          0.2249053348439311
+        ],
+        "n_defined": 3373
+      },
+      "d_fused_prior_bits": {
+        "participant_weighted_mean": {
+          "estimate": 3.5710034999959728,
+          "ci_low": 3.259982984278055,
+          "ci_high": 3.869601435136255,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 3.6401941078345788,
+        "selection_iqr": [
+          2.296589313172796,
+          4.699418834867326
+        ],
+        "n_defined": 3373
+      },
+      "ncf": {
+        "participant_weighted_mean": {
+          "estimate": 0.9220816728772034,
+          "ci_low": 0.8882435022789413,
+          "ci_high": 0.9502096544629978,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 0.9881754316656758,
+        "selection_iqr": [
+          0.912362863769068,
+          0.9999607114830726
+        ],
+        "n_defined": 3373
+      },
+      "prior_share": {
+        "participant_weighted_mean": {
+          "estimate": 0.07791832712279664,
+          "ci_low": 0.04979034553700223,
+          "ci_high": 0.11175649772105878,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 0.011824568334324215,
+        "selection_iqr": [
+          3.928851692736046e-05,
+          0.08763713623093194
+        ],
+        "n_defined": 3373
+      },
+      "n_ncf_missing": 0,
+      "units": "bits for both terms; NCF and prior share are fractions"
+    },
+    "logistic": {
+      "d_fused_reference_bits": {
+        "participant_weighted_mean": {
+          "estimate": 0.17339461081845037,
+          "ci_low": 0.13796394339703347,
+          "ci_high": 0.21005720380657633,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 0.09639848711911903,
+        "selection_iqr": [
+          0.006695802004417479,
+          0.27851291679358325
+        ],
+        "n_defined": 3373
+      },
+      "d_fused_prior_bits": {
+        "participant_weighted_mean": {
+          "estimate": 3.289628372498512,
+          "ci_low": 2.9976316496989948,
+          "ci_high": 3.5832341525995584,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 3.167422981002476,
+        "selection_iqr": [
+          2.019358590387866,
+          4.2842965872619745
+        ],
+        "n_defined": 3373
+      },
+      "ncf": {
+        "participant_weighted_mean": {
+          "estimate": 0.9143557487099897,
+          "ci_low": 0.8902323195168469,
+          "ci_high": 0.9370991011272658,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 0.9710245055689555,
+        "selection_iqr": [
+          0.8757197626302703,
+          0.998424396211271
+        ],
+        "n_defined": 3373
+      },
+      "prior_share": {
+        "participant_weighted_mean": {
+          "estimate": 0.08564425129001019,
+          "ci_low": 0.0629008988727339,
+          "ci_high": 0.10976768048315312,
+          "bootstrap_replicates": 2000
+        },
+        "selection_median": 0.028975494431044524,
+        "selection_iqr": [
+          0.0015756037887290075,
+          0.1242802373697297
+        ],
+        "n_defined": 3373
+      },
+      "n_ncf_missing": 0,
+      "units": "bits for both terms; NCF and prior share are fractions"
+    }
+  },
+  "n_selections": {
+    "swlda8": 3373,
+    "logistic": 3373
+  },
+  "n_participants": {
+    "swlda8": 47,
+    "logistic": 47
+  },
+  "checks": {
+    "swlda8": {
+      "stored": "measure_comparison_digest.system_copy_spelling, reference prior, beta 1",
+      "mean_prior_share": 0.07791832712279664,
+      "stored_mean_prior_share": 0.07791832712279664,
+      "mean_prior_share_equal": true,
+      "n_prior_share_missing_equal": true,
+      "reversal_rate_equal": true,
+      "prior_share_bit_identical_to_signal_table": true,
+      "all_equal": true,
+      "conventional_summaries_bit_identical_to_signal_table": [
+        "neural_top_p",
+        "neural_entropy_bits",
+        "neural_margin",
+        "neural_support",
+        "disagreement",
+        "reversal_margin",
+        "prior_top_p",
+        "prior_entropy_bits",
+        "fused_top_p"
+      ],
+      "fused_posterior_bit_identical_to_measures_fuse_rows": true,
+      "fused_summaries_bit_identical_to_ncf_measurement_fused_signals": [
+        "fused_entropy_bits",
+        "fused_margin"
+      ],
+      "uniform_prior_max_abs_prior_share_on_calibrated_rows": {
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "1.0": 8.737455203799982e-14,
+        "2.0": 0.0,
+        "4.0": 0.0
+      }
+    },
+    "logistic": {
+      "stored": "measure_comparison_digest.system_copy_spelling, reference prior, beta 1",
+      "mean_prior_share": 0.08564425129001019,
+      "stored_mean_prior_share": 0.08564425129001019,
+      "mean_prior_share_equal": true,
+      "n_prior_share_missing_equal": true,
+      "reversal_rate_equal": true,
+      "prior_share_bit_identical_to_signal_table": true,
+      "all_equal": true,
+      "conventional_summaries_bit_identical_to_signal_table": [
+        "neural_top_p",
+        "neural_entropy_bits",
+        "neural_margin",
+        "neural_support",
+        "disagreement",
+        "reversal_margin",
+        "prior_top_p",
+        "prior_entropy_bits",
+        "fused_top_p"
+      ],
+      "fused_posterior_bit_identical_to_measures_fuse_rows": true,
+      "fused_summaries_bit_identical_to_ncf_measurement_fused_signals": [
+        "fused_entropy_bits",
+        "fused_margin"
+      ],
+      "uniform_prior_max_abs_prior_share_on_calibrated_rows": {
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "1.0": 1.2212453270876722e-14,
+        "2.0": 0.0,
+        "4.0": 0.0
+      }
+    }
+  },
+  "decoder_seconds": {
+    "swlda8": 97.5,
+    "logistic": 95.6
+  },
+  "seconds": 194.5
+}

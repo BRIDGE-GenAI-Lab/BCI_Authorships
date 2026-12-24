@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 import textwrap
 import warnings
@@ -32,7 +33,6 @@ from hochberg_kit import (  # noqa: E402
     legend_below,
     panel,
     save,
-    swatch,
 )
 
 from authorship.attribution import attribution_row, fuse  # noqa: E402
@@ -184,60 +184,20 @@ def load():
     return digest, attribution
 
 
-def bars_with_ci(ax, labels, estimates, lows, highs, color=KEY, colors=None, ylabel="", rotation=0):
-    positions = np.arange(len(labels))
-    ax.bar(positions, estimates, color=(colors if colors is not None else color), width=0.62, zorder=2)
-    ax.errorbar(
-        positions,
-        estimates,
-        yerr=[np.array(estimates) - np.array(lows), np.array(highs) - np.array(estimates)],
-        fmt="none",
-        ecolor=INK,
-        elinewidth=1.0,
-        capsize=2.5,
-        zorder=3,
-    )
-    ax.set_xticks(positions)
-    ax.set_xticklabels(labels, rotation=rotation, ha="center" if rotation == 0 else "right")
-    ax.set_ylabel(ylabel)
-    ax.grid(axis="y", color="#E5E7EB", lw=0.6, zorder=0)
-    ax.set_axisbelow(True)
-
-
-def _schematic_block(ax, xy, wh, n, title):
-    x, y = xy
-    w, h = wh
-    box = FancyBboxPatch(
-        (x, y), w, h, boxstyle="round,pad=0.012,rounding_size=0.02",
-        linewidth=1.1, edgecolor=INK, facecolor="white", zorder=1,
-    )
-    ax.add_patch(box)
-    ax.text(x + 0.028, y + h - 0.032, str(n), fontsize=11, fontweight="bold", color="white",
-             va="center", ha="center", zorder=2,
-             bbox=dict(boxstyle="circle,pad=0.30", fc=INK, ec="none"))
-    ax.text(x + 0.052, y + h - 0.03, title, fontsize=9.5, fontweight="bold", color=INK,
-             va="top", ha="left")
-    return x, y, w, h
-
-
-# Drawn at the journal's 183 mm double column rather than wider: a wider figure reproduced at
-# 183 mm shrinks every glyph, which would push the 5.6 pt speller-grid letters to the floor of
-# the 5-7 pt band at final size. The wrap budgets that depend on the width are rescaled by
-# _budget, and the speller grid's own type is held at this figure's 6.0 pt floor.
-# Nothing is drawn below FIGURE1_Y_FLOOR, and save()'s bbox_inches="tight" measures the axes
-# box, not the ink inside it, so every fraction of this schematic's 0-1 space left empty at the
-# bottom would ship as blank paper. Cropping the y-axis to this floor and taking the same
-# fraction off the canvas height together hold inches-per-unit-of-y fixed, so every
-# hand-placed y above the floor keeps the physical size and spacing it was tuned at. That is
-# what FIGURE1_VERTICAL_REFERENCE_IN is: the canvas height the vertical layout was measured
-# on, which is not the final canvas height. Raise the floor to crop further; the two places
-# that convert points or inches into y units read the reference, never FIGURE1_SIZE[1].
-# The floor sits below panel b's lowest content (its third sub-panel's x-axis label, at
-# y=0.3018) so that panel d's 6 rows (co-primary estimate, plus the highest-fidelity subset
-# and the 21-model ladder range, per measure) fit entirely below it at a legible per-row
-# spacing.
-FIGURE1_Y_FLOOR = -0.006
+# Drawn at the journal's 183 mm double column: a wider figure reproduced at 183 mm would shrink the 5.6 pt
+# speller-grid letters below the 5-7 pt band. The wrap budgets that depend on the width are rescaled by _budget.
+# Nothing is drawn below FIGURE1_Y_FLOOR; cropping the y-axis to this floor and taking the same fraction off the
+# canvas height keep every hand-placed y at its physical size. FIGURE1_VERTICAL_REFERENCE_IN is the canvas height
+# on which the vertical layout was measured: conversions of points or inches into y units read it, not FIGURE1_SIZE[1].
+FIGURE1_Y_FLOOR = -0.040
 FIGURE1_VERTICAL_REFERENCE_IN = 7.6
+# The schematic's axes box is 6.9 in wide and save()'s tight bounding box is the union of that
+# box and the ink: the ink overhangs the box on the left (panel b's "probability" label) and
+# stops about 0.12 in short of it on the right, so the exported width was the box plus the
+# overhang. Translating the view by this fraction of the box width moves all content, drawn in
+# data coordinates, to the right by the same amount without changing any size or spacing, which
+# closes the empty strip on the right and leaves the exported figure under 180 mm.
+FIGURE1_X_LEFT = -0.017
 FIGURE1_SIZE = (8.9, FIGURE1_VERTICAL_REFERENCE_IN * (1 - FIGURE1_Y_FLOOR))
 FIGURE1_WRAP_REFERENCE_IN = 10.2  # the width every _flow character budget below was measured at
 # Figure 1's worked example is auto-selected by a fixed rule (closest to the median prior
@@ -501,14 +461,14 @@ def figure1(digest):
     """
     apply_style()
     fig, ax = plt.subplots(figsize=FIGURE1_SIZE)
-    ax.set_xlim(0, 1)
+    ax.set_xlim(FIGURE1_X_LEFT, FIGURE1_X_LEFT + 1)
     ax.set_ylim(FIGURE1_Y_FLOOR, 1)
     ax.axis("off")
 
     calibrated, _ = calibrated_primary_selections()
 
     # ---------------------------------------------------------------- worked example
-    # Chosen by a rule fixed in advance, not by inspection: among selections with at least
+    # Chosen by a rule, not by inspection: among selections with at least
     # four characters of preceding context (figure4's own filter, so the prior has real
     # linguistic context to condition on), the one whose prior share of posterior
     # displacement sits closest to the cohort median. That is the opposite of picking a
@@ -767,7 +727,7 @@ def figure1(digest):
 
     col_top = 0.598
     left_x0, left_x1 = 0.546, 0.742
-    right_x0, right_x1 = 0.764, 0.962
+    right_x0 = 0.764
 
     # ---- neural contribution fraction (left column): a small annotated 0-to-1 axis in place
     # of the formula sentence, so the ratio this measure actually is can be read off a
@@ -846,17 +806,19 @@ def figure1(digest):
                          colour=caption_colour, weight="bold")
 
     # The box is drawn last, around what the two columns actually came to, rather than at a
-    # height fixed in advance. Every quantity above is interpolated from the digest or the
+    # fixed height. Every quantity above is interpolated from the digest or the
     # selected example, so a line count here changes on a stats rerun and a fixed height cannot
     # follow it. Measuring instead means the border encloses its text by construction, and it
     # lets this box reach down toward panel b's own floor without leaving an empty block
     # across the right half of the figure.
     box_top, box_clearance = 0.610, 0.010
     box_bottom = min(left_bottom, right_bottom) - box_clearance
+    # clip_on=False: the card's right edge is the axes boundary (see FIGURE1_X_LEFT), and a
+    # clipped border would lose its outer half there and draw thinner than the other three.
     ax.add_patch(FancyBboxPatch(
         (0.530, box_bottom), 0.448, box_top - box_bottom,
         boxstyle="round,pad=0.005,rounding_size=0.008",
-        linewidth=0.9, edgecolor="#C9CDD2", facecolor="#FAFAFB", zorder=1,
+        linewidth=0.9, edgecolor="#C9CDD2", facecolor="#FAFAFB", zorder=1, clip_on=False,
     ))
 
     # mean_share/median_share are still needed below: panel d marks the median on the prior
@@ -866,32 +828,35 @@ def figure1(digest):
     # --------------------------------------------------------- panel d: co-primary estimates
     # Six marks on a shared percentage axis rather than two: a dot at the point estimate over
     # a bar spanning its 95% interval, for both co-primary measures at three widths of
-    # evidence each -- the reference prior (Qwen2.5-32B) on the full cohort, the same prior
-    # restricted to the highest-fidelity archive subset, and the range across the full
-    # 21-model neural ladder. figure1_panel_d_rows (scripts/make_revision_figures.py) is the
-    # one place that decides what each row's estimate and interval are, so this function only
-    # lays them out. A local import, not a module-level one: make_revision_figures imports
+    # evidence each -- the logistic decoder with the reference prior (Qwen2.5-32B) on the full
+    # cohort, the same prior and cohort under the SWLDA reconstruction of the archived online
+    # classifier (the decoder-ladder digest's headline decoder), and the range across the full
+    # 21-model neural ladder under the logistic decoder. figure1_panel_d_rows
+    # (scripts/make_revision_figures.py) is the one place that decides what each row's
+    # estimate and interval are, so this function only lays them out. A local import, not a module-level one: make_revision_figures imports
     # this module's own palette constants at its top, so importing it back at this module's
     # top would be circular.
     from make_revision_figures import figure1_panel_d_rows  # noqa: E402 (local: see above)
 
     revision_digest = json.loads((OUTPUT / "revision_digest.json").read_text())
+    ladder_digest = json.loads(
+        (PROJECT / "results" / "digests" / "decoder_ladder_digest.json").read_text()
+    )
     ax.text(0.012, 0.284, "d", fontsize=13, fontweight="bold", color=INK, ha="left", va="top")
-    panel_d_rows = figure1_panel_d_rows(digest, revision_digest)
+    panel_d_rows = figure1_panel_d_rows(digest, revision_digest, ladder_digest)
 
     # Row and header centres are held in this figure's own 0-1 space, not the inset's, because
     # each row's text is drawn in that space alongside the dot: one number per row positions
     # all of it, so a label cannot drift off the mark it belongs to. Each measure gets its own
     # heading (the measure's name, unlabelled data cannot stand for) above three rows of its
-    # own: the reference row (this study's headline co-primary estimate, carrying the panel's
-    # largest type), the fidelity-restricted row and the ladder-range row underneath it. Slot
-    # weights, not an equal split, set each one's share of the panel's height, so the heading
-    # is compact, the reference row's number is still the one drawn largest, and the two rows
-    # under it match each other.
-    d_left, d_bottom, d_width, d_height = 0.355, 0.030, 0.405, 0.240
+    # own: the logistic decoder's row and the rebuilt online classifier's row, which are
+    # drawn at the same weight (same type, marker and interval), and the ladder-range row
+    # underneath them. Slot weights, not an equal split, set each one's share of the panel's
+    # height, so the heading is compact and the two decoder rows match each other.
+    d_left, d_bottom, d_width, d_height = 0.355, -0.0027, 0.405, 0.2727
     slots = (
-        ("header", 0.8), ("row", 1.6), ("row", 1.0), ("row", 1.0),
-        ("header", 0.8), ("row", 1.6), ("row", 1.0), ("row", 1.0),
+        ("header", 0.8), ("row", 1.6), ("row", 1.6), ("row", 1.0),
+        ("header", 0.8), ("row", 1.6), ("row", 1.6), ("row", 1.0),
     )
     unit = d_height / sum(weight for _, weight in slots)
     header_centres, row_centres = [], []
@@ -914,6 +879,12 @@ def figure1(digest):
     for side in ("top", "right", "left"):
         d_axis.spines[side].set_visible(False)
 
+    # The two decoder rows share one prior, named here once beside the panel letter rather than
+    # in each row's label (the range row spans 21 priors).
+    reference_name = ladder_digest["reference_prior"].split("/")[-1]
+    ax.text(0.040, 0.2845, f"first two rows: reference prior {reference_name}", fontsize=6.8,
+            color=MUTED, ha="left", va="top")
+
     # One heading per measure, in this figure's own space rather than the inset's, at the same
     # left margin every row's own label uses.
     measure_headline = {
@@ -931,7 +902,7 @@ def figure1(digest):
     # estimate vs. reference" distinction Figure 1's median tick and eFigure 1's tertile ticks
     # already draw with colour and fill.
     for index, (row, centre) in enumerate(zip(panel_d_rows, row_centres)):
-        is_reference = index % 3 == 0
+        is_primary = index % 3 in (0, 1)  # the two decoders' rows; the third is the ladder range
         estimate, low, high = 100 * row["estimate"], 100 * row["low"], 100 * row["high"]
         unit_y = (centre - d_bottom) / d_height
         if row["kind"] == "range":
@@ -943,23 +914,21 @@ def figure1(digest):
         else:
             d_axis.errorbar(
                 [estimate], [unit_y], xerr=[[estimate - low], [high - estimate]], fmt="o",
-                ms=6.5 if is_reference else 5.6, color=ACCENT3, ecolor=ACCENT3,
-                elinewidth=1.6 if is_reference else 1.2, capsize=3.0 if is_reference else 2.4,
+                ms=6.5, color=ACCENT3, ecolor=ACCENT3, elinewidth=1.6, capsize=3.0,
                 mfc=ACCENT3, mec="white", mew=0.8, zorder=4,
             )
-        # Every row carries its own explicit label, including the reference row (its heading,
-        # drawn above, states the measure; this states which estimate of it this row is). The
-        # reference row's label takes a slightly heavier weight than the two under it, matching
-        # its larger dot and larger printed value, since it is the number this study leads with.
-        ax.text(0.036, centre, row["label"], fontsize=7.2 if is_reference else 7.0,
-                fontweight="bold" if is_reference else "normal",
-                color=INK if is_reference else MUTED, ha="left", va="center")
+        # Every row carries its own explicit label (its heading, drawn above, states the
+        # measure; this states which estimate of it this row is). The two decoder rows are
+        # drawn identically: same bold type, same dot, same interval, same printed value.
+        ax.text(0.036, centre, row["label"], fontsize=7.2 if is_primary else 7.0,
+                fontweight="bold" if is_primary else "normal",
+                color=INK if is_primary else MUTED, ha="left", va="center", linespacing=1.1)
         value_colour = ACCENT3 if row["kind"] == "ci" else CONTEXT
-        ax.text(0.822, centre, f"{estimate:.1f}%", fontsize=9.6 if is_reference else 7.4,
+        ax.text(0.822, centre, f"{estimate:.1f}%", fontsize=9.6 if is_primary else 7.4,
                 fontweight="bold", color=value_colour, ha="right", va="center")
         interval_word = "95% CI" if row["kind"] == "ci" else "range"
         ax.text(0.834, centre, f"{interval_word} {low:.1f} to {high:.1f}",
-                fontsize=7.0 if is_reference else 6.6, color=MUTED, ha="left", va="center")
+                fontsize=7.0 if is_primary else 6.6, color=MUTED, ha="left", va="center")
 
     # The prior share's distribution is right-skewed enough that its mean sits well above its
     # median, which is why the card this row replaces printed the median in parentheses. A
@@ -1323,8 +1292,8 @@ def figure2(digest, attribution):
         ("a", FIGURE2_COLUMNS[0], "a", "Language-model influence increases with context",
          "tiles: intended preceding characters (filled) before the one being decided (outlined)"),
         ("b", FIGURE2_COLUMNS[1], "b", "Calibration decoder discriminability",
-         "one circle and one rug tick per session, area scales with selections; both panels "
-         "calibrated"),
+         "one circle and one rug tick per session, area scales with selections;\n"
+         "both panels calibrated"),
     ):
         fig.text(left - 0.055, 0.982, letter, fontsize=13, fontweight="bold", color=INK,
                  ha="left", va="top")
@@ -1981,7 +1950,7 @@ def _primary_leader(ax, label, centre, others, x_per_unit, y_per_unit, span, arc
                        ("right", "top"), ("right", "bottom")):
             box = _label_box(size, far + _leader_label_offset(ha, va), ha, va)
             # The leader has to stop at a corner of its own label rather than run under the
-            # glyphs, which is the alignment's whole job. This is a gate rather than another term
+            # glyphs, which is the alignment's whole job. This is a condition rather than another term
             # in the minimum below because the tip sits a fixed offset from the box: a placement
             # that reads correctly always scores about 3 points here and one that hangs the text
             # back over the line scores 0, so scoring it would cap every candidate at 3 and leave
@@ -2307,7 +2276,7 @@ def _figure3_panel_a(ax, rows, digest):
     segments = [((left, bottom), (right, bottom)), ((right, bottom), (right, top)),
                 ((right, top), (left, top)), ((left, top), (left, bottom))]
 
-    # Descriptive, not the prespecified equivalence test _parameter_count_phantom_scatter
+    # Descriptive, not the equivalence test _parameter_count_phantom_scatter
     # reports (eTable 18 is parameter-count-specific): restricted to the 21 neural priors so that
     # the correlation measures predictive quality within one model class rather than partly
     # measuring the gap between classes. The 5-grams have the same well-defined NLL and are
@@ -2566,13 +2535,13 @@ def figure3(digest):
     # panel as the Spearman rho with its P value, and in the figure caption. Panel b's title
     # is the one exception to "state the axes, not the result": it names who occupies the
     # frontier the panel draws, which is itself a fact about what is plotted, not an
-    # interpretation of it, and is gated on the paired comparison actually holding on the
+    # interpretation of it, and depends on the paired comparison actually holding on the
     # calibrated basis (character_model_vs_llm_accuracy: ngram5 beats DeepSeek-V2-Lite by 6.4
     # points, 95% CI 4.3 to 8.6, P < .001; participant-cluster bootstrap).
     for letter, title, note in (
         ("a", "Phantom agreement against next-character NLL",
          "one point per prior; circles are neural language models, filled when instruction-tuned "
-         "(eTable 19) and hollow when base; diamonds are character 5-grams; colour is family"),
+         "(Table S19) and hollow when base; diamonds are character 5-grams; colour is family"),
         ("b", "Character 5-grams occupy the accuracy-override frontier",
          "all 24 priors on one plane; up and to the left is better; the ringed point is the "
          "reference prior and diamonds are the character 5-grams"),
@@ -2756,7 +2725,7 @@ def _check_against_digest(cases, digest):
 def _figure4_profiles(cases):
     """The three selections panel d draws, with the posteriors behind each.
 
-    Selected by a rule fixed in advance rather than by inspection: among phantom-agreement
+    Selected by a rule rather than by inspection: among phantom-agreement
     selections with at least four characters of preceding context, the ones nearest the 10th,
     50th and 90th percentiles of the neural margin against the intended character. The posteriors
     are the calibrated per-fold p_neural_calibrated/p_lm_calibrated vectors already carried on
@@ -2858,7 +2827,7 @@ def _figure4_panel_a(ax, cases, profiles):
     ax.grid(axis="y", color="#EDEFF2", lw=0.6)
     ax.set_axisbelow(True)
     ax.set_xticks([])
-    ax.set_ylabel("Neural probability on the\nintended character")
+    ax.set_ylabel("Neural probability on the\nintended character", labelpad=1.5)
 
     for threshold in (0.10, 0.40):
         ax.axhline(threshold, color="#C9CDD2", ls=(0, (3, 2)), lw=0.8, zorder=1)
@@ -3016,16 +2985,19 @@ def _figure4_panel_d(ax, profile, number, first):
     # it. The two top-choice labels lean away from each other, the neural one to the right of its
     # column and the prior one to the left of its own, so that neither can reach the other and
     # neither runs off the edge of a panel this narrow.
-    ax.annotate(f"'{label_of(target_index)}' intended,\nemitted", (2, max(fused[target_index],
+    ax.annotate(f"'{label_of(target_index)}'\nintended,\nemitted", (2, max(fused[target_index],
                 FIGURE4_FLOOR)), textcoords="offset points", xytext=(6, 0), fontsize=6.7,
                 fontweight="bold", color=INK, ha="left", va="center")
     ax.annotate(f"top '{label_of(neural_pick)}'", (0, neural[neural_pick]),
                 textcoords="offset points", xytext=(3, 4), fontsize=6.7, color=KEY,
                 ha="left", va="bottom")
     if prior_pick != target_index:
+        # Centred above its dot and lifted clear of the target's heavy line: the line from
+        # the neural dot descends through the space up and to the left of the prior column and
+        # climbs to the fused dot on its right, so a label that leans either way is crossed.
         ax.annotate(f"top '{label_of(prior_pick)}'", (1, prior[prior_pick]),
-                    textcoords="offset points", xytext=(-3, 4), fontsize=6.7, color=ACCENT3,
-                    ha="right", va="bottom")
+                    textcoords="offset points", xytext=(0, 8), fontsize=6.7, color=ACCENT3,
+                    ha="center", va="bottom")
 
 
 def figure4(digest):
@@ -3205,7 +3177,53 @@ def _fusion_exponent_points_calibrated(digest):
     return records
 
 
-def _fusion_exponent_row(ax_phantom, ax_ncf, records, basis_title):
+NCF_MEASUREMENT_DIGEST = PROJECT / "results" / "digests" / "ncf_measurement_digest.json"
+
+
+def tempered_ncf_series(measurement_digest: dict, calibrated_records: list,
+                        decoder: str = "logistic") -> dict:
+    """The prior share measured against the neural evidence at the same exponent, on the
+    neural-contribution-fraction scale eFigure 1 draws (the complement of the prior share).
+
+    Source: results/digests/ncf_measurement_digest.json, <decoder>.
+    fusion_exponent_grid_reference_prior, whose `prior_share_tempered_participant_mean` is the
+    prior share measured against the neural posterior raised to the fusion exponent and
+    renormalized (the "tempered" reference) and whose `prior_share_untempered_as_figure_s1` is
+    the series eFigure 1 already draws. The complement flips an interval's ends. Two guards:
+    the digest's untempered series must be the calibrated series the figure draws (1 minus its
+    prior share is the figure's NCF at every exponent), and the two references must coincide at
+    exponent 1, where the tempered reference is the neural posterior itself.
+    """
+    grid = measurement_digest[decoder]["fusion_exponent_grid_reference_prior"]
+    betas = sorted(float(key) for key in grid)
+    plotted = {record["beta"]: record["ncf"]["estimate"] for record in calibrated_records}
+    series = {"beta": np.array(betas), "estimate": [], "low": [], "high": [], "untempered": []}
+    for beta in betas:
+        block = grid[next(key for key in grid if float(key) == beta)]
+        tempered = block["prior_share_tempered_participant_mean"]
+        series["estimate"].append(1 - tempered["estimate"])
+        series["low"].append(1 - tempered["ci_high"])
+        series["high"].append(1 - tempered["ci_low"])
+        untempered = 1 - block["prior_share_untempered_as_figure_s1"]
+        series["untempered"].append(untempered)
+        if not math.isclose(untempered, plotted[beta], rel_tol=0, abs_tol=1e-9):
+            raise RuntimeError(
+                f"eFigure 1's calibrated NCF at exponent {beta:g} is {plotted[beta]:.9g} but "
+                f"ncf_measurement_digest.json's untempered series gives {untempered:.9g}."
+            )
+    for key in ("estimate", "low", "high", "untempered"):
+        series[key] = np.array(series[key])
+    at_one = betas.index(PRIMARY_BETA)
+    if not math.isclose(series["estimate"][at_one], series["untempered"][at_one], rel_tol=0,
+                        abs_tol=1e-9):
+        raise RuntimeError(
+            "the tempered and untempered references differ at exponent 1, "
+            "where the tempered reference is the neural posterior itself"
+        )
+    return series
+
+
+def _fusion_exponent_row(ax_phantom, ax_ncf, records, basis_title, tempered=None):
     """Shared plotting body for one row of eFigure 1's fusion-exponent grid (phantom agreement,
     then NCF), reused for the raw row and the calibrated row so the two carry identical
     categorical-axis and filled/open-point styling and cannot silently drift apart. basis_title
@@ -3230,7 +3248,7 @@ def _fusion_exponent_row(ax_phantom, ax_ncf, records, basis_title):
         ax.plot(positions, estimate, color=colour, lw=1.1, alpha=0.45, zorder=2)
         ax.errorbar(positions, estimate, yerr=[estimate - low, high - estimate], fmt="none",
                     ecolor=colour, elinewidth=1.2, capsize=2.6, zorder=4)
-        # Filled is the prespecified exponent the whole paper reports; open are the four
+        # Filled is the exponent the whole paper reports; open are the four
         # sensitivity-only points, which no other result is computed at.
         ax.scatter(positions[sensitivity_only], estimate[sensitivity_only], s=32,
                    facecolor="white", edgecolor=colour, linewidths=1.3, zorder=5)
@@ -3242,7 +3260,7 @@ def _fusion_exponent_row(ax_phantom, ax_ncf, records, basis_title):
         ax.set_xscale("log", base=2)
         ax.set_xticks(positions)
         ax.set_xticklabels([
-            f"{record['beta']:g}\n(prespecified)" if index == primary else f"{record['beta']:g}"
+            f"{record['beta']:g}\n(main analysis)" if index == primary else f"{record['beta']:g}"
             for index, record in enumerate(records)
         ])
         ax.get_xticklabels()[primary].set_fontweight("bold")
@@ -3254,6 +3272,33 @@ def _fusion_exponent_row(ax_phantom, ax_ncf, records, basis_title):
         # so the colour split continues past the edge of the plotting area.
         ax.set_ylabel(ylabel, color=colour)
         span = high.max() - low.min()
+        if tempered is not None and ax is ax_ncf:
+            # the same quantity measured against the neural evidence at each exponent, a dashed
+            # line with filled squares (the reported series keeps its circles); the two sit on
+            # one point at exponent 1
+            ax.plot(tempered["beta"], tempered["estimate"], color=colour, lw=1.0, ls=(0, (4, 2)),
+                    zorder=3)
+            ax.errorbar(tempered["beta"], tempered["estimate"],
+                        yerr=[tempered["estimate"] - tempered["low"],
+                              tempered["high"] - tempered["estimate"]], fmt="none",
+                        ecolor=colour, elinewidth=0.9, capsize=2.0, zorder=3)
+            ax.scatter(tempered["beta"], tempered["estimate"], s=17, marker="s", color=colour,
+                       edgecolor="white", linewidths=0.6, zorder=7)
+            low = np.minimum(low, tempered["low"])
+            high = np.maximum(high, tempered["high"])
+            span = high.max() - low.min()
+            ax.legend(
+                handles=[
+                    Line2D([], [], color=colour, lw=1.1, alpha=0.45, marker="o", ms=5.2,
+                           mfc="white", mec=colour, mew=1.2,
+                           label="Measured against the neural posterior\nat exponent 1 (as reported)"),
+                    Line2D([], [], color=colour, lw=1.0, ls=(0, (4, 2)), marker="s", ms=3.6,
+                           mfc=colour, mec="white", mew=0.5,
+                           label="Measured against the neural evidence\nat the same exponent"),
+                ],
+                loc="lower right", frameon=False, fontsize=6.4, labelspacing=0.7,
+                handlelength=2.6, borderaxespad=0.2,
+            )
         ax.set_ylim(low.min() - 0.14 * span, high.max() + 0.10 * span)
         ax.grid(axis="y", color="#E5E7EB", lw=0.6)
         ax.set_axisbelow(True)
@@ -3273,16 +3318,22 @@ def efigure1(digest, attribution):
     is exactly 2**-2 through 2**2, so a log10 axis would cluster four of the five points near
     the origin. Base 2 places every grid point at an integer power, so all five land evenly
     spaced with genuine numerical meaning instead of an arbitrary equal-spacing convention.
-    The calibrated row is additive, alongside the raw row, not a replacement for it: raw
-    fusion remains the basis every other sensitivity analysis in this supplement is computed
-    on.
+    The calibrated row stands beside the raw row, not in its place: raw fusion remains the basis every other
+    sensitivity analysis in the supplement is computed on.
+
+    Panel d also draws the same quantity measured against the neural evidence at each exponent
+    (the tempered reference of results/digests/ncf_measurement_digest.json) as a second,
+    dashed series; it coincides with the reported series at an exponent of 1.
     """
     records = _fusion_exponent_points(digest, attribution)
     records_calibrated = _fusion_exponent_points_calibrated(digest)
 
     fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.8))
     _fusion_exponent_row(axes[0, 0], axes[0, 1], records, "Raw, uncalibrated fusion")
-    _fusion_exponent_row(axes[1, 0], axes[1, 1], records_calibrated, "Calibrated fusion")
+    tempered = tempered_ncf_series(
+        json.loads(NCF_MEASUREMENT_DIGEST.read_text()), records_calibrated)
+    _fusion_exponent_row(axes[1, 0], axes[1, 1], records_calibrated, "Calibrated fusion",
+                         tempered=tempered)
     panel(axes[0, 0], "a")
     panel(axes[0, 1], "b")
     panel(axes[1, 0], "c")

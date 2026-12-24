@@ -1,0 +1,915 @@
+{
+  "description": "Oracle correction of one uncorrected error in simulated conversational spelling (SWLDA, keyed draws, no correction policy, out-of-fold temperatures): downstream errors prevented per corrected error, and whether ranking errors by prior share (1 - NCF) at the index selects errors whose correction prevents more downstream errors than conventional confidence measures at equal budgets",
+  "config_sha256": "a87867c04302f7a9de1cd9b4ab5fb3542703471b3e3225dd5b6cae9d68278143",
+  "seed": 20261217,
+  "bootstrap_replicates": 2000,
+  "primary_budget": "budget_10",
+  "units": {
+    "downstream_effect": "downstream character errors prevented per corrected error (participant-equal mean over events; positive = fewer errors)",
+    "utilities": "downstream errors prevented by the selected events, per participant",
+    "prior_share_minus": "paired difference in utility, prior-share ranking minus comparator"
+  },
+  "models": {
+    "ngram5_kn": {
+      "passes": 5,
+      "messages": 655,
+      "n_participants": 47,
+      "participants_with_events": 44,
+      "n_events": 22577,
+      "events": {
+        "positive": 10478,
+        "negative": 5848,
+        "zero": 6251
+      },
+      "positions": {
+        "affected": 89900,
+        "prevented": 52436,
+        "induced": 37464
+      },
+      "downstream_effect": {
+        "estimate": 0.6499410286404853,
+        "ci_low": 0.5433678893422835,
+        "ci_high": 0.7705089797527016
+      },
+      "downstream_effect_10": {
+        "estimate": 0.6544954386980116,
+        "ci_low": 0.5492690989787604,
+        "ci_high": 0.7675469933138772
+      },
+      "eligible_participants_by_fold": {
+        "0": 9,
+        "1": 7,
+        "2": 9,
+        "3": 10,
+        "4": 9
+      },
+      "ranking": {
+        "budget_05": {
+          "selected_events": 1131,
+          "eligible_events": 22577,
+          "fraction": 0.050095229658502015,
+          "utilities": {
+            "prior_share": 1.1787234042553194,
+            "neural_top_p": 1.9446808510638298,
+            "neural_margin": 2.1957446808510643,
+            "fused_entropy": 5.238297872340425,
+            "disagreement": 2.4978723404255323,
+            "random": 3.1919267270954665
+          },
+          "prior_share_minus": {
+            "neural_top_p": {
+              "estimate": -0.7659574468085104,
+              "ci_low": -2.480957446808511,
+              "ci_high": 0.557553191489361
+            },
+            "neural_margin": {
+              "estimate": -1.017021276595745,
+              "ci_low": -2.685212765957447,
+              "ci_high": 0.3703191489361698
+            },
+            "fused_entropy": {
+              "estimate": -4.059574468085105,
+              "ci_low": -5.9234042553191495,
+              "ci_high": -1.6889361702127683
+            },
+            "disagreement": {
+              "estimate": -1.319148936170213,
+              "ci_low": -3.025638297872341,
+              "ci_high": 0.24691489361702057
+            },
+            "random": {
+              "estimate": -2.0132033228401474,
+              "ci_low": -3.0905836068754735,
+              "ci_high": -0.34238944912475006
+            }
+          }
+        },
+        "budget_10": {
+          "selected_events": 2260,
+          "eligible_events": 22577,
+          "fraction": 0.10010187358816494,
+          "utilities": {
+            "prior_share": 3.3489361702127654,
+            "neural_top_p": 3.791489361702128,
+            "neural_margin": 4.548936170212766,
+            "fused_entropy": 8.702127659574467,
+            "disagreement": 5.723404255319149,
+            "random": 6.3778433191037935
+          },
+          "prior_share_minus": {
+            "neural_top_p": {
+              "estimate": -0.4425531914893628,
+              "ci_low": -3.246914893617022,
+              "ci_high": 0.8979787234042551
+            },
+            "neural_margin": {
+              "estimate": -1.2000000000000006,
+              "ci_low": -3.622340425531916,
+              "ci_high": 0.15744680851063783
+            },
+            "fused_entropy": {
+              "estimate": -5.353191489361702,
+              "ci_low": -8.940531914893617,
+              "ci_high": -2.459574468085107
+            },
+            "disagreement": {
+              "estimate": -2.374468085106384,
+              "ci_low": -4.9490425531914894,
+              "ci_high": -0.2805319148936185
+            },
+            "random": {
+              "estimate": -3.028907148891028,
+              "ci_low": -4.798223364869827,
+              "ci_high": -1.16275588351439
+            }
+          }
+        },
+        "budget_20": {
+          "selected_events": 4517,
+          "eligible_events": 22577,
+          "fraction": 0.20007086858307127,
+          "utilities": {
+            "prior_share": 7.7531914893617015,
+            "neural_top_p": 8.919148936170213,
+            "neural_margin": 9.63404255319149,
+            "fused_entropy": 16.55744680851064,
+            "disagreement": 12.246808510638301,
+            "random": 12.746601963114754
+          },
+          "prior_share_minus": {
+            "neural_top_p": {
+              "estimate": -1.1659574468085117,
+              "ci_low": -5.771702127659574,
+              "ci_high": 0.5319148936170213
+            },
+            "neural_margin": {
+              "estimate": -1.8808510638297884,
+              "ci_low": -5.889574468085109,
+              "ci_high": 0.017127659574467713
+            },
+            "fused_entropy": {
+              "estimate": -8.80425531914894,
+              "ci_low": -13.379361702127664,
+              "ci_high": -4.906063829787234
+            },
+            "disagreement": {
+              "estimate": -4.4936170212766,
+              "ci_low": -7.127765957446808,
+              "ci_high": -1.0126595744680849
+            },
+            "random": {
+              "estimate": -4.993410473753053,
+              "ci_low": -7.352372158112659,
+              "ci_high": -2.539013966680254
+            }
+          }
+        }
+      },
+      "raw": {
+        "code_sha256": {
+          "scripts/error_propagation.py": "46abafa50106560a93725478302e99aae33e373fcd416a215d04f4ee4c157c18",
+          "scripts/free_composition.py": "2c828db71c9222dcb55a604e512ffc2f060bea27ec8984f65408a4d1cb04f2da",
+          "authorship/replay.py": "396102149a2bbd128c17fb47f036c0e89486c3a690198e25d64d14fc6540d66d",
+          "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+          "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+          "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95"
+        },
+        "prior_meta": {
+          "prior": "ngram5_kn",
+          "order": 5,
+          "corpus": "brown"
+        },
+        "environment": {
+          "python": "3.9.6",
+          "numpy": "2.0.2",
+          "pandas": "2.3.3",
+          "scipy": "1.13.1",
+          "scikit_learn": "1.6.1",
+          "statsmodels": "0.14.6",
+          "pyarrow": "21.0.0",
+          "machine": "arm64",
+          "platform": "Darwin",
+          "threads": {
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null,
+            "MKL_NUM_THREADS": null
+          }
+        },
+        "shards": {
+          "sources": {
+            "ngram5_run": {
+              "units": 1396,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": null,
+                  "OPENBLAS_NUM_THREADS": null,
+                  "VECLIB_MAXIMUM_THREADS": null,
+                  "MKL_NUM_THREADS": null
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_00": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_01": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_02": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_03": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_04": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_05": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_06": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_07": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_08": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_09": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_10": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_11": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_12": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_13": {
+              "units": 118,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_14": {
+              "units": 117,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_15a": {
+              "units": 39,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_15b": {
+              "units": 39,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            },
+            "shard_15c": {
+              "units": 39,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": "1",
+                  "OPENBLAS_NUM_THREADS": "1",
+                  "VECLIB_MAXIMUM_THREADS": "1",
+                  "MKL_NUM_THREADS": "1"
+                }
+              },
+              "device": null,
+              "seed_caches": {}
+            }
+          },
+          "device_change_allowed": false,
+          "overlap": {
+            "units": 263,
+            "bytes_equal": 263,
+            "values_equal": 263
+          }
+        }
+      }
+    },
+    "reference_prior": {
+      "passes": 2,
+      "messages": 655,
+      "n_participants": 47,
+      "participants_with_events": 43,
+      "n_events": 7005,
+      "events": {
+        "positive": 1650,
+        "negative": 1114,
+        "zero": 4241
+      },
+      "positions": {
+        "affected": 6310,
+        "prevented": 3538,
+        "induced": 2772
+      },
+      "downstream_effect": {
+        "estimate": 0.12389294160482967,
+        "ci_low": 0.07628012351214765,
+        "ci_high": 0.1674938006744396
+      },
+      "downstream_effect_10": {
+        "estimate": 0.08873367292078456,
+        "ci_low": 0.06130985849398284,
+        "ci_high": 0.11573693691358798
+      },
+      "eligible_participants_by_fold": {
+        "0": 9,
+        "1": 7,
+        "2": 9,
+        "3": 10,
+        "4": 8
+      },
+      "ranking": {
+        "budget_05": {
+          "selected_events": 353,
+          "eligible_events": 7005,
+          "fraction": 0.050392576730906496,
+          "utilities": {
+            "prior_share": -0.2765957446808511,
+            "neural_top_p": -0.010638297872340425,
+            "neural_margin": 0.2765957446808511,
+            "fused_entropy": 0.22340425531914893,
+            "disagreement": 0.19148936170212766,
+            "random": 0.4103253220625541
+          },
+          "prior_share_minus": {
+            "neural_top_p": {
+              "estimate": -0.26595744680851063,
+              "ci_low": -0.6170212765957447,
+              "ci_high": 0.776861702127658
+            },
+            "neural_margin": {
+              "estimate": -0.5531914893617021,
+              "ci_low": -1.1595744680851063,
+              "ci_high": 0.425531914893617
+            },
+            "fused_entropy": {
+              "estimate": -0.5,
+              "ci_low": -0.8723404255319149,
+              "ci_high": 0.7981382978723389
+            },
+            "disagreement": {
+              "estimate": -0.46808510638297873,
+              "ci_low": -1.0319148936170213,
+              "ci_high": 0.57473404255319
+            },
+            "random": {
+              "estimate": -0.6869210667434051,
+              "ci_low": -1.1249964399208683,
+              "ci_high": 0.33545930867805934
+            }
+          }
+        },
+        "budget_10": {
+          "selected_events": 703,
+          "eligible_events": 7005,
+          "fraction": 0.10035688793718772,
+          "utilities": {
+            "prior_share": 0.1276595744680851,
+            "neural_top_p": 0.06382978723404255,
+            "neural_margin": 0.5531914893617021,
+            "fused_entropy": 0.0851063829787234,
+            "disagreement": 1.127659574468085,
+            "random": 0.8173887563002127
+          },
+          "prior_share_minus": {
+            "neural_top_p": {
+              "estimate": 0.06382978723404255,
+              "ci_low": -0.7978723404255319,
+              "ci_high": 0.9680851063829787
+            },
+            "neural_margin": {
+              "estimate": -0.4255319148936171,
+              "ci_low": -1.3622340425531914,
+              "ci_high": 0.6385638297872326
+            },
+            "fused_entropy": {
+              "estimate": 0.042553191489361694,
+              "ci_low": -1.3191489361702127,
+              "ci_high": 1.1063829787234043
+            },
+            "disagreement": {
+              "estimate": -1.0,
+              "ci_low": -1.8085106382978724,
+              "ci_high": 0.6595744680851063
+            },
+            "random": {
+              "estimate": -0.6897291818321276,
+              "ci_low": -1.6379870133347756,
+              "ci_high": 0.5418717766803232
+            }
+          }
+        },
+        "budget_20": {
+          "selected_events": 1403,
+          "eligible_events": 7005,
+          "fraction": 0.20028551034975017,
+          "utilities": {
+            "prior_share": 1.0851063829787233,
+            "neural_top_p": -0.13829787234042554,
+            "neural_margin": 0.6808510638297872,
+            "fused_entropy": 0.5425531914893617,
+            "disagreement": 1.553191489361702,
+            "random": 1.6307550249589062
+          },
+          "prior_share_minus": {
+            "neural_top_p": {
+              "estimate": 1.2234042553191489,
+              "ci_low": -0.09574468085106383,
+              "ci_high": 1.851063829787234
+            },
+            "neural_margin": {
+              "estimate": 0.4042553191489361,
+              "ci_low": -0.9470744680851063,
+              "ci_high": 1.5
+            },
+            "fused_entropy": {
+              "estimate": 0.5425531914893617,
+              "ci_low": -0.6382978723404256,
+              "ci_high": 1.9045212765957433
+            },
+            "disagreement": {
+              "estimate": -0.46808510638297873,
+              "ci_low": -2.085372340425532,
+              "ci_high": 1.0853723404255304
+            },
+            "random": {
+              "estimate": -0.5456486419801829,
+              "ci_low": -1.8272031624300493,
+              "ci_high": 1.1010750378578544
+            }
+          }
+        }
+      },
+      "raw": {
+        "code_sha256": {
+          "scripts/error_propagation.py": "46abafa50106560a93725478302e99aae33e373fcd416a215d04f4ee4c157c18",
+          "scripts/free_composition.py": "2c828db71c9222dcb55a604e512ffc2f060bea27ec8984f65408a4d1cb04f2da",
+          "authorship/replay.py": "396102149a2bbd128c17fb47f036c0e89486c3a690198e25d64d14fc6540d66d",
+          "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+          "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+          "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95"
+        },
+        "prior_meta": {
+          "prior": "Qwen/Qwen2.5-32B",
+          "checkpoint_revision": "1818d35814b8319459f4bd55ed1ac8709630f003",
+          "device": "mps",
+          "dtype": "float16",
+          "word_boundary_aware": true
+        },
+        "environment": {
+          "python": "3.9.6",
+          "numpy": "2.0.2",
+          "pandas": "2.3.3",
+          "scipy": "1.13.1",
+          "scikit_learn": "1.6.1",
+          "statsmodels": "0.14.6",
+          "pyarrow": "21.0.0",
+          "machine": "arm64",
+          "platform": "Darwin",
+          "threads": {
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null,
+            "MKL_NUM_THREADS": null
+          }
+        },
+        "shards": {
+          "sources": {
+            "reference_run_a": {
+              "units": 910,
+              "environment": {
+                "python": "3.9.6",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "arm64",
+                "platform": "Darwin",
+                "threads": {
+                  "OMP_NUM_THREADS": null,
+                  "OPENBLAS_NUM_THREADS": null,
+                  "VECLIB_MAXIMUM_THREADS": null,
+                  "MKL_NUM_THREADS": null
+                }
+              },
+              "device": "mps",
+              "seed_caches": {
+                "output/g1/prior_cache_wb.parquet": "fa4843042c952a57558d1ca5581e0c08d7015d89129ceeae444e12ebd63778c2"
+              }
+            },
+            "reference_run_b": {
+              "units": 400,
+              "environment": {
+                "python": "3.12.13",
+                "numpy": "2.0.2",
+                "pandas": "2.3.3",
+                "scipy": "1.13.1",
+                "scikit_learn": "1.6.1",
+                "statsmodels": "0.14.6",
+                "pyarrow": "21.0.0",
+                "machine": "aarch64",
+                "platform": "Linux",
+                "threads": {
+                  "OMP_NUM_THREADS": "4",
+                  "OPENBLAS_NUM_THREADS": null,
+                  "VECLIB_MAXIMUM_THREADS": null,
+                  "MKL_NUM_THREADS": null
+                }
+              },
+              "device": "cuda",
+              "seed_caches": {}
+            }
+          },
+          "device_change_allowed": true,
+          "overlap": {
+            "units": 0,
+            "bytes_equal": 0,
+            "values_equal": 0
+          }
+        }
+      }
+    }
+  },
+  "prior_share_lower_bounds_above_zero": {
+    "ngram5_kn": {
+      "neural_top_p": false,
+      "neural_margin": false,
+      "fused_entropy": false,
+      "disagreement": false
+    },
+    "reference_prior": {
+      "neural_top_p": false,
+      "neural_margin": false,
+      "fused_entropy": false,
+      "disagreement": false
+    }
+  },
+  "all_lower_bounds_above_zero": false,
+  "code_sha": "3851a182f35c64f4a0b10ab720f08287249766c4",
+  "code_dirty": false,
+  "code_files_sha256": {
+    "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+    "scripts/propagation_digest.py": "fe82a5953de80c224bcff89212d2d92ab0d3917d2d0f83e05bb8d7bd0231c0d2"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "statsmodels": "0.14.6",
+    "pyarrow": "21.0.0",
+    "machine": "arm64",
+    "platform": "Darwin",
+    "threads": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  }
+}

@@ -17,7 +17,6 @@
 # Partition/account: gpu_sun/sun_hs285_contrib (contributed hardware) is the default below.
 # The partition guard below also accepts the shared `gpu` partition; override with
 # --partition/--account on the sbatch command line if the default queue is congested.
-# Replace <scratch> below with the path of your cluster scratch directory.
 #SBATCH --job-name=auth_emitted_ctx
 #SBATCH --partition=gpu_sun
 #SBATCH --account=sun_hs285_contrib
@@ -25,7 +24,9 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=128G
 #SBATCH --time=8:00:00
-#SBATCH --output=<scratch>/authorship_emitted_context/logs/%x_%j.out
+# Slurm's own stdout/stderr file goes to the submit folder; the job also writes its own immutable log
+# under $RUN_ROOT/logs. Pass --output to sbatch to place the Slurm file elsewhere.
+#SBATCH --output=%x_%j.out
 
 set -Eeuo pipefail
 
@@ -44,10 +45,11 @@ export PYTHONHASHSEED="$SEED"
 export CUBLAS_WORKSPACE_CONFIG=":4096:8"
 export TOKENIZERS_PARALLELISM=false
 export HF_HUB_ENABLE_HF_TRANSFER=0
-export HF_HOME="${HF_HOME:-<scratch>/hf_cache}"
-SOURCE_ROOT="${SOURCE_ROOT:-<scratch>/authorship}"
-RUN_ROOT="${RUN_ROOT:-<scratch>/authorship_emitted_context}"
-PYTHON="${PYTHON:-<scratch>/idrift_env/bin/python}"
+: "${HF_HOME:?set the Hugging Face cache folder (a scratch folder with room for the 32B checkpoint)}"
+: "${SOURCE_ROOT:?set the folder that holds this repository checkout}"
+: "${RUN_ROOT:?set the run folder for the code copy, results, status record and logs}"
+: "${PYTHON:?set the interpreter of the GPU environment}"
+export HF_HOME
 
 CODE_ROOT="$RUN_ROOT/code"
 RESULT_ROOT="$RUN_ROOT/results"
@@ -235,7 +237,7 @@ for values in frame["p_lm"]:
 ## numerically near-identical to one source distribution, floating-point cancellation in that
 ## direct-formula computation can leave the corresponding term a few ULPs below zero, pushing
 ## ncf a few ULPs outside [0, 1]. This is a property of the existing, already-used KL formula
-## (present in the primary intended-context attribution too, just never gated this strictly
+## (present in the primary intended-context attribution too, just never checked this strictly
 ## there), not a defect in this sequential scorer -- so tolerate it at float64-noise scale
 ## (1e-6, several orders above the largest observed violation) while still failing loudly on
 ## any real, large-magnitude violation that would indicate an actual bug.

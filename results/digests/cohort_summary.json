@@ -33,11 +33,11 @@
     },
     {
       "session": "bigP3BCI-data/StudyB/B_03/SE001/Test/CB/B_03_SE001_CB_Test12.edf",
-      "reason": "missing channels in bigP3BCI-data/StudyB/B_03/SE001/Test/CB/B_03_SE001_CB_Test12.edf: 9_6_6"
+      "reason": "missing channels in data/source_cache/bigP3BCI-data/StudyB/B_03/SE001/Test/CB/B_03_SE001_CB_Test12.edf: 9_6_6"
     },
     {
       "session": "bigP3BCI-data/StudyB/B_03/SE001/Test/CB/B_03_SE001_CB_Test16.edf",
-      "reason": "missing channels in bigP3BCI-data/StudyB/B_03/SE001/Test/CB/B_03_SE001_CB_Test16.edf: 9_6_6"
+      "reason": "missing channels in data/source_cache/bigP3BCI-data/StudyB/B_03/SE001/Test/CB/B_03_SE001_CB_Test16.edf: 9_6_6"
     }
   ]
 }

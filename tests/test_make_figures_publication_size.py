@@ -29,15 +29,18 @@ from matplotlib.patches import FancyBboxPatch  # noqa: E402
 from matplotlib.text import Text  # noqa: E402
 
 import make_figures  # noqa: E402
-from make_figures import apply_style, figure1, figure3, figure4  # noqa: E402
+from make_figures import apply_style, figure1, figure2, figure3, figure4  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
 DIGEST = PROJECT / "output" / "stats_digest.json"
-FIGURES = PROJECT / "output" / "figures"
+FIGURES = PROJECT / "results" / "figures"  # the committed figures; output/ is not in the repository
+ATTRIBUTION = PROJECT / "output" / "intermediate" / "attribution.parquet"
 
 MM_PER_INCH = 25.4
 SAVE_PAD_IN = 0.08          # what hochberg_kit.save passes as pad_inches
 DOUBLE_COLUMN_MM = 183.0    # Nature Portfolio's full double-column width
+FIGURE_MAX_WIDTH_MM = 180.0  # the budget every main-text figure is held to
+SIZED_FIGURES = ["Figure1", "Figure2", "Figure3", "Figure4"]
 FINAL_SIZE_FLOOR_PT = 5.0   # and the smallest type it accepts at final size
 # The margin this file exists to hold. Not a journal number: the floor above is. 183 mm is the
 # widest a double-column figure is printed, so a figure that only just clears 5 pt there has no
@@ -104,6 +107,10 @@ def measured():
         # default.
         apply_style()
         figure1(digest)
+        if ATTRIBUTION.exists():
+            import pandas as pd
+
+            figure2(digest, pd.read_parquet(ATTRIBUTION))
         figure3(digest)
         figure4(digest)
     finally:
@@ -111,8 +118,10 @@ def measured():
     return captured
 
 
-@pytest.mark.parametrize("figure", ["Figure1", "Figure3", "Figure4"])
+@pytest.mark.parametrize("figure", SIZED_FIGURES)
 def test_the_rendered_figure_fits_the_double_column_it_is_printed_in(measured, figure):
+    if figure not in measured:
+        pytest.skip(f"{figure} needs output/intermediate/attribution.parquet")
     width = measured[figure]["width_mm"]
     assert width <= DOUBLE_COLUMN_MM, (
         f"{figure} renders {width:.1f} mm wide, past the {DOUBLE_COLUMN_MM:.0f} mm double "
@@ -120,8 +129,24 @@ def test_the_rendered_figure_fits_the_double_column_it_is_printed_in(measured, f
     )
 
 
-@pytest.mark.parametrize("figure", ["Figure1", "Figure3", "Figure4"])
+@pytest.mark.parametrize("figure", SIZED_FIGURES)
+def test_every_main_text_figure_is_no_wider_than_180_mm(measured, figure):
+    """Each is exported at its own tight bounding box plus the save pad. The box is the union of
+    the axes and the ink, so a strip of empty axes on one side, or a note or label hanging off
+    the other, adds to the width without adding anything to look at (Figure 1's 6.9 in
+    schematic axes, Figure 2's one-line panel b note, Figure 4's panel d annotation)."""
+    if figure not in measured:
+        pytest.skip(f"{figure} needs output/intermediate/attribution.parquet")
+    width = measured[figure]["width_mm"]
+    assert width <= FIGURE_MAX_WIDTH_MM, (
+        f"{figure} renders {width:.1f} mm wide, over the {FIGURE_MAX_WIDTH_MM:.0f} mm budget"
+    )
+
+
+@pytest.mark.parametrize("figure", SIZED_FIGURES)
 def test_the_smallest_type_clears_the_final_size_floor_with_margin(measured, figure):
+    if figure not in measured:
+        pytest.skip(f"{figure} needs output/intermediate/attribution.parquet")
     final = measured[figure]["smallest_pt_at_final_size"]
     assert final >= FINAL_SIZE_FLOOR_PT + REQUIRED_MARGIN_PT, (
         f"{figure}'s smallest type measures {final:.2f} pt once the figure is laid into a "
@@ -133,7 +158,7 @@ def test_the_smallest_type_clears_the_final_size_floor_with_margin(measured, fig
 
 @pytest.mark.parametrize("figure", ["Figure1", "Figure3", "Figure4"])
 def test_the_committed_png_is_the_width_this_code_renders(measured, figure):
-    """The figure in output/figures is the artifact that gets published, not the one this
+    """The figure in results/figures is the artifact that gets published, not the one this
     process just drew. If they have drifted apart, the measurements above are about a file
     nobody is going to publish."""
     png = FIGURES / f"{figure}.png"
@@ -196,16 +221,17 @@ def _panel_d_axes(fig):
 
 
 def test_panel_d_draws_both_co_primary_estimates_as_points_with_intervals(figure1_live):
-    """Panel d is a chart, not styled text: one dot (or, for the 21-model ladder range, one
-    open circle) and one interval bar per row on a shared percentage axis, three rows per
-    co-primary measure (the reference prior's own full-cohort estimate, the highest-fidelity
-    archive subset, and the range across the full neural ladder). This asserts the marks themselves exist - 6 dots, 6
+    """Panel d is a chart, not styled text: one dot (or, for the 21-model ladder range, one open
+    circle) and one interval bar per row on a shared percentage axis, three rows per
+    co-primary measure: the logistic
+    decoder's full-cohort estimate, the rebuilt online classifier's, and the range across the
+    full neural ladder. This asserts the marks themselves exist - 6 dots, 6
     error bars, every interval bracketing its own estimate - so a future edit cannot quietly
     return the panel to text, or drop one of the three widths of evidence back to two.
     """
     d_axis = _panel_d_axes(figure1_live)
 
-    # The range rows are drawn with the same "o" marker as the reference and fidelity rows,
+    # The range rows are drawn with the same "o" marker as the two decoder rows,
     # open rather than filled (see figure1()'s panel d loop), so this counts marker shape,
     # not fill: all 6 rows use a circle.
     dots = [line for line in d_axis.lines if line.get_marker() == "o"]
@@ -225,6 +251,52 @@ def test_panel_d_draws_both_co_primary_estimates_as_points_with_intervals(figure
         )
     assert max(high for _, _, high in intervals) <= d_axis.get_xlim()[1], (
         "panel d's widest interval runs past its own axis, so the whisker is clipped"
+    )
+
+
+def test_the_panel_c_card_border_is_not_clipped_at_the_axes_edge(figure1_live):
+    """The view translation puts the card's right edge on the axes boundary, where a clipped
+    border loses its outer half and draws thinner than the other three. The card is the one box
+    that reaches the boundary, so its border is drawn unclipped."""
+    ax = figure1_live.axes[0]
+    renderer = figure1_live.canvas.get_renderer()
+    axes_right = ax.get_window_extent(renderer).x1
+    edge = [
+        patch for patch in ax.patches
+        if isinstance(patch, FancyBboxPatch)
+        and abs(patch.get_window_extent(renderer).x1 - axes_right) < 3.0
+    ]
+    assert len(edge) == 1, f"expected the panel c card on the axes boundary, found {len(edge)}"
+    assert edge[0].get_clip_on() is False
+
+
+def test_panel_d_draws_the_two_decoder_rows_at_equal_weight(figure1_live):
+    """The logistic decoder's row and the rebuilt online classifier's row carry the same type,
+    colour, dot, interval and printed value: neither is the one the panel leads with."""
+    ax = figure1_live.axes[0]
+    d_axis = _panel_d_axes(figure1_live)
+    logistic = [t for t in ax.texts if t.get_text().startswith("Logistic")]
+    rebuilt = [t for t in ax.texts if t.get_text().startswith("SWLDA")]
+    assert len(logistic) == len(rebuilt) == 2
+    for one, other in zip(logistic, rebuilt):
+        assert one.get_fontsize() == other.get_fontsize()
+        assert one.get_fontweight() == other.get_fontweight() == "bold"
+        assert one.get_color() == other.get_color()
+    dots = [line for line in d_axis.lines if line.get_marker() == "o"]
+    containers = d_axis.containers
+    for first, second in ((0, 1), (3, 4)):
+        assert dots[first].get_markersize() == dots[second].get_markersize()
+        assert dots[first].get_color() == dots[second].get_color()
+        assert (containers[first].lines[2][0].get_linewidth()
+                == containers[second].lines[2][0].get_linewidth())
+    # the printed values (the percentages) of the two rows share one size and weight
+    values = {}
+    for text in ax.texts:
+        if text.get_text().endswith("%") and text.get_text()[:-1].replace(".", "").isdigit():
+            values.setdefault((text.get_fontsize(), text.get_fontweight()), []).append(text)
+    sizes = sorted(size for size, _ in values)
+    assert 9.6 in sizes and len(values[(9.6, "bold")]) == 4, (
+        "expected the four decoder rows' values at one size, bold"
     )
 
 
