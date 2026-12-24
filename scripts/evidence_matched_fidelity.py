@@ -43,8 +43,8 @@ STORED = PROJECT / "results" / "digests" / "agreement_subsets_digest.json"
 LENGTHS = (6, 9, 12, 18, 27, 36, 54, 72, 90, 126)
 FULL = 10_000
 OTHER_DECODERS = ("logistic", "swlda16", "pool", "xdawn_riemann", "eegnet")
-MEASURES = ("accuracy", "prior_share", "rescue", "capture", "entropy")
-OUTCOMES = ("prior_share", "rescue", "capture")
+MEASURES = ("accuracy", "prior_share", "rescue", "capture", "entropy", "neural_bits", "model_bits")
+OUTCOMES = ("prior_share", "rescue", "capture", "model_fraction")   # the last is a ratio of mean bits, 1 minus pooled NCF
 THRESHOLDS = {"ge90": (9, 10), "ge80": (4, 5)}
 
 
@@ -59,13 +59,24 @@ def calibrate(rows, targets, folds, fit_rows=None):
     return out
 
 
+def divergence(f, other):
+    """D(f || other) of each row, in bits."""
+    f, other = np.maximum(f, 1e-300), np.maximum(other, 1e-300)
+    return (f * np.log2(f / other)).sum(1)
+
+
+def with_fraction(means):
+    """Group means with the unique-model fraction, the model's mean bits over those of both sources."""
+    return {**means, "model_fraction": means["model_bits"] / (means["model_bits"] + means["neural_bits"])}
+
+
 def measures(neural, prior, targets):
     fused = fuse_rows(neural, prior)
     n_ok, f_ok = neural.argmax(1) == targets, fused.argmax(1) == targets
     floored = np.maximum(neural, 1e-12)
     return {"accuracy": n_ok.astype(float), "prior_share": prior_share_variants(fused, neural, prior, "kl"),
             "rescue": (f_ok & ~n_ok).astype(float), "capture": (n_ok & ~f_ok).astype(float),
-            "entropy": -(floored * np.log2(floored)).sum(1)}
+            "entropy": -(floored * np.log2(floored)).sum(1), "neural_bits": divergence(fused, prior), "model_bits": divergence(fused, neural)}
 
 
 def participant_matrix(values, mask, groups, participants):
@@ -94,11 +105,11 @@ def interval(draws):
 
 def compare(curve_rows, low_rows, high, low, groups, weights, participants, on="accuracy"):
     """Matched comparison: ``curve_rows`` is one measures dict per length (last = full), read in ``high`` rows."""
-    names = MEASURES
-    hi = {m: np.column_stack([participant_matrix(r[m], high, groups, participants) for r in curve_rows]) for m in names}
-    lo = {m: participant_matrix(low_rows[m], low, groups, participants)[:, None] for m in names}
+    names = (*MEASURES, "model_fraction")
+    hi = {m: np.column_stack([participant_matrix(r[m], high, groups, participants) for r in curve_rows]) for m in MEASURES}
+    lo = {m: participant_matrix(low_rows[m], low, groups, participants)[:, None] for m in MEASURES}
     every = np.vstack([np.ones(len(participants)), weights])
-    hi_c, lo_c = ({m: group_curves(v, every) for m, v in d.items()} for d in (hi, lo))
+    hi_c, lo_c = (with_fraction({m: group_curves(v, every) for m, v in d.items()}) for d in (hi, lo))
     reps = [match_groups({m: hi_c[m][r] for m in names}, {m: float(lo_c[m][r, 0]) for m in names}, OUTCOMES, on)
             for r in range(len(every))]
     out = {"matched_on": on, "n_high": int(high.sum()), "n_low": int(low.sum()),

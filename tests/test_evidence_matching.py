@@ -52,3 +52,37 @@ def test_same_curve_in_both_groups_leaves_no_difference():
     out = match_groups({"accuracy": acc, "prior_share": share}, {"accuracy": .5, "prior_share": .2}, ("prior_share",))
     assert out["prior_share"]["remaining"] == pytest.approx(0.0)
     assert out["prior_share"]["explained"] == pytest.approx(1.0)
+
+
+def test_the_unique_model_fraction_is_a_ratio_of_mean_bits_not_a_mean_of_ratios():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import evidence_matched_fidelity as e
+
+    groups = np.array(["a", "a", "b", "b", "c", "c", "d", "d"], dtype=object)
+    high, low = np.isin(groups, ["a", "b"]), np.isin(groups, ["c", "d"])
+    rows = lambda accuracy, neural, model: {"accuracy": np.full(8, accuracy), "prior_share": np.full(8, 0.1), "rescue": np.zeros(8), "capture": np.zeros(8),  # noqa: E731
+                                            "entropy": np.ones(8), "neural_bits": np.array(neural, float), "model_bits": np.array(model, float)}
+    short = rows(0.5, [1, 1, 3, 3, 9, 9, 9, 9], [1, 1, 1, 1, 9, 9, 9, 9])          # high group: 2 neural and 1 model bits on average
+    full = rows(0.9, [4, 4, 4, 4, 1, 1, 5, 5], [0, 0, 0, 0, 1, 1, 0, 0])           # low group, all flashes: 3 and 0.5
+    full["accuracy"] = np.where(low, 0.5, 0.9)
+    out = e.compare([short, full], full, high, low, groups, np.ones((3, 4)), np.array(["a", "b", "c", "d"], dtype=object))
+    of = out["outcomes"]["model_fraction"]
+    assert abs(of["matched"]["estimate"] - 1 / 3) < 1e-12 and abs(of["low"]["estimate"] - 0.5 / 3.5) < 1e-12      # the mean of ratios would be 0.375 and 0.25
+    assert abs(of["remaining"]["estimate"] - (0.5 / 3.5 - 1 / 3)) < 1e-12
+
+
+def test_measures_give_the_two_divergences_in_bits():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import evidence_matched_fidelity as e
+
+    rng = np.random.default_rng(1)
+    q, p = rng.dirichlet(np.ones(36), 5), rng.dirichlet(np.ones(36), 5)
+    f = q * p / (q * p).sum(1, keepdims=True)
+    m = e.measures(q, p, np.zeros(5, int))
+    assert np.allclose(m["neural_bits"], (f * np.log2(f / p)).sum(1)) and np.allclose(m["model_bits"], (f * np.log2(f / q)).sum(1))

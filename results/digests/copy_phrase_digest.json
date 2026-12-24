@@ -1,0 +1,488 @@
+{
+ "by_state": {
+  "after a deletion": {
+   "counts": {
+    "P1": [
+     14,
+     17
+    ],
+    "P2": [
+     12,
+     26
+    ],
+    "P3": [
+     17,
+     20
+    ],
+    "P4": [
+     0,
+     0
+    ],
+    "P5": [
+     18,
+     24
+    ]
+   },
+   "if_unknown_right": 0.723404255319149,
+   "if_unknown_wrong": 0.648936170212766,
+   "mean_of_participants": {
+    "ci_high": 0.8411764705882353,
+    "ci_low": 0.5520361990950227,
+    "estimate": 0.7212669683257918
+   },
+   "participants": {
+    "P1": 0.8235294117647058,
+    "P2": 0.46153846153846156,
+    "P3": 0.85,
+    "P4": null,
+    "P5": 0.75
+   },
+   "pooled": 0.7011494252873564,
+   "right": 61,
+   "selections": 94,
+   "unknown": 7,
+   "wrong": 26
+  },
+  "deletion": {
+   "counts": {
+    "P1": [
+     32,
+     47
+    ],
+    "P2": [
+     52,
+     271
+    ],
+    "P3": [
+     23,
+     27
+    ],
+    "P4": [
+     4,
+     99
+    ],
+    "P5": [
+     30,
+     35
+    ]
+   },
+   "if_unknown_right": 0.3586337760910816,
+   "if_unknown_wrong": 0.2675521821631879,
+   "mean_of_participants": {
+    "ci_high": 0.819768096363841,
+    "ci_low": 0.2290845964552489,
+    "estimate": 0.5244263464095449
+   },
+   "participants": {
+    "P1": 0.6808510638297872,
+    "P2": 0.1918819188191882,
+    "P3": 0.8518518518518519,
+    "P4": 0.04040404040404041,
+    "P5": 0.8571428571428571
+   },
+   "pooled": 0.29436325678496866,
+   "right": 141,
+   "selections": 527,
+   "unknown": 48,
+   "wrong": 338
+  },
+  "first deletion": {
+   "counts": {
+    "P1": [
+     14,
+     23
+    ],
+    "P2": [
+     23,
+     83
+    ],
+    "P3": [
+     20,
+     23
+    ],
+    "P4": [
+     0,
+     24
+    ],
+    "P5": [
+     25,
+     29
+    ]
+   },
+   "if_unknown_right": 0.46236559139784944,
+   "if_unknown_wrong": 0.44086021505376344,
+   "mean_of_participants": {
+    "ci_high": 0.8143928035982009,
+    "ci_low": 0.2293347302252488,
+    "estimate": 0.5234876537634797
+   },
+   "participants": {
+    "P1": 0.6086956521739131,
+    "P2": 0.27710843373493976,
+    "P3": 0.8695652173913043,
+    "P4": 0.0,
+    "P5": 0.8620689655172413
+   },
+   "pooled": 0.45054945054945056,
+   "right": 82,
+   "selections": 186,
+   "unknown": 4,
+   "wrong": 100
+  },
+  "later deletion": {
+   "counts": {
+    "P1": [
+     18,
+     24
+    ],
+    "P2": [
+     29,
+     188
+    ],
+    "P3": [
+     3,
+     4
+    ],
+    "P4": [
+     4,
+     75
+    ],
+    "P5": [
+     5,
+     6
+    ]
+   },
+   "if_unknown_right": 0.3020527859237537,
+   "if_unknown_wrong": 0.17302052785923755,
+   "mean_of_participants": {
+    "ci_high": 0.7833333333333334,
+    "ci_low": 0.22910106382978723,
+    "estimate": 0.5081843971631206
+   },
+   "participants": {
+    "P1": 0.75,
+    "P2": 0.15425531914893617,
+    "P3": 0.75,
+    "P4": 0.05333333333333334,
+    "P5": 0.8333333333333334
+   },
+   "pooled": 0.19865319865319866,
+   "right": 59,
+   "selections": 341,
+   "unknown": 44,
+   "wrong": 238
+  },
+  "letter": {
+   "counts": {
+    "P1": [
+     291,
+     318
+    ],
+    "P2": [
+     52,
+     138
+    ],
+    "P3": [
+     309,
+     334
+    ],
+    "P4": [
+     24,
+     48
+    ],
+    "P5": [
+     182,
+     212
+    ]
+   },
+   "if_unknown_right": 0.8195488721804511,
+   "if_unknown_wrong": 0.806390977443609,
+   "mean_of_participants": {
+    "ci_high": 0.9077957292961247,
+    "ci_low": 0.5091058244462674,
+    "estimate": 0.7151092400924157
+   },
+   "participants": {
+    "P1": 0.9150943396226415,
+    "P2": 0.37681159420289856,
+    "P3": 0.9251497005988024,
+    "P4": 0.5,
+    "P5": 0.8584905660377359
+   },
+   "pooled": 0.8171428571428572,
+   "right": 858,
+   "selections": 1064,
+   "unknown": 14,
+   "wrong": 192
+  },
+  "right so far": {
+   "counts": {
+    "P1": [
+     275,
+     298
+    ],
+    "P2": [
+     40,
+     112
+    ],
+    "P3": [
+     292,
+     314
+    ],
+    "P4": [
+     24,
+     48
+    ],
+    "P5": [
+     163,
+     187
+    ]
+   },
+   "if_unknown_right": 0.8298969072164949,
+   "if_unknown_wrong": 0.8185567010309278,
+   "mean_of_participants": {
+    "ci_high": 0.9154335898736562,
+    "ci_low": 0.49884947267497604,
+    "estimate": 0.716311141766469
+   },
+   "participants": {
+    "P1": 0.9228187919463087,
+    "P2": 0.35714285714285715,
+    "P3": 0.9299363057324841,
+    "P4": 0.5,
+    "P5": 0.8716577540106952
+   },
+   "pooled": 0.8279457768508863,
+   "right": 794,
+   "selections": 970,
+   "unknown": 11,
+   "wrong": 165
+  }
+ },
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/copy_phrase_runs.py": "4c9f0ef8490a2b6c11cca02bc8ef434667cdb2b3d8f468ddc63e889f014c85c9",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f"
+ },
+ "code_sha": "08351081e384e380d01d4d6724ba1af1f10f0b2a",
+ "description": "What an error costs when people with ALS copy words online and must delete their errors.\n\nData: OpenNeuro ds007720 (CC0), five people with ALS who copied five-letter words with an EEG speller (matrix or\nrapid serial presentation) over several visits. No language model is described: every selection starts from equal\nprobabilities. A wrong selection stayed in the text, and the participant then had to select the delete key before going on. A run\nended when the word was complete, after 10 selections, after five wrong ones in a row, or after 10 minutes. Nine runs fit the\nthird rule only if it counts the wrong letters standing at the end of the text, so it is read that way; from a right text the two\nare the same. The release does not hold the selected symbols, but it marks the target of every flash, and the target tells what\nthe text looked like: a letter when it was right so far, the delete key when an error was in it.\n\n``histories`` lists every sequence of right and wrong selections that fits the targets of a run and these rules. The targets often\nfix how many selections of a run were right without fixing which, so every run adds the smallest and the largest number that its\nhistories allow. What lies between them is unknown; rates are given without it and with all of it right or all wrong. Compared are\nletters selected while the text was right, the first attempt to delete an error and later attempts, also inside the same visit\nand layout. Intervals resample the five participants, so they are coarse.\n\n``--dataset FOLDER`` rebuilds ``results/inputs/copy_phrase_series.csv`` from the event files of the release.\n",
+ "differences": {
+  "any_deletion_minus_letter": {
+   "mean_of_participants": {
+    "ci_high": -0.06231685024488824,
+    "ci_low": -0.33726580066553674,
+    "estimate": -0.19068289368287072
+   },
+   "participants": {
+    "P1": -0.2342432757928543,
+    "P2": -0.18492967538371036,
+    "P3": -0.07329784874695056,
+    "P4": -0.4595959595959596,
+    "P5": -0.0013477088948787852
+   },
+   "same_visit_and_layout": {
+    "P1": -0.04052573308751462,
+    "P2": -0.11164790717272538,
+    "P3": 0.01338887321595045,
+    "P4": -0.3310396055314896,
+    "P5": 0.06433877443970369
+   },
+   "same_visit_and_layout_mean": {
+    "ci_high": 0.022985912444758734,
+    "ci_low": -0.20808558986549813,
+    "estimate": -0.08109711962721508
+   },
+   "same_visit_and_layout_pooled": -0.09047640874288818
+  },
+  "first_deletion_minus_letter": {
+   "mean_of_participants": {
+    "ci_high": -0.040743065584788817,
+    "ci_low": -0.3723966341312453,
+    "estimate": -0.19162158632893597
+   },
+   "participants": {
+    "P1": -0.30639868744872845,
+    "P2": -0.0997031604679588,
+    "P3": -0.05558448320749809,
+    "P4": -0.5,
+    "P5": 0.0035783994795054452
+   },
+   "same_visit_and_layout": {
+    "P1": -0.14581815536922016,
+    "P2": -0.03968847342538642,
+    "P3": 0.019971347926112135,
+    "P4": -0.3059381796612404,
+    "P5": 0.056092569409570116
+   },
+   "same_visit_and_layout_mean": {
+    "ci_high": 0.022487872249195618,
+    "ci_low": -0.20873226928536584,
+    "estimate": -0.08307617822403293
+   },
+   "same_visit_and_layout_pooled": -0.057230214548539805
+  }
+ },
+ "economy": {
+  "P1": {
+   "deletion_accuracy": 0.6808510638297872,
+   "expected_if_deletions_were_like_letters": 1.2045454545454546,
+   "letter_accuracy": 0.9150943396226415,
+   "letters": [
+    285,
+    293
+   ],
+   "runs": 63,
+   "selections": 377,
+   "selections_per_letter": [
+    1.286689419795222,
+    1.3228070175438595
+   ],
+   "words_complete": 55
+  },
+  "P2": {
+   "deletion_accuracy": 0.1918819188191882,
+   "expected_if_deletions_were_like_letters": null,
+   "letter_accuracy": 0.37681159420289856,
+   "letters": [
+    49,
+    55
+   ],
+   "runs": 62,
+   "selections": 440,
+   "selections_per_letter": [
+    8.0,
+    8.979591836734693
+   ],
+   "words_complete": 2
+  },
+  "P3": {
+   "deletion_accuracy": 0.8518518518518519,
+   "expected_if_deletions_were_like_letters": 1.176056338028169,
+   "letter_accuracy": 0.9251497005988024,
+   "letters": [
+    307,
+    309
+   ],
+   "runs": 63,
+   "selections": 367,
+   "selections_per_letter": [
+    1.1877022653721683,
+    1.1954397394136809
+   ],
+   "words_complete": 59
+  },
+  "P4": {
+   "deletion_accuracy": 0.04040404040404041,
+   "expected_if_deletions_were_like_letters": null,
+   "letter_accuracy": 0.5,
+   "letters": [
+    24,
+    24
+   ],
+   "runs": 26,
+   "selections": 151,
+   "selections_per_letter": [
+    6.291666666666667,
+    6.291666666666667
+   ],
+   "words_complete": 2
+  },
+  "P5": {
+   "deletion_accuracy": 0.8571428571428571,
+   "expected_if_deletions_were_like_letters": 1.3947368421052628,
+   "letter_accuracy": 0.8584905660377359,
+   "letters": [
+    176,
+    186
+   ],
+   "runs": 39,
+   "selections": 256,
+   "selections_per_letter": [
+    1.3763440860215055,
+    1.4545454545454546
+   ],
+   "words_complete": 34
+  },
+  "all": {
+   "deletion_accuracy": 0.29436325678496866,
+   "expected_if_deletions_were_like_letters": 1.5765765765765765,
+   "letter_accuracy": 0.8171428571428572,
+   "letters": [
+    841,
+    867
+   ],
+   "runs": 253,
+   "selections": 1591,
+   "selections_per_letter": [
+    1.8350634371395618,
+    1.8917954815695601
+   ],
+   "words_complete": 152
+  }
+ },
+ "ended_with_five_wrong_letters": 65,
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "finished_deletions_by_attempts": {
+  "1": 82,
+  "2": 1,
+  "3": 9,
+  "5": 3
+ },
+ "participants": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "replicates": 2000,
+ "runs": {
+  "all": 283,
+  "explained": 253,
+  "one_target_in_every_series": 254
+ },
+ "seed": 20260726,
+ "selections": 1591,
+ "series": 1676,
+ "source": "OpenNeuro ds007720, CC0, doi:10.18112/openneuro.ds007720.v1.0.0"
+}

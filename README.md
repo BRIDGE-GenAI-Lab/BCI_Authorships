@@ -2,7 +2,7 @@
 
 Analysis code, tests and derived results for the study *Quantifying Language Model Influence in Brain-Computer Interface Communication for Amyotrophic Lateral Sclerosis*.
 
-The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. It then tests what this attribution adds to simpler measures, uses it to set the weight of the language model, and replays the decoded evidence as conversational spelling.
+The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, uses it to set the weight of the language model and to tell text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
 
 ## What is measured
 
@@ -11,7 +11,8 @@ For every copy-spelled selection the neural posterior over the 36-symbol grid is
 | Measure | Question it answers |
 |---|---|
 | Neural contribution fraction (NCF) | How much of the displacement of the fused posterior from the prior came from neural evidence? |
-| Language model's share | Averaged over many selections, how much of the information that only one of the two sources supplied came from the language model? It is read without knowing the target characters. |
+| Source ledger | How many bits did only the neural evidence supply (unique neural), only the language model (unique model), and either of them (shared)? The three lines add up exactly to what the fused output says about a character. |
+| Unique-model fraction | Averaged over many selections, how much of the information that only one of the two sources supplied came from the language model? It equals 1 minus pooled NCF and is read without knowing the target characters. |
 | Phantom agreement | How often did fusion emit the target character when neural evidence alone would have selected another? |
 | Prior capture | How often did the prior overturn a correct neural choice? |
 
@@ -25,10 +26,11 @@ No recordings are redistributed here. Download them from their sources:
 |---|---|---|
 | BigP3BCI v1.0.0, ALS source studies B, F, L and N (3,373 online selections, 47 participants, 115 sessions) | PhysioNet, doi:10.13026/0byy-ry86 | CC BY 4.0 |
 | Dataset 008-2014, further ALS cohort | BNCI Horizon 2020 | CC BY-NC-ND 4.0 |
-| ds007720 v1.0.1, further ALS cohort | OpenNeuro, doi:10.18112/openneuro.ds007720.v1.0.1 | CC0 |
+| ds007720 v1.0.0, further ALS cohort and online copy-phrase runs | OpenNeuro, doi:10.18112/openneuro.ds007720.v1.0.0 | CC0 |
+| Speech interface of one man with ALS (cued sentences and his own ratings) | Dryad, doi:10.5061/dryad.dncjsxm85 | CC0 |
 | Conversational test sentences and first names for the replay | `scripts/fetch_replay_corpora.sh` downloads them and records each licence | CC BY 4.0, CC0 |
 
-`results/inputs/als_typed_answers.tsv` holds sentences typed by a person with ALS, transcribed from a figure of Pandarinath et al., eLife 2017;6:e18554 (CC0).
+`results/inputs/als_typed_answers.tsv` holds sentences typed by a person with ALS, transcribed from a figure of Pandarinath et al., eLife 2017;6:e18554 (CC0). `copy_phrase_series.csv`, `speech_cued_sentences.csv` and `speech_home_ratings.csv` in the same folder hold counts read from the two CC0 sources above; they contain no sentences.
 
 ## Layout
 
@@ -39,7 +41,7 @@ tests/        unit and regression tests
 results/
   digests/    summary statistics produced by the pipeline (JSON)
   figures/    manuscript and supplementary figures (PDF, PNG)
-  inputs/     typed sentences used as input
+  inputs/     typed sentences and counts used as input
 ```
 
 ## Pipeline
@@ -57,7 +59,10 @@ Run from the repository root. Each script's module docstring describes its input
 | Statistics | `run_stats.py`, `revision_analyses.py`, `text_checks.py` |
 | Rebuilt decoders against the archived online choices | `decoder_validity.py`, `decoder_ladder.py`, `reconstruction_validity.py`, `online_comparison.py`, `event_audit.py`, `phantom_audit.py`, `decision_changes.py`, `agreement_subsets.py`, `evidence_matched_fidelity.py`, `archived_choice_share.py` |
 | NCF beside simpler measures | `measure_comparison.py`, `ncf_measurement.py`, `ncf_identifiability.py`, `ncf_counterfactual.py`, `ncf_intervention.py`, `ncf_robustness_tempered.py`, `ncf_headlines.py`, `strict_measure_comparison.py`, `strict_ncf_intervention.py` |
-| The language model's share, and the weight set from it | `information_account.py`, `share_level.py`, `share_level_by_eeg.py`, `share_level_one_person.py` |
+| Source ledger | `source_ledger.py`, `natural_experiments.py`, `information_account.py`, `probability_floor.py` |
+| Weight of the language model set from the ledger | `share_level.py`, `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py`, `unseen_models.py`, `message_divisions.py` |
+| Text typed without attention | `patient_in_loop.py` |
+| Online records of errors in use | `copy_phrase_runs.py`, `speech_interface.py` |
 | Messages unknown to the language model | `hidden_message.py` |
 | Stopping rules and confirmation | `dynamic_stopping.py`, `stopping_arms.py`, `stopping_rules_audit.py`, `no_attention_outputs.py`, `confirmation_time.py`, `veto_by_decoder.py` |
 | Conversational replay | `replay_temperatures.py`, `score_word_boundary_prefixes.py`, `word_boundary_smoke_digest.py`, `free_composition.py`, `conversational_replay.py`, `conversational_frontiers.py` |
@@ -67,6 +72,8 @@ Run from the repository root. Each script's module docstring describes its input
 | Check that a regenerated digest matches the reference | `check_digest_reproduces.py` |
 
 Scoring the larger language models needs a GPU; `remote/score_contexts.py` scores a list of contexts on a GPU host, and `score_emitted_context_o2.sbatch` is a Slurm template for the emitted-context analysis.
+
+The scripts in the two rows on messages and weights, and `patient_in_loop.py`, read stored evidence of the further cohorts from `output/als_cohorts/` (made by `build_als_cohorts.py`) and next-character distributions of GPT-2 and the Qwen2.5 models from `output/neural_texts/`. A text that is not yet stored there is scored on the machine given with `--host`, which `hidden_message.py`, `share_level.py` and `patient_in_loop.py` accept. `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py` and `message_divisions.py` only read what is stored, so run `share_level.py` with `--neural` first.
 
 ## Requirements
 
@@ -97,7 +104,7 @@ Most result files record the commit and the SHA-256 of the code that produced th
 | `Figure2` | Figure 3 |
 | `Figure3` | Figure 4 |
 | `Figure5` to `Figure7` | Figures 5 to 7 |
-| `eFigure1` to `eFigure14` | Supplementary Figures S1 to S14 |
+| `eFigure1` to `eFigure15` | Supplementary Figures S1 to S15 |
 
 ## Licence
 

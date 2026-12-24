@@ -1,0 +1,193 @@
+# Sentences in conversation by the participant's own rating. Source: Card et al. 2024, Dryad doi:10.5061/dryad.dncjsxm85 (CC0). Written by scripts/speech_interface.py.
+day,rating,sentences
+95,correct,93
+95,incorrect,48
+97,correct,117
+97,incorrect,62
+102,correct,69
+102,incorrect,40
+104,correct,73
+104,incorrect,27
+109,correct,44
+109,incorrect,3
+109,mostly correct,17
+110,correct,71
+110,incorrect,4
+110,mostly correct,43
+114,correct,154
+114,incorrect,32
+114,mostly correct,73
+125,correct,126
+125,incorrect,13
+125,mostly correct,51
+127,correct,226
+127,incorrect,43
+127,mostly correct,103
+132,correct,62
+132,incorrect,9
+132,mostly correct,40
+134,correct,168
+134,incorrect,15
+134,mostly correct,91
+137,correct,68
+137,incorrect,3
+137,mostly correct,12
+139,correct,92
+139,incorrect,8
+139,mostly correct,51
+141,correct,141
+141,incorrect,28
+141,mostly correct,84
+144,correct,12
+144,incorrect,2
+144,mostly correct,4
+146,correct,214
+146,incorrect,58
+146,mostly correct,90
+148,correct,330
+148,incorrect,98
+148,mostly correct,151
+149,correct,123
+149,incorrect,42
+149,mostly correct,80
+153,correct,133
+153,incorrect,48
+153,mostly correct,86
+156,correct,267
+156,incorrect,95
+156,mostly correct,102
+163,correct,334
+163,incorrect,135
+163,mostly correct,146
+165,correct,125
+165,incorrect,33
+165,mostly correct,96
+170,correct,246
+170,incorrect,80
+170,mostly correct,145
+171,correct,149
+171,incorrect,34
+171,mostly correct,88
+172,correct,45
+172,incorrect,6
+172,mostly correct,33
+174,correct,98
+174,incorrect,45
+174,mostly correct,71
+176,correct,86
+176,incorrect,55
+176,mostly correct,80
+177,correct,92
+177,incorrect,21
+177,mostly correct,77
+179,correct,162
+179,incorrect,64
+179,mostly correct,117
+181,correct,231
+181,incorrect,35
+181,mostly correct,135
+183,correct,272
+183,incorrect,118
+183,mostly correct,160
+184,correct,178
+184,incorrect,78
+184,mostly correct,119
+186,correct,120
+186,incorrect,41
+186,mostly correct,126
+188,correct,57
+188,incorrect,24
+188,mostly correct,44
+190,correct,119
+190,incorrect,119
+190,mostly correct,84
+191,correct,228
+191,incorrect,109
+191,mostly correct,194
+193,correct,87
+193,incorrect,19
+193,mostly correct,64
+195,correct,44
+195,incorrect,43
+195,mostly correct,93
+202,correct,147
+202,incorrect,27
+202,mostly correct,127
+204,correct,402
+204,incorrect,92
+204,mostly correct,255
+205,correct,410
+205,incorrect,64
+205,mostly correct,253
+207,correct,280
+207,incorrect,40
+207,mostly correct,152
+209,correct,195
+209,incorrect,29
+209,mostly correct,123
+211,correct,286
+211,incorrect,56
+211,mostly correct,173
+212,correct,179
+212,incorrect,37
+212,mostly correct,151
+214,correct,115
+214,incorrect,35
+214,mostly correct,114
+216,correct,134
+216,incorrect,24
+216,mostly correct,114
+218,correct,374
+218,incorrect,75
+218,mostly correct,344
+219,correct,332
+219,incorrect,86
+219,mostly correct,295
+223,correct,145
+223,incorrect,28
+223,mostly correct,132
+225,correct,195
+225,incorrect,37
+225,mostly correct,182
+226,correct,236
+226,incorrect,97
+226,mostly correct,183
+228,correct,144
+228,incorrect,58
+228,mostly correct,77
+230,correct,86
+230,incorrect,22
+230,mostly correct,74
+232,correct,370
+232,incorrect,112
+232,mostly correct,173
+233,correct,313
+233,incorrect,69
+233,mostly correct,113
+235,correct,66
+235,incorrect,4
+235,mostly correct,31
+239,correct,378
+239,incorrect,228
+239,mostly correct,223
+240,correct,264
+240,incorrect,59
+240,mostly correct,156
+242,correct,173
+242,incorrect,46
+242,mostly correct,103
+244,correct,137
+244,incorrect,21
+244,mostly correct,53
+246,correct,386
+246,incorrect,65
+246,mostly correct,221
+247,correct,327
+247,incorrect,64
+247,mostly correct,185
+249,correct,138
+249,incorrect,23
+249,mostly correct,60
+251,correct,251
+251,incorrect,28
+251,mostly correct,127
