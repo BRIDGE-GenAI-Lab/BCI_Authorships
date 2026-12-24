@@ -1,0 +1,515 @@
+{
+ "by_floor": {
+  "1e-04": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      1.389051821449753,
+      1.4511176880693608
+     ],
+     "shared": 0.309246101305165,
+     "total": 4.094010344624311,
+     "unique_model": 0.11584388416420525,
+     "unique_model_fraction": 0.030607742109428224,
+     "unique_neural": 3.6689463741319597
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.2873966255934672,
+      1.3354756086918185
+     ],
+     "shared": 0.5294839553702665,
+     "total": 3.13968964721651,
+     "unique_model": 1.0937014876777897,
+     "unique_model_fraction": 0.41896309104236984,
+     "unique_neural": 1.5167945466069666
+    }
+   },
+   "floor": 0.0001,
+   "spellers": {
+    "A": {
+     "largest_error": 0.03758595403778814,
+     "mean_error": 0.0056307590562309755,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.03591709151528836,
+     "mean_error": 0.006054506539819409,
+     "number": 720
+    }
+   }
+  },
+  "1e-06": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      1.76093888649678,
+      1.8385657004147329
+     ],
+     "shared": 0.30581280859579013,
+     "total": 4.114431873047658,
+     "unique_model": 0.1205356437319718,
+     "unique_model_fraction": 0.03164812276895934,
+     "unique_neural": 3.6880834207198965
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.3581355647939444,
+      1.4110255295215335
+     ],
+     "shared": 0.5178250641234564,
+     "total": 3.1070606884285956,
+     "unique_model": 1.0973954463202442,
+     "unique_model_fraction": 0.42382965052824045,
+     "unique_neural": 1.4918416326630324
+    }
+   },
+   "floor": 1e-06,
+   "spellers": {
+    "A": {
+     "largest_error": 0.031212453160079257,
+     "mean_error": 0.0047007411684630955,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.035765074033225076,
+     "mean_error": 0.006123256463103798,
+     "number": 720
+    }
+   }
+  },
+  "1e-08": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      1.9443913563155417,
+      2.040856885440033
+     ],
+     "shared": 0.3026622674667604,
+     "total": 4.085960405090993,
+     "unique_model": 0.12661156465765383,
+     "unique_model_fraction": 0.03346592313159891,
+     "unique_neural": 3.6566865729665774
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.385923655459698,
+      1.4448776272506823
+     ],
+     "shared": 0.5139794022566088,
+     "total": 3.0835059002342806,
+     "unique_model": 1.0979498928734326,
+     "unique_model_fraction": 0.42729658213309796,
+     "unique_neural": 1.471576611158921
+    }
+   },
+   "floor": 1e-08,
+   "spellers": {
+    "A": {
+     "largest_error": 0.029295565822368197,
+     "mean_error": 0.004594911058223037,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.03572575186222233,
+     "mean_error": 0.006125665348545263,
+     "number": 720
+    }
+   }
+  },
+  "1e-10": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      2.045317784363697,
+      2.153818149307181
+     ],
+     "shared": 0.3006668019142688,
+     "total": 4.0450702439044495,
+     "unique_model": 0.13181510476256386,
+     "unique_model_fraction": 0.0352032324520306,
+     "unique_neural": 3.612588337227618
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.4109638704086223,
+      1.4781374721019978
+     ],
+     "shared": 0.5122975106061292,
+     "total": 3.0618989761927278,
+     "unique_model": 1.099134059182098,
+     "unique_model_fraction": 0.43110034019223176,
+     "unique_neural": 1.450467406434894
+    }
+   },
+   "floor": 1e-10,
+   "spellers": {
+    "A": {
+     "largest_error": 0.03042571328285043,
+     "mean_error": 0.004662179443028379,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.03561754567867577,
+     "mean_error": 0.0062080791976580185,
+     "number": 720
+    }
+   }
+  },
+  "1e-12": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      2.120520433933678,
+      2.2369256491894243
+     ],
+     "shared": 0.29915764908388376,
+     "total": 4.006261992918961,
+     "unique_model": 0.13610084387371704,
+     "unique_model_fraction": 0.036713518490531054,
+     "unique_neural": 3.5710034999613587
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.4355183831981357,
+      1.5110159520306683
+     ],
+     "shared": 0.5107992745187443,
+     "total": 3.040249066766933,
+     "unique_model": 1.102030791215029,
+     "unique_model_fraction": 0.43568004179892406,
+     "unique_neural": 1.4274190010332937
+    }
+   },
+   "floor": 1e-12,
+   "spellers": {
+    "A": {
+     "largest_error": 0.03338086136816165,
+     "mean_error": 0.004753850768692363,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.03559206978445639,
+     "mean_error": 0.0063113850764986755,
+     "number": 720
+    }
+   }
+  },
+  "1e-14": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      2.1835673371145203,
+      2.3020470280371117
+     ],
+     "shared": 0.2979360169973621,
+     "total": 3.9741195710496076,
+     "unique_model": 0.13950869112149383,
+     "unique_model_fraction": 0.03794932681413959,
+     "unique_neural": 3.5366748629307514
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.4581709029847227,
+      1.5422873430419608
+     ],
+     "shared": 0.5092774310781485,
+     "total": 3.0200439055942265,
+     "unique_model": 1.1049609327302112,
+     "unique_model_fraction": 0.44008908990358375,
+     "unique_neural": 1.405805541785869
+    }
+   },
+   "floor": 1e-14,
+   "spellers": {
+    "A": {
+     "largest_error": 0.03630575081761328,
+     "mean_error": 0.004853436752881351,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.03558715553018644,
+     "mean_error": 0.006415015803416275,
+     "number": 720
+    }
+   }
+  },
+  "1e-16": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      2.2397674488352646,
+      2.3613275672312057
+     ],
+     "shared": 0.29684094925960874,
+     "total": 3.945772787443611,
+     "unique_model": 0.1424781427202849,
+     "unique_model_fraction": 0.039046534448610934,
+     "unique_neural": 3.506453695463718
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      1.4759686747160259,
+      1.5697699838494379
+     ],
+     "shared": 0.5079079006572507,
+     "total": 3.0031501837433887,
+     "unique_model": 1.1074546844212476,
+     "unique_model_fraction": 0.4438265141337449,
+     "unique_neural": 1.3877875986648902
+    }
+   },
+   "floor": 1e-16,
+   "spellers": {
+    "A": {
+     "largest_error": 0.03899528718320838,
+     "mean_error": 0.004955881952290508,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.03558623964734714,
+     "mean_error": 0.006520657743934207,
+     "number": 720
+    }
+   }
+  },
+  "1e-300": {
+   "examples": {
+    "all_flashes": {
+     "neural_temperature": [
+      3.7612671703367107,
+      4.179659648221078
+     ],
+     "shared": 0.26011092000167,
+     "total": 3.2289203340141914,
+     "unique_model": 0.21445254851879147,
+     "unique_model_fraction": 0.07223520226882674,
+     "unique_neural": 2.75435686549373
+    },
+    "one_sequence_5gram": {
+     "neural_temperature": [
+      2.277434964874378,
+      2.910570352590566
+     ],
+     "shared": 0.4084108485782977,
+     "total": 2.43581699825616,
+     "unique_model": 1.228151743552256,
+     "unique_model_fraction": 0.6057748930806975,
+     "unique_neural": 0.7992544061256066
+    }
+   },
+   "floor": 1e-300,
+   "spellers": {
+    "A": {
+     "largest_error": 0.2790564545090688,
+     "mean_error": 0.013873692773789564,
+     "number": 720
+    },
+    "B": {
+     "largest_error": 0.14990445522497048,
+     "mean_error": 0.009726813137022106,
+     "number": 720
+    }
+   }
+  }
+ },
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/ledger.py": "105f12e025f224687b5eea9967069e779428b1ed0801a1d620f3e04ac7061491",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/probability_floor.py": "ea13c9127cf785f46a8be9036c34ce0a47e4046fc9b59ce396a42c177b7339e2",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f"
+ },
+ "code_sha": "e4e4f4bf54da7696a9b25216555fa69a8e499b4f",
+ "description": "What the smallest probability that a source may state does to the ledger.\n\nBefore a temperature is fitted, probabilities below 1e-12 are raised to that value. A few recorded letters need it: their target\ngot a probability far smaller than that from the uncalibrated classifier. With almost no floor (1e-300, below every recorded\ntarget) these letters alone set the temperature. Here the floor is varied in every place that reads it, and temperatures, the\nledger of two spellers of all participants and the error of the unique-model fraction over the 720 spellers of each participant\nsplit are computed again. The floor of the main analysis must give the stored values.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "from_1e-04_to_1e-16": {
+  "all_flashes": [
+   0.030607742109428224,
+   0.039046534448610934
+  ],
+  "largest_error_A": [
+   0.029295565822368197,
+   0.03899528718320838
+  ],
+  "largest_error_B": [
+   0.03558623964734714,
+   0.03591709151528836
+  ],
+  "mean_error_A": [
+   0.004594911058223037,
+   0.0056307590562309755
+  ],
+  "mean_error_B": [
+   0.006054506539819409,
+   0.006520657743934207
+  ],
+  "one_sequence_5gram": [
+   0.41896309104236984,
+   0.4438265141337449
+  ]
+ },
+ "main_floor": 1e-12,
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "smallest_target_probability": 1.6689498874814637e-264,
+ "target_below_the_main_floor": {
+  "eegnet|1": {
+   "participants": 0,
+   "selections": 0
+  },
+  "eegnet|2": {
+   "participants": 0,
+   "selections": 0
+  },
+  "eegnet|3": {
+   "participants": 0,
+   "selections": 0
+  },
+  "eegnet|5": {
+   "participants": 1,
+   "selections": 1
+  },
+  "eegnet|99": {
+   "participants": 1,
+   "selections": 1
+  },
+  "logistic|1": {
+   "participants": 1,
+   "selections": 1
+  },
+  "logistic|2": {
+   "participants": 3,
+   "selections": 3
+  },
+  "logistic|3": {
+   "participants": 1,
+   "selections": 1
+  },
+  "logistic|5": {
+   "participants": 2,
+   "selections": 3
+  },
+  "logistic|99": {
+   "participants": 7,
+   "selections": 14
+  },
+  "pool|1": {
+   "participants": 0,
+   "selections": 0
+  },
+  "pool|2": {
+   "participants": 0,
+   "selections": 0
+  },
+  "pool|3": {
+   "participants": 0,
+   "selections": 0
+  },
+  "pool|5": {
+   "participants": 0,
+   "selections": 0
+  },
+  "pool|99": {
+   "participants": 1,
+   "selections": 2
+  },
+  "swlda16|1": {
+   "participants": 20,
+   "selections": 32
+  },
+  "swlda16|2": {
+   "participants": 21,
+   "selections": 40
+  },
+  "swlda16|3": {
+   "participants": 24,
+   "selections": 44
+  },
+  "swlda16|5": {
+   "participants": 27,
+   "selections": 58
+  },
+  "swlda16|99": {
+   "participants": 25,
+   "selections": 72
+  },
+  "swlda8|1": {
+   "participants": 16,
+   "selections": 25
+  },
+  "swlda8|2": {
+   "participants": 19,
+   "selections": 31
+  },
+  "swlda8|3": {
+   "participants": 19,
+   "selections": 33
+  },
+  "swlda8|5": {
+   "participants": 19,
+   "selections": 37
+  },
+  "swlda8|99": {
+   "participants": 23,
+   "selections": 49
+  },
+  "xdawn_riemann|1": {
+   "participants": 0,
+   "selections": 0
+  },
+  "xdawn_riemann|2": {
+   "participants": 0,
+   "selections": 0
+  },
+  "xdawn_riemann|3": {
+   "participants": 0,
+   "selections": 0
+  },
+  "xdawn_riemann|5": {
+   "participants": 0,
+   "selections": 0
+  },
+  "xdawn_riemann|99": {
+   "participants": 1,
+   "selections": 1
+  }
+ }
+}

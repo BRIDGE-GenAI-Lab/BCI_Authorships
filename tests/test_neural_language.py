@@ -122,3 +122,48 @@ def test_the_program_sent_away_is_valid_and_writes_no_file():
     compile(source, "worker", "exec")
     assert "open(" not in source and "save" not in source and "to_csv" not in source
     assert json.loads(base64.b64decode(base64.b64encode(json.dumps({"a": 1}).encode()))) == {"a": 1}
+
+
+OWN = "sh -c nice -n 19 /u/.venv-vllm-metal/bin/python -u -c 'import sys,base64,json;CONFIG=json.loads(base64.b64decode(sys.stdin.readline()))'"
+
+
+@pytest.mark.parametrize("line, busy", [
+    ("5816 50640 bin/ollama serve", False),  # a server without a loaded model
+    (f"11 900 {OWN}", False),  # the shell that started this run
+    (f"12 70000000 {OWN[6:]}", False),  # this run
+    ("77 100 /opt/llama-server -m model.gguf", True),
+    ("78 100 /x/ollama runner --model y", True),
+    ("79 100 python -m mlx_lm.server", True),
+    ("80 9000000 python train.py", True),
+    ("81 9000000 /Applications/Mail.app/Mail", False)])
+def test_work_of_others_on_an_apple_gpu_is_seen(line, busy):
+    assert bool(rs.others_on_apple_gpu("1 10 launchd\n" + line + "\n")) == busy
+
+
+def test_an_apple_gpu_is_asked_for_and_watched_with_its_own_listing(monkeypatch, tmp_path):
+    asked, started = [], []
+    program = tmp_path / "program.py"
+    program.write_text(PROGRAM)
+    real = subprocess.Popen
+    monkeypatch.setattr(rs.subprocess, "Popen", lambda command, **kw: started.append(command[-1]) or real([sys.executable, "-u", str(program)], **kw))
+    monkeypatch.setattr(rs.subprocess, "run", lambda command, **kw: asked.append(command[-1]) or subprocess.CompletedProcess(command, 0, stdout="1 10 launchd\n", stderr=""))
+    s = rs.RemoteScorer("somewhere", "python3", "maker/model", device="mps")
+    assert s.config["device"] == "mps" and "nvidia" not in asked[0] and asked[0].startswith("ps ")
+    assert "HF_DEACTIVATE_ASYNC_LOAD=1 " in started[0]  # loading in threads never ends on this GPU
+    s.close()
+
+
+
+def test_a_nearly_full_apple_memory_stops_the_run(monkeypatch, tmp_path):
+    program = tmp_path / "program.py"
+    program.write_text(PROGRAM)
+    real, free = subprocess.Popen, ["System-wide memory free percentage: 60%"]
+    monkeypatch.setattr(rs.subprocess, "Popen", lambda command, **kw: real([sys.executable, "-u", str(program)], **kw))
+    monkeypatch.setattr(rs.subprocess, "run", lambda command, **kw: subprocess.CompletedProcess(command, 0, stdout="1 10 launchd\n" + free[0], stderr=""))
+    s = rs.RemoteScorer("somewhere", "python3", "maker/model", device="mps")
+    s.checked = 0.0
+    assert len(s(["A"])) == 1
+    free[0], s.checked = "System-wide memory free percentage: 9%", 0.0
+    with pytest.raises(rs.GpuInUse, match="memory"):
+        s(["A"])
+    assert s.process.poll() is not None

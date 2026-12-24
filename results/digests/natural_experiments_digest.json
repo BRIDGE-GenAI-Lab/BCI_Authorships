@@ -1,0 +1,3466 @@
+{
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/ledger.py": "105f12e025f224687b5eea9967069e779428b1ed0801a1d620f3e04ac7061491",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/natural_experiments.py": "9c689a937cbfaae70521a16a6ec9f45040c72333c11f7d3e42572ed82c856c6d",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f"
+ },
+ "code_sha": "6025b7a8ac62f1dae7fae8ee9ebcb75288b3e4ea",
+ "contrasts": {
+  "Qwen/Qwen2.5-32B": {
+   "amount_of_eeg": {
+    "change": {
+     "correct": {
+      "ci_high": 0.4086303787173855,
+      "ci_low": 0.3061316845920918,
+      "estimate": 0.3553493305527354,
+      "same_way": 47
+     },
+     "disagreement": {
+      "ci_high": -0.27403660298183113,
+      "ci_low": -0.3641865209236372,
+      "estimate": -0.31849767281516445,
+      "same_way": 46
+     },
+     "fused_confidence": {
+      "ci_high": 0.40856811743895194,
+      "ci_low": 0.3043393297679508,
+      "estimate": 0.355693504064418,
+      "same_way": 46
+     },
+     "model_fraction": {
+      "ci_high": -0.0960359400204422,
+      "ci_low": -0.14923030692011066,
+      "estimate": -0.11990638809285445,
+      "same_way": 46
+     },
+     "neural_confidence": {
+      "ci_high": 0.4504297001833422,
+      "ci_low": 0.3371318879158319,
+      "estimate": 0.3923556118040679,
+      "same_way": 46
+     },
+     "neural_correct": {
+      "ci_high": 0.450570563583943,
+      "ci_low": 0.35157722763644933,
+      "estimate": 0.4004488891195446,
+      "same_way": 47
+     },
+     "posterior_entropy": {
+      "ci_high": -1.543866241115473,
+      "ci_low": -2.092537053284149,
+      "estimate": -1.8092703711604765,
+      "same_way": 46
+     },
+     "shared": {
+      "ci_high": 0.209654522525621,
+      "ci_low": 0.14590282611275052,
+      "estimate": 0.17770414200994822,
+      "same_way": 43
+     },
+     "true_model": {
+      "ci_high": -0.14590282611275052,
+      "ci_low": -0.20965452252562103,
+      "estimate": -0.17770414200994827,
+      "same_way": 43
+     },
+     "true_model_fraction": {
+      "ci_high": -0.0889161775418326,
+      "ci_low": -0.14728023846123678,
+      "estimate": -0.1138767805690444,
+      "same_way": 45
+     },
+     "true_neural": {
+      "ci_high": 1.9900091267449058,
+      "ci_low": 1.4355005339550766,
+      "estimate": 1.709292865896693,
+      "same_way": 45
+     },
+     "unique_model": {
+      "ci_high": -0.16391011837572317,
+      "ci_low": -0.21520148472098444,
+      "estimate": -0.188969741758433,
+      "same_way": 46
+     },
+     "unique_neural": {
+      "ci_high": 2.1151360229090277,
+      "ci_low": 1.542844407341378,
+      "estimate": 1.8205359709089595,
+      "same_way": 46
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "down",
+     "fused_confidence": "up",
+     "model_fraction": "down",
+     "neural_confidence": "up",
+     "neural_correct": "up",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "down",
+     "true_model_fraction": "down",
+     "true_neural": "up",
+     "unique_model": "down",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.5271739430584275,
+       "ci_low": 0.40283137882817477,
+       "estimate": 0.4643338063386327
+      },
+      "disagreement": {
+       "ci_high": 0.4864790691030079,
+       "ci_low": 0.37037065550194714,
+       "estimate": 0.43016756968607983
+      },
+      "fused_confidence": {
+       "ci_high": 0.47602255612299177,
+       "ci_low": 0.3757852194529858,
+       "estimate": 0.4241363835505406
+      },
+      "level": "1",
+      "model_fraction": {
+       "ci_high": 0.19131219300091512,
+       "ci_low": 0.12761269497434263,
+       "estimate": 0.1566199065833855
+      },
+      "neural_confidence": {
+       "ci_high": 0.41249761560048537,
+       "ci_low": 0.30398390321380914,
+       "estimate": 0.35683792051488167
+      },
+      "neural_correct": {
+       "ci_high": 0.46925456078344546,
+       "ci_low": 0.34246723560138875,
+       "estimate": 0.40479385728115186
+      },
+      "posterior_entropy": {
+       "ci_high": 3.236551368951691,
+       "ci_low": 2.6947162357463235,
+       "estimate": 2.9729333796838286
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.15790752583120285,
+       "ci_low": 0.08749664847754703,
+       "estimate": 0.12145350707393555
+      },
+      "true_model": {
+       "ci_high": 0.35728400200202715,
+       "ci_low": 0.2666082665488507,
+       "estimate": 0.3109967600983234
+      },
+      "true_model_fraction": {
+       "ci_high": 0.19723599732131017,
+       "ci_low": 0.11620355452545611,
+       "estimate": 0.15099248898436896
+      },
+      "true_neural": {
+       "ci_high": 2.1115856944626383,
+       "ci_low": 1.386380585611037,
+       "estimate": 1.748686885030001
+      },
+      "unique_model": {
+       "ci_high": 0.35420480103754254,
+       "ci_low": 0.2947503702273693,
+       "estimate": 0.3250705856321501
+      },
+      "unique_neural": {
+       "ci_high": 2.0252137112048345,
+       "ci_low": 1.485266652649839,
+       "estimate": 1.7504675290523983
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.6818218171803232,
+       "ci_low": 0.5456694830419478,
+       "estimate": 0.6126355429190072
+      },
+      "disagreement": {
+       "ci_high": 0.3584254502179625,
+       "ci_low": 0.23720144201152762,
+       "estimate": 0.2967565000746392
+      },
+      "fused_confidence": {
+       "ci_high": 0.6296672401374278,
+       "ci_low": 0.5069809767015235,
+       "estimate": 0.5677936178239487
+      },
+      "level": "2",
+      "model_fraction": {
+       "ci_high": 0.11350983262629995,
+       "ci_low": 0.07066532342198376,
+       "estimate": 0.09049780473599148
+      },
+      "neural_confidence": {
+       "ci_high": 0.5856145146707413,
+       "ci_low": 0.4519531674070953,
+       "estimate": 0.5174045995656583
+      },
+      "neural_correct": {
+       "ci_high": 0.6577373413343046,
+       "ci_low": 0.5115967416515903,
+       "estimate": 0.5848940794850868
+      },
+      "posterior_entropy": {
+       "ci_high": 2.545828932211621,
+       "ci_low": 1.8991241784095616,
+       "estimate": 2.2290717472676076
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.2417210391760788,
+       "ci_low": 0.15822023217963116,
+       "estimate": 0.19859058675939903
+      },
+      "true_model": {
+       "ci_high": 0.2847879216823124,
+       "ci_low": 0.18510157099785723,
+       "estimate": 0.2338596804128599
+      },
+      "true_model_fraction": {
+       "ci_high": 0.11693559825009511,
+       "ci_low": 0.06133089965522945,
+       "estimate": 0.08538906937790042
+      },
+      "true_neural": {
+       "ci_high": 2.8948234621424307,
+       "ci_low": 2.1054870241907016,
+       "estimate": 2.5048946135106807
+      },
+      "unique_model": {
+       "ci_high": 0.28194439533864446,
+       "ci_low": 0.21352421987716158,
+       "estimate": 0.24816875141054942
+      },
+      "unique_neural": {
+       "ci_high": 2.8225938187923982,
+       "ci_low": 2.1799575918060827,
+       "estimate": 2.4940939160047555
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.7443116429852074,
+       "ci_low": 0.6052414810201666,
+       "estimate": 0.6740883279274003
+      },
+      "disagreement": {
+       "ci_high": 0.27963054742688004,
+       "ci_low": 0.15943106036323937,
+       "estimate": 0.21737975762479028
+      },
+      "fused_confidence": {
+       "ci_high": 0.707093240846566,
+       "ci_low": 0.58192219166499,
+       "estimate": 0.6436552957482267
+      },
+      "level": "3",
+      "model_fraction": {
+       "ci_high": 0.08712044808047373,
+       "ci_low": 0.05103187070883277,
+       "estimate": 0.06732175229834053
+      },
+      "neural_confidence": {
+       "ci_high": 0.6713164557890495,
+       "ci_low": 0.5362803366333837,
+       "estimate": 0.6031184661697622
+      },
+      "neural_correct": {
+       "ci_high": 0.7290105903326342,
+       "ci_low": 0.583073992857046,
+       "estimate": 0.6551248177302034
+      },
+      "posterior_entropy": {
+       "ci_high": 2.184024715605887,
+       "ci_low": 1.5346735051450642,
+       "estimate": 1.8589963355835608
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.28495536278367967,
+       "ci_low": 0.18841974487706717,
+       "estimate": 0.234788633703177
+      },
+      "true_model": {
+       "ci_high": 0.24992467682638372,
+       "ci_low": 0.1478568563513081,
+       "estimate": 0.19766163346908175
+      },
+      "true_model_fraction": {
+       "ci_high": 0.09135800622392751,
+       "ci_low": 0.044205679190454136,
+       "estimate": 0.06463210494302432
+      },
+      "true_neural": {
+       "ci_high": 3.2501192804031738,
+       "ci_low": 2.467436048943133,
+       "estimate": 2.8605960798349805
+      },
+      "unique_model": {
+       "ci_high": 0.24334292779364927,
+       "ci_low": 0.1713261954803525,
+       "estimate": 0.2070911372797868
+      },
+      "unique_neural": {
+       "ci_high": 3.1945009169124003,
+       "ci_low": 2.5440779597274745,
+       "estimate": 2.869048894875787
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8251447140077686,
+       "ci_low": 0.7025698056786178,
+       "estimate": 0.7642687758578562
+      },
+      "disagreement": {
+       "ci_high": 0.20054211841461414,
+       "ci_low": 0.10238094068938593,
+       "estimate": 0.14978332183205798
+      },
+      "fused_confidence": {
+       "ci_high": 0.7855373090014829,
+       "ci_low": 0.6707498181793551,
+       "estimate": 0.7284068052522062
+      },
+      "level": "5",
+      "model_fraction": {
+       "ci_high": 0.0624757623786862,
+       "ci_low": 0.034277985013309364,
+       "estimate": 0.047129246729539206
+      },
+      "neural_confidence": {
+       "ci_high": 0.7569925684234112,
+       "ci_low": 0.6267851566252093,
+       "estimate": 0.6920427986796924
+      },
+      "neural_correct": {
+       "ci_high": 0.8086334672729867,
+       "ci_low": 0.6817755270980903,
+       "estimate": 0.7446889946988619
+      },
+      "posterior_entropy": {
+       "ci_high": 1.746962747127701,
+       "ci_low": 1.1415377152234816,
+       "estimate": 1.437674017807242
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.32553057241225397,
+       "ci_low": 0.22692968776772574,
+       "estimate": 0.2750012443290731
+      },
+      "true_model": {
+       "ci_high": 0.2063485637632823,
+       "ci_low": 0.11125539060837095,
+       "estimate": 0.15744902284318568
+      },
+      "true_model_fraction": {
+       "ci_high": 0.06678163148731601,
+       "ci_low": 0.030175985041802984,
+       "estimate": 0.046332392322953546
+      },
+      "true_neural": {
+       "ci_high": 3.622157505971266,
+       "ci_low": 2.856939196028005,
+       "estimate": 3.240800343295929
+      },
+      "unique_model": {
+       "ci_high": 0.19876037684206266,
+       "ci_low": 0.1276308117654209,
+       "estimate": 0.16293757596938746
+      },
+      "unique_neural": {
+       "ci_high": 3.5964159731182086,
+       "ci_low": 2.9825128894217237,
+       "estimate": 3.29431216333661
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8727895017450735,
+       "ci_low": 0.7631708080094137,
+       "estimate": 0.8196831368913681
+      },
+      "disagreement": {
+       "ci_high": 0.1563361833592589,
+       "ci_low": 0.07224371834678775,
+       "estimate": 0.11166989687091539
+      },
+      "fused_confidence": {
+       "ci_high": 0.8354503634935325,
+       "ci_low": 0.7237428075072286,
+       "estimate": 0.7798298876149586
+      },
+      "level": "all",
+      "model_fraction": {
+       "ci_high": 0.04958670932358616,
+       "ci_low": 0.02558625492587785,
+       "estimate": 0.03671351849053107
+      },
+      "neural_confidence": {
+       "ci_high": 0.8123909136277156,
+       "ci_low": 0.6849284397127356,
+       "estimate": 0.7491935323189496
+      },
+      "neural_correct": {
+       "ci_high": 0.861840840583963,
+       "ci_low": 0.7442400328097039,
+       "estimate": 0.8052427464006965
+      },
+      "posterior_entropy": {
+       "ci_high": 1.4613606604589071,
+       "ci_low": 0.869434556281325,
+       "estimate": 1.1636630085233521
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.34543617010487615,
+       "ci_low": 0.2535561477570607,
+       "estimate": 0.29915764908388376
+      },
+      "true_model": {
+       "ci_high": 0.1786975653028659,
+       "ci_low": 0.091121055654417,
+       "estimate": 0.13329261808837511
+      },
+      "true_model_fraction": {
+       "ci_high": 0.05524988262297973,
+       "ci_low": 0.023238249013353352,
+       "estimate": 0.03711570841532454
+      },
+      "true_neural": {
+       "ci_high": 3.8495124340023046,
+       "ci_low": 3.0214783175203546,
+       "estimate": 3.457979750926694
+      },
+      "unique_model": {
+       "ci_high": 0.17110414082713307,
+       "ci_low": 0.10186552062673496,
+       "estimate": 0.13610084387371707
+      },
+      "unique_neural": {
+       "ci_high": 3.8696014351144186,
+       "ci_low": 3.2599829842388064,
+       "estimate": 3.571003499961358
+      }
+     }
+    ],
+    "participants": 47
+   },
+   "digits": {
+    "change": {
+     "correct": {
+      "ci_high": 0.17963043900543874,
+      "ci_low": -0.047894813519813534,
+      "estimate": 0.05552780552780556,
+      "same_way": 5
+     },
+     "disagreement": {
+      "ci_high": 0.008838383838383838,
+      "ci_low": -0.1064935064935065,
+      "estimate": -0.04678654678654679,
+      "same_way": 6
+     },
+     "fused_confidence": {
+      "ci_high": 0.061054083213325755,
+      "ci_low": -0.030937563750502512,
+      "estimate": 0.012004127188601332,
+      "same_way": 4
+     },
+     "model_fraction": {
+      "ci_high": 0.00635321539465537,
+      "ci_low": -0.015356417473863388,
+      "estimate": -0.003620127876164017,
+      "same_way": 8
+     },
+     "neural_confidence": {
+      "ci_high": 0.05471380889630493,
+      "ci_low": -0.03122988975051531,
+      "estimate": 0.008735954840775384,
+      "same_way": 6
+     },
+     "neural_correct": {
+      "ci_high": 0.1553158646908647,
+      "ci_low": -0.0732323232323232,
+      "estimate": 0.033702408702408704,
+      "same_way": 5
+     },
+     "posterior_entropy": {
+      "ci_high": 0.12190900660038008,
+      "ci_low": -0.28382019888700427,
+      "estimate": -0.0690295954273844,
+      "same_way": 4
+     },
+     "shared": {
+      "ci_high": 0.31725917325211683,
+      "ci_low": 0.1047576073948634,
+      "estimate": 0.2169311910095924,
+      "same_way": 10
+     },
+     "true_model": {
+      "ci_high": 0.129229588815238,
+      "ci_low": -0.02406544121444368,
+      "estimate": 0.051500032778097685,
+      "same_way": 6
+     },
+     "true_model_fraction": {
+      "ci_high": 0.03848050927908165,
+      "ci_low": -0.014627558501302583,
+      "estimate": 0.013230992265943826,
+      "same_way": 5
+     },
+     "true_neural": {
+      "ci_high": 0.8109583618775112,
+      "ci_low": -0.6222168982367975,
+      "estimate": 0.011124148481753693,
+      "same_way": 4
+     },
+     "unique_model": {
+      "ci_high": 0.01876850015463674,
+      "ci_low": -0.055146933853229725,
+      "estimate": -0.018192037144387496,
+      "same_way": 8
+     },
+     "unique_neural": {
+      "ci_high": 0.07379542686487844,
+      "ci_low": -0.3123886156958983,
+      "estimate": -0.12970955843781962,
+      "same_way": 7
+     }
+    },
+    "direction": {
+     "correct": "flat",
+     "disagreement": "flat",
+     "fused_confidence": "flat",
+     "model_fraction": "flat",
+     "neural_confidence": "flat",
+     "neural_correct": "flat",
+     "posterior_entropy": "flat",
+     "shared": "up",
+     "true_model": "flat",
+     "true_model_fraction": "flat",
+     "true_neural": "flat",
+     "unique_model": "flat",
+     "unique_neural": "flat"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.9258935508935509,
+       "ci_low": 0.7341269841269842,
+       "estimate": 0.8384115884115885
+      },
+      "disagreement": {
+       "ci_high": 0.17281017593517586,
+       "ci_low": 0.03631750194250195,
+       "estimate": 0.0972915972915973
+      },
+      "fused_confidence": {
+       "ci_high": 0.9222317333144668,
+       "ci_low": 0.7199458150408555,
+       "estimate": 0.8277043868424034
+      },
+      "level": "letters",
+      "model_fraction": {
+       "ci_high": 0.055674608192507406,
+       "ci_low": 0.012919954947846753,
+       "estimate": 0.030635476756067516
+      },
+      "neural_confidence": {
+       "ci_high": 0.9083527335534534,
+       "ci_low": 0.6828955728823373,
+       "estimate": 0.803059036034933
+      },
+      "neural_correct": {
+       "ci_high": 0.9240995115995116,
+       "ci_low": 0.7110441641691643,
+       "estimate": 0.8299339549339549
+      },
+      "posterior_entropy": {
+       "ci_high": 1.4018084507392343,
+       "ci_low": 0.3821550258259802,
+       "estimate": 0.8602430292327856
+      },
+      "selections": 822,
+      "shared": {
+       "ci_high": 0.4838205061061944,
+       "ci_low": 0.29118984505702245,
+       "estimate": 0.3881564279564667
+      },
+      "true_model": {
+       "ci_high": 0.1873534929698777,
+       "ci_low": 0.048202361864956626,
+       "estimate": 0.11021109054935078
+      },
+      "true_model_fraction": {
+       "ci_high": 0.060957128948360674,
+       "ci_low": 0.011514228660569281,
+       "estimate": 0.029881083557219024
+      },
+      "true_neural": {
+       "ci_high": 4.136167534862376,
+       "ci_low": 2.8743656933585915,
+       "estimate": 3.57811200316673
+      },
+      "unique_model": {
+       "ci_high": 0.1939894130293019,
+       "ci_low": 0.05558491817175458,
+       "estimate": 0.12013780465928962
+      },
+      "unique_neural": {
+       "ci_high": 4.260189258326966,
+       "ci_low": 3.2737591245373956,
+       "estimate": 3.80138773959377
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9494949494949495,
+       "ci_low": 0.8332070707070707,
+       "estimate": 0.893939393939394
+      },
+      "disagreement": {
+       "ci_high": 0.10101010101010101,
+       "ci_low": 0.0101010101010101,
+       "estimate": 0.050505050505050504
+      },
+      "fused_confidence": {
+       "ci_high": 0.907920281311145,
+       "ci_low": 0.7656622074655346,
+       "estimate": 0.8397085140310048
+      },
+      "level": "digits",
+      "model_fraction": {
+       "ci_high": 0.044910885607428744,
+       "ci_low": 0.012608809617241397,
+       "estimate": 0.0270153488799035
+      },
+      "neural_confidence": {
+       "ci_high": 0.8960911239686568,
+       "ci_low": 0.7233310082748298,
+       "estimate": 0.8117949908757084
+      },
+      "neural_correct": {
+       "ci_high": 0.9292929292929292,
+       "ci_low": 0.792929292929293,
+       "estimate": 0.8636363636363636
+      },
+      "posterior_entropy": {
+       "ci_high": 1.1711600943969436,
+       "ci_low": 0.430816203913664,
+       "estimate": 0.7912134338054012
+      },
+      "selections": 168,
+      "shared": {
+       "ci_high": 0.6739178647118425,
+       "ci_low": 0.53193921031459,
+       "estimate": 0.6050876189660591
+      },
+      "true_model": {
+       "ci_high": 0.21993631875312425,
+       "ci_low": 0.09753705823476773,
+       "estimate": 0.16171112332744847
+      },
+      "true_model_fraction": {
+       "ci_high": 0.06222772530027013,
+       "ci_low": 0.025012122012798264,
+       "estimate": 0.04311207582316285
+      },
+      "true_neural": {
+       "ci_high": 3.921425179297023,
+       "ci_low": 3.2278414517134175,
+       "estimate": 3.5892361516484836
+      },
+      "unique_model": {
+       "ci_high": 0.15531747185856437,
+       "ci_low": 0.051728284449884046,
+       "estimate": 0.10194576751490213
+      },
+      "unique_neural": {
+       "ci_high": 4.034835481308364,
+       "ci_low": 3.287823922924443,
+       "estimate": 3.6716781811559502
+      }
+     }
+    ],
+    "participants": 11
+   },
+   "electrodes": {
+    "change": {
+     "correct": {
+      "ci_high": 0.6466666666666665,
+      "ci_low": 0.2603645833333333,
+      "estimate": 0.4431089743589745,
+      "same_way": 8
+     },
+     "disagreement": {
+      "ci_high": -0.19032051282051315,
+      "ci_low": -0.5500721153846154,
+      "estimate": -0.35705128205128206,
+      "same_way": 8
+     },
+     "fused_confidence": {
+      "ci_high": 0.428864183094509,
+      "ci_low": 0.20461867378484752,
+      "estimate": 0.3132026665704606,
+      "same_way": 8
+     },
+     "model_fraction": {
+      "ci_high": -0.0802631517086072,
+      "ci_low": -0.22810477140265398,
+      "estimate": -0.13410496165167032,
+      "same_way": 8
+     },
+     "neural_confidence": {
+      "ci_high": 0.45097672466772265,
+      "ci_low": 0.2279783906555592,
+      "estimate": 0.3359735763189381,
+      "same_way": 8
+     },
+     "neural_correct": {
+      "ci_high": 0.7083333333333333,
+      "ci_low": 0.30000000000000004,
+      "estimate": 0.4979166666666668,
+      "same_way": 8
+     },
+     "posterior_entropy": {
+      "ci_high": -0.9539928383158637,
+      "ci_low": -2.086656650770872,
+      "estimate": -1.5060626722234098,
+      "same_way": 8
+     },
+     "shared": {
+      "ci_high": 0.40216445961646313,
+      "ci_low": 0.08518635842050977,
+      "estimate": 0.24238049050185215,
+      "same_way": 7
+     },
+     "true_model": {
+      "ci_high": -0.21177684873959712,
+      "ci_low": -0.40289366012764044,
+      "estimate": -0.31220711974315646,
+      "same_way": 8
+     },
+     "true_model_fraction": {
+      "ci_high": 5.698610030934514,
+      "ci_low": -5.086497943985362,
+      "estimate": -0.530062601525066,
+      "same_way": 5
+     },
+     "true_neural": {
+      "ci_high": 4.683276618892653,
+      "ci_low": 2.130046265887296,
+      "estimate": 3.31418061391893,
+      "same_way": 8
+     },
+     "unique_model": {
+      "ci_high": -0.12392935735156776,
+      "ci_low": -0.25007845368893933,
+      "estimate": -0.18639114336061058,
+      "same_way": 8
+     },
+     "unique_neural": {
+      "ci_high": 1.967418787802244,
+      "ci_low": 0.9226291681001144,
+      "estimate": 1.4500733250821678,
+      "same_way": 8
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "down",
+     "fused_confidence": "up",
+     "model_fraction": "down",
+     "neural_confidence": "up",
+     "neural_correct": "up",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "down",
+     "true_model_fraction": "flat",
+     "true_neural": "up",
+     "unique_model": "down",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.6423076923076922,
+       "ci_low": 0.2137660256410256,
+       "estimate": 0.43397435897435893
+      },
+      "disagreement": {
+       "ci_high": 0.5974679487179485,
+       "ci_low": 0.2416666666666667,
+       "estimate": 0.40705128205128205
+      },
+      "fused_confidence": {
+       "ci_high": 0.5128805560578382,
+       "ci_low": 0.3023772803759049,
+       "estimate": 0.41257913963251824
+      },
+      "level": "Dry",
+      "model_fraction": {
+       "ci_high": 0.2946940313281977,
+       "ci_low": 0.14033928627640233,
+       "estimate": 0.19476964953988038
+      },
+      "neural_confidence": {
+       "ci_high": 0.44121691038807587,
+       "ci_low": 0.2154746041061256,
+       "estimate": 0.33167764278875855
+      },
+      "neural_correct": {
+       "ci_high": 0.6042708333333329,
+       "ci_low": 0.15822916666666667,
+       "estimate": 0.3833333333333333
+      },
+      "posterior_entropy": {
+       "ci_high": 3.66558459889597,
+       "ci_low": 2.578248118577696,
+       "estimate": 3.090900189825496
+      },
+      "selections": 236,
+      "shared": {
+       "ci_high": 0.22212798263918765,
+       "ci_low": 0.016269641205543747,
+       "estimate": 0.11748643701213027
+      },
+      "true_model": {
+       "ci_high": 0.5682576926785703,
+       "ci_low": 0.315534419349688,
+       "estimate": 0.44591168515576757
+      },
+      "true_model_fraction": {
+       "ci_high": 5.125302821034077,
+       "ci_low": -5.657489589180178,
+       "estimate": 0.5653340444318774
+      },
+      "true_neural": {
+       "ci_high": 1.914329065395854,
+       "ci_low": -1.4594182765603474,
+       "estimate": 0.3428461997578833
+      },
+      "unique_model": {
+       "ci_high": 0.43633617324600266,
+       "ci_low": 0.33468831008116356,
+       "estimate": 0.38204814178078134
+      },
+      "unique_neural": {
+       "ci_high": 2.0718324168471645,
+       "ci_low": 1.0289687838934518,
+       "estimate": 1.579490232823905
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9375,
+       "ci_low": 0.80625,
+       "estimate": 0.8770833333333334
+      },
+      "disagreement": {
+       "ci_high": 0.09583333333333334,
+       "ci_low": 0.016666666666666666,
+       "estimate": 0.049999999999999996
+      },
+      "fused_confidence": {
+       "ci_high": 0.8049899123491709,
+       "ci_low": 0.6617748235121137,
+       "estimate": 0.7257818062029788
+      },
+      "level": "Wet",
+      "model_fraction": {
+       "ci_high": 0.08364236357365036,
+       "ci_low": 0.03717580798820016,
+       "estimate": 0.060664687888210056
+      },
+      "neural_confidence": {
+       "ci_high": 0.7596384151149648,
+       "ci_low": 0.5989626722353859,
+       "estimate": 0.6676512191076966
+      },
+      "neural_correct": {
+       "ci_high": 0.9479166666666666,
+       "ci_low": 0.8,
+       "estimate": 0.8812500000000001
+      },
+      "posterior_entropy": {
+       "ci_high": 1.919726337813908,
+       "ci_low": 1.1470348428470363,
+       "estimate": 1.5848375176020864
+      },
+      "selections": 234,
+      "shared": {
+       "ci_high": 0.43517942088327116,
+       "ci_low": 0.28651702617526903,
+       "estimate": 0.3598669275139824
+      },
+      "true_model": {
+       "ci_high": 0.21543364813505983,
+       "ci_low": 0.06454327013970343,
+       "estimate": 0.1337045654126111
+      },
+      "true_model_fraction": {
+       "ci_high": 0.05770310857393218,
+       "ci_low": 0.016659169054692797,
+       "estimate": 0.03527144290681141
+      },
+      "true_neural": {
+       "ci_high": 4.098613239350136,
+       "ci_low": 3.1565890392832623,
+       "estimate": 3.657026813676813
+      },
+      "unique_model": {
+       "ci_high": 0.24464153859568527,
+       "ci_low": 0.13627027251367727,
+       "estimate": 0.19565699842017076
+      },
+      "unique_neural": {
+       "ci_high": 3.5136171775278227,
+       "ci_low": 2.6810315104793347,
+       "estimate": 3.029563557906073
+      }
+     }
+    ],
+    "participants": 8
+   },
+   "electrodes_own_temperature": {
+    "change": {
+     "correct": {
+      "ci_high": 0.6903846153846154,
+      "ci_low": 0.35284855769230766,
+      "estimate": 0.5139423076923078,
+      "same_way": 8
+     },
+     "disagreement": {
+      "ci_high": -0.3791666666666666,
+      "ci_low": -0.7042708333333334,
+      "estimate": -0.5333333333333332,
+      "same_way": 8
+     },
+     "fused_confidence": {
+      "ci_high": 0.6374695787056445,
+      "ci_low": 0.48535868968300544,
+      "estimate": 0.5672294706141527,
+      "same_way": 8
+     },
+     "model_fraction": {
+      "ci_high": -0.24354238012878807,
+      "ci_low": -0.45620547719053556,
+      "estimate": -0.3300391088057194,
+      "same_way": 8
+     },
+     "neural_confidence": {
+      "ci_high": 0.7118042031998573,
+      "ci_low": 0.5463751009432807,
+      "estimate": 0.6360643792293104,
+      "same_way": 8
+     },
+     "neural_correct": {
+      "ci_high": 0.7083333333333333,
+      "ci_low": 0.30000000000000004,
+      "estimate": 0.4979166666666668,
+      "same_way": 8
+     },
+     "posterior_entropy": {
+      "ci_high": -2.4848995002523444,
+      "ci_low": -3.341683455319502,
+      "estimate": -2.9521208747291627,
+      "same_way": 8
+     },
+     "shared": {
+      "ci_high": 0.4803545618686685,
+      "ci_low": 0.21000637084299176,
+      "estimate": 0.3422110137495357,
+      "same_way": 8
+     },
+     "true_model": {
+      "ci_high": -0.30101982473910627,
+      "ci_low": -0.5172514283684171,
+      "estimate": -0.41203764299084006,
+      "same_way": 8
+     },
+     "true_model_fraction": {
+      "ci_high": 1.7305077000215903,
+      "ci_low": -3.3586826276187316,
+      "estimate": -0.4672659175182273,
+      "same_way": 6
+     },
+     "true_neural": {
+      "ci_high": 4.10540091507604,
+      "ci_low": 2.3673291921563235,
+      "estimate": 3.171078145204188,
+      "same_way": 8
+     },
+     "unique_model": {
+      "ci_high": -0.28757670448467054,
+      "ci_low": -0.4096495362027699,
+      "estimate": -0.3529542064453415,
+      "same_way": 8
+     },
+     "unique_neural": {
+      "ci_high": 3.3387360460652213,
+      "ci_low": 2.514876296006931,
+      "estimate": 2.962864067424968,
+      "same_way": 8
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "down",
+     "fused_confidence": "up",
+     "model_fraction": "down",
+     "neural_confidence": "up",
+     "neural_correct": "up",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "down",
+     "true_model_fraction": "flat",
+     "true_neural": "up",
+     "unique_model": "down",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.5583333333333333,
+       "ci_low": 0.20055288461538462,
+       "estimate": 0.38397435897435894
+      },
+      "disagreement": {
+       "ci_high": 0.7291666666666666,
+       "ci_low": 0.4041666666666667,
+       "estimate": 0.5583333333333332
+      },
+      "fused_confidence": {
+       "ci_high": 0.33945061743266486,
+       "ci_low": 0.23357959907946987,
+       "estimate": 0.28652833719435955
+      },
+      "level": "Dry",
+      "model_fraction": {
+       "ci_high": 0.4819642023510703,
+       "ci_low": 0.2748331417942808,
+       "estimate": 0.35806364116418493
+      },
+      "neural_confidence": {
+       "ci_high": 0.2457997062222657,
+       "ci_low": 0.12679698312039184,
+       "estimate": 0.18469465535515286
+      },
+      "neural_correct": {
+       "ci_high": 0.6042708333333329,
+       "ci_low": 0.15822916666666667,
+       "estimate": 0.3833333333333333
+      },
+      "posterior_entropy": {
+       "ci_high": 4.117826679178645,
+       "ci_low": 3.513646403377036,
+       "estimate": 3.8166584132869086
+      },
+      "selections": 236,
+      "shared": {
+       "ci_high": 0.12220952613815977,
+       "ci_low": 0.001979921103636972,
+       "estimate": 0.06222047141210456
+      },
+      "true_model": {
+       "ci_high": 0.6131704901493958,
+       "ci_low": 0.3818769275459096,
+       "estimate": 0.5011776507557933
+      },
+      "true_model_fraction": {
+       "ci_high": 3.3994826894092522,
+       "ci_low": -1.6819235313501921,
+       "estimate": 0.4908473919788015
+      },
+      "true_neural": {
+       "ci_high": 1.5753510566398377,
+       "ci_low": -0.6714591696405735,
+       "estimate": 0.5198681140701059
+      },
+      "unique_model": {
+       "ci_high": 0.4983217322602816,
+       "ci_low": 0.4278403065132644,
+       "estimate": 0.4622766734719871
+      },
+      "unique_neural": {
+       "ci_high": 1.143690131846642,
+       "ci_low": 0.5267794335378908,
+       "estimate": 0.828769443271312
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9500000000000001,
+       "ci_low": 0.8395833333333333,
+       "estimate": 0.8979166666666667
+      },
+      "disagreement": {
+       "ci_high": 0.058333333333333334,
+       "ci_low": 0.0,
+       "estimate": 0.024999999999999998
+      },
+      "fused_confidence": {
+       "ci_high": 0.9034353904817543,
+       "ci_low": 0.8063324130460129,
+       "estimate": 0.8537578078085123
+      },
+      "level": "Wet",
+      "model_fraction": {
+       "ci_high": 0.04150367694660524,
+       "ci_low": 0.016002144385481615,
+       "estimate": 0.02802453235846552
+      },
+      "neural_confidence": {
+       "ci_high": 0.8797776823231639,
+       "ci_low": 0.7671950641851771,
+       "estimate": 0.8207590345844632
+      },
+      "neural_correct": {
+       "ci_high": 0.9479166666666666,
+       "ci_low": 0.8,
+       "estimate": 0.8812500000000001
+      },
+      "posterior_entropy": {
+       "ci_high": 1.1300588288493396,
+       "ci_low": 0.5773453182179432,
+       "estimate": 0.8645375385577461
+      },
+      "selections": 234,
+      "shared": {
+       "ci_high": 0.4925916825604939,
+       "ci_low": 0.3165226694054993,
+       "estimate": 0.4044314851616403
+      },
+      "true_model": {
+       "ci_high": 0.17840234171089256,
+       "ci_low": 0.021597220301730523,
+       "estimate": 0.08914000776495327
+      },
+      "true_model_fraction": {
+       "ci_high": 0.04757672904487689,
+       "ci_low": 0.006124208413723113,
+       "estimate": 0.023581474460574202
+      },
+      "true_neural": {
+       "ci_high": 4.25362435184974,
+       "ci_low": 2.930418249721221,
+       "estimate": 3.690946259274294
+      },
+      "unique_model": {
+       "ci_high": 0.15346591850744276,
+       "ci_low": 0.06715588015977347,
+       "estimate": 0.10932246702664562
+      },
+      "unique_neural": {
+       "ci_high": 4.114894062684179,
+       "ci_low": 3.5195320697432826,
+       "estimate": 3.79163351069628
+      }
+     }
+    ],
+    "participants": 8
+   },
+   "position_in_word": {
+    "change": {
+     "correct": {
+      "ci_high": 0.05482259570494866,
+      "ci_low": -0.06603766923436043,
+      "estimate": -0.006864690320572575,
+      "same_way": 10
+     },
+     "disagreement": {
+      "ci_high": 0.057312728937728895,
+      "ci_low": 0.00042675264550263455,
+      "estimate": 0.028073361823361828,
+      "same_way": 11
+     },
+     "fused_confidence": {
+      "ci_high": 0.006587228642917937,
+      "ci_low": -0.04579224671235341,
+      "estimate": -0.018994940737897315,
+      "same_way": 19
+     },
+     "model_fraction": {
+      "ci_high": 0.04864979887170481,
+      "ci_low": 0.024045489777852456,
+      "estimate": 0.0350763313753112,
+      "same_way": 25
+     },
+     "neural_confidence": {
+      "ci_high": -0.02312245198666797,
+      "ci_low": -0.08334219208971393,
+      "estimate": -0.05158351327356192,
+      "same_way": 21
+     },
+     "neural_correct": {
+      "ci_high": 0.017739940206852108,
+      "ci_low": -0.09301189279130456,
+      "estimate": -0.03925955852426444,
+      "same_way": 14
+     },
+     "posterior_entropy": {
+      "ci_high": 0.22387876878735816,
+      "ci_low": -0.051871072293272015,
+      "estimate": 0.07946933671569201,
+      "same_way": 18
+     },
+     "shared": {
+      "ci_high": 0.37515070461612365,
+      "ci_low": 0.18820188075303507,
+      "estimate": 0.2816289694516055,
+      "same_way": 22
+     },
+     "true_model": {
+      "ci_high": 0.28229151834025934,
+      "ci_low": 0.08341027679537444,
+      "estimate": 0.1798459198550872,
+      "same_way": 21
+     },
+     "true_model_fraction": {
+      "ci_high": 0.08436266850478458,
+      "ci_low": 0.024144574064382387,
+      "estimate": 0.05244721819908813,
+      "same_way": 21
+     },
+     "true_neural": {
+      "ci_high": 0.38806714300667083,
+      "ci_low": -0.7077229145670303,
+      "estimate": -0.2232640111176809,
+      "same_way": 26
+     },
+     "unique_model": {
+      "ci_high": 0.12667025716180913,
+      "ci_low": 0.07063060396557903,
+      "estimate": 0.09842744254826406,
+      "same_way": 24
+     },
+     "unique_neural": {
+      "ci_high": -0.3089378142754896,
+      "ci_low": -0.6107218018744612,
+      "estimate": -0.4595257487155604,
+      "same_way": 24
+     }
+    },
+    "direction": {
+     "correct": "flat",
+     "disagreement": "up",
+     "fused_confidence": "flat",
+     "model_fraction": "up",
+     "neural_confidence": "down",
+     "neural_correct": "flat",
+     "posterior_entropy": "flat",
+     "shared": "up",
+     "true_model": "up",
+     "true_model_fraction": "up",
+     "true_neural": "flat",
+     "unique_model": "up",
+     "unique_neural": "down"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.8809394646747588,
+       "ci_low": 0.7187506613756613,
+       "estimate": 0.8056590413943355
+      },
+      "disagreement": {
+       "ci_high": 0.18419164332399612,
+       "ci_low": 0.0541598194833489,
+       "estimate": 0.11341464363523186
+      },
+      "fused_confidence": {
+       "ci_high": 0.8009913301242243,
+       "ci_low": 0.6607228615031128,
+       "estimate": 0.7314347493062726
+      },
+      "level": "1",
+      "model_fraction": {
+       "ci_high": 0.045625558963148696,
+       "ci_low": 0.021150044257157503,
+       "estimate": 0.03201946897054676
+      },
+      "neural_confidence": {
+       "ci_high": 0.7802920149621846,
+       "ci_low": 0.6213441102591534,
+       "estimate": 0.7014501654996117
+      },
+      "neural_correct": {
+       "ci_high": 0.8798686196700901,
+       "ci_low": 0.7050007391845627,
+       "estimate": 0.7997930283224401
+      },
+      "posterior_entropy": {
+       "ci_high": 1.8365019153221591,
+       "ci_low": 1.0780933480437471,
+       "estimate": 1.4536803303805699
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.27197943853038437,
+       "ci_low": 0.16931043205480675,
+       "estimate": 0.2194245192705901
+      },
+      "true_model": {
+       "ci_high": 0.16747990054546882,
+       "ci_low": 0.07411590725048721,
+       "estimate": 0.12194546287398138
+      },
+      "true_model_fraction": {
+       "ci_high": 0.05820591383292999,
+       "ci_low": 0.018966821934742736,
+       "estimate": 0.03482828111676956
+      },
+      "true_neural": {
+       "ci_high": 4.043001053949938,
+       "ci_low": 2.5200700127239353,
+       "estimate": 3.3793890550464427
+      },
+      "unique_model": {
+       "ci_high": 0.14296034647639844,
+       "ci_low": 0.08145845256676519,
+       "estimate": 0.11196632434585939
+      },
+      "unique_neural": {
+       "ci_high": 3.782835486863343,
+       "ci_low": 2.978295341039636,
+       "estimate": 3.384853827445292
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8676250508750507,
+       "ci_low": 0.6977509142545906,
+       "estimate": 0.7853774629509921
+      },
+      "disagreement": {
+       "ci_high": 0.2183693977591036,
+       "ci_low": 0.0756845238095238,
+       "estimate": 0.1430975723622782
+      },
+      "fused_confidence": {
+       "ci_high": 0.7854344275314923,
+       "ci_low": 0.6366907046079054,
+       "estimate": 0.711436559707721
+      },
+      "level": "2",
+      "model_fraction": {
+       "ci_high": 0.06621962634042032,
+       "ci_low": 0.02990760662671599,
+       "estimate": 0.04602417728660186
+      },
+      "neural_confidence": {
+       "ci_high": 0.7565648096503346,
+       "ci_low": 0.592384889145589,
+       "estimate": 0.6743125598075407
+      },
+      "neural_correct": {
+       "ci_high": 0.8455010990507313,
+       "ci_low": 0.6677373755057578,
+       "estimate": 0.761187453613924
+      },
+      "posterior_entropy": {
+       "ci_high": 1.9329358262266492,
+       "ci_low": 1.144236329890744,
+       "estimate": 1.5339938623212532
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.25071207347187524,
+       "ci_low": 0.14135989513791677,
+       "estimate": 0.19661769981281685
+      },
+      "true_model": {
+       "ci_high": 0.1871695617430552,
+       "ci_low": 0.07697328571888316,
+       "estimate": 0.12851268946219108
+      },
+      "true_model_fraction": {
+       "ci_high": 0.06516852727402839,
+       "ci_low": 0.021670005185098214,
+       "estimate": 0.039067286967227645
+      },
+      "true_neural": {
+       "ci_high": 3.7856835477960447,
+       "ci_low": 2.52028271715192,
+       "estimate": 3.161009041852206
+      },
+      "unique_model": {
+       "ci_high": 0.20588722034008108,
+       "ci_low": 0.11359184713635549,
+       "estimate": 0.15829157147491493
+      },
+      "unique_neural": {
+       "ci_high": 3.704327988750627,
+       "ci_low": 2.8686614489721958,
+       "estimate": 3.2810218678333274
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8347576058201057,
+       "ci_low": 0.6762127295362589,
+       "estimate": 0.7594296607531901
+      },
+      "disagreement": {
+       "ci_high": 0.23595994786803606,
+       "ci_low": 0.08563475529100528,
+       "estimate": 0.15261399004046064
+      },
+      "fused_confidence": {
+       "ci_high": 0.7807999963044737,
+       "ci_low": 0.6347860859758164,
+       "estimate": 0.7093141495656757
+      },
+      "level": "3",
+      "model_fraction": {
+       "ci_high": 0.0818460488008347,
+       "ci_low": 0.041277723035448154,
+       "estimate": 0.059409889934782106
+      },
+      "neural_confidence": {
+       "ci_high": 0.7545818654236787,
+       "ci_low": 0.5932152756668583,
+       "estimate": 0.6752303733881512
+      },
+      "neural_correct": {
+       "ci_high": 0.8468576097105506,
+       "ci_low": 0.6739069016495487,
+       "estimate": 0.7651042639277932
+      },
+      "posterior_entropy": {
+       "ci_high": 1.9445205586382246,
+       "ci_low": 1.1757370968055745,
+       "estimate": 1.5553251115093685
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.276445525873724,
+       "ci_low": 0.0985741118094097,
+       "estimate": 0.17968872887947335
+      },
+      "true_model": {
+       "ci_high": 0.07166098703986062,
+       "ci_low": -0.02488480896543327,
+       "estimate": 0.023376552633477193
+      },
+      "true_model_fraction": {
+       "ci_high": 0.022146572431070693,
+       "ci_low": -0.007994401091380162,
+       "estimate": 0.007195880243782659
+      },
+      "true_neural": {
+       "ci_high": 3.7710226556535202,
+       "ci_low": 2.633931725787956,
+       "estimate": 3.2252256810786335
+      },
+      "unique_model": {
+       "ci_high": 0.2514199343911617,
+       "ci_low": 0.15661059881649417,
+       "estimate": 0.2040676940139413
+      },
+      "unique_neural": {
+       "ci_high": 3.6447340283516407,
+       "ci_low": 2.8170839062489925,
+       "estimate": 3.230843467039529
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8274220713926597,
+       "ci_low": 0.6321174719887956,
+       "estimate": 0.735344005123417
+      },
+      "disagreement": {
+       "ci_high": 0.26375256769374406,
+       "ci_low": 0.11382841940194881,
+       "estimate": 0.18221551868610694
+      },
+      "fused_confidence": {
+       "ci_high": 0.7780052500334083,
+       "ci_low": 0.629859718414939,
+       "estimate": 0.7068792242093678
+      },
+      "level": "4",
+      "model_fraction": {
+       "ci_high": 0.08513730849964422,
+       "ci_low": 0.039611734999213104,
+       "estimate": 0.05936302798112772
+      },
+      "neural_confidence": {
+       "ci_high": 0.7488074739627608,
+       "ci_low": 0.5835557965057192,
+       "estimate": 0.6671887543520723
+      },
+      "neural_correct": {
+       "ci_high": 0.8216137566137565,
+       "ci_low": 0.6253864670868347,
+       "estimate": 0.7300813103018985
+      },
+      "posterior_entropy": {
+       "ci_high": 1.9399140526239669,
+       "ci_low": 1.1648128038649743,
+       "estimate": 1.5439439133184125
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.36297062720432344,
+       "ci_low": 0.056549233837300976,
+       "estimate": 0.22415193002985226
+      },
+      "true_model": {
+       "ci_high": 0.2626547427017705,
+       "ci_low": 0.09731689784342179,
+       "estimate": 0.17219198040157424
+      },
+      "true_model_fraction": {
+       "ci_high": 0.09335852198851739,
+       "ci_low": 0.028226502416896455,
+       "estimate": 0.053540476363827944
+      },
+      "true_neural": {
+       "ci_high": 3.682067594563684,
+       "ci_low": 2.3196008988038215,
+       "estimate": 3.0439165060351936
+      },
+      "unique_model": {
+       "ci_high": 0.2594017881798947,
+       "ci_low": 0.14849775886531644,
+       "estimate": 0.20194287949895318
+      },
+      "unique_neural": {
+       "ci_high": 3.6303408966596233,
+       "ci_low": 2.751124964775322,
+       "estimate": 3.1998862785950957
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8666508954008953,
+       "ci_low": 0.7135629803203332,
+       "estimate": 0.7938579448873566
+      },
+      "disagreement": {
+       "ci_high": 0.23650357696497398,
+       "ci_low": 0.10631140618640618,
+       "estimate": 0.16822431109195818
+      },
+      "fused_confidence": {
+       "ci_high": 0.8034341504359115,
+       "ci_low": 0.6686256150661724,
+       "estimate": 0.7368343384183892
+      },
+      "level": "5",
+      "model_fraction": {
+       "ci_high": 0.10613142215977227,
+       "ci_low": 0.05349513852574385,
+       "estimate": 0.07786662370956768
+      },
+      "neural_confidence": {
+       "ci_high": 0.7545453176959109,
+       "ci_low": 0.5898843831075677,
+       "estimate": 0.6722846929565358
+      },
+      "neural_correct": {
+       "ci_high": 0.8284023887332711,
+       "ci_low": 0.6542024093825565,
+       "estimate": 0.7447978764155235
+      },
+      "posterior_entropy": {
+       "ci_high": 1.7457046753498868,
+       "ci_low": 1.0329785392174824,
+       "estimate": 1.3859008908729489
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.8003376640879277,
+       "ci_low": 0.5341461390265647,
+       "estimate": 0.6639960730476212
+      },
+      "true_model": {
+       "ci_high": 0.549280544510982,
+       "ci_low": 0.26875641335643075,
+       "estimate": 0.4024498677907185
+      },
+      "true_model_fraction": {
+       "ci_high": 0.20648979326347464,
+       "ci_low": 0.07971946425408286,
+       "estimate": 0.13260511934572058
+      },
+      "true_neural": {
+       "ci_high": 3.150356465652595,
+       "ci_low": 2.0295566201173885,
+       "estimate": 2.6324998368392656
+      },
+      "unique_model": {
+       "ci_high": 0.30788535081926105,
+       "ci_low": 0.17961476473502735,
+       "estimate": 0.24294604916100643
+      },
+      "unique_neural": {
+       "ci_high": 3.202383759994577,
+       "ci_low": 2.5415430804515893,
+       "estimate": 2.8770819883607364
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8629728835978836,
+       "ci_low": 0.7214441332088393,
+       "estimate": 0.798794351073763
+      },
+      "disagreement": {
+       "ci_high": 0.20935808404558398,
+       "ci_low": 0.08176605107855109,
+       "estimate": 0.1414880054585937
+      },
+      "fused_confidence": {
+       "ci_high": 0.7843318489887359,
+       "ci_low": 0.636823029555451,
+       "estimate": 0.7124398085683753
+      },
+      "level": "6",
+      "model_fraction": {
+       "ci_high": 0.09122470927253631,
+       "ci_low": 0.04727044329110268,
+       "estimate": 0.06709580034585796
+      },
+      "neural_confidence": {
+       "ci_high": 0.7341987572107636,
+       "ci_low": 0.564602416348743,
+       "estimate": 0.6498666522260498
+      },
+      "neural_correct": {
+       "ci_high": 0.8420467287342287,
+       "ci_low": 0.6645658457827575,
+       "estimate": 0.7605334697981757
+      },
+      "posterior_entropy": {
+       "ci_high": 1.941169476248804,
+       "ci_low": 1.1471736104579187,
+       "estimate": 1.5331496670962619
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.5985611341636888,
+       "ci_low": 0.3943046588837201,
+       "estimate": 0.5010534887221956
+      },
+      "true_model": {
+       "ci_high": 0.423420027275965,
+       "ci_low": 0.19316717435004505,
+       "estimate": 0.3017913827290686
+      },
+      "true_model_fraction": {
+       "ci_high": 0.12880905720797647,
+       "ci_low": 0.052710630697899725,
+       "estimate": 0.0872754993158577
+      },
+      "true_neural": {
+       "ci_high": 3.543441203713332,
+       "ci_low": 2.713032944291653,
+       "estimate": 3.156125043928762
+      },
+      "unique_model": {
+       "ci_high": 0.2604528868287022,
+       "ci_low": 0.1618214939540743,
+       "estimate": 0.21039376689412345
+      },
+      "unique_neural": {
+       "ci_high": 3.282949137701248,
+       "ci_low": 2.5628484635445785,
+       "estimate": 2.9253280787297316
+      }
+     }
+    ],
+    "participants": 30
+   }
+  },
+  "ngram5_kn": {
+   "amount_of_eeg": {
+    "change": {
+     "correct": {
+      "ci_high": 0.3178109041134978,
+      "ci_low": 0.23930713471564688,
+      "estimate": 0.27756988389668824,
+      "same_way": 47
+     },
+     "disagreement": {
+      "ci_high": -0.2552625311610036,
+      "ci_low": -0.3250784115904181,
+      "estimate": -0.28918597865693063,
+      "same_way": 46
+     },
+     "fused_confidence": {
+      "ci_high": 0.3403015274410165,
+      "ci_low": 0.25185699228240177,
+      "estimate": 0.29535331559980327,
+      "same_way": 46
+     },
+     "model_fraction": {
+      "ci_high": -0.2511840843232762,
+      "ci_low": -0.3400380361209532,
+      "estimate": -0.2945543928795083,
+      "same_way": 46
+     },
+     "neural_confidence": {
+      "ci_high": 0.4504297001833422,
+      "ci_low": 0.3371318879158319,
+      "estimate": 0.3923556118040679,
+      "same_way": 46
+     },
+     "neural_correct": {
+      "ci_high": 0.450570563583943,
+      "ci_low": 0.35157722763644933,
+      "estimate": 0.4004488891195446,
+      "same_way": 47
+     },
+     "posterior_entropy": {
+      "ci_high": -1.1693426832509206,
+      "ci_low": -1.6236263000673539,
+      "estimate": -1.390614842051479,
+      "same_way": 46
+     },
+     "shared": {
+      "ci_high": 0.7290909060847647,
+      "ci_low": 0.5610875839065423,
+      "estimate": 0.6464855519504126,
+      "same_way": 46
+     },
+     "true_model": {
+      "ci_high": -0.5610875839065421,
+      "ci_low": -0.7290909060847649,
+      "estimate": -0.6464855519504126,
+      "same_way": 46
+     },
+     "true_model_fraction": {
+      "ci_high": -0.2545122195371744,
+      "ci_low": -0.343281672318196,
+      "estimate": -0.2977888120185958,
+      "same_way": 45
+     },
+     "true_neural": {
+      "ci_high": 1.4713269340620991,
+      "ci_low": 1.0151566020196958,
+      "estimate": 1.2405114559562287,
+      "same_way": 45
+     },
+     "unique_model": {
+      "ci_high": -0.5466724867910029,
+      "ci_low": -0.737240959891007,
+      "estimate": -0.6400448189294371,
+      "same_way": 46
+     },
+     "unique_neural": {
+      "ci_high": 1.6109676894333864,
+      "ci_low": 1.1673055351928334,
+      "estimate": 1.3841741090305653,
+      "same_way": 46
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "down",
+     "fused_confidence": "up",
+     "model_fraction": "down",
+     "neural_confidence": "up",
+     "neural_correct": "up",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "down",
+     "true_model_fraction": "down",
+     "true_neural": "up",
+     "unique_model": "down",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.6449971288774002,
+       "ci_low": 0.5401073357513927,
+       "estimate": 0.5919007420046167
+      },
+      "disagreement": {
+       "ci_high": 0.46851215100137716,
+       "ci_low": 0.3678003974069596,
+       "estimate": 0.41930224081870177
+      },
+      "fused_confidence": {
+       "ci_high": 0.6080814473035835,
+       "ci_low": 0.5094485813906449,
+       "estimate": 0.5576468859795939
+      },
+      "level": "1",
+      "model_fraction": {
+       "ci_high": 0.49895545170227185,
+       "ci_low": 0.3738413481921933,
+       "estimate": 0.43568004179892406
+      },
+      "neural_confidence": {
+       "ci_high": 0.41249761560048537,
+       "ci_low": 0.30398390321380914,
+       "estimate": 0.35683792051488167
+      },
+      "neural_correct": {
+       "ci_high": 0.46925456078344546,
+       "ci_low": 0.34246723560138875,
+       "estimate": 0.40479385728115186
+      },
+      "posterior_entropy": {
+       "ci_high": 2.368007670716721,
+       "ci_low": 1.8875479657677525,
+       "estimate": 2.1296759346753786
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.6552267562308423,
+       "ci_low": 0.38505144064521973,
+       "estimate": 0.5107992745187443
+      },
+      "true_model": {
+       "ci_high": 1.2573279416960383,
+       "ci_low": 0.9769544347545507,
+       "estimate": 1.1176687108088879
+      },
+      "true_model_fraction": {
+       "ci_high": 0.5320560662837513,
+       "ci_low": 0.37605206092895643,
+       "estimate": 0.45121690596339137
+      },
+      "true_neural": {
+       "ci_high": 1.6364586750388548,
+       "ci_low": 1.0834958872503726,
+       "estimate": 1.3593411175851922
+      },
+      "unique_model": {
+       "ci_high": 1.2425540752868678,
+       "ci_low": 0.9652715090330035,
+       "estimate": 1.102030791215029
+      },
+      "unique_neural": {
+       "ci_high": 1.6354173224077644,
+       "ci_low": 1.2296129372120999,
+       "estimate": 1.4274190010332934
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.7627913605812351,
+       "ci_low": 0.6549167619909962,
+       "estimate": 0.7077887899134229
+      },
+      "disagreement": {
+       "ci_high": 0.35528532320394324,
+       "ci_low": 0.2366515912402029,
+       "estimate": 0.293899120807485
+      },
+      "fused_confidence": {
+       "ci_high": 0.730948485366992,
+       "ci_low": 0.6253020723405912,
+       "estimate": 0.6778540470220027
+      },
+      "level": "2",
+      "model_fraction": {
+       "ci_high": 0.3562533833870337,
+       "ci_low": 0.23603559777445252,
+       "estimate": 0.29500159347631344
+      },
+      "neural_confidence": {
+       "ci_high": 0.5856145146707413,
+       "ci_low": 0.4519531674070953,
+       "estimate": 0.5174045995656583
+      },
+      "neural_correct": {
+       "ci_high": 0.6577373413343046,
+       "ci_low": 0.5115967416515903,
+       "estimate": 0.5848940794850868
+      },
+      "posterior_entropy": {
+       "ci_high": 1.8071660248331087,
+       "ci_low": 1.3071313959719064,
+       "estimate": 1.5595332638254558
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 0.9540459468196832,
+       "ci_low": 0.6358784410357919,
+       "estimate": 0.7910922651816463
+      },
+      "true_model": {
+       "ci_high": 0.9996302607759686,
+       "ci_low": 0.6797797253957395,
+       "estimate": 0.8373757201459857
+      },
+      "true_model_fraction": {
+       "ci_high": 0.3812807569355533,
+       "ci_low": 0.2369469608337088,
+       "estimate": 0.30452588022340327
+      },
+      "true_neural": {
+       "ci_high": 2.223261915464786,
+       "ci_low": 1.6024793606943888,
+       "estimate": 1.9123929350884346
+      },
+      "unique_model": {
+       "ci_high": 0.9827240299169565,
+       "ci_low": 0.6891099525311827,
+       "estimate": 0.831697836855375
+      },
+      "unique_neural": {
+       "ci_high": 2.235342688618561,
+       "ci_low": 1.7497346496149944,
+       "estimate": 1.9876016355800321
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8164785529887446,
+       "ci_low": 0.7149109809209173,
+       "estimate": 0.7650314288788217
+      },
+      "disagreement": {
+       "ci_high": 0.3064931573656725,
+       "ci_low": 0.19327765340381914,
+       "estimate": 0.24994486365976207
+      },
+      "fused_confidence": {
+       "ci_high": 0.7925921473926543,
+       "ci_low": 0.6895865638037887,
+       "estimate": 0.7417855478740357
+      },
+      "level": "3",
+      "model_fraction": {
+       "ci_high": 0.29881525642032614,
+       "ci_low": 0.18581907440558817,
+       "estimate": 0.23982224006438782
+      },
+      "neural_confidence": {
+       "ci_high": 0.6713164557890495,
+       "ci_low": 0.5362803366333837,
+       "estimate": 0.6031184661697622
+      },
+      "neural_correct": {
+       "ci_high": 0.7290105903326342,
+       "ci_low": 0.583073992857046,
+       "estimate": 0.6551248177302034
+      },
+      "posterior_entropy": {
+       "ci_high": 1.516383581745338,
+       "ci_low": 1.0236451081019682,
+       "estimate": 1.2692256959254917
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 1.0641403317823568,
+       "ci_low": 0.7465211127003627,
+       "estimate": 0.9032464981057335
+      },
+      "true_model": {
+       "ci_high": 0.8930508727479756,
+       "ci_low": 0.5646816009840155,
+       "estimate": 0.7252214872218984
+      },
+      "true_model_fraction": {
+       "ci_high": 0.3186389990121239,
+       "ci_low": 0.1844817742795787,
+       "estimate": 0.24858829940033272
+      },
+      "true_neural": {
+       "ci_high": 2.5155716418588456,
+       "ci_low": 1.8670956105782308,
+       "estimate": 2.1921382154324243
+      },
+      "unique_model": {
+       "ci_high": 0.8695856662885053,
+       "ci_low": 0.5736465409608427,
+       "estimate": 0.718855846760665
+      },
+      "unique_neural": {
+       "ci_high": 2.5286776456736235,
+       "ci_low": 2.0302967766124382,
+       "estimate": 2.278596960650631
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8685699710027649,
+       "ci_low": 0.7751474087160297,
+       "estimate": 0.8218911659233269
+      },
+      "disagreement": {
+       "ci_high": 0.21395825398100915,
+       "ci_low": 0.1171225995299821,
+       "estimate": 0.16536710465618892
+      },
+      "fused_confidence": {
+       "ci_high": 0.8508624520338037,
+       "ci_low": 0.7584692322481865,
+       "estimate": 0.8056167132476
+      },
+      "level": "5",
+      "model_fraction": {
+       "ci_high": 0.2281097005170173,
+       "ci_low": 0.12787036362065415,
+       "estimate": 0.17529395623984279
+      },
+      "neural_confidence": {
+       "ci_high": 0.7569925684234112,
+       "ci_low": 0.6267851566252093,
+       "estimate": 0.6920427986796924
+      },
+      "neural_correct": {
+       "ci_high": 0.8086334672729867,
+       "ci_low": 0.6817755270980903,
+       "estimate": 0.7446889946988619
+      },
+      "posterior_entropy": {
+       "ci_high": 1.182549609775745,
+       "ci_low": 0.7417220984740047,
+       "estimate": 0.9618098216370281
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 1.2140930411480646,
+       "ci_low": 0.9172897896616702,
+       "estimate": 1.0617500542764753
+      },
+      "true_model": {
+       "ci_high": 0.7172201788879118,
+       "ci_low": 0.417084432489684,
+       "estimate": 0.566717931051157
+      },
+      "true_model_fraction": {
+       "ci_high": 0.24959306424043765,
+       "ci_low": 0.13268937458164823,
+       "estimate": 0.187607143719516
+      },
+      "true_neural": {
+       "ci_high": 2.774973600648898,
+       "ci_low": 2.1240015775243037,
+       "estimate": 2.4540515333485278
+      },
+      "unique_model": {
+       "ci_high": 0.6974759021318777,
+       "ci_low": 0.4153331608185189,
+       "estimate": 0.5515387906290529
+      },
+      "unique_neural": {
+       "ci_high": 2.8518552538349615,
+       "ci_low": 2.3399315927521163,
+       "estimate": 2.594826334899975
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9065322921199608,
+       "ci_low": 0.8294287496562756,
+       "estimate": 0.869470625901305
+      },
+      "disagreement": {
+       "ci_high": 0.17585467920527187,
+       "ci_low": 0.08798957781784994,
+       "estimate": 0.13011626216177113
+      },
+      "fused_confidence": {
+       "ci_high": 0.8912036919635246,
+       "ci_low": 0.813592531549132,
+       "estimate": 0.8530002015793972
+      },
+      "level": "all",
+      "model_fraction": {
+       "ci_high": 0.1886841477594163,
+       "ci_low": 0.099955685252001,
+       "estimate": 0.14112564891941576
+      },
+      "neural_confidence": {
+       "ci_high": 0.8123909136277156,
+       "ci_low": 0.6849284397127356,
+       "estimate": 0.7491935323189496
+      },
+      "neural_correct": {
+       "ci_high": 0.861840840583963,
+       "ci_low": 0.7442400328097039,
+       "estimate": 0.8052427464006965
+      },
+      "posterior_entropy": {
+       "ci_high": 0.9283654295089819,
+       "ci_low": 0.5519238508417377,
+       "estimate": 0.7390610926238997
+      },
+      "selections": 3373,
+      "shared": {
+       "ci_high": 1.2877267493256956,
+       "ci_low": 1.0305097031649129,
+       "estimate": 1.1572848264691569
+      },
+      "true_model": {
+       "ci_high": 0.6247078099690276,
+       "ci_low": 0.33124944998100336,
+       "estimate": 0.4711831588584753
+      },
+      "true_model_fraction": {
+       "ci_high": 0.21556941470560026,
+       "ci_low": 0.10357510143568671,
+       "estimate": 0.15342809394479556
+      },
+      "true_neural": {
+       "ci_high": 2.9532173603222542,
+       "ci_low": 2.231739261773428,
+       "estimate": 2.599852573541421
+      },
+      "unique_model": {
+       "ci_high": 0.5984269139467651,
+       "ci_low": 0.3372702690327071,
+       "estimate": 0.4619859722855918
+      },
+      "unique_neural": {
+       "ci_high": 3.0667892808074475,
+       "ci_low": 2.5617662957082934,
+       "estimate": 2.8115931100638587
+      }
+     }
+    ],
+    "participants": 47
+   },
+   "digits": {
+    "change": {
+     "correct": {
+      "ci_high": 0.027782287157287144,
+      "ci_low": -0.12249729437229463,
+      "estimate": -0.04743867243867261,
+      "same_way": 7
+     },
+     "disagreement": {
+      "ci_high": 0.06424651737151739,
+      "ci_low": -0.034423909423909396,
+      "estimate": 0.014277389277389307,
+      "same_way": 5
+     },
+     "fused_confidence": {
+      "ci_high": 0.023589315979330425,
+      "ci_low": -0.0544106036418775,
+      "estimate": -0.018271962513001894,
+      "same_way": 8
+     },
+     "model_fraction": {
+      "ci_high": 0.04694913380809617,
+      "ci_low": -0.04012175191127834,
+      "estimate": 0.000761125984055061,
+      "same_way": 5
+     },
+     "neural_confidence": {
+      "ci_high": 0.05471380889630493,
+      "ci_low": -0.03122988975051531,
+      "estimate": 0.008735954840775384,
+      "same_way": 6
+     },
+     "neural_correct": {
+      "ci_high": 0.1553158646908647,
+      "ci_low": -0.0732323232323232,
+      "estimate": 0.033702408702408704,
+      "same_way": 5
+     },
+     "posterior_entropy": {
+      "ci_high": 0.2283075692116677,
+      "ci_low": -0.04399649129789734,
+      "estimate": 0.0975235198863319,
+      "same_way": 9
+     },
+     "shared": {
+      "ci_high": -1.544016641038207,
+      "ci_low": -2.6090959167250896,
+      "estimate": -2.1101576248445495,
+      "same_way": 11
+     },
+     "true_model": {
+      "ci_high": -0.0809255998179873,
+      "ci_low": -0.8065898786104846,
+      "estimate": -0.4345497638208624,
+      "same_way": 9
+     },
+     "true_model_fraction": {
+      "ci_high": -0.04535335861282414,
+      "ci_low": -0.291101525184475,
+      "estimate": -0.15196502933656278,
+      "same_way": 9
+     },
+     "true_neural": {
+      "ci_high": 2.7611578904030902,
+      "ci_low": 1.915192533559228,
+      "estimate": 2.3382129643358955,
+      "same_way": 11
+     },
+     "unique_model": {
+      "ci_high": 0.4754106245692396,
+      "ci_low": 0.09083058364946466,
+      "estimate": 0.2771338401691761,
+      "same_way": 8
+     },
+     "unique_neural": {
+      "ci_high": 2.241231256087699,
+      "ci_low": 1.2322265299360533,
+      "estimate": 1.7355002647885676,
+      "same_way": 11
+     }
+    },
+    "direction": {
+     "correct": "flat",
+     "disagreement": "flat",
+     "fused_confidence": "flat",
+     "model_fraction": "flat",
+     "neural_confidence": "flat",
+     "neural_correct": "flat",
+     "posterior_entropy": "flat",
+     "shared": "down",
+     "true_model": "down",
+     "true_model_fraction": "down",
+     "true_neural": "up",
+     "unique_model": "up",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.9532828282828283,
+       "ci_low": 0.8142090548340549,
+       "estimate": 0.8908730158730159
+      },
+      "disagreement": {
+       "ci_high": 0.195719905094905,
+       "ci_low": 0.05147387334887336,
+       "estimate": 0.11703574203574202
+      },
+      "fused_confidence": {
+       "ci_high": 0.9529586360292763,
+       "ci_low": 0.8177098107970882,
+       "estimate": 0.8906799705709257
+      },
+      "level": "letters",
+      "model_fraction": {
+       "ci_high": 0.21613090542139687,
+       "ci_low": 0.06555885184981272,
+       "estimate": 0.13578063404134177
+      },
+      "neural_confidence": {
+       "ci_high": 0.9083527335534534,
+       "ci_low": 0.6828955728823373,
+       "estimate": 0.803059036034933
+      },
+      "neural_correct": {
+       "ci_high": 0.9240995115995116,
+       "ci_low": 0.7110441641691643,
+       "estimate": 0.8299339549339549
+      },
+      "posterior_entropy": {
+       "ci_high": 0.8642649698153911,
+       "ci_low": 0.22137895992774476,
+       "estimate": 0.5206508460827958
+      },
+      "selections": 822,
+      "shared": {
+       "ci_high": 1.8917770859810858,
+       "ci_low": 1.2454990653489117,
+       "estimate": 1.5942776898363236
+      },
+      "true_model": {
+       "ci_high": 0.6529952196168423,
+       "ci_low": 0.20046242170320705,
+       "estimate": 0.40295667897150145
+      },
+      "true_model_fraction": {
+       "ci_high": 0.25372225009134836,
+       "ci_low": 0.06753690906427277,
+       "estimate": 0.14521236547753483
+      },
+      "true_neural": {
+       "ci_high": 2.754888041980097,
+       "ci_low": 1.9122592188318515,
+       "estimate": 2.3719907412868726
+      },
+      "unique_model": {
+       "ci_high": 0.6577174718318181,
+       "ci_low": 0.20063349564852534,
+       "estimate": 0.4148093570828616
+      },
+      "unique_neural": {
+       "ci_high": 2.896109137147436,
+       "ci_low": 2.3638194220019497,
+       "estimate": 2.6401871084408053
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9040404040404041,
+       "ci_low": 0.7727272727272727,
+       "estimate": 0.8434343434343433
+      },
+      "disagreement": {
+       "ci_high": 0.19696969696969696,
+       "ci_low": 0.07575757575757575,
+       "estimate": 0.13131313131313133
+      },
+      "fused_confidence": {
+       "ci_high": 0.9244598410451808,
+       "ci_low": 0.8162743374529664,
+       "estimate": 0.8724080080579238
+      },
+      "level": "digits",
+      "model_fraction": {
+       "ci_high": 0.2099039409256867,
+       "ci_low": 0.07619030464208201,
+       "estimate": 0.13654176002539684
+      },
+      "neural_confidence": {
+       "ci_high": 0.8960911239686568,
+       "ci_low": 0.7233310082748298,
+       "estimate": 0.8117949908757084
+      },
+      "neural_correct": {
+       "ci_high": 0.9292929292929292,
+       "ci_low": 0.792929292929293,
+       "estimate": 0.8636363636363636
+      },
+      "posterior_entropy": {
+       "ci_high": 0.8902666013885417,
+       "ci_low": 0.3616690434443321,
+       "estimate": 0.6181743659691277
+      },
+      "selections": 168,
+      "shared": {
+       "ci_high": -0.2577713880498838,
+       "ci_low": -0.7745620742054489,
+       "estimate": -0.5158799350082258
+      },
+      "true_model": {
+       "ci_high": 0.14946568858539416,
+       "ci_low": -0.20859248380524018,
+       "estimate": -0.03159308484936096
+      },
+      "true_model_fraction": {
+       "ci_high": 0.030348125093280262,
+       "ci_low": -0.04904202989547602,
+       "estimate": -0.006752663859027961
+      },
+      "true_neural": {
+       "ci_high": 5.177349415651027,
+       "ci_low": 4.256805579861081,
+       "estimate": 4.710203705622768
+      },
+      "unique_model": {
+       "ci_high": 0.9744475944502864,
+       "ci_low": 0.4122562773830057,
+       "estimate": 0.6919431972520377
+      },
+      "unique_neural": {
+       "ci_high": 5.080311527743541,
+       "ci_low": 3.6263187126634424,
+       "estimate": 4.375687373229373
+      }
+     }
+    ],
+    "participants": 11
+   },
+   "electrodes": {
+    "change": {
+     "correct": {
+      "ci_high": 0.49937700320512823,
+      "ci_low": 0.12291666666666667,
+      "estimate": 0.3048878205128206,
+      "same_way": 6
+     },
+     "disagreement": {
+      "ci_high": -0.23044871794871796,
+      "ci_low": -0.579198717948718,
+      "estimate": -0.3919070512820513,
+      "same_way": 8
+     },
+     "fused_confidence": {
+      "ci_high": 0.3480443305231474,
+      "ci_low": 0.14195628645906133,
+      "estimate": 0.23601084330806277,
+      "same_way": 8
+     },
+     "model_fraction": {
+      "ci_high": -0.23895028921501738,
+      "ci_low": -0.4634340859129642,
+      "estimate": -0.3392246746491733,
+      "same_way": 8
+     },
+     "neural_confidence": {
+      "ci_high": 0.45097672466772265,
+      "ci_low": 0.2279783906555592,
+      "estimate": 0.3359735763189381,
+      "same_way": 8
+     },
+     "neural_correct": {
+      "ci_high": 0.7083333333333333,
+      "ci_low": 0.30000000000000004,
+      "estimate": 0.4979166666666668,
+      "same_way": 8
+     },
+     "posterior_entropy": {
+      "ci_high": -0.6500637694635594,
+      "ci_low": -1.4984156449304977,
+      "estimate": -1.0422170670241933,
+      "same_way": 8
+     },
+     "shared": {
+      "ci_high": 1.662116677619351,
+      "ci_low": 0.617173954416946,
+      "estimate": 1.1136988726657298,
+      "same_way": 7
+     },
+     "true_model": {
+      "ci_high": -1.02545938770555,
+      "ci_low": -1.7435187556619165,
+      "estimate": -1.3729147676231717,
+      "same_way": 8
+     },
+     "true_model_fraction": {
+      "ci_high": -0.4465253189554832,
+      "ci_low": -2.7434360592317546,
+      "estimate": -0.893697682166275,
+      "same_way": 7
+     },
+     "true_neural": {
+      "ci_high": 3.4501913032885665,
+      "ci_low": 1.4559910967372198,
+      "estimate": 2.4428622317550523,
+      "same_way": 8
+     },
+     "unique_model": {
+      "ci_high": -0.6971009366447153,
+      "ci_low": -1.2354243637466984,
+      "estimate": -0.952231535467565,
+      "same_way": 8
+     },
+     "unique_neural": {
+      "ci_high": 1.292751138358979,
+      "ci_low": 0.4724870166303077,
+      "estimate": 0.8807497298262148,
+      "same_way": 7
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "down",
+     "fused_confidence": "up",
+     "model_fraction": "down",
+     "neural_confidence": "up",
+     "neural_correct": "up",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "down",
+     "true_model_fraction": "down",
+     "true_neural": "up",
+     "unique_model": "down",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.7840624999999996,
+       "ci_low": 0.40479967948717943,
+       "estimate": 0.6003205128205128
+      },
+      "disagreement": {
+       "ci_high": 0.6371794871794871,
+       "ci_low": 0.2970833333333333,
+       "estimate": 0.4596153846153846
+      },
+      "fused_confidence": {
+       "ci_high": 0.7077947066147504,
+       "ci_low": 0.4983577495363405,
+       "estimate": 0.6083532865071706
+      },
+      "level": "Dry",
+      "model_fraction": {
+       "ci_high": 0.6476308312639741,
+       "ci_low": 0.4179318392888131,
+       "estimate": 0.5228480860096234
+      },
+      "neural_confidence": {
+       "ci_high": 0.44121691038807587,
+       "ci_low": 0.2154746041061256,
+       "estimate": 0.33167764278875855
+      },
+      "neural_correct": {
+       "ci_high": 0.6042708333333329,
+       "ci_low": 0.15822916666666667,
+       "estimate": 0.3833333333333333
+      },
+      "posterior_entropy": {
+       "ci_high": 2.3584196787089,
+       "ci_low": 1.5387251933651438,
+       "estimate": 1.9263505418492237
+      },
+      "selections": 236,
+      "shared": {
+       "ci_high": 0.901384465148746,
+       "ci_low": 0.004312991556404062,
+       "estimate": 0.47518562279431065
+      },
+      "true_model": {
+       "ci_high": 2.155758855396474,
+       "ci_low": 1.27649301341276,
+       "estimate": 1.6889598621951534
+      },
+      "true_model_fraction": {
+       "ci_high": 2.9418776206047683,
+       "ci_low": 0.513913414116634,
+       "estimate": 1.0088721850651914
+      },
+      "true_neural": {
+       "ci_high": 1.226743283834085,
+       "ci_low": -1.4077200325115935,
+       "estimate": -0.014852986024297243
+      },
+      "unique_model": {
+       "ci_high": 1.7423881770861893,
+       "ci_low": 1.1538718595006936,
+       "estimate": 1.4474468046506903
+      },
+      "unique_neural": {
+       "ci_high": 1.693897126959231,
+       "ci_low": 0.8860719617351844,
+       "estimate": 1.3209420321481673
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.946875,
+       "ci_low": 0.8614322916666667,
+       "estimate": 0.9052083333333334
+      },
+      "disagreement": {
+       "ci_high": 0.12083333333333332,
+       "ci_low": 0.02395833333333333,
+       "estimate": 0.06770833333333334
+      },
+      "fused_confidence": {
+       "ci_high": 0.8928706768242448,
+       "ci_low": 0.7976725139040737,
+       "estimate": 0.8443641298152333
+      },
+      "level": "Wet",
+      "model_fraction": {
+       "ci_high": 0.23706626889352614,
+       "ci_low": 0.12346833830666198,
+       "estimate": 0.18362341136045016
+      },
+      "neural_confidence": {
+       "ci_high": 0.7596384151149648,
+       "ci_low": 0.5989626722353859,
+       "estimate": 0.6676512191076966
+      },
+      "neural_correct": {
+       "ci_high": 0.9479166666666666,
+       "ci_low": 0.8,
+       "estimate": 0.8812500000000001
+      },
+      "posterior_entropy": {
+       "ci_high": 1.1010232319334912,
+       "ci_low": 0.6302364742553225,
+       "estimate": 0.8841334748250304
+      },
+      "selections": 234,
+      "shared": {
+       "ci_high": 1.8221582033825967,
+       "ci_low": 1.3033669887304298,
+       "estimate": 1.5888844954600403
+      },
+      "true_model": {
+       "ci_high": 0.5371179211261623,
+       "ci_low": 0.03987846119558175,
+       "estimate": 0.31604509457198166
+      },
+      "true_model_fraction": {
+       "ci_high": 0.2059556462610965,
+       "ci_low": 0.014581318790805023,
+       "estimate": 0.11517450289891638
+      },
+      "true_neural": {
+       "ci_high": 2.8972694816251585,
+       "ci_low": 1.9023208801613336,
+       "estimate": 2.428009245730755
+      },
+      "unique_model": {
+       "ci_high": 0.6247211916198061,
+       "ci_low": 0.3410718857086645,
+       "estimate": 0.4952152691831253
+      },
+      "unique_neural": {
+       "ci_high": 2.4640651873231683,
+       "ci_low": 1.9646461214695095,
+       "estimate": 2.201691761974382
+      }
+     }
+    ],
+    "participants": 8
+   },
+   "electrodes_own_temperature": {
+    "change": {
+     "correct": {
+      "ci_high": 0.5006490384615385,
+      "ci_low": 0.13437500000000002,
+      "estimate": 0.309695512820513,
+      "same_way": 7
+     },
+     "disagreement": {
+      "ci_high": -0.2560857371794872,
+      "ci_low": -0.6425480769230769,
+      "estimate": -0.43838141025641025,
+      "same_way": 8
+     },
+     "fused_confidence": {
+      "ci_high": 0.4918268368716009,
+      "ci_low": 0.35592744150365774,
+      "estimate": 0.4217922014339386,
+      "same_way": 8
+     },
+     "model_fraction": {
+      "ci_high": -0.4625023205516417,
+      "ci_low": -0.6868280267834861,
+      "estimate": -0.574805333210958,
+      "same_way": 8
+     },
+     "neural_confidence": {
+      "ci_high": 0.7118042031998573,
+      "ci_low": 0.5463751009432807,
+      "estimate": 0.6360643792293104,
+      "same_way": 8
+     },
+     "neural_correct": {
+      "ci_high": 0.7083333333333333,
+      "ci_low": 0.30000000000000004,
+      "estimate": 0.4979166666666668,
+      "same_way": 8
+     },
+     "posterior_entropy": {
+      "ci_high": -1.7152998421637038,
+      "ci_low": -2.280840966703922,
+      "estimate": -2.006114889648088,
+      "same_way": 8
+     },
+     "shared": {
+      "ci_high": 1.8483232930329825,
+      "ci_low": 0.9695781808590276,
+      "estimate": 1.4042876330051914,
+      "same_way": 8
+     },
+     "true_model": {
+      "ci_high": -1.3756106048972803,
+      "ci_low": -1.9682500718140303,
+      "estimate": -1.663503527962633,
+      "same_way": 8
+     },
+     "true_model_fraction": {
+      "ci_high": -0.5645055173992061,
+      "ci_low": -1.3057932293526564,
+      "estimate": -0.8089037543617869,
+      "same_way": 7
+     },
+     "true_neural": {
+      "ci_high": 2.865664860924136,
+      "ci_low": 1.3358886729756898,
+      "estimate": 2.109001525948533,
+      "same_way": 8
+     },
+     "unique_model": {
+      "ci_high": -1.0607890634308954,
+      "ci_low": -1.558083901499649,
+      "estimate": -1.2883441246236955,
+      "same_way": 8
+     },
+     "unique_neural": {
+      "ci_high": 2.266109687462067,
+      "ci_low": 1.443989997100056,
+      "estimate": 1.8901713812671765,
+      "same_way": 8
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "down",
+     "fused_confidence": "up",
+     "model_fraction": "down",
+     "neural_confidence": "up",
+     "neural_correct": "up",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "down",
+     "true_model_fraction": "down",
+     "true_neural": "up",
+     "unique_model": "down",
+     "unique_neural": "up"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.7746794871794872,
+       "ci_low": 0.38613782051282053,
+       "estimate": 0.5871794871794871
+      },
+      "disagreement": {
+       "ci_high": 0.6935897435897436,
+       "ci_low": 0.31666666666666665,
+       "estimate": 0.49775641025641026
+      },
+      "fused_confidence": {
+       "ci_high": 0.550860500273498,
+       "ci_low": 0.43089064451148223,
+       "estimate": 0.49335478463001725
+      },
+      "level": "Dry",
+      "model_fraction": {
+       "ci_high": 0.7856011049122539,
+       "ci_low": 0.6003020613827507,
+       "estimate": 0.6888215327941236
+      },
+      "neural_confidence": {
+       "ci_high": 0.2457997062222657,
+       "ci_low": 0.12679698312039184,
+       "estimate": 0.18469465535515286
+      },
+      "neural_correct": {
+       "ci_high": 0.6042708333333329,
+       "ci_low": 0.15822916666666667,
+       "estimate": 0.3833333333333333
+      },
+      "posterior_entropy": {
+       "ci_high": 2.7254328720958467,
+       "ci_low": 2.253795165593068,
+       "estimate": 2.483262405086687
+      },
+      "selections": 236,
+      "shared": {
+       "ci_high": 0.6096834865491619,
+       "ci_low": 0.0055813922929827614,
+       "estimate": 0.3259291396016133
+      },
+      "true_model": {
+       "ci_high": 2.143649355820251,
+       "ci_low": 1.5516114693397534,
+       "estimate": 1.8382163453878504
+      },
+      "true_model_fraction": {
+       "ci_high": 1.45797617070862,
+       "ci_low": 0.5942851426694581,
+       "estimate": 0.8776917461763366
+      },
+      "true_neural": {
+       "ci_high": 1.0821295069895238,
+       "ci_low": -0.6254508339960926,
+       "estimate": 0.2561594458805969
+      },
+      "unique_model": {
+       "ci_high": 1.8396175514548734,
+       "ci_low": 1.4119690630241535,
+       "estimate": 1.6261240381996698
+      },
+      "unique_neural": {
+       "ci_high": 1.0307624696159616,
+       "ci_low": 0.4685239560625377,
+       "estimate": 0.7346094185543439
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9458333333333334,
+       "ci_low": 0.8458072916666668,
+       "estimate": 0.8968750000000001
+      },
+      "disagreement": {
+       "ci_high": 0.09583333333333334,
+       "ci_low": 0.02395833333333333,
+       "estimate": 0.059375
+      },
+      "fused_confidence": {
+       "ci_high": 0.9494515350687472,
+       "ci_low": 0.8791417393836836,
+       "estimate": 0.9151469860639558
+      },
+      "level": "Wet",
+      "model_fraction": {
+       "ci_high": 0.1587321677930279,
+       "ci_low": 0.06737739817779984,
+       "estimate": 0.11401619958316561
+      },
+      "neural_confidence": {
+       "ci_high": 0.8797776823231639,
+       "ci_low": 0.7671950641851771,
+       "estimate": 0.8207590345844632
+      },
+      "neural_correct": {
+       "ci_high": 0.9479166666666666,
+       "ci_low": 0.8,
+       "estimate": 0.8812500000000001
+      },
+      "posterior_entropy": {
+       "ci_high": 0.6492920504178767,
+       "ci_low": 0.30047213630258013,
+       "estimate": 0.47714751543859946
+      },
+      "selections": 234,
+      "shared": {
+       "ci_high": 1.982040494912469,
+       "ci_low": 1.4131271367749207,
+       "estimate": 1.7302167726068047
+      },
+      "true_model": {
+       "ci_high": 0.37933435170769675,
+       "ci_low": -0.06562314770737857,
+       "estimate": 0.17471281742521744
+      },
+      "true_model_fraction": {
+       "ci_high": 0.1591457984340809,
+       "ci_low": -0.022740141780669416,
+       "estimate": 0.06878799181454974
+      },
+      "true_neural": {
+       "ci_high": 2.9953940159165593,
+       "ci_low": 1.5316199031723579,
+       "estimate": 2.3651609718291295
+      },
+      "unique_model": {
+       "ci_high": 0.4726677830334224,
+       "ci_low": 0.19874074616913223,
+       "estimate": 0.33777991357597426
+      },
+      "unique_neural": {
+       "ci_high": 2.8785444250304715,
+       "ci_low": 2.3932224411000225,
+       "estimate": 2.6247807998215205
+      }
+     }
+    ],
+    "participants": 8
+   },
+   "position_in_word": {
+    "change": {
+     "correct": {
+      "ci_high": 0.21176119475567992,
+      "ci_low": 0.05819740118269524,
+      "estimate": 0.12971483037659504,
+      "same_way": 16
+     },
+     "disagreement": {
+      "ci_high": 0.22867521367521357,
+      "ci_low": 0.11848539886039886,
+      "estimate": 0.1697618149824032,
+      "same_way": 25
+     },
+     "fused_confidence": {
+      "ci_high": 0.29565010393171576,
+      "ci_low": 0.16685252375826778,
+      "estimate": 0.2313201246270047,
+      "same_way": 28
+     },
+     "model_fraction": {
+      "ci_high": 0.6868312002386351,
+      "ci_low": 0.4956103937003078,
+      "estimate": 0.6024079455522448,
+      "same_way": 30
+     },
+     "neural_confidence": {
+      "ci_high": -0.02312245198666797,
+      "ci_low": -0.08334219208971393,
+      "estimate": -0.05158351327356192,
+      "same_way": 21
+     },
+     "neural_correct": {
+      "ci_high": 0.017739940206852108,
+      "ci_low": -0.09301189279130456,
+      "estimate": -0.03925955852426444,
+      "same_way": 14
+     },
+     "posterior_entropy": {
+      "ci_high": -0.9583331541700898,
+      "ci_low": -1.678212405665061,
+      "estimate": -1.317440584352542,
+      "same_way": 29
+     },
+     "shared": {
+      "ci_high": 2.984350176857303,
+      "ci_low": 2.1689113183360744,
+      "estimate": 2.596949746052673,
+      "same_way": 30
+     },
+     "true_model": {
+      "ci_high": 1.509098442066012,
+      "ci_low": 0.7476913264621524,
+      "estimate": 1.1095770446150814,
+      "same_way": 30
+     },
+     "true_model_fraction": {
+      "ci_high": 0.6395809266124532,
+      "ci_low": 0.4370334791465952,
+      "estimate": 0.5491253626356327,
+      "same_way": 30
+     },
+     "true_neural": {
+      "ci_high": -1.7576680236945819,
+      "ci_low": -3.1514489438330715,
+      "estimate": -2.5385847877187486,
+      "same_way": 28
+     },
+     "unique_model": {
+      "ci_high": 1.7400428944220134,
+      "ci_low": 0.9047811756880708,
+      "estimate": 1.3005476206432571,
+      "same_way": 30
+     },
+     "unique_neural": {
+      "ci_high": -2.2359467312664485,
+      "ci_low": -2.9302849827187916,
+      "estimate": -2.5800567823423584,
+      "same_way": 30
+     }
+    },
+    "direction": {
+     "correct": "up",
+     "disagreement": "up",
+     "fused_confidence": "up",
+     "model_fraction": "up",
+     "neural_confidence": "down",
+     "neural_correct": "flat",
+     "posterior_entropy": "down",
+     "shared": "up",
+     "true_model": "up",
+     "true_model_fraction": "up",
+     "true_neural": "down",
+     "unique_model": "up",
+     "unique_neural": "down"
+    },
+    "levels": [
+     {
+      "correct": {
+       "ci_high": 0.8930037542794894,
+       "ci_low": 0.7297777485994398,
+       "estimate": 0.8181026299408651
+      },
+      "disagreement": {
+       "ci_high": 0.12519708994708992,
+       "ci_low": 0.029394675925925928,
+       "estimate": 0.07396397447868036
+      },
+      "fused_confidence": {
+       "ci_high": 0.7931183953439038,
+       "ci_low": 0.6393774499447086,
+       "estimate": 0.7174067190148861
+      },
+      "level": "1",
+      "model_fraction": {
+       "ci_high": 0.009712425662131749,
+       "ci_low": 0.004472797944055024,
+       "estimate": 0.006727009118597015
+      },
+      "neural_confidence": {
+       "ci_high": 0.7802920149621846,
+       "ci_low": 0.6213441102591534,
+       "estimate": 0.7014501654996117
+      },
+      "neural_correct": {
+       "ci_high": 0.8798686196700901,
+       "ci_low": 0.7050007391845627,
+       "estimate": 0.7997930283224401
+      },
+      "posterior_entropy": {
+       "ci_high": 1.9684004324085302,
+       "ci_low": 1.1371405994389048,
+       "estimate": 1.5479747217485447
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.19719748559945105,
+       "ci_low": 0.1396228262511615,
+       "estimate": 0.169237892328053
+      },
+      "true_model": {
+       "ci_high": 0.10608720660708734,
+       "ci_low": 0.052515062603925806,
+       "estimate": 0.07773696378333028
+      },
+      "true_model_fraction": {
+       "ci_high": 0.038265023028356715,
+       "ci_low": 0.013064815549866321,
+       "estimate": 0.022164252701290785
+      },
+      "true_neural": {
+       "ci_high": 4.075447304321989,
+       "ci_low": 2.5718401219900024,
+       "estimate": 3.429575681988981
+      },
+      "unique_model": {
+       "ci_high": 0.029704338960819088,
+       "ci_low": 0.016948850226477376,
+       "estimate": 0.023226427713702025
+      },
+      "unique_neural": {
+       "ci_high": 3.82001292996595,
+       "ci_low": 3.0245344850938243,
+       "estimate": 3.4294859596520118
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8796011515717399,
+       "ci_low": 0.7395294701213819,
+       "estimate": 0.8113966697790226
+      },
+      "disagreement": {
+       "ci_high": 0.21575944181091236,
+       "ci_low": 0.0819859435227082,
+       "estimate": 0.1438860757978405
+      },
+      "fused_confidence": {
+       "ci_high": 0.8256007843558829,
+       "ci_low": 0.6798424801605826,
+       "estimate": 0.7540018798364604
+      },
+      "level": "2",
+      "model_fraction": {
+       "ci_high": 0.11208140533707589,
+       "ci_low": 0.05982781390330082,
+       "estimate": 0.08350141628977194
+      },
+      "neural_confidence": {
+       "ci_high": 0.7565648096503346,
+       "ci_low": 0.592384889145589,
+       "estimate": 0.6743125598075407
+      },
+      "neural_correct": {
+       "ci_high": 0.8455010990507313,
+       "ci_low": 0.6677373755057578,
+       "estimate": 0.761187453613924
+      },
+      "posterior_entropy": {
+       "ci_high": 1.6211251943220883,
+       "ci_low": 0.9165657742141009,
+       "estimate": 1.263737462800153
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 0.8661618506049891,
+       "ci_low": 0.6226756993006899,
+       "estimate": 0.7467248842055713
+      },
+      "true_model": {
+       "ci_high": 0.5188267660389512,
+       "ci_low": 0.30363726403765484,
+       "estimate": 0.4062621551562417
+      },
+      "true_model_fraction": {
+       "ci_high": 0.19810535967350623,
+       "ci_low": 0.0895726715899358,
+       "estimate": 0.13465033835003146
+      },
+      "true_neural": {
+       "ci_high": 3.150056759554505,
+       "ci_low": 2.059196711060609,
+       "estimate": 2.610901857459452
+      },
+      "unique_model": {
+       "ci_high": 0.330016468822944,
+       "ci_low": 0.20247852564604144,
+       "estimate": 0.26381960636009744
+      },
+      "unique_neural": {
+       "ci_high": 3.208036378603334,
+       "ci_low": 2.580210283709453,
+       "estimate": 2.895643048076491
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8968640678493619,
+       "ci_low": 0.7703867102396516,
+       "estimate": 0.8370382041705573
+      },
+      "disagreement": {
+       "ci_high": 0.23571721327419856,
+       "ci_low": 0.09177488912231561,
+       "estimate": 0.16099011826953005
+      },
+      "fused_confidence": {
+       "ci_high": 0.8378036413285832,
+       "ci_low": 0.7052788873567102,
+       "estimate": 0.7747392270018648
+      },
+      "level": "3",
+      "model_fraction": {
+       "ci_high": 0.1806069473079714,
+       "ci_low": 0.09511889594341918,
+       "estimate": 0.13495989000792918
+      },
+      "neural_confidence": {
+       "ci_high": 0.7545818654236787,
+       "ci_low": 0.5932152756668583,
+       "estimate": 0.6752303733881512
+      },
+      "neural_correct": {
+       "ci_high": 0.8468576097105506,
+       "ci_low": 0.6739069016495487,
+       "estimate": 0.7651042639277932
+      },
+      "posterior_entropy": {
+       "ci_high": 1.44711589092126,
+       "ci_low": 0.8252357836392616,
+       "estimate": 1.1242935104154095
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 1.0795649333802242,
+       "ci_low": 0.6606610713717453,
+       "estimate": 0.867945062961479
+      },
+      "true_model": {
+       "ci_high": 0.6891041753176499,
+       "ci_low": 0.36384780501838443,
+       "estimate": 0.520932548882424
+      },
+      "true_model_fraction": {
+       "ci_high": 0.2378147389687636,
+       "ci_low": 0.1137221767367569,
+       "estimate": 0.17035620063039073
+      },
+      "true_neural": {
+       "ci_high": 2.9687258435655806,
+       "ci_low": 2.084341188752178,
+       "estimate": 2.5369693469966283
+      },
+      "unique_model": {
+       "ci_high": 0.5494016328297843,
+       "ci_low": 0.31559349556086447,
+       "estimate": 0.428860210811399
+      },
+      "unique_neural": {
+       "ci_high": 3.0462505341937307,
+       "ci_low": 2.4524821415202314,
+       "estimate": 2.7488262172540257
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.8747258597883596,
+       "ci_low": 0.7142477921724243,
+       "estimate": 0.7990985838779956
+      },
+      "disagreement": {
+       "ci_high": 0.2662358387799563,
+       "ci_low": 0.12644758597883599,
+       "estimate": 0.1924817149081855
+      },
+      "fused_confidence": {
+       "ci_high": 0.8717166768718766,
+       "ci_low": 0.7510652821929168,
+       "estimate": 0.8149318149964622
+      },
+      "level": "4",
+      "model_fraction": {
+       "ci_high": 0.2886247681952876,
+       "ci_low": 0.16156960440033794,
+       "estimate": 0.2208552187139257
+      },
+      "neural_confidence": {
+       "ci_high": 0.7488074739627608,
+       "ci_low": 0.5835557965057192,
+       "estimate": 0.6671887543520723
+      },
+      "neural_correct": {
+       "ci_high": 0.8216137566137565,
+       "ci_low": 0.6253864670868347,
+       "estimate": 0.7300813103018985
+      },
+      "posterior_entropy": {
+       "ci_high": 1.1525989210448266,
+       "ci_low": 0.626329306748609,
+       "estimate": 0.8801183568069441
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 1.6673536967822982,
+       "ci_low": 1.1636696751937765,
+       "estimate": 1.4198175971143374
+      },
+      "true_model": {
+       "ci_high": 0.8354368161808562,
+       "ci_low": 0.43095797495382715,
+       "estimate": 0.6198384954197567
+      },
+      "true_model_fraction": {
+       "ci_high": 0.37108370818395403,
+       "ci_low": 0.16545267490290066,
+       "estimate": 0.25114102913047864
+      },
+      "true_neural": {
+       "ci_high": 2.3324617050775487,
+       "ci_low": 1.2786698202551878,
+       "estimate": 1.8482508389507084
+      },
+      "unique_model": {
+       "ci_high": 0.813669154908303,
+       "ci_low": 0.47013019120593547,
+       "estimate": 0.6338520587968286
+      },
+      "unique_neural": {
+       "ci_high": 2.4816890999148473,
+       "ci_low": 1.99564892264528,
+       "estimate": 2.236136988724202
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9581223544973546,
+       "ci_low": 0.8721609768907563,
+       "estimate": 0.9191141456582633
+      },
+      "disagreement": {
+       "ci_high": 0.3260498710167827,
+       "ci_low": 0.15799427655677656,
+       "estimate": 0.23847943450884626
+      },
+      "fused_confidence": {
+       "ci_high": 0.9596681563227667,
+       "ci_low": 0.9092537776145115,
+       "estimate": 0.9368004288074634
+      },
+      "level": "5",
+      "model_fraction": {
+       "ci_high": 0.611652376946143,
+       "ci_low": 0.42592291260332726,
+       "estimate": 0.5252190415737364
+      },
+      "neural_confidence": {
+       "ci_high": 0.7545453176959109,
+       "ci_low": 0.5898843831075677,
+       "estimate": 0.6722846929565358
+      },
+      "neural_correct": {
+       "ci_high": 0.8284023887332711,
+       "ci_low": 0.6542024093825565,
+       "estimate": 0.7447978764155235
+      },
+      "posterior_entropy": {
+       "ci_high": 0.3801049543546066,
+       "ci_low": 0.18077947589991372,
+       "estimate": 0.2707672346123136
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 3.006783667064321,
+       "ci_low": 2.1293633374462226,
+       "estimate": 2.600678027552451
+      },
+      "true_model": {
+       "ci_high": 1.8252317940497222,
+       "ci_low": 0.9475878945173782,
+       "estimate": 1.3632483298336073
+      },
+      "true_model_fraction": {
+       "ci_high": 0.8182400475641476,
+       "ci_low": 0.5040410002084867,
+       "estimate": 0.662071147483018
+      },
+      "true_neural": {
+       "ci_high": 0.9470424885829138,
+       "ci_low": 0.3905059647805208,
+       "estimate": 0.6958178823344355
+      },
+      "unique_model": {
+       "ci_high": 1.574097385185317,
+       "ci_low": 0.8705465096162942,
+       "estimate": 1.2072053257405628
+      },
+      "unique_neural": {
+       "ci_high": 1.272392113722728,
+       "ci_low": 0.9307507163940639,
+       "estimate": 1.0912744135380463
+      }
+     },
+     {
+      "correct": {
+       "ci_high": 0.9744983465608464,
+       "ci_low": 0.916879298941799,
+       "estimate": 0.9478174603174602
+      },
+      "disagreement": {
+       "ci_high": 0.33703374961095545,
+       "ci_low": 0.1643373015873016,
+       "estimate": 0.24372578946108356
+      },
+      "fused_confidence": {
+       "ci_high": 0.9668259063334214,
+       "ci_low": 0.9268784842701884,
+       "estimate": 0.9487268436418907
+      },
+      "level": "6",
+      "model_fraction": {
+       "ci_high": 0.6965027163003893,
+       "ci_low": 0.500326541268156,
+       "estimate": 0.6091349546708418
+      },
+      "neural_confidence": {
+       "ci_high": 0.7341987572107636,
+       "ci_low": 0.564602416348743,
+       "estimate": 0.6498666522260498
+      },
+      "neural_correct": {
+       "ci_high": 0.8420467287342287,
+       "ci_low": 0.6645658457827575,
+       "estimate": 0.7605334697981757
+      },
+      "posterior_entropy": {
+       "ci_high": 0.3194573676825663,
+       "ci_low": 0.15603360474498865,
+       "estimate": 0.23053413739600268
+      },
+      "selections": 389,
+      "shared": {
+       "ci_high": 3.176549098099625,
+       "ci_low": 2.317368905061101,
+       "estimate": 2.766187638380726
+      },
+      "true_model": {
+       "ci_high": 1.607234175976228,
+       "ci_low": 0.8021948685531556,
+       "estimate": 1.1873140083984117
+      },
+      "true_model_fraction": {
+       "ci_high": 0.6715971758861851,
+       "ci_low": 0.4524690122185611,
+       "estimate": 0.5712896153369235
+      },
+      "true_neural": {
+       "ci_high": 1.0319505635375352,
+       "ci_low": 0.7479598160412905,
+       "estimate": 0.8909908942702324
+      },
+      "unique_model": {
+       "ci_high": 1.7700524240567699,
+       "ci_low": 0.9233814872535281,
+       "estimate": 1.323774048356959
+      },
+      "unique_neural": {
+       "ci_high": 0.9659852769834829,
+       "ci_low": 0.7426584684339266,
+       "estimate": 0.8494291773096534
+      }
+     }
+    ],
+    "participants": 30
+   }
+  }
+ },
+ "decoder": "swlda8",
+ "description": "When only one source changes, which line of the ledger moves?\n\nFour contrasts inside the recorded selections, read with SWLDA and two language models at held-out temperatures.\n\n* ``position_in_word``: letters 1 to 6 of the six-letter words. The words and the recordings are the same at every\n  position on average; the context, and so what the language model knows, grows.\n* ``amount_of_eeg``: the same selections after 1, 2, 3, 5 or all stimulation sequences. Only the EEG changes.\n* ``electrodes``: dry against wet electrodes in the study that used both, within participants. Mainly the EEG changes; the\n  words of the two conditions differ too, and dry selections had more flashes (``recorded``).\n  ``electrodes_own_temperature`` repeats it with the neural temperature fitted for each electrode type.\n* ``digits``: strings of six digits against six-letter words in the study that used both, within participants. The 5-gram\n  expects words and fits the digits badly; the reference model does not.\n\nEvery line is read without the target (``authorship.ledger.ledger``) and with it (``ablation``), beside measures of one\noutput: neural confidence, fused confidence, entropy of the fused posterior and disagreement. The change is the last level\nminus the first, over the participants who have every level; ``same_way`` counts the participants whose own change has the\nsign of the average. Intervals resample these participants.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "recorded": {
+  "amount_of_eeg": {
+   "flashes": {
+    "1": 122.6273929760862,
+    "2": 122.6273929760862,
+    "3": 122.6273929760862,
+    "5": 122.6273929760862,
+    "all": 122.6273929760862
+   },
+   "phrases": {
+    "1": 289,
+    "2": 289,
+    "3": 289,
+    "5": 289,
+    "all": 289
+   },
+   "phrases_at_every_level": 289
+  },
+  "digits": {
+   "flashes": {
+    "digits": 113.9090909090909,
+    "letters": 111.91608391608392
+   },
+   "phrases": {
+    "digits": 28,
+    "letters": 117
+   },
+   "phrases_at_every_level": 0
+  },
+  "electrodes": {
+   "flashes": {
+    "Dry": 121.20032051282051,
+    "Wet": 42.61666666666667
+   },
+   "phrases": {
+    "Dry": 38,
+    "Wet": 39
+   },
+   "phrases_at_every_level": 3
+  },
+  "position_in_word": {
+   "flashes": {
+    "1": 91.562180115636,
+    "2": 92.52245244679067,
+    "3": 90.94942140103906,
+    "4": 93.02072042064688,
+    "5": 93.0132966733702,
+    "6": 90.75108806770571
+   },
+   "phrases": {
+    "1": 245,
+    "2": 245,
+    "3": 245,
+    "4": 245,
+    "5": 245,
+    "6": 245
+   },
+   "phrases_at_every_level": 245
+  }
+ },
+ "replicates": 2000,
+ "seed": 20260726
+}

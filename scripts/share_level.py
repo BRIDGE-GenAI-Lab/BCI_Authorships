@@ -92,12 +92,15 @@ def typed(neural, cells, sets, language, temperatures, weights=WEIGHTS):
     return rates(np.concatenate(out))
 
 
-def first_cohort(table, language, decoders, weights=WEIGHTS, passes=PASSES, kinds=("everyday", *OTHER_TEXTS)):
-    """Rates of every speller with temperatures from each half, for everyday text and the other texts."""
+def first_cohort(table, language, decoders, weights=WEIGHTS, passes=PASSES, kinds=("everyday", *OTHER_TEXTS), divide_all=False):
+    """Rates of every speller with temperatures from each half, for everyday text and the other texts. ``divide_all`` adds two
+    sets to those of every other text, which holds all its letters: letters that set a weight and letters that count."""
     member, groups, targets = halves(table), table[CLUSTER].to_numpy(), target_indices(table)
     cells = {k: stored_cells(k, passes, table) for k in kinds}
     rng = np.random.default_rng(SEED)
     sets = {k: letter_sets(c, rng) if k == "everyday" else np.ones((1, len(c.targets)), bool) for k, c in cells.items()}
+    if divide_all:
+        sets.update({k: np.vstack([sets[k], letter_sets(c, rng)[:2]]) for k, c in cells.items() if k != "everyday"})
     people = {h: sorted(set(groups[member == h])) for h in "AB"}
     temperatures = {h: {n: language.temperature(n, table, np.flatnonzero(member == h)) for n in language.models} for h in "AB"}
     out, names = {}, [f"{d}|{a}|{n}" for d in decoders for n in language.models for a in AMOUNTS]
@@ -131,13 +134,13 @@ def curves_with_features(read, scored, weights=WEIGHTS):
     return c
 
 
-def rules(learner):
+def rules(learner, aims=AIMS):
     """What the learning group fixes: a level per dial and aim, and maps from measures of the usual fusion to the weight."""
     log = np.log(learner["weight"])
-    out = {d: fit_level(learner, d, AIMS) for d in DIALS}
-    needed = np.stack([log[picks(np.maximum.accumulate(learner["harm"], 1), [a])[:, 0]] for a in AIMS], 1)
+    out = {d: fit_level(learner, d, aims) for d in DIALS}
+    needed = np.stack([log[picks(np.maximum.accumulate(learner["harm"], 1), [a])[:, 0]] for a in aims], 1)
     out.update({rule: np.linalg.lstsq(learner["features"][:, columns], needed, rcond=None)[0] for rule, columns in FITTED.items()})
-    out.update(true_letters=np.array(AIMS), usual_fusion=None)
+    out.update(true_letters=np.array(aims), usual_fusion=None)
     return out
 
 

@@ -1,0 +1,156 @@
+{
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/speech_interface.py": "2c9d50e14cc9738ce846d0664df76d0b50c4de69879e1051f1d034585386c6e3"
+ },
+ "code_sha": "983755dd01bd0a60320d7643fe4ad5d39f1e4ac1",
+ "conversation": {
+  "correct": {
+   "ci_high": 0.5461300844859531,
+   "ci_low": 0.5118967334688226,
+   "estimate": 0.5296483774744645
+  },
+  "days": 65,
+  "incorrect": {
+   "ci_high": 0.1670598568169057,
+   "ci_low": 0.1300703750190627,
+   "estimate": 0.14747356051703878
+  },
+  "mostly_correct": {
+   "ci_high": 0.3419040638036641,
+   "ci_low": 0.3038160751580113,
+   "estimate": 0.3228780620084968
+  },
+  "sentences": 22126
+ },
+ "cued": {
+  "125000": {
+   "alone_words": {
+    "ci_high": 0.8022638524820142,
+    "ci_low": 0.7543636315346086,
+    "estimate": 0.7803462617274398
+   },
+   "days": 14,
+   "exact_text": {
+    "ci_high": 0.837561610709292,
+    "ci_low": 0.7494371450821578,
+    "estimate": 0.7997542997542998
+   },
+   "overturned": {
+    "ci_high": 0.004303615306037932,
+    "ci_low": 0.0014335492313436375,
+    "estimate": 0.00280491343456814
+   },
+   "overturned_words": 29,
+   "rescued": {
+    "ci_high": 0.19812516293593224,
+    "ci_low": 0.16629743229122823,
+    "estimate": 0.1811587194119354
+   },
+   "rescued_words": 1873,
+   "sentence_alone": {
+    "ci_high": 0.26652041170799734,
+    "ci_low": 0.1919283098733497,
+    "estimate": 0.2321867321867322
+   },
+   "sentence_shown": {
+    "ci_high": 0.8421364026512803,
+    "ci_low": 0.7516287415997771,
+    "estimate": 0.8040540540540541
+   },
+   "sentences": 1628,
+   "shown_words": {
+    "ci_high": 0.967906219365139,
+    "ci_low": 0.9466210283593264,
+    "estimate": 0.9587000677048071
+   },
+   "words": 10339
+  },
+  "50": {
+   "alone_words": {
+    "ci_high": 0.9668508287292817,
+    "ci_low": 0.96,
+    "estimate": 0.9630541871921182
+   },
+   "days": 2,
+   "exact_text": {
+    "ci_high": 1.0,
+    "ci_low": 0.98,
+    "estimate": 0.9888888888888889
+   },
+   "overturned": {
+    "ci_high": 0.0,
+    "ci_low": 0.0,
+    "estimate": 0.0
+   },
+   "overturned_words": 0,
+   "rescued": {
+    "ci_high": 0.035555555555555556,
+    "ci_low": 0.03314917127071823,
+    "estimate": 0.034482758620689655
+   },
+   "rescued_words": 14,
+   "sentence_alone": {
+    "ci_high": 0.86,
+    "ci_low": 0.85,
+    "estimate": 0.8555555555555555
+   },
+   "sentence_shown": {
+    "ci_high": 1.0,
+    "ci_low": 0.98,
+    "estimate": 0.9888888888888889
+   },
+   "sentences": 90,
+   "shown_words": {
+    "ci_high": 1.0,
+    "ci_low": 0.9955555555555555,
+    "estimate": 0.9975369458128078
+   },
+   "words": 406
+  }
+ },
+ "description": "What the language models of a speech interface changed, and how often one person with ALS found its sentences right.\n\nData: Card et al., N Engl J Med 2024;391:609-618, Dryad doi:10.5061/dryad.dncjsxm85 (CC0): one man with ALS and an\nintracortical speech interface. In cued sentences the release holds the cue, the phonemes read by the decoder alone and the\nsentence shown after the language models. A word counts as read when all of its phonemes are right, so words that sound\nalike pass. Words that only the shown sentence has right were rescued by the language models; words that only the decoder\nhad right were overturned. In conversation the release holds the participant's own rating of every sentence, not its text.\nIntervals resample days; there is one participant.\n\n``--dataset FOLDER`` rebuilds the two tables in ``results/inputs/`` from ``t15_copyTask.pkl`` and ``t15_personalUse.pkl``.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": null,
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": null,
+   "VECLIB_MAXIMUM_THREADS": null
+  }
+ },
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "replicates": 2000,
+ "seed": 20260726,
+ "source": "Card et al. 2024, Dryad doi:10.5061/dryad.dncjsxm85 (CC0)"
+}

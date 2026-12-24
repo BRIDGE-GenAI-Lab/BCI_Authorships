@@ -20,8 +20,8 @@ class NeuralLanguage:
     """One or more models by name. ``contexts(model)`` is a language for ``free_text``; the texts it needs are looked up
     in ``folder`` and asked on ``host`` when they are missing (``host`` None: every text must be there)."""
 
-    def __init__(self, models: Sequence[str], host: str | None = None, python: str = "python3", folder: Path = FOLDER) -> None:
-        self.models, self.host, self.python, self.folder = tuple(models), host, python, Path(folder)
+    def __init__(self, models: Sequence[str], host: str | None = None, python: str = "python3", folder: Path = FOLDER, **scorer) -> None:
+        self.models, self.host, self.python, self.folder, self.scorer = tuple(models), host, python, Path(folder), scorer
         self._scorers: Dict[str, RemoteScorer] = {}
         self._contexts: Dict[str, TextContexts] = {}
         self._stored: Dict[str, int] = {}
@@ -44,7 +44,7 @@ class NeuralLanguage:
         if self.host is None:
             raise LookupError(f"{len(texts)} texts of {model} are not stored and no host is given")
         if model not in self._scorers:
-            self._scorers[model] = RemoteScorer(self.host, self.python, model)
+            self._scorers[model] = RemoteScorer(self.host, self.python, model, **self.scorer)
         scorer = self._scorers[model]
         before = scorer.asked // 50000
         try:
