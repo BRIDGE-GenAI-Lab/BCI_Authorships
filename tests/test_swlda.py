@@ -554,9 +554,10 @@ def test_per_condition_calibration_groups_only_the_conditions_without_their_own_
 
 
 STUDY_F_SESSION = companion_root() / "data/source_cache/bigP3BCI-data/StudyF/F_03/SE001"
+STUDY_L_SESSION = companion_root() / "data/source_cache/bigP3BCI-data/StudyL/L_01/SE001"
 
 
-@pytest.mark.skipif(not (STUDY_F_SESSION.exists() and SESSION_ROOT.exists()), reason="raw EEG not available")
+@pytest.mark.skipif(not (STUDY_F_SESSION.exists() and STUDY_L_SESSION.exists()), reason="raw EEG not available")
 def test_swlda_plan_fits_study_f_once_per_session(evidence_script):
     sessions = {("StudyF", "F_03", "SE001"), ("StudyL", "L_01", "SE001")}
     for decoder in ("swlda8", "swlda8_oof", "swlda16"):
