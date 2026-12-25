@@ -1,0 +1,294 @@
+{
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/audit.py": "7c7f885dd03918dd284e5eb2d16d481d59bb743a71be3996c7136b086384aa51",
+  "authorship/audit_text.py": "5a9962a095c257b8334683f803f602559223579beb2ff66beef54e5d2df759b7",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/changed_letters.py": "06896d1127b6d059b68df30ebc8b268d5b12626532b06d615fce0be8d0c162f4",
+  "authorship/eeg_confidence.py": "ab98db82462a141e357e87f90b9b1ec9ed801cdc2c1963172d36f73c25c8301b",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/fusion_rules.py": "685643d902b6e94cf02b82a8321b0249e896eec7e5d0928f1b2e184fb92edf53",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/level_control.py": "9aafc4f2965e4a8a7309187355d61992995257c29cc44cdd8e95773a376bee46",
+  "authorship/message_cells.py": "434073fba3bb36de489acd361519019a6c08572f2d2881222cf10abed0a2fa1e",
+  "authorship/neural_language.py": "04a805e3ba9410d01c66b26bd66b2e5b8f8972a2ab5156011319df45749e7bb3",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "4e82427c2c949e8b3e83d2b459e4d36e02d41c496dd49731d722c6e2b7088d31",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/audit_archive.py": "9d6b86405dfec4b527b71f2afc4ca364ffc0cd9057ff8b3f60cfafef7d25dc57",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/information_account.py": "2233c9cbd2b430cf0e51f02c62b5543fb2d48c5576c1ba53ff5bad6ca7d94896",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/same_information.py": "8a8938fcd55640d5a523c5080e91ab4e98c046dbc638ed0da18da68e09d17e10",
+  "scripts/share_level.py": "ba972ded4483a800e8ee42cd047df8aa1ed3f47d6819f660621d07f7aa5dd3a5"
+ },
+ "code_sha": "e4b294a2abcc088a887857057f3797d61eed18d3",
+ "description": "Every measure read against ablation with the same information: mean, 95th percentile and largest error, and known letters.\n\nThe unique-model fraction of 720 spellers (six decoders, five amounts of EEG, 24 language models) is computed with known\ntargets in one half of the participants and read there in six ways: from the two calibrated sources as they stand (NCF);\nfrom what the same speller showed with known targets in the other half; and from disagreement, neural confidence and\nposterior entropy, one by one or together, through a curve or a regression learned with known targets in the other half.\nEvery reading has the same calibrated sources: their temperatures come from the known letters of other participants of the\nsame half. ``known_letters`` counts them, and those of the other half: a curve or a regression needs these besides, the\nablation there only these.\n\nSpellers, posteriors, temperatures and curves are those of ``information_account.py``. Curves and regressions are fitted again\nfor every interval; temperatures are kept. Intervals of a mean error come from a jackknife over the participants of both\nhalves (``audit_archive.py``), those of the 95th percentile and of the largest error from participants drawn again. Drawing\nparticipants again adds noise to the fraction by ablation, so the latter reach further above an error than below it.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "known_letters": {
+  "A": {
+   "all": 1833,
+   "calibration": [
+    1457,
+    1474
+   ]
+  },
+  "B": {
+   "all": 1540,
+   "calibration": [
+    1226,
+    1240
+   ]
+  }
+ },
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "replicates": 2000,
+ "seed": 20260726,
+ "spellers": {
+  "A_to_B": {
+   "disagreement": {
+    "largest": {
+     "ci_high": 0.4224607899908783,
+     "ci_low": 0.24194398357614294,
+     "estimate": 0.2806367664335591
+    },
+    "mean": {
+     "ci_high": 0.06674071086802305,
+     "ci_low": 0.022097758130147256,
+     "estimate": 0.04441923449908515
+    },
+    "p95": {
+     "ci_high": 0.2853053047709028,
+     "ci_low": 0.11145528130703894,
+     "estimate": 0.15232148282809624
+    }
+   },
+   "measured_in_the_other_half": {
+    "largest": {
+     "ci_high": 0.24200020470894215,
+     "ci_low": 0.05353631667410361,
+     "estimate": 0.06180750515241756
+    },
+    "mean": {
+     "ci_high": 0.0466247591807349,
+     "ci_low": 0.0,
+     "estimate": 0.012622556829746504
+    },
+    "p95": {
+     "ci_high": 0.17896889393380352,
+     "ci_low": 0.028699382873520782,
+     "estimate": 0.03493905165280933
+    }
+   },
+   "neural_confidence": {
+    "largest": {
+     "ci_high": 0.5324271057135767,
+     "ci_low": 0.2888883689754916,
+     "estimate": 0.3989247754388935
+    },
+    "mean": {
+     "ci_high": 0.06374822716464927,
+     "ci_low": 0.03240986002792601,
+     "estimate": 0.04807904359628764
+    },
+    "p95": {
+     "ci_high": 0.2697904737657367,
+     "ci_low": 0.12682298212184928,
+     "estimate": 0.1801980232544501
+    }
+   },
+   "posterior_entropy": {
+    "largest": {
+     "ci_high": 0.6384573797160139,
+     "ci_low": 0.40879082243663023,
+     "estimate": 0.5255464121981168
+    },
+    "mean": {
+     "ci_high": 0.07227118563415316,
+     "ci_low": 0.03992482035182372,
+     "estimate": 0.05609800299298844
+    },
+    "p95": {
+     "ci_high": 0.3078474232024571,
+     "ci_low": 0.1213701399353576,
+     "estimate": 0.20281805962390065
+    }
+   },
+   "read_directly": {
+    "largest": {
+     "ci_high": 0.12218951171727364,
+     "ci_low": 0.03163986341289869,
+     "estimate": 0.03559206978445638
+    },
+    "mean": {
+     "ci_high": 0.015136956404135468,
+     "ci_low": 0.0,
+     "estimate": 0.006311385076498675
+    },
+    "p95": {
+     "ci_high": 0.06238406516283807,
+     "ci_low": 0.016613453574979578,
+     "estimate": 0.017882901800621177
+    }
+   },
+   "three_named_measures": {
+    "largest": {
+     "ci_high": 0.20659199766016512,
+     "ci_low": 0.055742795329528416,
+     "estimate": 0.08678198793495578
+    },
+    "mean": {
+     "ci_high": 0.01655361351139672,
+     "ci_low": 0.0008978801464276584,
+     "estimate": 0.008725746828912188
+    },
+    "p95": {
+     "ci_high": 0.09419683594830142,
+     "ci_low": 0.025628823928062577,
+     "estimate": 0.023346742335645283
+    }
+   }
+  },
+  "B_to_A": {
+   "disagreement": {
+    "largest": {
+     "ci_high": 0.3944170145480205,
+     "ci_low": 0.22861190427016387,
+     "estimate": 0.2865917331036787
+    },
+    "mean": {
+     "ci_high": 0.04926598821766083,
+     "ci_low": 0.022610144652730674,
+     "estimate": 0.03593806643519575
+    },
+    "p95": {
+     "ci_high": 0.23534875110502076,
+     "ci_low": 0.10398584486786808,
+     "estimate": 0.16677799604911614
+    }
+   },
+   "measured_in_the_other_half": {
+    "largest": {
+     "ci_high": 0.24556305407581383,
+     "ci_low": 0.05342674233481499,
+     "estimate": 0.06180750515241756
+    },
+    "mean": {
+     "ci_high": 0.0466247591807349,
+     "ci_low": 0.0,
+     "estimate": 0.012622556829746504
+    },
+    "p95": {
+     "ci_high": 0.17573767579254235,
+     "ci_low": 0.02844736734531752,
+     "estimate": 0.03493905165280933
+    }
+   },
+   "neural_confidence": {
+    "largest": {
+     "ci_high": 0.4746713950146658,
+     "ci_low": 0.29200175281117874,
+     "estimate": 0.37259029882248257
+    },
+    "mean": {
+     "ci_high": 0.056971411328616994,
+     "ci_low": 0.027948946255632906,
+     "estimate": 0.04246017879212495
+    },
+    "p95": {
+     "ci_high": 0.26690250183704944,
+     "ci_low": 0.11905688866014479,
+     "estimate": 0.17627246567350172
+    }
+   },
+   "posterior_entropy": {
+    "largest": {
+     "ci_high": 0.5831730832985809,
+     "ci_low": 0.39155170355914554,
+     "estimate": 0.4851737849793094
+    },
+    "mean": {
+     "ci_high": 0.07308047769052804,
+     "ci_low": 0.036344602058855965,
+     "estimate": 0.054712539874692004
+    },
+    "p95": {
+     "ci_high": 0.29198397025761375,
+     "ci_low": 0.10990540626541836,
+     "estimate": 0.18273289506644882
+    }
+   },
+   "read_directly": {
+    "largest": {
+     "ci_high": 0.11941194173058514,
+     "ci_low": 0.027010980097944275,
+     "estimate": 0.03338086136816154
+    },
+    "mean": {
+     "ci_high": 0.009381863435072392,
+     "ci_low": 0.00012583810231233533,
+     "estimate": 0.004753850768692364
+    },
+    "p95": {
+     "ci_high": 0.054058939843857234,
+     "ci_low": 0.014380850601952743,
+     "estimate": 0.013950173772276534
+    }
+   },
+   "three_named_measures": {
+    "largest": {
+     "ci_high": 0.15009742712163668,
+     "ci_low": 0.04362829588131689,
+     "estimate": 0.04084904722098259
+    },
+    "mean": {
+     "ci_high": 0.01814770926820141,
+     "ci_low": 0.004240580234581779,
+     "estimate": 0.011194144751391594
+    },
+    "p95": {
+     "ci_high": 0.08949228803811442,
+     "ci_low": 0.025172372615108872,
+     "estimate": 0.025662829573903395
+    }
+   }
+  }
+ },
+ "spellers_per_half": 720
+}

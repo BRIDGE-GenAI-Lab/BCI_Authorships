@@ -285,7 +285,8 @@ def load_digests() -> dict:
                       ("archived_choice", "archived_choice_digest.json"),
                       ("account", "information_account_digest.json"), ("level", "share_level_digest.json"),
                       ("hidden", "hidden_message_digest.json"), ("ledger", "source_ledger_digest.json"),
-                      ("contrasts", "natural_experiments_digest.json"), ("weight", "label_free_weight_digest.json"), ("attention", "patient_in_loop_digest.json")):
+                      ("contrasts", "natural_experiments_digest.json"), ("attention", "patient_in_loop_digest.json"),
+                      ("kept", "audit_archive_digest.json"), ("typed", "audit_typed_digest.json"), ("rules", "audit_weight_digest.json")):
         if (DIGESTS / name).exists():
             digests[key] = _load(name)
     return digests
@@ -1868,16 +1869,26 @@ SHARED = "#7A5BA6"
 F6_LINE = {"unique_neural": ("Unique neural", KEY), "shared": ("Shared", SHARED), "unique_model": ("Unique model", ACCENT3)}
 F6_EXAMPLE = (("all_flashes", "recorded_context", "All flashes,\nQwen2.5-32B"), ("one_sequence_5gram", "recorded_context", "First sequence,\n5-gram"),
               ("all_flashes_5gram", "another_trials_context", "All flashes, 5-gram,\nwrong context"))
-F6_CHANGE = (("amount_of_eeg", "More EEG", "Flash\nsequences", 0.68), ("position_in_word", "More context", "Letter of\nthe word", 0.76),
-             ("electrodes_own_temperature", "Electrodes", "", 0.42), ("digits", "Text", "", 0.42))
-F6_LEVEL_NAME = {"Dry": "dry", "Wet": "wet", "letters": "word", "digits": "digit"}
+OTHER_TEXT = ("names", "random", "digits")
+F6_TYPED = (("misfit", "Names, random strings, digits", tuple(f"{k}|{m}" for k in OTHER_TEXT for m in ("ngram", "unseen_models")), dict(color=ACCENT3, marker="^", s=5)),
+            ("ngram", "Everyday messages, n-grams", ("other_people",), dict(color=MUTED, marker="o", s=5)),
+            ("unseen", "Everyday messages, unseen models", ("unseen_models",), dict(color=KEY, marker="D", s=4)),
+            ("further", "Everyday messages, further cohorts", ("second_cohort", "third_cohort"), dict(color=INK, marker="s", s=6)))
+F6_READING = (("audit", "Forecast, no targets"), ("audit_speller_eeg", "The same, EEG calibrated\nas in the speller"), ("disagreement", "Curve, disagreement"), ("six_measures", "Regression, six measures"),
+              ("six_measures|misfit_seen", "The same, misfitting\ntext in the fit"), ("same_text_elsewhere", "Counted in other people"))
+F6_SETTING = (("Recorded selections", "v", (("archive", "other_people"), ("archive", "wrong_context"))), ("Everyday messages, n-grams", "o", (("typed", "other_people"),)),
+              ("Everyday messages, unseen models", "D", (("typed", "unseen_models"),)), ("Names, random strings, digits", "^", tuple(("typed", f"{k}|ngram") for k in OTHER_TEXT)),
+              ("Further cohorts", "s", (("typed", "second_cohort"), ("typed", "third_cohort"))))
 F6_ERROR = (("read_directly", "Pooled NCF"), ("disagreement", "Disagreement"), ("neural_confidence", "Neural confidence"), ("posterior_entropy", "Posterior entropy"),
             ("three_named_measures", "Last three together"))
-F6_SHORT = (("ncf_share_fitted", "Curve from pooled NCF"), ("fixed_weight", "One tuned weight"), ("usual_fusion", "Full-weight fusion"), ("disagreement_fitted", "Curve, disagreement"),
-            ("confidence_fitted", "Curve, neural confidence"), ("posterior_entropy_fitted", "Curve, posterior entropy"), ("three_measures_fitted", "Curve, last three"))
-F6_PLACE = (("first_cohort", "First cohort", "o"), ("second_cohort", "Second cohort", "s"), ("third_cohort", "Third cohort", "^"), ("unseen_models", "Unseen models", "D"))
+F6_RULE = (("ncf_share_fitted", "Curve, pooled NCF"), ("audit", "Forecast loss"), ("fixed_weight", "One tuned weight"), ("usual_fusion", "Full-weight fusion"), ("disagreement_fitted", "Curve, disagreement"),
+           ("confidence_fitted", "Curve, neural confidence"), ("posterior_entropy_fitted", "Curve, posterior entropy"), ("three_measures_fitted", "Curve, last three"),
+           ("six_measures", "Regression, six measures"), ("six_measures|misfit_seen", "The same, misfitting text"))
+F6_PLACE = (("First cohort", "o", ("first_cohort",), INK), ("Further cohorts", "s", ("second_cohort", "third_cohort"), INK), ("Unseen models", "D", ("unseen_models",), INK),
+            ("Names, random strings, digits", "^", tuple(f"{k}|own_letters" for k in OTHER_TEXT), INK))
 F6_SPELLER = (("main", "5-gram", dict(color=INK, marker="o")), ("gpt2", "GPT-2", dict(color=LEARNED, marker="^")), ("Qwen/Qwen2.5-14B", "Qwen2.5-14B", dict(color=MUTED, marker="v")),
               ("Qwen/Qwen2.5-32B", "Qwen2.5-32B", dict(color=KEY, marker="s")))
+F6_PORTION = "Each new portion of EEG"  # the test whose limit holds when a letter may end early; known for the speller that stops letters early
 F6_PASS = (("shared_bits_test", "Shared bits, no learned cut-off"), ("unique_model", "Unique model bits"), ("ncf", "Pooled NCF"), ("neural_confidence", "Neural confidence"),
            ("fused_confidence", "Fused confidence"), ("posterior_entropy", "Posterior entropy"), ("disagreement", "Disagreement"))
 F6_ATTENDED = ("0", "25", "50", "75", "100")
@@ -1942,58 +1953,56 @@ def _f6_agree(fig, size, ledger, top, height):
     ax.text(0.04, 0.97, f"largest difference\n{neural:.2f} and {model:.2f} bits", transform=ax.transAxes, fontsize=5.8, va="top", color=INK).set_gid("f6-agree-largest")
 
 
-def _f6_change(fig, size, contrasts, top, height):
-    """The ledger with the 5-gram where mainly one source changes: solid, without targets; dotted, by ablation."""
-    left, of = 4.44, contrasts["contrasts"]["ngram5_kn"]
-    for index, (name, title, xlabel, width) in enumerate(F6_CHANGE):
-        ax = _axes_in(fig, size, left, top + 0.13, width, height - 0.13)
-        levels = of[name]["levels"]
-        x = np.arange(len(levels))
-        for value, colour, style in (("posterior_entropy", MUTED, dict(ls=(0, (4, 2)), lw=0.9)), ("unique_neural", KEY, dict(marker="o", ms=2.8)), ("true_neural", KEY, dict(ls=":", marker="o", ms=2.8, mfc="white", mew=0.6)),
-                                     ("unique_model", ACCENT3, dict(marker="o", ms=2.8)), ("true_model", ACCENT3, dict(ls=":", marker="o", ms=2.8, mfc="white", mew=0.6))):
-            ax.plot(x, [v[value]["estimate"] for v in levels], color=colour, zorder=2 if value.startswith("post") else 3, **{"lw": 0.9, **style})[0].set_gid(f"f6-change-{name}-{value}")
-        ax.set_xlim(-0.35, len(levels) - 0.65)
-        ax.set_ylim(-0.15, 4.95)
-        ax.set_yticks(range(5))
-        ax.set_xticks(x, [F6_LEVEL_NAME.get(v["level"], v["level"]) for v in levels])
+def _f6_forecast(fig, size, typed, top, height):
+    """Letters of typed text that the language model corrected and overturned: forecast without targets against the count, one point per speller and split."""
+    for left, kind, title in ((4.60, "rescue", "Corrected letters"), (5.79, "capture", "Overturned letters")):
+        ax = _axes_in(fig, size, left, top + 0.13, 1.07, height - 0.13)
+        ax.plot([0, 26], [0, 26], color=INK, lw=0.6, zorder=1)
+        for key, _, settings, style in F6_TYPED:
+            counted, forecast = (100 * np.concatenate([typed["points"][s][kind][k] for s in settings]) for k in ("counted", "forecast"))
+            ax.scatter(counted, forecast, alpha=0.6, lw=0, zorder=3 if key == "further" else 2, rasterized=True, **style).set_gid(f"f6-forecast-{kind}-{key}")
+        ax.set_xlim(0, 26)
+        ax.set_ylim(0, 26)
+        ax.set_xticks([0, 10, 20])
+        ax.set_yticks([0, 10, 20])
         ax.set_title(title, fontsize=NOTE_PT, pad=3, color=INK)
-        ax.set_xlabel(xlabel)
-        if index:
-            ax.tick_params(labelleft=False)
+        if kind == "rescue":
+            ax.set_ylabel("Forecast, %")
         else:
-            ax.set_ylabel("Bits per letter")
-        _grid(ax, "y")
-        left += width + 0.06
-    handles = [Line2D([0], [0], color=KEY, lw=0.9, marker="o", ms=2.8, label="Unique neural"), Line2D([0], [0], color=ACCENT3, lw=0.9, marker="o", ms=2.8, label="Unique model"),
-               Line2D([0], [0], color=INK, lw=0.9, ls=":", marker="o", ms=2.8, mfc="white", mew=0.6, label="By ablation"), Line2D([0], [0], color=MUTED, lw=0.9, ls=(0, (4, 2)), label="Posterior entropy")]
-    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(6.80 / size[0], 1 - (top + height + 0.42) / size[1]), ncol=4, frameon=False, fontsize=5.8, columnspacing=0.7, handlelength=1.5,
-               handletextpad=0.35, borderpad=0)
+            ax.tick_params(labelleft=False)
+        _grid(ax)
+    ax.set_xlabel("Counted with targets, %")
+    ax.xaxis.set_label_coords((5.73 - 5.79) / 1.07, -0.16 / (height - 0.13))      # centred under both squares
+    handles = [Line2D([0], [0], ls="", marker=style["marker"], ms=3.0, mew=0, color=style["color"], label=name) for _, name, _, style in F6_TYPED]
+    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(6.93 / size[0], 1 - (top + height + 0.33) / size[1]), ncol=2, frameon=False, fontsize=5.8, columnspacing=0.6, handletextpad=0.1,
+               labelspacing=0.2, borderpad=0)
 
 
-def _f6_alike(fig, size, digests, top, height):
-    """Fused accuracy against the unique-model fraction, coloured by the choices lost with another trial's context."""
-    ax = _axes_in(fig, size, 0.50, top, 1.45, height)
-    models = digests["account"]["models"]
-    ngram = np.array([m.startswith("ngram") for m in models])
-    for split in "AB":
-        e = {k: 100 * np.array(v) for k, v in digests["ledger"]["equal_accuracy"][split]["points"].items()}
-        kind = np.tile(ngram, len(e["accuracy"]) // len(models))
-        for name, keep, marker, area in (("neural", ~kind, "o", 4), ("ngram", kind, "^", 7)):
-            drawn = ax.scatter(e["accuracy"][keep], e["fraction"][keep], c=e["overturned"][keep], s=area, marker=marker, cmap="viridis", vmin=0, vmax=20, lw=0, alpha=0.85, zorder=2, rasterized=True)
-            drawn.set_gid(f"f6-alike-{split}-{name}")
-    ax.set_xlim(20, 95)
-    ax.set_ylim(0, 66)
-    ax.set_xticks([20, 40, 60, 80])
-    ax.set_yticks([0, 20, 40, 60])
-    ax.set_xlabel("Fused character accuracy, %")
-    ax.set_ylabel("Unique-model fraction, %")
-    _grid(ax)
-    ax.legend(handles=[Line2D([0], [0], ls="", marker="^", ms=3.2, color=MUTED, label="n-gram"), Line2D([0], [0], ls="", marker="o", ms=2.6, color=MUTED, label="neural")], loc="upper right",
-              bbox_to_anchor=(1.02, 1.03), fontsize=5.8, frameon=False, handletextpad=0.1, labelspacing=0.15, borderpad=0.1)
-    bar = _axes_in(fig, size, 2.03, top + 0.10, 0.07, height - 0.20)
-    fig.colorbar(drawn, cax=bar, ticks=[0, 10, 20]).outline.set_visible(False)
-    bar.tick_params(length=0, pad=1.5, labelsize=5.8)
-    bar.set_ylabel("Choices lost, wrong\ncontext, %", fontsize=5.8, labelpad=2.5)
+def _f6_readings(fig, size, digests, top, height):
+    """Mean error of the forecast and of its rivals in the nine settings of Table 2(b); the bar ends at the largest."""
+    for left, kind, title in ((1.14, "rescue", "Corrected"), (1.76, "capture", "Overturned")):
+        ax = _axes_in(fig, size, left, top + 0.20, 0.54, height - 0.20)
+        for row, (reading, _) in enumerate(F6_READING):
+            found, colour = [], ACCENT3 if reading.startswith("audit") else INK  # both forecasts need no targets
+            for _, marker, settings in F6_SETTING:
+                for source, s in settings:
+                    of = (digests["kept"]["full_weight"][s] if source == "archive" else digests["typed"]["full_weight"][s]["averages"])[kind]["readings"]
+                    if reading in of:
+                        found.append(100 * of[reading]["mean_error"])
+                        ax.plot([found[-1]], [row], ls="", marker=marker, ms=2.9, color=colour, mfc="white", mew=0.6, zorder=3)[0].set_gid(f"f6-reading-{kind}-{reading}-{source}-{s}")
+            ax.plot([0, max(found)], [row, row], color=GRID, lw=1.0, zorder=1, solid_capstyle="butt")[0].set_gid(f"f6-reading-{kind}-{reading}-largest")
+        _rows_axis(ax, [name for _, name in F6_READING])
+        if kind == "capture":
+            ax.set_yticklabels([])
+        ax.set_xlim(-0.35, 8.35)
+        ax.set_xticks([0, 2, 4, 6, 8])
+        ax.set_title(title, fontsize=NOTE_PT, pad=3, color=INK)
+        ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+    ax.set_xlabel("Mean error, points")
+    ax.xaxis.set_label_coords((1.72 - 1.76) / 0.54, -0.18 / (height - 0.20))
+    handles = [Line2D([0], [0], ls="", marker=m, ms=2.9, color=INK, mfc="white", mew=0.6, label=name) for name, m, _ in F6_SETTING]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.05 / size[0], 1 - (top + height + 0.36) / size[1]), ncol=2, frameon=False, fontsize=5.8, columnspacing=0.5, handletextpad=0.1,
+               labelspacing=0.2, borderpad=0)
 
 
 def _f6_errors(fig, size, account, top, height):
@@ -2020,26 +2029,32 @@ def _f6_errors(fig, size, account, top, height):
     ax.xaxis.set_label_coords((3.925 - 4.00) / 0.47, -0.18 / (height - 0.20))     # centred under both columns
 
 
-def _f6_shortfall(fig, size, weight, top, height):
-    """How far the accuracy gain of a rule falls short of the best rule's in each setting; the bar ends at the largest."""
-    ax = _axes_in(fig, size, 5.72, top + 0.20, 0.98, height - 0.20)
-    gain = {s: {k: 100 * weight["settings"][s][k]["2%"]["gain"]["estimate"] for k, _ in F6_SHORT} for s, _, _ in F6_PLACE}
-    for row, (rule, _) in enumerate(F6_SHORT):
-        short = {s: max(g.values()) - g[rule] for s, g in gain.items()}
-        colour = ACCENT3 if rule == "ncf_share_fitted" else INK
-        ax.plot([0, max(short.values())], [row, row], color=GRID, lw=1.0, zorder=1, solid_capstyle="butt")
-        for s, _, marker in F6_PLACE:
-            ax.plot([short[s]], [row], ls="", marker=marker, ms=3.2, color=colour, mfc="white", mew=0.6, zorder=3)[0].set_gid(f"f6-short-{rule}-{s}")
-        ax.text(1.03, row, f"{max(short.values()):.1f}", transform=ax.get_yaxis_transform(), fontsize=NOTE_PT, ha="left", va="center", color=colour,
-                fontweight="bold" if rule == "ncf_share_fitted" else "normal").set_gid(f"f6-short-{rule}-largest")
-    _rows_axis(ax, [name for _, name in F6_SHORT])
-    ax.set_xlim(-0.3, 7.8)
-    ax.set_xticks([0, 2, 4, 6])
-    ax.set_xlabel("Accuracy points short\nof the best rule")
+def _f6_lost(fig, size, rules, top, height):
+    """Letters that a rule in fact overturned when it accepted 2%, in seven settings; at the right, how far its accuracy gain fell short of the best rule's at the most."""
+    settings, four = rules["settings"], ("first_cohort", "second_cohort", "third_cohort", "unseen_models")
+    gain = {s: {k: 100 * settings[s][k]["gain"]["2%"]["estimate"] for k, _ in F6_RULE} for s in four}
+    ax = _axes_in(fig, size, 5.62, top + 0.20, 1.00, height - 0.20)
+    ax.axvline(2, color=INK, lw=0.7, ls=(0, (3, 2)), zorder=1)
+    for row, (rule, _) in enumerate(F6_RULE):
+        colour, found = {"ncf_share_fitted": ACCENT3, "audit": ACCENT3}.get(rule, INK), []
+        for _, marker, of, _ in F6_PLACE:
+            for s in of:
+                found.append(100 * settings[s][rule]["loss"]["2%"]["estimate"])
+                ax.plot([found[-1]], [row], ls="", marker=marker, ms=2.9, color=colour, mfc="white", mew=0.6, zorder=3)[0].set_gid(f"f6-lost-{rule}-{s}")
+        ax.plot([min(found), max(found)], [row, row], color=GRID, lw=1.0, zorder=1, solid_capstyle="butt")
+        ax.text(1.06, row, f"{max(max(g.values()) - g[rule] for g in gain.values()):.1f}", transform=ax.get_yaxis_transform(), fontsize=NOTE_PT, ha="left", va="center", color=colour,
+                fontweight="bold" if colour == ACCENT3 else "normal").set_gid(f"f6-short-{rule}")
+    _rows_axis(ax, [name for _, name in F6_RULE])
+    ax.get_yticklabels()[1].set_color(ACCENT3)
+    ax.get_yticklabels()[1].set_fontweight("bold")
+    ax.set_xlim(0, 17)
+    ax.set_xticks([0, 2, 5, 10, 15])
+    ax.set_xlabel("Letters overturned, %")
     ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
-    handles = [Line2D([0], [0], ls="", marker=m, ms=3.2, color=INK, mfc="white", mew=0.6, label=name) for _, name, m in F6_PLACE]
-    fig.legend(handles=handles, loc="lower right", bbox_to_anchor=(6.93 / size[0], 1 - (top + 0.17) / size[1]), ncol=2, frameon=False, fontsize=5.8, columnspacing=0.8, handletextpad=0.1, labelspacing=0.2,
-               borderpad=0)
+    ax.text(1.04, 1.03, "Points\nshort", transform=ax.transAxes, fontsize=NOTE_PT, ha="left", va="bottom", color=MUTED)
+    handles = [Line2D([0], [0], ls="", marker=m, ms=2.9, color=INK, mfc="white", mew=0.6, label=name) for name, m, _, _ in F6_PLACE] + [Line2D([0], [0], color=INK, lw=0.7, ls=(0, (3, 2)), label="Accepted, 2%")]
+    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(6.93 / size[0], 1 - (top + height + 0.36) / size[1]), ncol=2, frameon=False, fontsize=5.8, columnspacing=0.6, handletextpad=0.25,
+               handlelength=1.2, labelspacing=0.2, borderpad=0)
 
 
 def _f6_attention(fig, size, attention, top, height):
@@ -2061,11 +2076,16 @@ def _f6_attention(fig, size, attention, top, height):
     _grid(ax, "y")
     for left, attended, title in ((3.62, "0", "No attention: false passes"), (5.32, "100", "Attention: passes")):
         ax = _axes_in(fig, size, left, top + 0.12, 1.50, height - 0.12)
-        for row, (measure, _) in enumerate(F6_PASS):
+        stopped = results["stopping"]
+        windows, texts = 100 * stopped["windows_that_pass"][attended]["stepwise_test"]["estimate"], 100 * stopped["stepwise_certificate"][attended]["within"]["200"]["estimate"]
+        ax.plot([windows], [0], ls="", marker="D", ms=3.6, mew=0, color=SHARED, zorder=4)[0].set_gid(f"f6-pass-each_portion-{attended}")
+        ax.text(9 if attended == "0" else windows - 5, 0, f"{texts:.1f}% of texts", fontsize=NOTE_PT, ha="left" if attended == "0" else "right", va="center",
+                color=INK).set_gid(f"f6-pass-each_portion-texts-{attended}")
+        for row, (measure, _) in enumerate(F6_PASS, 1):
             values = np.array([100 * r["windows_that_pass"][attended][measure]["estimate"] for r in results.values()])
             jitter = np.random.default_rng(1).uniform(-0.24, 0.24, len(values))
-            ax.scatter(values, row + jitter, s=7, color=SHARED if row == 0 else MUTED, alpha=0.8, lw=0, zorder=3).set_gid(f"f6-pass-{measure}-{attended}")
-        _rows_axis(ax, [name for _, name in F6_PASS], SHARED)
+            ax.scatter(values, row + jitter, s=7, color=SHARED if row == 1 else MUTED, alpha=0.8, lw=0, zorder=3).set_gid(f"f6-pass-{measure}-{attended}")
+        _rows_axis(ax, [F6_PORTION, *(name for _, name in F6_PASS)], SHARED)
         if attended == "0":
             ax.axvline(5, color=INK, lw=0.7, ls=(0, (3, 2)), zorder=2)
         else:
@@ -2105,16 +2125,16 @@ def _f6_messages(fig, size, hidden, top, height):
 
 @_styled
 def figure6(digests: dict, path) -> None:
-    """Figure 6: the source ledger, its agreement with ablation, and its uses."""
+    """Figure 6: the source ledger, its agreement with ablation, the forecast of corrected and overturned letters, and the uses of both."""
 
     def build(fig, size):
-        first, second, third, fourth, height = 0.16, 2.30, 4.22, 6.02, 1.20
+        first, second, third, fourth, height = 0.16, 2.34, 4.46, 6.26, 1.20
         _f6_ledger(fig, size, digests["ledger"], first, height)
         _f6_agree(fig, size, digests["ledger"], first, height)
-        _f6_change(fig, size, digests["contrasts"], first, height)
-        _f6_alike(fig, size, digests, second, height + 0.08)
+        _f6_forecast(fig, size, digests["typed"], first, height)
+        _f6_readings(fig, size, digests, second, height + 0.08)
         _f6_errors(fig, size, digests["account"], second, height + 0.08)
-        _f6_shortfall(fig, size, digests["weight"], second, height + 0.08)
+        _f6_lost(fig, size, digests["rules"], second, height + 0.08)
         _f6_attention(fig, size, digests["attention"], third, height)
         for x, y, letter in ((0.0, first, "a"), (2.62, first, "b"), (4.20, first, "c"), (0.0, second, "d"), (2.42, second, "e"), (4.62, second, "f"), (0.0, third, "g"), (0.0, fourth, "h")):
             _letter(fig, size, x, y - 0.14, letter)
@@ -2223,6 +2243,192 @@ def figure_s15(digests: dict, path) -> None:
         for x, y, letter in ((0.0, first, "a"), (2.90, first, "b"), (0.0, second, "c"), (3.70, second, "d")):
             _letter(fig, size, x, y - 0.14, letter)
         return second + height + 0.55
+
+    save(_fit(build), str(path))
+
+
+# ------------------------------------------------------------------------------------ S16
+# The forecast for single people and messages, its stated chances, and accuracy over the time spent flashing.
+S16_MODEL = (("ngram5", "5-gram"), ("Qwen/Qwen2.5-32B", "Qwen2.5-32B"))
+S16_TEXT = (("everyday", "Everyday messages"), ("names", "First names"), ("random", "Random strings"), ("digits", "Digit strings"))
+S16_CONTEXT = (("right_context", "Correct text so far"), ("wrong_context", "Text of another trial"))
+S16_KIND = (("rescue", "corrected", KEY), ("capture", "overturned", ACCENT3))
+S16_SETTING = (("first_cohort", "n-grams of order 3 to 5"), ("unseen_models", "Four unseen language models"))
+S16_RULE = (("eeg_alone", "EEG alone", dict(color=KEY, marker="o")), ("ncf_share_fitted", "Weight from pooled NCF", dict(color=ACCENT3, marker="o", ms=5.0)), ("audit", "Weight from the forecast loss", dict(color=INK, marker="s", ms=2.4)),
+            ("fixed_weight", "One tuned weight", dict(color=MUTED, marker="v", ls="--")), ("usual_fusion", "Full-weight fusion", dict(color=MUTED, marker="^", mfc="white", ls=":")))
+S16_AMOUNTS = ("1", "2", "3", "5", "99")
+
+
+def _s16_persons(fig, size, persons, model, left, top, width, height, name):
+    """Corrected minus overturned letters of every person, from the largest loss to the largest gain, beside the forecast from the person's unlabelled letters."""
+    ax = _axes_in(fig, size, left, top, width, height)
+    ranked = sorted(persons[f"{model}|everyday"]["persons"].values(), key=lambda v: v["net"][1])
+    forecast, counted = (100 * np.array([v["net"][k] for v in ranked]) for k in (0, 1))
+    x, few = np.arange(len(ranked)), [i for i, v in enumerate(ranked) if v["recordings"] < 30]
+    ax.axhline(0, color=INK, lw=0.7, zorder=1)
+    ax.vlines(x, np.minimum(forecast, counted), np.maximum(forecast, counted), color=GRID, lw=1.0, zorder=1)
+    ax.plot(x, counted, ls="", marker="o", ms=3.0, color=INK, mfc="white", mew=0.6, zorder=3, label="Counted with targets")[0].set_gid(f"s16-person-{model}-counted")
+    ax.plot(x, forecast, ls="", marker="o", ms=3.0, color=ACCENT3, mew=0, zorder=2, label="Forecast, no targets")[0].set_gid(f"s16-person-{model}-forecast")
+    low = np.floor(min(forecast.min(), counted.min())) - 2
+    ax.plot(few, np.full(len(few), low + 0.8), ls="", marker="|", ms=3.6, mew=0.8, color=MUTED, zorder=3, label="Fewer than 30 recorded selections")[0].set_gid(f"s16-person-{model}-few")
+    ax.set_xlim(-1, len(ranked))
+    ax.set_ylim(low, np.ceil(max(forecast.max(), counted.max())) + 1)
+    ax.set_xticks([])
+    ax.set_xlabel(f"{len(ranked)} people, ordered by the count")
+    ax.set_ylabel("Corrected minus\noverturned letters, %")
+    ax.set_title(f"SWLDA, all flashes, {name}", loc="left", fontsize=LABEL_PT, fontweight="bold")
+    _grid(ax, "y")
+    return ax
+
+
+def _s16_messages(fig, size, messages, left, top, width, height):
+    ax = _axes_in(fig, size, left, top, width, height)
+    for row, (text, _) in enumerate(S16_TEXT):
+        for which, dy, style in (("counted", -0.15, dict(color=INK, mfc="white")), ("forecast", 0.15, dict(color=ACCENT3))):
+            value, low, high = _pct(messages[text][which])
+            ax.errorbar([value], [row + dy], xerr=[[value - low], [high - value]], marker="o", ms=3.4, lw=0.8, mew=0.7, zorder=3, **style).lines[0].set_gid(f"s16-messages-{text}-{which}")
+    _rows_axis(ax, [name for _, name in S16_TEXT], None)
+    ax.set_xlim(0, 42)
+    ax.set_xticks([0, 10, 20, 30, 40])
+    ax.set_xlabel("Messages with an overturned letter, %")
+    ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+
+
+def _s16_chances(fig, size, stated, left, top, width, height):
+    ax = _axes_in(fig, size, left, top, width, height)
+    ax.plot([0, 100], [0, 100], color=INK, lw=0.6, zorder=1)
+    for context, _ in S16_CONTEXT:
+        for kind, _, colour in S16_KIND:
+            n, said, seen = (np.array(x, float) for x in stated[context][kind])
+            keep, right = n > 0, context == "right_context"
+            ax.plot(100 * (said[keep] / n[keep]), 100 * (seen[keep] / n[keep]), marker="o", ms=3.0, lw=0.8, color=colour, ls="-" if right else ":", mfc=colour if right else "white", mew=0.6,
+                    zorder=3)[0].set_gid(f"s16-chance-{context}-{kind}")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.set_xticks([0, 50, 100])
+    ax.set_yticks([0, 50, 100])
+    ax.set_xlabel("Stated chance, %")
+    ax.set_ylabel("Confirmed by targets, %")
+    _grid(ax)
+    handles = [Line2D([0], [0], color=c, lw=0.8, marker="o", ms=3.0, mew=0.6, ls="-" if right else ":", mfc=c if right else "white", label=f"{name[0].upper()}{name[1:]}, {text}")
+               for right, text in ((True, "correct text"), (False, "another trial's text")) for _, name, c in S16_KIND]
+    ax.legend(handles=handles, loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=5.8, frameon=False, handlelength=1.6, handletextpad=0.4, labelspacing=0.5)
+
+
+def _s16_seconds(fig, size, rules, setting, name, left, top, width, height):
+    ax = _axes_in(fig, size, left, top, width, height)
+    x = [rules["seconds_of_flashing"]["by_amount"][a] for a in S16_AMOUNTS]
+    of = rules["settings"][setting]
+    alone = np.array([of["eeg_alone"]["accuracy_by_amount"][a]["estimate"] for a in S16_AMOUNTS])
+    for key, _, style in S16_RULE:
+        added = 0 if key == "eeg_alone" else np.array([of[key]["gain_by_amount"][a]["estimate"] for a in S16_AMOUNTS])
+        ax.plot(x, 100 * (alone + added), zorder=3, **{"ms": 3.0, "lw": 0.9, "mew": 0.6, **style})[0].set_gid(f"s16-seconds-{setting}-{key}")
+    ax.set_xlim(0, 32)
+    ax.set_xticks([0, 10, 20, 30])
+    ax.set_ylim(35, 88)
+    ax.set_yticks([40, 50, 60, 70, 80])
+    ax.set_xlabel("Seconds of flashing for a letter")
+    ax.set_ylabel("Letters correct, %")
+    ax.set_title(name, loc="left", fontsize=LABEL_PT, fontweight="bold")
+    _grid(ax)
+
+
+@_styled
+def figure_s16(digests: dict, path) -> None:
+    """Figure S16: forecast and count for every person and by message, the chances that the forecast states, and accuracy over the time spent flashing."""
+
+    def build(fig, size):
+        first, second, third = 0.30, 2.42, 4.38
+        persons, typed = digests["typed"]["persons"], digests["typed"]
+        for left, (model, name) in zip((0.58, 4.06), S16_MODEL):
+            ax = _s16_persons(fig, size, persons, model, left, first, 2.82, 1.40, name)
+        handles, labels = ax.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper left", bbox_to_anchor=(0.55 / size[0], 1 - (first + 1.40 + 0.24) / size[1]), ncol=3, frameon=False, fontsize=NOTE_PT, columnspacing=1.6, handletextpad=0.2)
+        _s16_messages(fig, size, typed["messages_with_an_overturned_letter"], 1.12, second, 1.70, 1.20)
+        _s16_chances(fig, size, digests["kept"]["stated_and_observed"], 3.98, second, 1.20, 1.20)
+        for left, (setting, name) in zip((0.58, 3.98), S16_SETTING):
+            _s16_seconds(fig, size, digests["rules"], setting, name, left, third, 2.60, 1.50)
+        handles = [Line2D([0], [0], label=name, **{"ms": 3.0, "lw": 0.9, "mew": 0.6, **style}) for _, name, style in S16_RULE]
+        fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.55 / size[0], 1 - (third + 1.50 + 0.36) / size[1]), ncol=5, frameon=False, fontsize=NOTE_PT, columnspacing=1.2, handletextpad=0.4)
+        for x, y, letter in ((0.0, first - 0.10, "a"), (3.50, first - 0.10, "b"), (0.0, second, "c"), (3.42, second, "d"), (0.0, third - 0.10, "e"), (3.42, third - 0.10, "f")):
+            _letter(fig, size, x, y - 0.14, letter)
+        return third + 1.50 + 0.60
+
+    save(_fit(build), str(path))
+
+
+# ------------------------------------------------------------------------------------ S17
+# The source ledger where mainly one source changes, and spellers of equal accuracy.
+S17_CHANGE = (("amount_of_eeg", "More EEG", "Flash\nsequences", 1.05), ("position_in_word", "More context", "Letter of\nthe word", 1.20),
+              ("electrodes_own_temperature", "Electrodes", "", 0.60), ("digits", "Text", "", 0.60))
+S17_LEVEL_NAME = {"Dry": "dry", "Wet": "wet", "letters": "word", "digits": "digit"}
+
+
+def _s17_change(fig, size, contrasts, top, height):
+    """The ledger with the 5-gram where mainly one source changes: solid, without targets; dotted, by ablation."""
+    left, of = 0.50, contrasts["contrasts"]["ngram5_kn"]
+    for index, (name, title, xlabel, width) in enumerate(S17_CHANGE):
+        ax = _axes_in(fig, size, left, top + 0.13, width, height - 0.13)
+        levels = of[name]["levels"]
+        x = np.arange(len(levels))
+        for value, colour, style in (("posterior_entropy", MUTED, dict(ls=(0, (4, 2)), lw=0.9)), ("unique_neural", KEY, dict(marker="o", ms=2.8)), ("true_neural", KEY, dict(ls=":", marker="o", ms=2.8, mfc="white", mew=0.6)),
+                                     ("unique_model", ACCENT3, dict(marker="o", ms=2.8)), ("true_model", ACCENT3, dict(ls=":", marker="o", ms=2.8, mfc="white", mew=0.6))):
+            ax.plot(x, [v[value]["estimate"] for v in levels], color=colour, zorder=2 if value.startswith("post") else 3, **{"lw": 0.9, **style})[0].set_gid(f"s17-change-{name}-{value}")
+        ax.set_xlim(-0.35, len(levels) - 0.65)
+        ax.set_ylim(-0.15, 4.95)
+        ax.set_yticks(range(5))
+        ax.set_xticks(x, [S17_LEVEL_NAME.get(v["level"], v["level"]) for v in levels])
+        ax.set_title(title, fontsize=NOTE_PT, pad=3, color=INK)
+        ax.set_xlabel(xlabel)
+        if index:
+            ax.tick_params(labelleft=False)
+        else:
+            ax.set_ylabel("Bits per letter")
+        _grid(ax, "y")
+        left += width + 0.06
+    handles = [Line2D([0], [0], color=KEY, lw=0.9, marker="o", ms=2.8, label="Unique neural"), Line2D([0], [0], color=ACCENT3, lw=0.9, marker="o", ms=2.8, label="Unique model"),
+               Line2D([0], [0], color=INK, lw=0.9, ls=":", marker="o", ms=2.8, mfc="white", mew=0.6, label="By ablation"), Line2D([0], [0], color=MUTED, lw=0.9, ls=(0, (4, 2)), label="Posterior entropy")]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.46 / size[0], 1 - (top + height + 0.42) / size[1]), ncol=4, frameon=False, fontsize=5.8, columnspacing=1.2, handlelength=1.5,
+               handletextpad=0.35, borderpad=0)
+
+
+def _s17_alike(fig, size, digests, top, height):
+    """Fused accuracy against the unique-model fraction, coloured by the choices lost with another trial's context."""
+    ax = _axes_in(fig, size, 4.80, top, 1.45, height)
+    models = digests["account"]["models"]
+    ngram = np.array([m.startswith("ngram") for m in models])
+    for split in "AB":
+        e = {k: 100 * np.array(v) for k, v in digests["ledger"]["equal_accuracy"][split]["points"].items()}
+        kind = np.tile(ngram, len(e["accuracy"]) // len(models))
+        for name, keep, marker, area in (("neural", ~kind, "o", 4), ("ngram", kind, "^", 7)):
+            drawn = ax.scatter(e["accuracy"][keep], e["fraction"][keep], c=e["overturned"][keep], s=area, marker=marker, cmap="viridis", vmin=0, vmax=20, lw=0, alpha=0.85, zorder=2, rasterized=True)
+            drawn.set_gid(f"s17-alike-{split}-{name}")
+    ax.set_xlim(20, 95)
+    ax.set_ylim(0, 66)
+    ax.set_xticks([20, 40, 60, 80])
+    ax.set_yticks([0, 20, 40, 60])
+    ax.set_xlabel("Fused character accuracy, %")
+    ax.set_ylabel("Unique-model fraction, %")
+    _grid(ax)
+    ax.legend(handles=[Line2D([0], [0], ls="", marker="^", ms=3.2, color=MUTED, label="n-gram"), Line2D([0], [0], ls="", marker="o", ms=2.6, color=MUTED, label="neural")], loc="upper right",
+              bbox_to_anchor=(1.02, 1.03), fontsize=5.8, frameon=False, handletextpad=0.1, labelspacing=0.15, borderpad=0.1)
+    bar = _axes_in(fig, size, 6.33, top + 0.10, 0.07, height - 0.20)
+    fig.colorbar(drawn, cax=bar, ticks=[0, 10, 20]).outline.set_visible(False)
+    bar.tick_params(length=0, pad=1.5, labelsize=5.8)
+    bar.set_ylabel("Choices lost, wrong\ncontext, %", fontsize=5.8, labelpad=2.5)
+
+
+@_styled
+def figure_s17(digests: dict, path) -> None:
+    """Figure S17: the ledger where mainly one source changes, and fused accuracy against the unique-model fraction."""
+
+    def build(fig, size):
+        top, height = 0.16, 1.50
+        _s17_change(fig, size, digests["contrasts"], top, height)
+        _s17_alike(fig, size, digests, top, height)
+        for x, letter in ((0.0, "a"), (4.28, "b")):
+            _letter(fig, size, x, top - 0.14, letter)
+        return top + height + 0.66
 
     save(_fit(build), str(path))
 
@@ -3324,7 +3530,7 @@ DRAW = {
     "eFigure9": ("figure_s9", None), "Figure6": ("figure6", "attention"), "eFigure10": ("figure_s10", "free"),
     "Figure7": ("figure7", "frontier"), "eFigure11": ("figure_s11", "early_warning"),
     "eFigure12": ("figure_s12", "reconstruction"), "eFigure13": ("figure_s13", "archived_choice"),
-    "eFigure14": ("figure_s14", None), "eFigure15": ("figure_s15", "level"),
+    "eFigure14": ("figure_s14", None), "eFigure15": ("figure_s15", "level"), "eFigure16": ("figure_s16", "typed"), "eFigure17": ("figure_s17", "contrasts"),
 }
 
 

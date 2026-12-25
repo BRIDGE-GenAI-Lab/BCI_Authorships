@@ -1,0 +1,6490 @@
+{
+ "beside": {
+  "averages": {
+   "audit": {
+    "capture": 0.010633617927112742,
+    "net": 0.02209549746677545,
+    "rescue": 0.012957387695975719
+   },
+   "audit_speller_eeg": {
+    "capture": 0.0174902227779362,
+    "net": 0.03165146051479584,
+    "rescue": 0.01474274641337052
+   },
+   "same_text_elsewhere": {
+    "capture": 0.013369478066327054,
+    "net": 0.014998901820432165,
+    "rescue": 0.0077014159358318405
+   }
+  },
+  "one_person_at_a_time": {
+   "audit": {
+    "capture": 0.028188184413752183,
+    "net": 0.040480236169272835,
+    "rescue": 0.01972745946901257
+   },
+   "audit_speller_eeg": {
+    "capture": 0.03129864063823675,
+    "net": 0.04583454744605322,
+    "rescue": 0.021022317087809998
+   },
+   "same_text_elsewhere": {
+    "capture": 0.05356974893542201,
+    "net": 0.0528533455731117,
+    "rescue": 0.02861912024698749
+   }
+  }
+ },
+ "closest": {
+  "averages": {
+   "misfit_seen": {
+    "capture": {
+     "by_setting": {
+      "digits": 0.013722676736310488,
+      "everyday": 0.009976214866882186,
+      "names": 0.009974990073231722,
+      "random": 0.012593525493146728,
+      "unseen": 0.010456007595311062
+     },
+     "form": "six measures, share, weighted, finer EEG",
+     "mean_error": 0.011344682952976437,
+     "used": 0.01236887086564188
+    },
+    "net": {
+     "by_setting": {
+      "digits": 0.020385980630008724,
+      "everyday": 0.013092535185662299,
+      "names": 0.01566082073979308,
+      "random": 0.01756821249049301,
+      "unseen": 0.022558109401637244
+     },
+     "form": "six measures, squares, share, weighted, finer EEG",
+     "mean_error": 0.017853131689518874,
+     "used": 0.019187355525356935
+    },
+    "rescue": {
+     "by_setting": {
+      "digits": 0.010066348166775188,
+      "everyday": 0.005365626851301667,
+      "names": 0.006678518232762449,
+      "random": 0.006536071310850287,
+      "unseen": 0.017505263008023363
+     },
+     "form": "six measures, squares, share, weighted, finer EEG",
+     "mean_error": 0.00923036551394259,
+     "used": 0.010349092244225809
+    }
+   },
+   "text_that_fits": {
+    "capture": {
+     "by_setting": {
+      "digits": 0.017583129540956335,
+      "everyday": 0.008355074835304468,
+      "names": 0.011121735062777572,
+      "random": 0.013923321109614474,
+      "unseen": 0.011564582191479
+     },
+     "form": "six measures, share, finer EEG",
+     "mean_error": 0.01250956854802637,
+     "used": 0.021154696412046186
+    },
+    "net": {
+     "by_setting": {
+      "digits": 0.06579653516883564,
+      "everyday": 0.010397268538066344,
+      "names": 0.01491124287951914,
+      "random": 0.056695261830938065,
+      "unseen": 0.01790583551649628
+     },
+     "form": "six measures, squares, share, weighted, finer EEG",
+     "mean_error": 0.033141228786771094,
+     "used": 0.0463368766610576
+    },
+    "rescue": {
+     "by_setting": {
+      "digits": 0.06103377562313,
+      "everyday": 0.004637294960022873,
+      "names": 0.022348630386001028,
+      "random": 0.053686733908659016,
+      "unseen": 0.012285499398369653
+     },
+     "form": "six measures, share, finer EEG",
+     "mean_error": 0.030798386855236514,
+     "used": 0.0332836821182319
+    }
+   }
+  },
+  "one_person_at_a_time": {
+   "misfit_seen": {
+    "capture": {
+     "by_setting": {
+      "digits": 0.047382030596142787,
+      "everyday": 0.02951130628842973,
+      "names": 0.033574594344734705,
+      "random": 0.03942372332409655,
+      "unseen": 0.030101500351488276
+     },
+     "form": "six measures, share, weighted, finer EEG",
+     "mean_error": 0.03599863098097841,
+     "used": 0.037572090416977934
+    },
+    "net": {
+     "by_setting": {
+      "digits": 0.06445534141644842,
+      "everyday": 0.041061414333746465,
+      "names": 0.04902206762432417,
+      "random": 0.048470136529643826,
+      "unseen": 0.05005138680155373
+     },
+     "form": "six measures, squares, share, weighted, finer EEG",
+     "mean_error": 0.05061206934114332,
+     "used": 0.0530739289507028
+    },
+    "rescue": {
+     "by_setting": {
+      "digits": 0.025227496331169854,
+      "everyday": 0.01916235207038569,
+      "names": 0.024972621320363934,
+      "random": 0.0193560697406593,
+      "unseen": 0.030878363079529052
+     },
+     "form": "six measures, boosted trees, finer EEG",
+     "mean_error": 0.023919380508421566,
+     "used": 0.02467144622608989
+    }
+   },
+   "text_that_fits": {
+    "capture": {
+     "by_setting": {
+      "digits": 0.06827213005827296,
+      "everyday": 0.023456578191735786,
+      "names": 0.03135716323818318,
+      "random": 0.05373850341778359,
+      "unseen": 0.02379739545358437
+     },
+     "form": "six measures, share, weighted, finer EEG",
+     "mean_error": 0.04012435407191198,
+     "used": 0.044391845601882085
+    },
+    "net": {
+     "by_setting": {
+      "digits": 0.08862503716233766,
+      "everyday": 0.031950988088273624,
+      "names": 0.043851934171192056,
+      "random": 0.06753128795600076,
+      "unseen": 0.03861882003025561
+     },
+     "form": "six measures, share, weighted, finer EEG",
+     "mean_error": 0.05411561348161194,
+     "used": 0.05997983663580545
+    },
+    "rescue": {
+     "by_setting": {
+      "digits": 0.030201104312045753,
+      "everyday": 0.018509700584334564,
+      "names": 0.022976063686922184,
+      "random": 0.025516843795696006,
+      "unseen": 0.02565576631286117
+     },
+     "form": "six measures, share, weighted, finer EEG",
+     "mean_error": 0.024571895738371936,
+     "used": 0.025802314216505407
+    }
+   }
+  }
+ },
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/audit.py": "7c7f885dd03918dd284e5eb2d16d481d59bb743a71be3996c7136b086384aa51",
+  "authorship/audit_text.py": "5a9962a095c257b8334683f803f602559223579beb2ff66beef54e5d2df759b7",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/changed_letters.py": "06896d1127b6d059b68df30ebc8b268d5b12626532b06d615fce0be8d0c162f4",
+  "authorship/eeg_confidence.py": "ab98db82462a141e357e87f90b9b1ec9ed801cdc2c1963172d36f73c25c8301b",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/fusion_rules.py": "685643d902b6e94cf02b82a8321b0249e896eec7e5d0928f1b2e184fb92edf53",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/level_control.py": "9aafc4f2965e4a8a7309187355d61992995257c29cc44cdd8e95773a376bee46",
+  "authorship/message_cells.py": "434073fba3bb36de489acd361519019a6c08572f2d2881222cf10abed0a2fa1e",
+  "authorship/neural_language.py": "04a805e3ba9410d01c66b26bd66b2e5b8f8972a2ab5156011319df45749e7bb3",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "4e82427c2c949e8b3e83d2b459e4d36e02d41c496dd49731d722c6e2b7088d31",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/audit_archive.py": "9d6b86405dfec4b527b71f2afc4ca364ffc0cd9057ff8b3f60cfafef7d25dc57",
+  "scripts/audit_typed.py": "6af4b29efcb4da7b35a0a17f2228633c8496d297460b66813f0270ddd6d14af8",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/information_account.py": "2233c9cbd2b430cf0e51f02c62b5543fb2d48c5576c1ba53ff5bad6ca7d94896",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/regression_forms.py": "85e969c227bca28db9e04042e613d06512c8d49249fd686b7b30cc86de736ccb",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/share_level.py": "ba972ded4483a800e8ee42cd047df8aa1ed3f47d6819f660621d07f7aa5dd3a5"
+ },
+ "code_sha": "a25e0045f0127b302934b435913564f8a853dfd6",
+ "description": "How close to the counts can a reading come that learns from known counts? Many forms, learned and read as in ``audit_typed.py``.\n\nThe forecast of corrected and overturned letters needs no letter with a known target. Beside it stand readings that were learned from\nthe counts of other participants, and how close those come depends on their form. Here 26 forms are learned from the same measures: linear\nfunctions of three to six measures, with their squares or without, of the letters corrected (or overturned) themselves or of their share\nof the changed letters, every speller counting alike or as much as it has changed letters; and boosted trees on three and on six measures.\nThe forecast reads the EEG with a finer calibration than the one temperature that the speller uses. Every form is therefore learned from\nmeasures of either kind, 52 readings in all, and the forecast is also read with the speller's own (``audit_speller_eeg``). Each is learned once from everyday text and once with misfitting text as well (first names, random strings, digit strings, never the kind\nthat is read), and read in the other participants, averaged over them and one person at a time. ``closest`` names the form with the\nsmallest mean error over the five kinds of typed text, chosen by these very errors and for every number anew, which favours it.\n``one_person`` sets the forecast for one person with one speller beside the regression of the tables, the closest of all readings and the\ncounts of other people who typed the same kind of text: mean errors over the five kinds of text, with participants resampled.\n\nReads the letters stored by ``audit_typed.py`` (typed text, language model at full weight) and its digest, and the measures with the finer\nEEG calibration stored by ``same_eeg.py``.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "forms": {
+  "five measures, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013072503628629223,
+      "net": 0.019062387806080754,
+      "rescue": 0.01056601004871797
+     },
+     "everyday": {
+      "capture": 0.015712356205618002,
+      "net": 0.026749132163043636,
+      "rescue": 0.013810800863775964
+     },
+     "names": {
+      "capture": 0.014248883680860573,
+      "net": 0.025535793840166025,
+      "rescue": 0.013985782208175562
+     },
+     "random": {
+      "capture": 0.011644879550607648,
+      "net": 0.015968345417617873,
+      "rescue": 0.010420435250916182
+     },
+     "unseen": {
+      "capture": 0.022462735362614675,
+      "net": 0.050980330899567085,
+      "rescue": 0.0310344247044262
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05736392926455134,
+      "net": 0.07057148114727499,
+      "rescue": 0.03067941786772657
+     },
+     "everyday": {
+      "capture": 0.04369481383989585,
+      "net": 0.05800062017933162,
+      "rescue": 0.0322695060774637
+     },
+     "names": {
+      "capture": 0.044357623820989754,
+      "net": 0.05649797377897271,
+      "rescue": 0.027955637978738894
+     },
+     "random": {
+      "capture": 0.05092412161340608,
+      "net": 0.052975269067117275,
+      "rescue": 0.02039600766755309
+     },
+     "unseen": {
+      "capture": 0.04253059090103527,
+      "net": 0.08154423965801168,
+      "rescue": 0.05259751236743718
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.11106180967724208,
+      "net": 0.21498811765637368,
+      "rescue": 0.10392630797913165
+     },
+     "everyday": {
+      "capture": 0.009642218808302825,
+      "net": 0.012890428845234597,
+      "rescue": 0.006392892697380168
+     },
+     "names": {
+      "capture": 0.03996004953595546,
+      "net": 0.08910274275873231,
+      "rescue": 0.049142693222776854
+     },
+     "random": {
+      "capture": 0.11101338083611706,
+      "net": 0.21036645165483153,
+      "rescue": 0.0993530708187144
+     },
+     "unseen": {
+      "capture": 0.02869699076411077,
+      "net": 0.07743121204422343,
+      "rescue": 0.04881681352212041
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11554855399020525,
+      "net": 0.17530313164782427,
+      "rescue": 0.06566306129708521
+     },
+     "everyday": {
+      "capture": 0.03109032690167701,
+      "net": 0.03727103954321733,
+      "rescue": 0.026069376268748175
+     },
+     "names": {
+      "capture": 0.04716172428748447,
+      "net": 0.07333236109349595,
+      "rescue": 0.0375568851510469
+     },
+     "random": {
+      "capture": 0.11301738577042977,
+      "net": 0.16879230217930716,
+      "rescue": 0.06222053408145105
+     },
+     "unseen": {
+      "capture": 0.028295962009408558,
+      "net": 0.05637969078218145,
+      "rescue": 0.03410438449280805
+     }
+    }
+   }
+  },
+  "five measures, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015504146584435533,
+      "net": 0.029158080915168305,
+      "rescue": 0.016972259385940106
+     },
+     "everyday": {
+      "capture": 0.014288609827674341,
+      "net": 0.02595585079693766,
+      "rescue": 0.01448471945083178
+     },
+     "names": {
+      "capture": 0.013946049431032555,
+      "net": 0.026199512636532744,
+      "rescue": 0.014958389876796634
+     },
+     "random": {
+      "capture": 0.01677522706717114,
+      "net": 0.028058826463780495,
+      "rescue": 0.01503892174507134
+     },
+     "unseen": {
+      "capture": 0.021698895089051307,
+      "net": 0.04923949194248735,
+      "rescue": 0.03032020539882787
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05289037831993395,
+      "net": 0.07055577155328815,
+      "rescue": 0.033710508043191235
+     },
+     "everyday": {
+      "capture": 0.040503467493291555,
+      "net": 0.05535030883003407,
+      "rescue": 0.03317157425629432
+     },
+     "names": {
+      "capture": 0.04138744273312614,
+      "net": 0.0527292887977422,
+      "rescue": 0.028793793090010435
+     },
+     "random": {
+      "capture": 0.045872727690230444,
+      "net": 0.05067260503871753,
+      "rescue": 0.019711036709577617
+     },
+     "unseen": {
+      "capture": 0.03695621190690701,
+      "net": 0.07124720283549123,
+      "rescue": 0.05175338162816693
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.0860378370731528,
+      "net": 0.19685609761173128,
+      "rescue": 0.1108182605385785
+     },
+     "everyday": {
+      "capture": 0.009849380881138676,
+      "net": 0.012206110404696826,
+      "rescue": 0.006060546260558323
+     },
+     "names": {
+      "capture": 0.03580308981141023,
+      "net": 0.08797923351155404,
+      "rescue": 0.05217614370014382
+     },
+     "random": {
+      "capture": 0.08759089675174903,
+      "net": 0.19820305217840317,
+      "rescue": 0.11061215542665417
+     },
+     "unseen": {
+      "capture": 0.027648792389786687,
+      "net": 0.07380150373947143,
+      "rescue": 0.04651190586342443
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.09721754767778307,
+      "net": 0.16399294674341625,
+      "rescue": 0.07381851599510882
+     },
+     "everyday": {
+      "capture": 0.03235851507471948,
+      "net": 0.03777857369634368,
+      "rescue": 0.027026567216837286
+     },
+     "names": {
+      "capture": 0.04487379545813481,
+      "net": 0.07151926328545266,
+      "rescue": 0.038599787664687704
+     },
+     "random": {
+      "capture": 0.09599916489642743,
+      "net": 0.1592913235538632,
+      "rescue": 0.07043311225130058
+     },
+     "unseen": {
+      "capture": 0.02846566957910871,
+      "net": 0.05271444378228715,
+      "rescue": 0.03229900807644461
+     }
+    }
+   }
+  },
+  "five measures, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.016750289235926044,
+      "net": 0.024591935079115525,
+      "rescue": 0.010739460766280096
+     },
+     "everyday": {
+      "capture": 0.01697592643769706,
+      "net": 0.02990298506305128,
+      "rescue": 0.014790615754169843
+     },
+     "names": {
+      "capture": 0.015378848705575675,
+      "net": 0.027004478464363876,
+      "rescue": 0.014184399261621131
+     },
+     "random": {
+      "capture": 0.016302551980716295,
+      "net": 0.023453370580001614,
+      "rescue": 0.01131644604760744
+     },
+     "unseen": {
+      "capture": 0.018881711739080414,
+      "net": 0.040702723066080734,
+      "rescue": 0.023706877329497878
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04463194447638672,
+      "net": 0.052804121448028055,
+      "rescue": 0.020324535724447805
+     },
+     "everyday": {
+      "capture": 0.04072995816621729,
+      "net": 0.06991714139989733,
+      "rescue": 0.035916855703022686
+     },
+     "names": {
+      "capture": 0.038779574312957074,
+      "net": 0.055436113266713515,
+      "rescue": 0.025054943340123804
+     },
+     "random": {
+      "capture": 0.04935415858606674,
+      "net": 0.06519169821385465,
+      "rescue": 0.02642656849490752
+     },
+     "unseen": {
+      "capture": 0.05225644412982066,
+      "net": 0.09728237054010501,
+      "rescue": 0.0481992139401992
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.10647770986254192,
+      "net": 0.2004462913944436,
+      "rescue": 0.0939685815319017
+     },
+     "everyday": {
+      "capture": 0.009065182438695318,
+      "net": 0.012328816212945676,
+      "rescue": 0.005651587410932705
+     },
+     "names": {
+      "capture": 0.027770686787620274,
+      "net": 0.06355337272517327,
+      "rescue": 0.03681674037169379
+     },
+     "random": {
+      "capture": 0.1031427379156393,
+      "net": 0.1933681031470728,
+      "rescue": 0.09022536523143349
+     },
+     "unseen": {
+      "capture": 0.013028956956039495,
+      "net": 0.02841770281203712,
+      "rescue": 0.018275895013448767
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.1111099993194809,
+      "net": 0.16608242129921297,
+      "rescue": 0.059584725514124685
+     },
+     "everyday": {
+      "capture": 0.025502403923011695,
+      "net": 0.04146293300651781,
+      "rescue": 0.023447432446656986
+     },
+     "names": {
+      "capture": 0.04074873144461188,
+      "net": 0.07167034025925255,
+      "rescue": 0.038234303962233485
+     },
+     "random": {
+      "capture": 0.10025514963248203,
+      "net": 0.1616512119523374,
+      "rescue": 0.06742414868004859
+     },
+     "unseen": {
+      "capture": 0.021422107778139046,
+      "net": 0.04224313134414457,
+      "rescue": 0.03126840402980366
+     }
+    }
+   }
+  },
+  "five measures, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013869092341967202,
+      "net": 0.02104138292182421,
+      "rescue": 0.010472367260887985
+     },
+     "everyday": {
+      "capture": 0.013902830810414383,
+      "net": 0.024602459612945556,
+      "rescue": 0.01277432807939458
+     },
+     "names": {
+      "capture": 0.011847455964188295,
+      "net": 0.019981744819610726,
+      "rescue": 0.010547662606936811
+     },
+     "random": {
+      "capture": 0.014044231215341907,
+      "net": 0.022013550815603057,
+      "rescue": 0.011018595710125333
+     },
+     "unseen": {
+      "capture": 0.014035415460097145,
+      "net": 0.032264108411787576,
+      "rescue": 0.020057603809052194
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04198202702203079,
+      "net": 0.05218141725390237,
+      "rescue": 0.020242549027518583
+     },
+     "everyday": {
+      "capture": 0.0383845156311222,
+      "net": 0.06603041453052289,
+      "rescue": 0.03477987417337512
+     },
+     "names": {
+      "capture": 0.03660550363321028,
+      "net": 0.05350102920487789,
+      "rescue": 0.026339814646477673
+     },
+     "random": {
+      "capture": 0.044156612512068344,
+      "net": 0.05777218308886385,
+      "rescue": 0.023958358937082338
+     },
+     "unseen": {
+      "capture": 0.04961880991983715,
+      "net": 0.0922483197794551,
+      "rescue": 0.045955236609951496
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06252259584837083,
+      "net": 0.14804799631996807,
+      "rescue": 0.08552540047159722
+     },
+     "everyday": {
+      "capture": 0.009172526411452426,
+      "net": 0.011899071240985284,
+      "rescue": 0.004952374287055486
+     },
+     "names": {
+      "capture": 0.02262611590497113,
+      "net": 0.05833801999997992,
+      "rescue": 0.03631163197429583
+     },
+     "random": {
+      "capture": 0.06198204749440157,
+      "net": 0.14387335729166703,
+      "rescue": 0.08189130979726547
+     },
+     "unseen": {
+      "capture": 0.011849575556875934,
+      "net": 0.028114027386160062,
+      "rescue": 0.018415089317702315
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0941391512472706,
+      "net": 0.13751838955223006,
+      "rescue": 0.04849112399323709
+     },
+     "everyday": {
+      "capture": 0.02690786471735418,
+      "net": 0.04137929257018788,
+      "rescue": 0.023239216332620674
+     },
+     "names": {
+      "capture": 0.039544037107315605,
+      "net": 0.06887725887121524,
+      "rescue": 0.03664845182320091
+     },
+     "random": {
+      "capture": 0.08717145600493241,
+      "net": 0.13827269008577261,
+      "rescue": 0.056887972888664984
+     },
+     "unseen": {
+      "capture": 0.021508338566689992,
+      "net": 0.04481320174825288,
+      "rescue": 0.03224281013921879
+     }
+    }
+   }
+  },
+  "five measures, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015312085668417942,
+      "net": 0.022306808042937307,
+      "rescue": 0.01020056033237404
+     },
+     "everyday": {
+      "capture": 0.016890638090188283,
+      "net": 0.029366667523299413,
+      "rescue": 0.01438368362014093
+     },
+     "names": {
+      "capture": 0.014395974817287804,
+      "net": 0.024693287643614264,
+      "rescue": 0.01336293039360058
+     },
+     "random": {
+      "capture": 0.017304352176527947,
+      "net": 0.025427031350024464,
+      "rescue": 0.011371980527620434
+     },
+     "unseen": {
+      "capture": 0.01675420977789937,
+      "net": 0.036079483510570276,
+      "rescue": 0.021103449120806098
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04629801550265252,
+      "net": 0.05436313609615711,
+      "rescue": 0.019382472604140555
+     },
+     "everyday": {
+      "capture": 0.03886210813038855,
+      "net": 0.06328495294655664,
+      "rescue": 0.03181649301730269
+     },
+     "names": {
+      "capture": 0.03539889544388694,
+      "net": 0.049695196312194996,
+      "rescue": 0.023633575608824224
+     },
+     "random": {
+      "capture": 0.04695363644031646,
+      "net": 0.06433642340349863,
+      "rescue": 0.028282779333035184
+     },
+     "unseen": {
+      "capture": 0.03612594880497482,
+      "net": 0.07023903485898592,
+      "rescue": 0.040140056679162754
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.10280922555376956,
+      "net": 0.19216952931895856,
+      "rescue": 0.08936030376518901
+     },
+     "everyday": {
+      "capture": 0.008823758241990935,
+      "net": 0.011767034031207707,
+      "rescue": 0.005435952714191656
+     },
+     "names": {
+      "capture": 0.02716053695315533,
+      "net": 0.06232509190457512,
+      "rescue": 0.03626868152157333
+     },
+     "random": {
+      "capture": 0.10020421763614201,
+      "net": 0.18665407625058136,
+      "rescue": 0.08644985861443935
+     },
+     "unseen": {
+      "capture": 0.013020564388641073,
+      "net": 0.028489802927506018,
+      "rescue": 0.018209535714154994
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10210944503643975,
+      "net": 0.15872630451615985,
+      "rescue": 0.06251925136350402
+     },
+     "everyday": {
+      "capture": 0.023588900671574046,
+      "net": 0.037076489032486636,
+      "rescue": 0.02133272435715872
+     },
+     "names": {
+      "capture": 0.03798606903078002,
+      "net": 0.06846881814205717,
+      "rescue": 0.03969049091544055
+     },
+     "random": {
+      "capture": 0.09246847379970982,
+      "net": 0.15557031249054554,
+      "rescue": 0.07076932230651825
+     },
+     "unseen": {
+      "capture": 0.022005668460089233,
+      "net": 0.04282205334547424,
+      "rescue": 0.031517797659724116
+     }
+    }
+   }
+  },
+  "five measures, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013425889182574532,
+      "net": 0.020313179693006046,
+      "rescue": 0.010149464851524497
+     },
+     "everyday": {
+      "capture": 0.013955461370543319,
+      "net": 0.02383928396001901,
+      "rescue": 0.012307366931138075
+     },
+     "names": {
+      "capture": 0.01154540217224974,
+      "net": 0.020272236436256707,
+      "rescue": 0.011038041467892704
+     },
+     "random": {
+      "capture": 0.013771979811323496,
+      "net": 0.019936451082300514,
+      "rescue": 0.010005998107914773
+     },
+     "unseen": {
+      "capture": 0.012304298435335658,
+      "net": 0.029543878256172256,
+      "rescue": 0.01866665712088525
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.042738701507572655,
+      "net": 0.05171534789381818,
+      "rescue": 0.01989770577930829
+     },
+     "everyday": {
+      "capture": 0.0364919096085773,
+      "net": 0.05861933052922423,
+      "rescue": 0.029836323931882923
+     },
+     "names": {
+      "capture": 0.0342257339484091,
+      "net": 0.04936972666600702,
+      "rescue": 0.0254677003078043
+     },
+     "random": {
+      "capture": 0.04382949866305357,
+      "net": 0.058339056907837014,
+      "rescue": 0.02545515357383625
+     },
+     "unseen": {
+      "capture": 0.03446624185611965,
+      "net": 0.0654541800559857,
+      "rescue": 0.03746637717275787
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06266580593819507,
+      "net": 0.1457341387533666,
+      "rescue": 0.08306833281517155
+     },
+     "everyday": {
+      "capture": 0.00908890573918553,
+      "net": 0.011754912767707517,
+      "rescue": 0.004901978812000601
+     },
+     "names": {
+      "capture": 0.022758460750182855,
+      "net": 0.05805694539381093,
+      "rescue": 0.035867407582029505
+     },
+     "random": {
+      "capture": 0.062301160943527494,
+      "net": 0.14194697537868525,
+      "rescue": 0.07964581443515774
+     },
+     "unseen": {
+      "capture": 0.012548605019678286,
+      "net": 0.029365141341760326,
+      "rescue": 0.018628557010837814
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08754046196013199,
+      "net": 0.1340675059616054,
+      "rescue": 0.052466911490458006
+     },
+     "everyday": {
+      "capture": 0.024899863486633037,
+      "net": 0.037225599126986336,
+      "rescue": 0.02113991394040895
+     },
+     "names": {
+      "capture": 0.03571508451532315,
+      "net": 0.0658017535428997,
+      "rescue": 0.03901723569605575
+     },
+     "random": {
+      "capture": 0.07955282091214887,
+      "net": 0.1341991624565659,
+      "rescue": 0.06143044703024174
+     },
+     "unseen": {
+      "capture": 0.02112397296056458,
+      "net": 0.04509923255971348,
+      "rescue": 0.03310366413213997
+     }
+    }
+   }
+  },
+  "five measures, squares, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015313639211165108,
+      "net": 0.020885152586391415,
+      "rescue": 0.009362167447739485
+     },
+     "everyday": {
+      "capture": 0.013771136220192106,
+      "net": 0.022539828412974583,
+      "rescue": 0.010487610710392885
+     },
+     "names": {
+      "capture": 0.012057756258018939,
+      "net": 0.01850097958616258,
+      "rescue": 0.009734002250493241
+     },
+     "random": {
+      "capture": 0.018813574114499465,
+      "net": 0.03149588892022274,
+      "rescue": 0.015500596994915976
+     },
+     "unseen": {
+      "capture": 0.012814756735885913,
+      "net": 0.031081591162913796,
+      "rescue": 0.02277267415539954
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05704060387657851,
+      "net": 0.07575826856100581,
+      "rescue": 0.026219338984754367
+     },
+     "everyday": {
+      "capture": 0.035538770450546035,
+      "net": 0.05526127173871902,
+      "rescue": 0.02669119455648656
+     },
+     "names": {
+      "capture": 0.03681654903145425,
+      "net": 0.052513177596761496,
+      "rescue": 0.02416848141834633
+     },
+     "random": {
+      "capture": 0.042204675615138146,
+      "net": 0.052228442660576906,
+      "rescue": 0.022377468216980403
+     },
+     "unseen": {
+      "capture": 0.027865424721743092,
+      "net": 0.04698244823001126,
+      "rescue": 0.03855363055168603
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.1373127627372982,
+      "net": 0.23504644482083137,
+      "rescue": 0.09773368208353318
+     },
+     "everyday": {
+      "capture": 0.008361482651096024,
+      "net": 0.012348845113459348,
+      "rescue": 0.006030694281509591
+     },
+     "names": {
+      "capture": 0.04524688379516952,
+      "net": 0.08823947676828744,
+      "rescue": 0.04299259297311793
+     },
+     "random": {
+      "capture": 0.12835971389070672,
+      "net": 0.2235809008723703,
+      "rescue": 0.09522118698166358
+     },
+     "unseen": {
+      "capture": 0.01571175052747002,
+      "net": 0.023675768256579403,
+      "rescue": 0.010951407590827172
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11483136169695486,
+      "net": 0.1709644769433869,
+      "rescue": 0.06108985258950584
+     },
+     "everyday": {
+      "capture": 0.023683886861877553,
+      "net": 0.036097139133135815,
+      "rescue": 0.019706480575116165
+     },
+     "names": {
+      "capture": 0.039371588363133446,
+      "net": 0.060583219365260184,
+      "rescue": 0.03437694770362729
+     },
+     "random": {
+      "capture": 0.09817424320221245,
+      "net": 0.1535428312625445,
+      "rescue": 0.06038321731861517
+     },
+     "unseen": {
+      "capture": 0.024960865113279312,
+      "net": 0.04344691672092225,
+      "rescue": 0.037187150347516386
+     }
+    }
+   }
+  },
+  "five measures, squares, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013659565067072325,
+      "net": 0.01958517613447651,
+      "rescue": 0.009260051972303581
+     },
+     "everyday": {
+      "capture": 0.012625279242271834,
+      "net": 0.021329130042522397,
+      "rescue": 0.010974429127735495
+     },
+     "names": {
+      "capture": 0.012661669395881722,
+      "net": 0.02043228501291932,
+      "rescue": 0.010064210319136404
+     },
+     "random": {
+      "capture": 0.015146313115860129,
+      "net": 0.02294250100275907,
+      "rescue": 0.011130742871104353
+     },
+     "unseen": {
+      "capture": 0.016553324744099342,
+      "net": 0.030665856056296882,
+      "rescue": 0.021125441516660848
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05573709025648745,
+      "net": 0.07486110603396572,
+      "rescue": 0.026049979705072404
+     },
+     "everyday": {
+      "capture": 0.03576071884781583,
+      "net": 0.05741031252571292,
+      "rescue": 0.02836030698219918
+     },
+     "names": {
+      "capture": 0.03692937941464828,
+      "net": 0.053078879717953636,
+      "rescue": 0.025993134529848035
+     },
+     "random": {
+      "capture": 0.0415234159983155,
+      "net": 0.0520421738926325,
+      "rescue": 0.022405241535363885
+     },
+     "unseen": {
+      "capture": 0.030687301773482775,
+      "net": 0.05804837801731601,
+      "rescue": 0.0394529597138372
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.10408977648019169,
+      "net": 0.21863159922916933,
+      "rescue": 0.11454182274897763
+     },
+     "everyday": {
+      "capture": 0.00933092234431385,
+      "net": 0.012235390404295712,
+      "rescue": 0.0052113630474384665
+     },
+     "names": {
+      "capture": 0.040741435960719045,
+      "net": 0.09177694759068537,
+      "rescue": 0.051323859375507395
+     },
+     "random": {
+      "capture": 0.10017970214547003,
+      "net": 0.21286355228618664,
+      "rescue": 0.1126838501407166
+     },
+     "unseen": {
+      "capture": 0.019314888428104318,
+      "net": 0.031456978464271965,
+      "rescue": 0.0183606263429816
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10977563252650199,
+      "net": 0.16023223509005471,
+      "rescue": 0.05810027770861609
+     },
+     "everyday": {
+      "capture": 0.02443479012424339,
+      "net": 0.03728459628180739,
+      "rescue": 0.020258335946904734
+     },
+     "names": {
+      "capture": 0.03965441541667628,
+      "net": 0.05875016902116145,
+      "rescue": 0.03321393610271969
+     },
+     "random": {
+      "capture": 0.09812809557453564,
+      "net": 0.14285491711468473,
+      "rescue": 0.052774132615291264
+     },
+     "unseen": {
+      "capture": 0.02445113562792947,
+      "net": 0.04140146155814401,
+      "rescue": 0.03645805718369401
+     }
+    }
+   }
+  },
+  "five measures, squares, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.014872898045259762,
+      "net": 0.020946934828841565,
+      "rescue": 0.009309616968401801
+     },
+     "everyday": {
+      "capture": 0.01450107472782768,
+      "net": 0.02420902526179309,
+      "rescue": 0.011107032128382295
+     },
+     "names": {
+      "capture": 0.011959761831975798,
+      "net": 0.016561888757143182,
+      "rescue": 0.007774592082572941
+     },
+     "random": {
+      "capture": 0.019320898249325466,
+      "net": 0.02859596612408438,
+      "rescue": 0.013529432644321661
+     },
+     "unseen": {
+      "capture": 0.014656954962962617,
+      "net": 0.03248194151744716,
+      "rescue": 0.022385918849560118
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.052008142089233475,
+      "net": 0.06890134557252396,
+      "rescue": 0.026215470367980036
+     },
+     "everyday": {
+      "capture": 0.03888342986502005,
+      "net": 0.06407188944945458,
+      "rescue": 0.03224780763362052
+     },
+     "names": {
+      "capture": 0.03921020963551952,
+      "net": 0.057675643076522204,
+      "rescue": 0.025404580104135925
+     },
+     "random": {
+      "capture": 0.04245382653658123,
+      "net": 0.051967467992134135,
+      "rescue": 0.021723539702452038
+     },
+     "unseen": {
+      "capture": 0.03753604640838477,
+      "net": 0.07399545886720099,
+      "rescue": 0.04225456304127443
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.10747733892917195,
+      "net": 0.18720429258603313,
+      "rescue": 0.07972695365686118
+     },
+     "everyday": {
+      "capture": 0.00785958750629304,
+      "net": 0.010938688563033002,
+      "rescue": 0.005375278973493956
+     },
+     "names": {
+      "capture": 0.025247366307714826,
+      "net": 0.054600549720307916,
+      "rescue": 0.030834635043582224
+     },
+     "random": {
+      "capture": 0.10147439529350684,
+      "net": 0.1802657007891977,
+      "rescue": 0.07879130549569086
+     },
+     "unseen": {
+      "capture": 0.02379691387020808,
+      "net": 0.035201176911415916,
+      "rescue": 0.012493011273065142
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.09495626255283676,
+      "net": 0.13109630845726894,
+      "rescue": 0.04549270380872161
+     },
+     "everyday": {
+      "capture": 0.02238183890071925,
+      "net": 0.035516306539464956,
+      "rescue": 0.0199996764184421
+     },
+     "names": {
+      "capture": 0.03390341228991219,
+      "net": 0.0509445974458843,
+      "rescue": 0.03273590115319233
+     },
+     "random": {
+      "capture": 0.08218549776621122,
+      "net": 0.11692423803512961,
+      "rescue": 0.046552588473608575
+     },
+     "unseen": {
+      "capture": 0.04637832517683085,
+      "net": 0.0901103094800115,
+      "rescue": 0.05599357134570919
+     }
+    }
+   }
+  },
+  "five measures, squares, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.012834220795940673,
+      "net": 0.017985336062021493,
+      "rescue": 0.00925339693426827
+     },
+     "everyday": {
+      "capture": 0.012043140779270406,
+      "net": 0.019378940633951642,
+      "rescue": 0.009534161692631719
+     },
+     "names": {
+      "capture": 0.010554819113578903,
+      "net": 0.014864223566224785,
+      "rescue": 0.007040222663556227
+     },
+     "random": {
+      "capture": 0.0141478430936866,
+      "net": 0.02006482289894379,
+      "rescue": 0.009784672717461518
+     },
+     "unseen": {
+      "capture": 0.008848617523590778,
+      "net": 0.01845836585843839,
+      "rescue": 0.0143717071327018
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05223292958255971,
+      "net": 0.0690707255816323,
+      "rescue": 0.025333671072779236
+     },
+     "everyday": {
+      "capture": 0.03518063824362246,
+      "net": 0.05581180586193215,
+      "rescue": 0.02796681418230443
+     },
+     "names": {
+      "capture": 0.03542115647586876,
+      "net": 0.050451799826684234,
+      "rescue": 0.02399756360527711
+     },
+     "random": {
+      "capture": 0.03999989858271485,
+      "net": 0.050011126453564314,
+      "rescue": 0.022045025563828084
+     },
+     "unseen": {
+      "capture": 0.03195697162539234,
+      "net": 0.05931403080628589,
+      "rescue": 0.03565719234062969
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06506778060695335,
+      "net": 0.14996354418776356,
+      "rescue": 0.0848957635808102
+     },
+     "everyday": {
+      "capture": 0.00895887872242234,
+      "net": 0.011191200932048744,
+      "rescue": 0.004850956116415341
+     },
+     "names": {
+      "capture": 0.020426705481853855,
+      "net": 0.05127784376116163,
+      "rescue": 0.03309813801552996
+     },
+     "random": {
+      "capture": 0.06129905444267069,
+      "net": 0.13993073920190222,
+      "rescue": 0.0793193304658332
+     },
+     "unseen": {
+      "capture": 0.015476446244916902,
+      "net": 0.01981491391628115,
+      "rescue": 0.007591162852301261
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08943021916361715,
+      "net": 0.11937798373071813,
+      "rescue": 0.043826372775436544
+     },
+     "everyday": {
+      "capture": 0.0228031047819567,
+      "net": 0.03656032916564106,
+      "rescue": 0.020818798465710806
+     },
+     "names": {
+      "capture": 0.033217602926261615,
+      "net": 0.04938451833060774,
+      "rescue": 0.03241505686281666
+     },
+     "random": {
+      "capture": 0.07705341564996027,
+      "net": 0.10085173445712209,
+      "rescue": 0.040146155708931756
+     },
+     "unseen": {
+      "capture": 0.041446622039056344,
+      "net": 0.085500446025465,
+      "rescue": 0.05589186778981343
+     }
+    }
+   }
+  },
+  "five measures, squares, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01451997240647931,
+      "net": 0.02098614341005637,
+      "rescue": 0.00960092367982601
+     },
+     "everyday": {
+      "capture": 0.014131076250666943,
+      "net": 0.02315659371721546,
+      "rescue": 0.010490829798749157
+     },
+     "names": {
+      "capture": 0.011481644663039236,
+      "net": 0.016582719769031955,
+      "rescue": 0.008054000132781434
+     },
+     "random": {
+      "capture": 0.01977229872568125,
+      "net": 0.03075287451859835,
+      "rescue": 0.014314634939158567
+     },
+     "unseen": {
+      "capture": 0.015339943771379533,
+      "net": 0.0362935537311138,
+      "rescue": 0.024229702104868005
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05057988122138614,
+      "net": 0.0655797660212804,
+      "rescue": 0.025735305639241386
+     },
+     "everyday": {
+      "capture": 0.03428617673902422,
+      "net": 0.05118608830512691,
+      "rescue": 0.025242083351483802
+     },
+     "names": {
+      "capture": 0.03652709590010778,
+      "net": 0.05293634706931939,
+      "rescue": 0.024524077017769062
+     },
+     "random": {
+      "capture": 0.045200311626803116,
+      "net": 0.056261491161969004,
+      "rescue": 0.02331216947415942
+     },
+     "unseen": {
+      "capture": 0.031024946335442453,
+      "net": 0.06315432438459302,
+      "rescue": 0.042339452051757605
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.10156399192321162,
+      "net": 0.17636921640812686,
+      "rescue": 0.07480522448491524
+     },
+     "everyday": {
+      "capture": 0.00798987587960967,
+      "net": 0.01109871474527209,
+      "rescue": 0.005396082393405231
+     },
+     "names": {
+      "capture": 0.02390687128887801,
+      "net": 0.051752621139219045,
+      "rescue": 0.02971450409549033
+     },
+     "random": {
+      "capture": 0.09728638470399101,
+      "net": 0.17261697261972878,
+      "rescue": 0.07533058791573778
+     },
+     "unseen": {
+      "capture": 0.024948978003100534,
+      "net": 0.034723911028454756,
+      "rescue": 0.011402324697802108
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10664593319834868,
+      "net": 0.1409386312182524,
+      "rescue": 0.04382654101000402
+     },
+     "everyday": {
+      "capture": 0.019721762503804145,
+      "net": 0.029483187472307982,
+      "rescue": 0.017745667879860164
+     },
+     "names": {
+      "capture": 0.04037444090450123,
+      "net": 0.054526157022641804,
+      "rescue": 0.030064736906986238
+     },
+     "random": {
+      "capture": 0.09817240996935929,
+      "net": 0.13598890567593974,
+      "rescue": 0.04922720390533669
+     },
+     "unseen": {
+      "capture": 0.02721182961477496,
+      "net": 0.04301101579394905,
+      "rescue": 0.03589319978798764
+     }
+    }
+   }
+  },
+  "five measures, squares, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013215236550463638,
+      "net": 0.018158640164284263,
+      "rescue": 0.008575005091007948
+     },
+     "everyday": {
+      "capture": 0.011936721388727594,
+      "net": 0.018866608661216918,
+      "rescue": 0.009184231223724037
+     },
+     "names": {
+      "capture": 0.010516250317201907,
+      "net": 0.01535581426800672,
+      "rescue": 0.007515363551950216
+     },
+     "random": {
+      "capture": 0.01408048632593639,
+      "net": 0.01980280932769037,
+      "rescue": 0.009228820857636247
+     },
+     "unseen": {
+      "capture": 0.008583682632789354,
+      "net": 0.019214704311022006,
+      "rescue": 0.014634371927330001
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.050515162602037596,
+      "net": 0.0668951852066551,
+      "rescue": 0.025779513339404307
+     },
+     "everyday": {
+      "capture": 0.03263640885004702,
+      "net": 0.04869077144833067,
+      "rescue": 0.024078164982075306
+     },
+     "names": {
+      "capture": 0.035548088442240014,
+      "net": 0.051649755768250975,
+      "rescue": 0.025379520136929744
+     },
+     "random": {
+      "capture": 0.04099983847370055,
+      "net": 0.05024960260036302,
+      "rescue": 0.02137718337500001
+     },
+     "unseen": {
+      "capture": 0.026064283966547273,
+      "net": 0.051243655258680736,
+      "rescue": 0.037404427594693965
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06799289012289622,
+      "net": 0.15773742691290746,
+      "rescue": 0.08974453679001124
+     },
+     "everyday": {
+      "capture": 0.008873806956003693,
+      "net": 0.011053699985064126,
+      "rescue": 0.0047794726098678245
+     },
+     "names": {
+      "capture": 0.02157895480493025,
+      "net": 0.05453117563838172,
+      "rescue": 0.03537943781245848
+     },
+     "random": {
+      "capture": 0.06458577824349021,
+      "net": 0.14753495733057637,
+      "rescue": 0.08387733206858121
+     },
+     "unseen": {
+      "capture": 0.01578963084672927,
+      "net": 0.018853706894999312,
+      "rescue": 0.008566049050421683
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10009968384200611,
+      "net": 0.1290832558257569,
+      "rescue": 0.040873320139860655
+     },
+     "everyday": {
+      "capture": 0.020970282209035535,
+      "net": 0.03094968999851968,
+      "rescue": 0.018255093376866545
+     },
+     "names": {
+      "capture": 0.039023097123802655,
+      "net": 0.05249543315793922,
+      "rescue": 0.028193498924677405
+     },
+     "random": {
+      "capture": 0.08947000172657371,
+      "net": 0.1142469961253544,
+      "rescue": 0.03745511136496054
+     },
+     "unseen": {
+      "capture": 0.02401363646526996,
+      "net": 0.039449230667136057,
+      "rescue": 0.0354314559238581
+     }
+    }
+   }
+  },
+  "four measures, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.018061315153701036,
+      "net": 0.028552865760222687,
+      "rescue": 0.015069207472007538
+     },
+     "everyday": {
+      "capture": 0.019226577858094264,
+      "net": 0.03268616735177206,
+      "rescue": 0.01606009544852377
+     },
+     "names": {
+      "capture": 0.01693384463746618,
+      "net": 0.02655542976565523,
+      "rescue": 0.012952399842143457
+     },
+     "random": {
+      "capture": 0.019497217858559266,
+      "net": 0.026145836020527696,
+      "rescue": 0.013618127231645058
+     },
+     "unseen": {
+      "capture": 0.017822169100279152,
+      "net": 0.03880255036613648,
+      "rescue": 0.025313247404790528
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.06173643614354603,
+      "net": 0.07667262470193069,
+      "rescue": 0.031411551002047705
+     },
+     "everyday": {
+      "capture": 0.04171781406576773,
+      "net": 0.05714789051307662,
+      "rescue": 0.03321339583038261
+     },
+     "names": {
+      "capture": 0.043044649890462194,
+      "net": 0.05614069802804842,
+      "rescue": 0.029029049266315103
+     },
+     "random": {
+      "capture": 0.048701435586500474,
+      "net": 0.050892319474956434,
+      "rescue": 0.01970610127080143
+     },
+     "unseen": {
+      "capture": 0.03964868534934125,
+      "net": 0.08553910337912535,
+      "rescue": 0.05884680818666433
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.10005180400675648,
+      "net": 0.23887459877224926,
+      "rescue": 0.1396253376820644
+     },
+     "everyday": {
+      "capture": 0.010545611200986764,
+      "net": 0.013977925909223327,
+      "rescue": 0.006554177839089263
+     },
+     "names": {
+      "capture": 0.02865892212547066,
+      "net": 0.08872463716788465,
+      "rescue": 0.06532373242799719
+     },
+     "random": {
+      "capture": 0.08602794595607587,
+      "net": 0.22172495451008606,
+      "rescue": 0.13738406714227247
+     },
+     "unseen": {
+      "capture": 0.02936222281042995,
+      "net": 0.08727585053581394,
+      "rescue": 0.06099936669830255
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08887154935273042,
+      "net": 0.16094378268351575,
+      "rescue": 0.09491770477837823
+     },
+     "everyday": {
+      "capture": 0.028070117324094052,
+      "net": 0.040001972132500535,
+      "rescue": 0.0276828930274065
+     },
+     "names": {
+      "capture": 0.03365902460164206,
+      "net": 0.05527644392779397,
+      "rescue": 0.05413526767914563
+     },
+     "random": {
+      "capture": 0.06305914660612144,
+      "net": 0.14102849779112425,
+      "rescue": 0.09890314879550816
+     },
+     "unseen": {
+      "capture": 0.036549823712503836,
+      "net": 0.04737955326795997,
+      "rescue": 0.03885691853736838
+     }
+    }
+   }
+  },
+  "four measures, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015485977778087025,
+      "net": 0.03336809298509442,
+      "rescue": 0.020452753146380957
+     },
+     "everyday": {
+      "capture": 0.014693097055292011,
+      "net": 0.029411473099116535,
+      "rescue": 0.017234103167243532
+     },
+     "names": {
+      "capture": 0.013687157387016102,
+      "net": 0.02021447912781472,
+      "rescue": 0.010027339943081063
+     },
+     "random": {
+      "capture": 0.017845417566322377,
+      "net": 0.030136922721367535,
+      "rescue": 0.01583146543152498
+     },
+     "unseen": {
+      "capture": 0.016844794941199025,
+      "net": 0.0354223142013793,
+      "rescue": 0.022744444030195838
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0556847513400671,
+      "net": 0.07376753224969508,
+      "rescue": 0.033474496238160324
+     },
+     "everyday": {
+      "capture": 0.03966260877114143,
+      "net": 0.05568458887841689,
+      "rescue": 0.03367548184728171
+     },
+     "names": {
+      "capture": 0.04036740278293749,
+      "net": 0.05150402779737901,
+      "rescue": 0.02880057658960731
+     },
+     "random": {
+      "capture": 0.0451858161341382,
+      "net": 0.05002397198149291,
+      "rescue": 0.01973192382841577
+     },
+     "unseen": {
+      "capture": 0.03573036501418869,
+      "net": 0.07499677402440366,
+      "rescue": 0.057086152153920745
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.029936110796457575,
+      "net": 0.10591833119342496,
+      "rescue": 0.08856801180163246
+     },
+     "everyday": {
+      "capture": 0.011710758087749046,
+      "net": 0.015503229458264328,
+      "rescue": 0.007037043468506268
+     },
+     "names": {
+      "capture": 0.01931735993904962,
+      "net": 0.05406278728746767,
+      "rescue": 0.05055131461107578
+     },
+     "random": {
+      "capture": 0.027927605904245575,
+      "net": 0.09509380363962913,
+      "rescue": 0.08786218913001272
+     },
+     "unseen": {
+      "capture": 0.02387585766039091,
+      "net": 0.0709856875614273,
+      "rescue": 0.049673164190622475
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07938833945011277,
+      "net": 0.15280553731637803,
+      "rescue": 0.098589745200015
+     },
+     "everyday": {
+      "capture": 0.029435590220823576,
+      "net": 0.04008476223849056,
+      "rescue": 0.027424047558034036
+     },
+     "names": {
+      "capture": 0.03486311215953611,
+      "net": 0.055578112294664736,
+      "rescue": 0.056993522542194995
+     },
+     "random": {
+      "capture": 0.055792507008901496,
+      "net": 0.13591130285567976,
+      "rescue": 0.10288519956881752
+     },
+     "unseen": {
+      "capture": 0.035706451179826536,
+      "net": 0.04799964671005892,
+      "rescue": 0.04084603661222586
+     }
+    }
+   }
+  },
+  "four measures, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.016602508797284556,
+      "net": 0.024575561569806836,
+      "rescue": 0.013134340514692987
+     },
+     "everyday": {
+      "capture": 0.015806094067847845,
+      "net": 0.025510770285184597,
+      "rescue": 0.01146667890212454
+     },
+     "names": {
+      "capture": 0.014443531843621963,
+      "net": 0.019802226737286533,
+      "rescue": 0.007934992134121608
+     },
+     "random": {
+      "capture": 0.017990923920987036,
+      "net": 0.023653913598404692,
+      "rescue": 0.011078945608087023
+     },
+     "unseen": {
+      "capture": 0.01156744631294326,
+      "net": 0.02750206329435928,
+      "rescue": 0.018100568934945806
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04964575684190792,
+      "net": 0.0633447733952602,
+      "rescue": 0.022999054839794725
+     },
+     "everyday": {
+      "capture": 0.03193134257501964,
+      "net": 0.048755554498410944,
+      "rescue": 0.02544713791113997
+     },
+     "names": {
+      "capture": 0.037974802139807605,
+      "net": 0.05566170602551928,
+      "rescue": 0.024534727317293996
+     },
+     "random": {
+      "capture": 0.04183015255658894,
+      "net": 0.04747821132431489,
+      "rescue": 0.017041151418977055
+     },
+     "unseen": {
+      "capture": 0.04637204678157769,
+      "net": 0.09290889868359375,
+      "rescue": 0.04893120812643919
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.13590448770688293,
+      "net": 0.27029282313651937,
+      "rescue": 0.1343883354296364
+     },
+     "everyday": {
+      "capture": 0.01240753003108497,
+      "net": 0.01841238975736275,
+      "rescue": 0.007306679576623042
+     },
+     "names": {
+      "capture": 0.050880546064659075,
+      "net": 0.10807156681303752,
+      "rescue": 0.05729383531392197
+     },
+     "random": {
+      "capture": 0.12513310716722373,
+      "net": 0.2538722106350751,
+      "rescue": 0.12873910346785133
+     },
+     "unseen": {
+      "capture": 0.027840942577845418,
+      "net": 0.0681485534365398,
+      "rescue": 0.04120699366196383
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10038114062494723,
+      "net": 0.13886622267723928,
+      "rescue": 0.042727316502310715
+     },
+     "everyday": {
+      "capture": 0.02570173078840252,
+      "net": 0.03775819854849023,
+      "rescue": 0.021415045066785925
+     },
+     "names": {
+      "capture": 0.028957417739697545,
+      "net": 0.04349925333843828,
+      "rescue": 0.02456176734152984
+     },
+     "random": {
+      "capture": 0.07701517955163241,
+      "net": 0.11026522279284463,
+      "rescue": 0.038835015204807574
+     },
+     "unseen": {
+      "capture": 0.026534524666097802,
+      "net": 0.036124016845267296,
+      "rescue": 0.02379037556426637
+     }
+    }
+   }
+  },
+  "four measures, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.012082419746397389,
+      "net": 0.019933507388387433,
+      "rescue": 0.01356667916312685
+     },
+     "everyday": {
+      "capture": 0.01284908703736228,
+      "net": 0.021773919885656603,
+      "rescue": 0.011462338363071305
+     },
+     "names": {
+      "capture": 0.013509410676970311,
+      "net": 0.018071101933776566,
+      "rescue": 0.006213111910801734
+     },
+     "random": {
+      "capture": 0.013641405619304362,
+      "net": 0.02351821829396592,
+      "rescue": 0.01219547011181671
+     },
+     "unseen": {
+      "capture": 0.011855504174562128,
+      "net": 0.024697616192649173,
+      "rescue": 0.015203822005047324
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.043273585519107184,
+      "net": 0.055256146530864574,
+      "rescue": 0.021476240066694303
+     },
+     "everyday": {
+      "capture": 0.031938389639959416,
+      "net": 0.048662511124063626,
+      "rescue": 0.02551618525526105
+     },
+     "names": {
+      "capture": 0.03501435562019018,
+      "net": 0.05112148609159998,
+      "rescue": 0.02401694490089302
+     },
+     "random": {
+      "capture": 0.03882319167046986,
+      "net": 0.04488539250545007,
+      "rescue": 0.017093101496995187
+     },
+     "unseen": {
+      "capture": 0.043226539192919286,
+      "net": 0.08680862700289145,
+      "rescue": 0.04686648183433297
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.04026508416502454,
+      "net": 0.11787851570156968,
+      "rescue": 0.07793387404789975
+     },
+     "everyday": {
+      "capture": 0.013095300282245235,
+      "net": 0.0183865513023584,
+      "rescue": 0.006802905975671072
+     },
+     "names": {
+      "capture": 0.031720929197568144,
+      "net": 0.07971214978073819,
+      "rescue": 0.04801137509075877
+     },
+     "random": {
+      "capture": 0.04597887575059942,
+      "net": 0.12511896744309314,
+      "rescue": 0.0799606814682797
+     },
+     "unseen": {
+      "capture": 0.02256027376102914,
+      "net": 0.053328520249274924,
+      "rescue": 0.03149273128641157
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08624695143320676,
+      "net": 0.11987317182740156,
+      "rescue": 0.03828895989209689
+     },
+     "everyday": {
+      "capture": 0.02696431029403836,
+      "net": 0.03938996243894651,
+      "rescue": 0.0218694262839512
+     },
+     "names": {
+      "capture": 0.029374150563385833,
+      "net": 0.044228547655782734,
+      "rescue": 0.025082364662990346
+     },
+     "random": {
+      "capture": 0.06998304206608505,
+      "net": 0.10096223263925193,
+      "rescue": 0.03728359293464588
+     },
+     "unseen": {
+      "capture": 0.025025977766602526,
+      "net": 0.035362987942495074,
+      "rescue": 0.024816628099174173
+     }
+    }
+   }
+  },
+  "four measures, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01683171383497977,
+      "net": 0.02465277631025129,
+      "rescue": 0.012386416200507346
+     },
+     "everyday": {
+      "capture": 0.01577508396615554,
+      "net": 0.0256430398298899,
+      "rescue": 0.011617601750020941
+     },
+     "names": {
+      "capture": 0.01429516069955926,
+      "net": 0.01913072858411932,
+      "rescue": 0.00773973249490648
+     },
+     "random": {
+      "capture": 0.017848181157825375,
+      "net": 0.023528825987025145,
+      "rescue": 0.010937646558806611
+     },
+     "unseen": {
+      "capture": 0.01218606761171586,
+      "net": 0.029109887466167807,
+      "rescue": 0.018611096171958014
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0513061865392944,
+      "net": 0.06565837908743724,
+      "rescue": 0.023030800941826825
+     },
+     "everyday": {
+      "capture": 0.031636782383473304,
+      "net": 0.04546096892819954,
+      "rescue": 0.02227101852434538
+     },
+     "names": {
+      "capture": 0.03634321259260603,
+      "net": 0.05292443496818675,
+      "rescue": 0.024189889044343292
+     },
+     "random": {
+      "capture": 0.041188452396022424,
+      "net": 0.048032842098799655,
+      "rescue": 0.01684059218847787
+     },
+     "unseen": {
+      "capture": 0.03882211999014688,
+      "net": 0.07724536554124078,
+      "rescue": 0.04283448938075086
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.1283995095052202,
+      "net": 0.247471898028685,
+      "rescue": 0.11907238852346479
+     },
+     "everyday": {
+      "capture": 0.012028649548255364,
+      "net": 0.01720929344952263,
+      "rescue": 0.006758878013896776
+     },
+     "names": {
+      "capture": 0.039889330039552306,
+      "net": 0.0909110518353969,
+      "rescue": 0.05114535386569165
+     },
+     "random": {
+      "capture": 0.11895444170164333,
+      "net": 0.23255156639189992,
+      "rescue": 0.11359712469025654
+     },
+     "unseen": {
+      "capture": 0.024653652113475366,
+      "net": 0.05744320762962242,
+      "rescue": 0.03413563559357313
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08342612457279783,
+      "net": 0.11730460212989474,
+      "rescue": 0.039995428074553814
+     },
+     "everyday": {
+      "capture": 0.025021898205417746,
+      "net": 0.03679424560392466,
+      "rescue": 0.020028484702815427
+     },
+     "names": {
+      "capture": 0.028534960906588486,
+      "net": 0.04037473507658586,
+      "rescue": 0.023547597230789943
+     },
+     "random": {
+      "capture": 0.0589721318586757,
+      "net": 0.08357946200232573,
+      "rescue": 0.03369018788022698
+     },
+     "unseen": {
+      "capture": 0.03140012282868362,
+      "net": 0.042684654372397816,
+      "rescue": 0.022388757603646472
+     }
+    }
+   }
+  },
+  "four measures, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.012246043271141649,
+      "net": 0.020619279538258036,
+      "rescue": 0.013280101013662953
+     },
+     "everyday": {
+      "capture": 0.012893912152594306,
+      "net": 0.022357609190882925,
+      "rescue": 0.011415928278231463
+     },
+     "names": {
+      "capture": 0.012675549535127034,
+      "net": 0.01702051540569373,
+      "rescue": 0.006125939134490198
+     },
+     "random": {
+      "capture": 0.013286669911349105,
+      "net": 0.022687154388338716,
+      "rescue": 0.012330619578820003
+     },
+     "unseen": {
+      "capture": 0.012666311100944305,
+      "net": 0.0272299419928236,
+      "rescue": 0.017038120685159745
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.045152625805065176,
+      "net": 0.057240225294554956,
+      "rescue": 0.021350182144017647
+     },
+     "everyday": {
+      "capture": 0.03122641784729176,
+      "net": 0.045012148820665406,
+      "rescue": 0.022419132457060214
+     },
+     "names": {
+      "capture": 0.034457287468844515,
+      "net": 0.049703343606550925,
+      "rescue": 0.023619359517932988
+     },
+     "random": {
+      "capture": 0.03884061906502418,
+      "net": 0.04541816780921986,
+      "rescue": 0.01685703271795695
+     },
+     "unseen": {
+      "capture": 0.03810072681103957,
+      "net": 0.07329088007483671,
+      "rescue": 0.0403657908047511
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.047447852233467716,
+      "net": 0.12966979751159535,
+      "rescue": 0.08223221827023171
+     },
+     "everyday": {
+      "capture": 0.012542323021742453,
+      "net": 0.017907203015087702,
+      "rescue": 0.006779812958067163
+     },
+     "names": {
+      "capture": 0.030072027870055144,
+      "net": 0.0777325836305878,
+      "rescue": 0.04773147128575831
+     },
+     "random": {
+      "capture": 0.05126847338560366,
+      "net": 0.13428054683820284,
+      "rescue": 0.0834867994645984
+     },
+     "unseen": {
+      "capture": 0.021205522846079877,
+      "net": 0.05036071430683768,
+      "rescue": 0.029955590188133145
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0744732173603874,
+      "net": 0.10393791050311077,
+      "rescue": 0.03582550731589154
+     },
+     "everyday": {
+      "capture": 0.02627304846573391,
+      "net": 0.03853821672212179,
+      "rescue": 0.020508725873146973
+     },
+     "names": {
+      "capture": 0.028338651287193747,
+      "net": 0.041267936781871246,
+      "rescue": 0.024344248578319086
+     },
+     "random": {
+      "capture": 0.05646648658682035,
+      "net": 0.08043648920138918,
+      "rescue": 0.032720143234423696
+     },
+     "unseen": {
+      "capture": 0.028515463568318588,
+      "net": 0.03818211601614592,
+      "rescue": 0.021977961920801436
+     }
+    }
+   }
+  },
+  "four measures, squares, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.018223170135249413,
+      "net": 0.029540847738970782,
+      "rescue": 0.0149660202214482
+     },
+     "everyday": {
+      "capture": 0.016561125201359713,
+      "net": 0.025676967414377187,
+      "rescue": 0.010591886671323877
+     },
+     "names": {
+      "capture": 0.016819984570374327,
+      "net": 0.027675510885535073,
+      "rescue": 0.012659120447893447
+     },
+     "random": {
+      "capture": 0.03015939935774563,
+      "net": 0.042611696904500264,
+      "rescue": 0.017220492025067494
+     },
+     "unseen": {
+      "capture": 0.01779477898412979,
+      "net": 0.05167953040143429,
+      "rescue": 0.03715889804580382
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.056519347310218654,
+      "net": 0.07510097572250035,
+      "rescue": 0.025903146593232566
+     },
+     "everyday": {
+      "capture": 0.03511539798934569,
+      "net": 0.05498426298798094,
+      "rescue": 0.026279386228958146
+     },
+     "names": {
+      "capture": 0.03852981580747299,
+      "net": 0.05563005742388357,
+      "rescue": 0.024373143775117186
+     },
+     "random": {
+      "capture": 0.04325606581600305,
+      "net": 0.05261414335883893,
+      "rescue": 0.01984988602171326
+     },
+     "unseen": {
+      "capture": 0.04791254633275139,
+      "net": 0.10404413404173225,
+      "rescue": 0.061437202744078
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.09354180891262875,
+      "net": 0.19022520711585503,
+      "rescue": 0.09855301198163804
+     },
+     "everyday": {
+      "capture": 0.007903164615943356,
+      "net": 0.010650520235932171,
+      "rescue": 0.005576665943379096
+     },
+     "names": {
+      "capture": 0.027828185251422985,
+      "net": 0.05698426438773016,
+      "rescue": 0.039534022826483765
+     },
+     "random": {
+      "capture": 0.07968656669914218,
+      "net": 0.1694482232665285,
+      "rescue": 0.09302823079119533
+     },
+     "unseen": {
+      "capture": 0.02100003503418557,
+      "net": 0.04446743331635753,
+      "rescue": 0.02718547002274203
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08831331072484819,
+      "net": 0.11963578981167262,
+      "rescue": 0.04522773738841367
+     },
+     "everyday": {
+      "capture": 0.024279928792204496,
+      "net": 0.037073077909840574,
+      "rescue": 0.019757707415189993
+     },
+     "names": {
+      "capture": 0.03191316526437689,
+      "net": 0.04446791638005346,
+      "rescue": 0.029341297723897423
+     },
+     "random": {
+      "capture": 0.06128086413686866,
+      "net": 0.07989170338577685,
+      "rescue": 0.03347731790110768
+     },
+     "unseen": {
+      "capture": 0.024324028998265582,
+      "net": 0.038334295948540036,
+      "rescue": 0.03527521965021312
+     }
+    }
+   }
+  },
+  "four measures, squares, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.014141344959962835,
+      "net": 0.024486696044857172,
+      "rescue": 0.013683756185031282
+     },
+     "everyday": {
+      "capture": 0.013102199867934353,
+      "net": 0.02070850674277072,
+      "rescue": 0.00935469554616499
+     },
+     "names": {
+      "capture": 0.014147075941313734,
+      "net": 0.022916054404912147,
+      "rescue": 0.010554590207775915
+     },
+     "random": {
+      "capture": 0.020777723237864934,
+      "net": 0.03622181293957959,
+      "rescue": 0.01743852311467872
+     },
+     "unseen": {
+      "capture": 0.019651894234271886,
+      "net": 0.043982649710390134,
+      "rescue": 0.02867460023406367
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05474579367737361,
+      "net": 0.07335845593754464,
+      "rescue": 0.02534470623980872
+     },
+     "everyday": {
+      "capture": 0.03378671387115101,
+      "net": 0.05333634292166875,
+      "rescue": 0.026563269717336704
+     },
+     "names": {
+      "capture": 0.0368369518983407,
+      "net": 0.05379407613054356,
+      "rescue": 0.025568656452443612
+     },
+     "random": {
+      "capture": 0.041515246731398864,
+      "net": 0.050668803350943745,
+      "rescue": 0.019904241847100764
+     },
+     "unseen": {
+      "capture": 0.04125396302521153,
+      "net": 0.08749795693689746,
+      "rescue": 0.05226775496105704
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.0458482041003152,
+      "net": 0.10090175958226912,
+      "rescue": 0.0863923511392268
+     },
+     "everyday": {
+      "capture": 0.01147789120930161,
+      "net": 0.015868693010596388,
+      "rescue": 0.006366422973354697
+     },
+     "names": {
+      "capture": 0.024977552378731855,
+      "net": 0.043271855897190695,
+      "rescue": 0.03833693048434355
+     },
+     "random": {
+      "capture": 0.04759008605040661,
+      "net": 0.09002960042938836,
+      "rescue": 0.0916759306989827
+     },
+     "unseen": {
+      "capture": 0.024265689617770963,
+      "net": 0.06117282934735731,
+      "rescue": 0.03766126120143734
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08230132851316807,
+      "net": 0.10906524851357778,
+      "rescue": 0.04280079678828871
+     },
+     "everyday": {
+      "capture": 0.025658760686258962,
+      "net": 0.03866897566278072,
+      "rescue": 0.020057276701080432
+     },
+     "names": {
+      "capture": 0.030867765168118757,
+      "net": 0.044284391151580955,
+      "rescue": 0.02990927615333598
+     },
+     "random": {
+      "capture": 0.05953072681518503,
+      "net": 0.07528807476018504,
+      "rescue": 0.032145732887026476
+     },
+     "unseen": {
+      "capture": 0.02558391410431331,
+      "net": 0.03932593991705417,
+      "rescue": 0.03374433988657784
+     }
+    }
+   }
+  },
+  "four measures, squares, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01757453074163269,
+      "net": 0.02565660884560199,
+      "rescue": 0.012161685364281777
+     },
+     "everyday": {
+      "capture": 0.0157784242169045,
+      "net": 0.02405095412618137,
+      "rescue": 0.009740659323272755
+     },
+     "names": {
+      "capture": 0.01615169616989794,
+      "net": 0.02359770947201593,
+      "rescue": 0.009337873157989245
+     },
+     "random": {
+      "capture": 0.021536647279572923,
+      "net": 0.030342745309427727,
+      "rescue": 0.0124888414092837
+     },
+     "unseen": {
+      "capture": 0.01299259236869638,
+      "net": 0.034104739845178464,
+      "rescue": 0.023487533527256816
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.051238231349371645,
+      "net": 0.06394015244060089,
+      "rescue": 0.020674279232479834
+     },
+     "everyday": {
+      "capture": 0.03560673707586889,
+      "net": 0.054760644396342074,
+      "rescue": 0.02565027211038229
+     },
+     "names": {
+      "capture": 0.03778052006488422,
+      "net": 0.05351019584634909,
+      "rescue": 0.022807642020265414
+     },
+     "random": {
+      "capture": 0.04168138466410416,
+      "net": 0.04952259412940833,
+      "rescue": 0.018301157522846865
+     },
+     "unseen": {
+      "capture": 0.04496228081535131,
+      "net": 0.07827971684480671,
+      "rescue": 0.04195402165008244
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.11404405249594878,
+      "net": 0.24676689712841307,
+      "rescue": 0.1337828636831345
+     },
+     "everyday": {
+      "capture": 0.00834003706096723,
+      "net": 0.013086449237603158,
+      "rescue": 0.006650572937802132
+     },
+     "names": {
+      "capture": 0.03324030275551357,
+      "net": 0.0747386678406093,
+      "rescue": 0.048014037331730555
+     },
+     "random": {
+      "capture": 0.09310460512439304,
+      "net": 0.2191702847573475,
+      "rescue": 0.12643141169592578
+     },
+     "unseen": {
+      "capture": 0.0332478152960957,
+      "net": 0.05071356624360438,
+      "rescue": 0.022099843964096193
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07763808846499982,
+      "net": 0.08871324484871464,
+      "rescue": 0.03818209427580401
+     },
+     "everyday": {
+      "capture": 0.024866447685025894,
+      "net": 0.04061864037682162,
+      "rescue": 0.021150023912187163
+     },
+     "names": {
+      "capture": 0.03295457984259327,
+      "net": 0.043496823393870496,
+      "rescue": 0.02707887303929759
+     },
+     "random": {
+      "capture": 0.05730624550077799,
+      "net": 0.06240632973837508,
+      "rescue": 0.02985962882303742
+     },
+     "unseen": {
+      "capture": 0.02928039183169274,
+      "net": 0.057904817623985756,
+      "rescue": 0.04053752253357415
+     }
+    }
+   }
+  },
+  "four measures, squares, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.012278425615104494,
+      "net": 0.01901655370173701,
+      "rescue": 0.010792057043192988
+     },
+     "everyday": {
+      "capture": 0.012526705438923886,
+      "net": 0.019097609924899044,
+      "rescue": 0.008209577716768411
+     },
+     "names": {
+      "capture": 0.01261011420944366,
+      "net": 0.01934650705943745,
+      "rescue": 0.008326203190511243
+     },
+     "random": {
+      "capture": 0.01316633717056919,
+      "net": 0.021829519086127038,
+      "rescue": 0.011552169217435123
+     },
+     "unseen": {
+      "capture": 0.015424407619265623,
+      "net": 0.03330165015857549,
+      "rescue": 0.021046606040523358
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.049751227684786084,
+      "net": 0.06144597628865169,
+      "rescue": 0.020205978825106708
+     },
+     "everyday": {
+      "capture": 0.0331639117214317,
+      "net": 0.05068283098278608,
+      "rescue": 0.024511080895110674
+     },
+     "names": {
+      "capture": 0.03510787109443825,
+      "net": 0.049878319753504916,
+      "rescue": 0.022785207624585323
+     },
+     "random": {
+      "capture": 0.038771155215410906,
+      "net": 0.0464123894172554,
+      "rescue": 0.0186896920429339
+     },
+     "unseen": {
+      "capture": 0.036946093091512214,
+      "net": 0.07089736642087652,
+      "rescue": 0.04164955514908697
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.0377676235928734,
+      "net": 0.10006871003774624,
+      "rescue": 0.0933542023658293
+     },
+     "everyday": {
+      "capture": 0.011164349835614651,
+      "net": 0.015139147369997897,
+      "rescue": 0.006189256020914299
+     },
+     "names": {
+      "capture": 0.014721330389313558,
+      "net": 0.04609458821935878,
+      "rescue": 0.04478807529539523
+     },
+     "random": {
+      "capture": 0.037344551242157506,
+      "net": 0.07926193882789564,
+      "rescue": 0.09134177044486402
+     },
+     "unseen": {
+      "capture": 0.02692308786651827,
+      "net": 0.06193877514736871,
+      "rescue": 0.03596315702098648
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07692346630729217,
+      "net": 0.08717159795901766,
+      "rescue": 0.04042061028100354
+     },
+     "everyday": {
+      "capture": 0.02603977266436509,
+      "net": 0.04263638535549912,
+      "rescue": 0.021989527292013106
+     },
+     "names": {
+      "capture": 0.03183633398057804,
+      "net": 0.045552511234621056,
+      "rescue": 0.029402288800844972
+     },
+     "random": {
+      "capture": 0.06004027177481705,
+      "net": 0.06575512547021121,
+      "rescue": 0.03273209506555693
+     },
+     "unseen": {
+      "capture": 0.024577074467703533,
+      "net": 0.06356879665668777,
+      "rescue": 0.04650906977622525
+     }
+    }
+   }
+  },
+  "four measures, squares, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01796049534967889,
+      "net": 0.02654340339091564,
+      "rescue": 0.012697432093560657
+     },
+     "everyday": {
+      "capture": 0.015873008452406228,
+      "net": 0.023848884391000594,
+      "rescue": 0.009592187210244912
+     },
+     "names": {
+      "capture": 0.0163171035371456,
+      "net": 0.02391939183308497,
+      "rescue": 0.0095105306648661
+     },
+     "random": {
+      "capture": 0.02091512946329701,
+      "net": 0.029341343702844212,
+      "rescue": 0.012118123071645205
+     },
+     "unseen": {
+      "capture": 0.013084114809956238,
+      "net": 0.033542376659666445,
+      "rescue": 0.023432123226803842
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05284105801447057,
+      "net": 0.06645210156196903,
+      "rescue": 0.021426587798248752
+     },
+     "everyday": {
+      "capture": 0.03269647259218519,
+      "net": 0.04730346775799208,
+      "rescue": 0.02201797535126961
+     },
+     "names": {
+      "capture": 0.0376851878608681,
+      "net": 0.0542623652238117,
+      "rescue": 0.023591538745449565
+     },
+     "random": {
+      "capture": 0.04200305755275698,
+      "net": 0.04976802859750408,
+      "rescue": 0.017709026947346957
+     },
+     "unseen": {
+      "capture": 0.04015643378506567,
+      "net": 0.07798170809666229,
+      "rescue": 0.04437700615243367
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.11728967474842528,
+      "net": 0.2503642019165602,
+      "rescue": 0.13377615163412485
+     },
+     "everyday": {
+      "capture": 0.008234631574298306,
+      "net": 0.012388030214230728,
+      "rescue": 0.006216938094348367
+     },
+     "names": {
+      "capture": 0.029882512995102077,
+      "net": 0.07228770810049542,
+      "rescue": 0.046658356079657105
+     },
+     "random": {
+      "capture": 0.09455443081441174,
+      "net": 0.21897105391894592,
+      "rescue": 0.12488807660582862
+     },
+     "unseen": {
+      "capture": 0.027534518718395067,
+      "net": 0.04382585234259247,
+      "rescue": 0.020566255633796937
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11419838905410977,
+      "net": 0.13213464827126647,
+      "rescue": 0.0368277201378069
+     },
+     "everyday": {
+      "capture": 0.02220340658750825,
+      "net": 0.03591975602168312,
+      "rescue": 0.019599580206874162
+     },
+     "names": {
+      "capture": 0.036419118186714006,
+      "net": 0.042977472280361584,
+      "rescue": 0.02305361935449682
+     },
+     "random": {
+      "capture": 0.0968042573396804,
+      "net": 0.10406847282086977,
+      "rescue": 0.028756498235591118
+     },
+     "unseen": {
+      "capture": 0.03310576642965621,
+      "net": 0.04756205441153806,
+      "rescue": 0.028169150387362847
+     }
+    }
+   }
+  },
+  "four measures, squares, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.012690792572645259,
+      "net": 0.01886556080955676,
+      "rescue": 0.010327902310544416
+     },
+     "everyday": {
+      "capture": 0.012356755249435667,
+      "net": 0.018677310112790665,
+      "rescue": 0.008116445745770388
+     },
+     "names": {
+      "capture": 0.01255763464884884,
+      "net": 0.019293894778881528,
+      "rescue": 0.008326400399413195
+     },
+     "random": {
+      "capture": 0.013082840440729831,
+      "net": 0.021929118487400274,
+      "rescue": 0.011727611493056718
+     },
+     "unseen": {
+      "capture": 0.01453860635969707,
+      "net": 0.03191672404286125,
+      "rescue": 0.02085277311625486
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05083396069812395,
+      "net": 0.06418942132632263,
+      "rescue": 0.021345537548061736
+     },
+     "everyday": {
+      "capture": 0.031585946805893515,
+      "net": 0.046167021999209516,
+      "rescue": 0.022278819819660012
+     },
+     "names": {
+      "capture": 0.03546561057969336,
+      "net": 0.05083855565446197,
+      "rescue": 0.02321786448769382
+     },
+     "random": {
+      "capture": 0.03851072099650322,
+      "net": 0.04528743264295358,
+      "rescue": 0.017411425882494468
+     },
+     "unseen": {
+      "capture": 0.0345912007007429,
+      "net": 0.0669703266787248,
+      "rescue": 0.04009039872242485
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.03645204433493549,
+      "net": 0.11113052282566944,
+      "rescue": 0.09351053977171722
+     },
+     "everyday": {
+      "capture": 0.011345361357369995,
+      "net": 0.015334754755621505,
+      "rescue": 0.006010817810924239
+     },
+     "names": {
+      "capture": 0.014995977742157725,
+      "net": 0.0473022135307085,
+      "rescue": 0.042527273979957696
+     },
+     "random": {
+      "capture": 0.03247851417139383,
+      "net": 0.09822590663465895,
+      "rescue": 0.0936351745436987
+     },
+     "unseen": {
+      "capture": 0.025593130952818788,
+      "net": 0.056702088430498634,
+      "rescue": 0.03201579832650825
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.1110766447707427,
+      "net": 0.12664077046789105,
+      "rescue": 0.037030860778682916
+     },
+     "everyday": {
+      "capture": 0.023574438690667044,
+      "net": 0.037417154561321005,
+      "rescue": 0.020068736657384623
+     },
+     "names": {
+      "capture": 0.036122690812653936,
+      "net": 0.044540869032149016,
+      "rescue": 0.023902190563746938
+     },
+     "random": {
+      "capture": 0.09559606638176979,
+      "net": 0.10314693187313839,
+      "rescue": 0.029291357836097164
+     },
+     "unseen": {
+      "capture": 0.02298855874210112,
+      "net": 0.035491975469636616,
+      "rescue": 0.027346937626318638
+     }
+    }
+   }
+  },
+  "six measures, boosted trees": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.02363994133792188,
+      "net": 0.03193191920744875,
+      "rescue": 0.011278168582245028
+     },
+     "everyday": {
+      "capture": 0.011728190778408597,
+      "net": 0.01650772292747652,
+      "rescue": 0.006147001953608717
+     },
+     "names": {
+      "capture": 0.020562605961559077,
+      "net": 0.035086957342015564,
+      "rescue": 0.01775851577351204
+     },
+     "random": {
+      "capture": 0.023500734718815232,
+      "net": 0.03134534434905356,
+      "rescue": 0.009658226494748873
+     },
+     "unseen": {
+      "capture": 0.019250164390118063,
+      "net": 0.03199723142211496,
+      "rescue": 0.013008115464318912
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.056596634943734056,
+      "net": 0.0744652426638215,
+      "rescue": 0.02512091918102696
+     },
+     "everyday": {
+      "capture": 0.023224743166870187,
+      "net": 0.033921516753608535,
+      "rescue": 0.018487610777212508
+     },
+     "names": {
+      "capture": 0.03713591246321721,
+      "net": 0.05367512506219405,
+      "rescue": 0.025383669596115398
+     },
+     "random": {
+      "capture": 0.04985345197087257,
+      "net": 0.062373127883213475,
+      "rescue": 0.02053491824131237
+     },
+     "unseen": {
+      "capture": 0.034559835066207314,
+      "net": 0.05879045260465571,
+      "rescue": 0.03194466435973299
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.08684939477522906,
+      "net": 0.1549085284320686,
+      "rescue": 0.06805913365683952
+     },
+     "everyday": {
+      "capture": 0.011831535871826549,
+      "net": 0.0160111602718081,
+      "rescue": 0.006161986501717564
+     },
+     "names": {
+      "capture": 0.022158459267049273,
+      "net": 0.04219629055312136,
+      "rescue": 0.02129429431246802
+     },
+     "random": {
+      "capture": 0.07994731158134918,
+      "net": 0.1430920544204647,
+      "rescue": 0.06314474283911548
+     },
+     "unseen": {
+      "capture": 0.012502956960382745,
+      "net": 0.01766422286219147,
+      "rescue": 0.007345863152004467
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10916616834760173,
+      "net": 0.15223718912667913,
+      "rescue": 0.04910145112853623
+     },
+     "everyday": {
+      "capture": 0.019554130909961786,
+      "net": 0.02953983145959432,
+      "rescue": 0.01799361384139098
+     },
+     "names": {
+      "capture": 0.03768977064480916,
+      "net": 0.045339144439293225,
+      "rescue": 0.023267816903216738
+     },
+     "random": {
+      "capture": 0.09731154119485602,
+      "net": 0.13259236344757197,
+      "rescue": 0.04174216500609744
+     },
+     "unseen": {
+      "capture": 0.032027608310959195,
+      "net": 0.043462228790705264,
+      "rescue": 0.02448216590013366
+     }
+    }
+   }
+  },
+  "six measures, boosted trees, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.019429476812079495,
+      "net": 0.02629828117514882,
+      "rescue": 0.009928934641467324
+     },
+     "everyday": {
+      "capture": 0.010702560936290137,
+      "net": 0.014653817141532846,
+      "rescue": 0.005968430642539444
+     },
+     "names": {
+      "capture": 0.01960814963140283,
+      "net": 0.03567455398182829,
+      "rescue": 0.01789415539251947
+     },
+     "random": {
+      "capture": 0.018584277356779557,
+      "net": 0.025110555061963503,
+      "rescue": 0.008684145003735828
+     },
+     "unseen": {
+      "capture": 0.01844029515555602,
+      "net": 0.03145014360295885,
+      "rescue": 0.013083809239382854
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05447689746647232,
+      "net": 0.07309903971005603,
+      "rescue": 0.025227496331169854
+     },
+     "everyday": {
+      "capture": 0.023822876755735873,
+      "net": 0.03536927624458014,
+      "rescue": 0.01916235207038569
+     },
+     "names": {
+      "capture": 0.03669713720307499,
+      "net": 0.052201334959066,
+      "rescue": 0.024972621320363934
+     },
+     "random": {
+      "capture": 0.04474216136982325,
+      "net": 0.05551364164272859,
+      "rescue": 0.0193560697406593
+     },
+     "unseen": {
+      "capture": 0.03216242796586796,
+      "net": 0.05439513474197254,
+      "rescue": 0.030878363079529052
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.08220764841103385,
+      "net": 0.15279994388349638,
+      "rescue": 0.07059229547246255
+     },
+     "everyday": {
+      "capture": 0.011037078769761725,
+      "net": 0.014870496529707107,
+      "rescue": 0.006061613687047663
+     },
+     "names": {
+      "capture": 0.020320848780262118,
+      "net": 0.04429156276476422,
+      "rescue": 0.024925607907905295
+     },
+     "random": {
+      "capture": 0.07549013657940516,
+      "net": 0.1413321372787755,
+      "rescue": 0.06584200069937031
+     },
+     "unseen": {
+      "capture": 0.011778091061551749,
+      "net": 0.016828978590249337,
+      "rescue": 0.00743971980524083
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10785770448762672,
+      "net": 0.1453043069258507,
+      "rescue": 0.04437820759715135
+     },
+     "everyday": {
+      "capture": 0.02091811963705835,
+      "net": 0.031827126199283275,
+      "rescue": 0.019161695450342374
+     },
+     "names": {
+      "capture": 0.03777867229396987,
+      "net": 0.04687154084386788,
+      "rescue": 0.02425435821189019
+     },
+     "random": {
+      "capture": 0.0963134796051857,
+      "net": 0.12395836190163836,
+      "rescue": 0.03499673433024966
+     },
+     "unseen": {
+      "capture": 0.029810165216633967,
+      "net": 0.04233964435401063,
+      "rescue": 0.025316243242503325
+     }
+    }
+   }
+  },
+  "six measures, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.017081320047933328,
+      "net": 0.02922492115717115,
+      "rescue": 0.015193658960555958
+     },
+     "everyday": {
+      "capture": 0.014403918392540706,
+      "net": 0.02491742539373786,
+      "rescue": 0.013410868676581991
+     },
+     "names": {
+      "capture": 0.012918955817863287,
+      "net": 0.023003558445535796,
+      "rescue": 0.013277779807071153
+     },
+     "random": {
+      "capture": 0.012926039696342225,
+      "net": 0.019075480646446156,
+      "rescue": 0.011463356790673705
+     },
+     "unseen": {
+      "capture": 0.022298568589211778,
+      "net": 0.050877925716215765,
+      "rescue": 0.03097409186828145
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.06089875753214135,
+      "net": 0.07756849158549046,
+      "rescue": 0.03227551850719051
+     },
+     "everyday": {
+      "capture": 0.040702752508872696,
+      "net": 0.0534842204377438,
+      "rescue": 0.03151184914511817
+     },
+     "names": {
+      "capture": 0.04338633732205112,
+      "net": 0.05579422522925523,
+      "rescue": 0.0282233047331232
+     },
+     "random": {
+      "capture": 0.04900357736961942,
+      "net": 0.05040780261687498,
+      "rescue": 0.020144294454266458
+     },
+     "unseen": {
+      "capture": 0.039351565340002975,
+      "net": 0.07716454663108002,
+      "rescue": 0.051904423249779924
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.050571847522307374,
+      "net": 0.14587910460115908,
+      "rescue": 0.11818208043481619
+     },
+     "everyday": {
+      "capture": 0.008124497184000205,
+      "net": 0.011712243478156803,
+      "rescue": 0.00670366436137006
+     },
+     "names": {
+      "capture": 0.020198564450269293,
+      "net": 0.04288894173676873,
+      "rescue": 0.05936232315625308
+     },
+     "random": {
+      "capture": 0.03857554431716525,
+      "net": 0.12410069737126825,
+      "rescue": 0.11677242325835056
+     },
+     "unseen": {
+      "capture": 0.012598752834109897,
+      "net": 0.05762221730641093,
+      "rescue": 0.05608816525602463
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0831143589836772,
+      "net": 0.14175440957284688,
+      "rescue": 0.08675982305808878
+     },
+     "everyday": {
+      "capture": 0.02516116733920334,
+      "net": 0.034492152001398504,
+      "rescue": 0.025661094466472315
+     },
+     "names": {
+      "capture": 0.0329080801727198,
+      "net": 0.04567908112558865,
+      "rescue": 0.051194902415542254
+     },
+     "random": {
+      "capture": 0.056624383344378464,
+      "net": 0.1194524687518721,
+      "rescue": 0.09005850249297061
+     },
+     "unseen": {
+      "capture": 0.02524177055728632,
+      "net": 0.04222300380638721,
+      "rescue": 0.04252292851814119
+     }
+    }
+   }
+  },
+  "six measures, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.0176603749656666,
+      "net": 0.03448958009420441,
+      "rescue": 0.01910502353835843
+     },
+     "everyday": {
+      "capture": 0.013902285982947257,
+      "net": 0.025647461795270898,
+      "rescue": 0.014442536229668757
+     },
+     "names": {
+      "capture": 0.013975345398428117,
+      "net": 0.026183680424329628,
+      "rescue": 0.014860888356084963
+     },
+     "random": {
+      "capture": 0.017404342445173363,
+      "net": 0.029155666649730853,
+      "rescue": 0.015566771251644967
+     },
+     "unseen": {
+      "capture": 0.02118202806128792,
+      "net": 0.047841702627397155,
+      "rescue": 0.029598695880105986
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05560899480439282,
+      "net": 0.07476079484862384,
+      "rescue": 0.03425061260136676
+     },
+     "everyday": {
+      "capture": 0.039604734081449815,
+      "net": 0.05459083571428099,
+      "rescue": 0.03318886381129851
+     },
+     "names": {
+      "capture": 0.04139503296358659,
+      "net": 0.0530168261998005,
+      "rescue": 0.02882952167935021
+     },
+     "random": {
+      "capture": 0.04551359365256359,
+      "net": 0.05009164233086672,
+      "rescue": 0.019832959533907468
+     },
+     "unseen": {
+      "capture": 0.03561637009784659,
+      "net": 0.06938315898313391,
+      "rescue": 0.05181016084118724
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.04115266136997555,
+      "net": 0.13615143144350964,
+      "rescue": 0.1309189489390189
+     },
+     "everyday": {
+      "capture": 0.008496196092517986,
+      "net": 0.011484305188145812,
+      "rescue": 0.006316142762191674
+     },
+     "names": {
+      "capture": 0.02428368995725566,
+      "net": 0.04538006536032886,
+      "rescue": 0.06646625312876252
+     },
+     "random": {
+      "capture": 0.03506786547904729,
+      "net": 0.12429560351454497,
+      "rescue": 0.13483499825763062
+     },
+     "unseen": {
+      "capture": 0.011886697542328361,
+      "net": 0.05890943530013417,
+      "rescue": 0.05564283552549439
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07622167409367141,
+      "net": 0.13886754420613406,
+      "rescue": 0.096402451934807
+     },
+     "everyday": {
+      "capture": 0.025773577782746554,
+      "net": 0.03503028834345528,
+      "rescue": 0.0265157681098516
+     },
+     "names": {
+      "capture": 0.03531112392377239,
+      "net": 0.046611228028995255,
+      "rescue": 0.05530695209239913
+     },
+     "random": {
+      "capture": 0.051055327135718906,
+      "net": 0.11894795579888913,
+      "rescue": 0.10006373271230101
+     },
+     "unseen": {
+      "capture": 0.02632076972882764,
+      "net": 0.04209166337982046,
+      "rescue": 0.04191624707960841
+     }
+    }
+   }
+  },
+  "six measures, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013629479147039976,
+      "net": 0.022465494950740586,
+      "rescue": 0.012761574382184351
+     },
+     "everyday": {
+      "capture": 0.010816844464326188,
+      "net": 0.014988162824574422,
+      "rescue": 0.007316009927151736
+     },
+     "names": {
+      "capture": 0.012191296512818958,
+      "net": 0.016441336230252266,
+      "rescue": 0.007412897493144737
+     },
+     "random": {
+      "capture": 0.01214390096847625,
+      "net": 0.01451567960591169,
+      "rescue": 0.0077366884591081415
+     },
+     "unseen": {
+      "capture": 0.014849442170346472,
+      "net": 0.03347351870139479,
+      "rescue": 0.020308909531755376
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05213241764308777,
+      "net": 0.06858543882562709,
+      "rescue": 0.025498628044109992
+     },
+     "everyday": {
+      "capture": 0.029218992658201017,
+      "net": 0.04088432074692476,
+      "rescue": 0.0221192119618793
+     },
+     "names": {
+      "capture": 0.03655218850930498,
+      "net": 0.05174734348744013,
+      "rescue": 0.024058420559262692
+     },
+     "random": {
+      "capture": 0.04240226863676228,
+      "net": 0.04885795049110212,
+      "rescue": 0.01863984515770585
+     },
+     "unseen": {
+      "capture": 0.03522403026181648,
+      "net": 0.0720063258212912,
+      "rescue": 0.04144673788157951
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.04508668859698202,
+      "net": 0.11079064409191675,
+      "rescue": 0.06855832799268824
+     },
+     "everyday": {
+      "capture": 0.007884029560887084,
+      "net": 0.010286774155729995,
+      "rescue": 0.005296179700305025
+     },
+     "names": {
+      "capture": 0.012982532101940617,
+      "net": 0.016900620906994672,
+      "rescue": 0.02285996346166025
+     },
+     "random": {
+      "capture": 0.030388187160884674,
+      "net": 0.08871105345853808,
+      "rescue": 0.06054603699954554
+     },
+     "unseen": {
+      "capture": 0.014482077319969667,
+      "net": 0.017208612700367915,
+      "rescue": 0.012329209090006255
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08230191593513704,
+      "net": 0.10182048970444293,
+      "rescue": 0.029877808650007213
+     },
+     "everyday": {
+      "capture": 0.022362244450531796,
+      "net": 0.03265377942566838,
+      "rescue": 0.021000968313448953
+     },
+     "names": {
+      "capture": 0.033791177314565574,
+      "net": 0.04690408615050979,
+      "rescue": 0.023068929185231648
+     },
+     "random": {
+      "capture": 0.06533951494547577,
+      "net": 0.07820200504130417,
+      "rescue": 0.024044889512879093
+     },
+     "unseen": {
+      "capture": 0.027285080159562096,
+      "net": 0.05022179524158081,
+      "rescue": 0.03246322790271615
+     }
+    }
+   }
+  },
+  "six measures, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01378059123203314,
+      "net": 0.025359070728923863,
+      "rescue": 0.015427858019175292
+     },
+     "everyday": {
+      "capture": 0.009927232278837435,
+      "net": 0.014136967312086742,
+      "rescue": 0.007525924964787407
+     },
+     "names": {
+      "capture": 0.010258773969369292,
+      "net": 0.014566509868486491,
+      "rescue": 0.007495430045485652
+     },
+     "random": {
+      "capture": 0.012766389455501346,
+      "net": 0.0188621914105625,
+      "rescue": 0.009929795952324261
+     },
+     "unseen": {
+      "capture": 0.010906538327443266,
+      "net": 0.02522562815654722,
+      "rescue": 0.016150654855766233
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04788079430392251,
+      "net": 0.06470941448954447,
+      "rescue": 0.025454089006143533
+     },
+     "everyday": {
+      "capture": 0.029301046958774883,
+      "net": 0.040452574862896745,
+      "rescue": 0.021264091422753515
+     },
+     "names": {
+      "capture": 0.03369418213759814,
+      "net": 0.04792391929878263,
+      "rescue": 0.0238569278621113
+     },
+     "random": {
+      "capture": 0.03959831776286352,
+      "net": 0.04673422637941444,
+      "rescue": 0.01899199664724898
+     },
+     "unseen": {
+      "capture": 0.03242750365458478,
+      "net": 0.06501446713491406,
+      "rescue": 0.038274547379767945
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.017583129540956335,
+      "net": 0.07150097483679667,
+      "rescue": 0.06103377562313
+     },
+     "everyday": {
+      "capture": 0.008355074835304468,
+      "net": 0.010352714748807596,
+      "rescue": 0.004637294960022873
+     },
+     "names": {
+      "capture": 0.011121735062777572,
+      "net": 0.01642249083607511,
+      "rescue": 0.022348630386001028
+     },
+     "random": {
+      "capture": 0.013923321109614474,
+      "net": 0.055551308001320604,
+      "rescue": 0.053686733908659016
+     },
+     "unseen": {
+      "capture": 0.011564582191479,
+      "net": 0.015554269236169191,
+      "rescue": 0.012285499398369653
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07266360621546779,
+      "net": 0.092472560209664,
+      "rescue": 0.030036809663169645
+     },
+     "everyday": {
+      "capture": 0.023776652047309384,
+      "net": 0.033285316883281436,
+      "rescue": 0.02066646272927694
+     },
+     "names": {
+      "capture": 0.03276995981587862,
+      "net": 0.046507535070752046,
+      "rescue": 0.02324873759415027
+     },
+     "random": {
+      "capture": 0.05742595995068948,
+      "net": 0.0697621222729955,
+      "rescue": 0.023877592600347157
+     },
+     "unseen": {
+      "capture": 0.024570202683516257,
+      "net": 0.0448966191377281,
+      "rescue": 0.030095083800044355
+     }
+    }
+   }
+  },
+  "six measures, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01365176089916461,
+      "net": 0.02135717309722015,
+      "rescue": 0.011577441685992104
+     },
+     "everyday": {
+      "capture": 0.010892701863703507,
+      "net": 0.015069434887617836,
+      "rescue": 0.007089008325920454
+     },
+     "names": {
+      "capture": 0.011414357251403304,
+      "net": 0.014828998582370271,
+      "rescue": 0.007033697974993671
+     },
+     "random": {
+      "capture": 0.01228196975102479,
+      "net": 0.014329038295944027,
+      "rescue": 0.007494720877639617
+     },
+     "unseen": {
+      "capture": 0.013603564562913196,
+      "net": 0.03035213276363241,
+      "rescue": 0.0185505923565832
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05167439836392032,
+      "net": 0.06665588600173503,
+      "rescue": 0.02376039840131403
+     },
+     "everyday": {
+      "capture": 0.029942135505457466,
+      "net": 0.040218125559395405,
+      "rescue": 0.020239042478321
+     },
+     "names": {
+      "capture": 0.035021046175657114,
+      "net": 0.04976160802726041,
+      "rescue": 0.023907523885192197
+     },
+     "random": {
+      "capture": 0.04127126011115226,
+      "net": 0.04745100813044774,
+      "rescue": 0.017289447240238866
+     },
+     "unseen": {
+      "capture": 0.029951611928702507,
+      "net": 0.061283017034675445,
+      "rescue": 0.03816081912538336
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.04154572270716555,
+      "net": 0.10448261582282684,
+      "rescue": 0.06603231869509653
+     },
+     "everyday": {
+      "capture": 0.0078157840612357,
+      "net": 0.01003352032247334,
+      "rescue": 0.005183532035762518
+     },
+     "names": {
+      "capture": 0.01377463285650505,
+      "net": 0.01653936084771019,
+      "rescue": 0.02330776710687235
+     },
+     "random": {
+      "capture": 0.027261119884569477,
+      "net": 0.08356117546378646,
+      "rescue": 0.05894103327772837
+     },
+     "unseen": {
+      "capture": 0.015376222550755148,
+      "net": 0.017067710848491173,
+      "rescue": 0.012953759475699734
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0784317311621837,
+      "net": 0.10319577957226765,
+      "rescue": 0.03395765874795488
+     },
+     "everyday": {
+      "capture": 0.021896943715844375,
+      "net": 0.03044188609284745,
+      "rescue": 0.018256233330406265
+     },
+     "names": {
+      "capture": 0.03320250622108127,
+      "net": 0.04502507080147389,
+      "rescue": 0.022753496851878722
+     },
+     "random": {
+      "capture": 0.061760002718704334,
+      "net": 0.07882743425221203,
+      "rescue": 0.028113015652958484
+     },
+     "unseen": {
+      "capture": 0.026668044191596747,
+      "net": 0.04240901246022624,
+      "rescue": 0.025931166499328664
+     }
+    }
+   }
+  },
+  "six measures, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013722676736310488,
+      "net": 0.023801054723140223,
+      "rescue": 0.013952339864278405
+     },
+     "everyday": {
+      "capture": 0.009976214866882186,
+      "net": 0.01418547786163806,
+      "rescue": 0.007344375739049521
+     },
+     "names": {
+      "capture": 0.009974990073231722,
+      "net": 0.014497975990720977,
+      "rescue": 0.007843506595599035
+     },
+     "random": {
+      "capture": 0.012593525493146728,
+      "net": 0.018498015746295306,
+      "rescue": 0.00986877730353764
+     },
+     "unseen": {
+      "capture": 0.010456007595311062,
+      "net": 0.02398806370273007,
+      "rescue": 0.0156874054516287
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.047382030596142787,
+      "net": 0.06129452588779493,
+      "rescue": 0.02294084595381262
+     },
+     "everyday": {
+      "capture": 0.02951130628842973,
+      "net": 0.04005495776555155,
+      "rescue": 0.02024070095033666
+     },
+     "names": {
+      "capture": 0.033574594344734705,
+      "net": 0.0476031040098758,
+      "rescue": 0.023697042334654084
+     },
+     "random": {
+      "capture": 0.03942372332409655,
+      "net": 0.04561316402223841,
+      "rescue": 0.017476110207787433
+     },
+     "unseen": {
+      "capture": 0.030101500351488276,
+      "net": 0.05879571882555965,
+      "rescue": 0.0357547025043174
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.018603666941088944,
+      "net": 0.07219226420414933,
+      "rescue": 0.060883600943546806
+     },
+     "everyday": {
+      "capture": 0.008316815584289528,
+      "net": 0.010269158806303514,
+      "rescue": 0.004656204857270026
+     },
+     "names": {
+      "capture": 0.011023675564588189,
+      "net": 0.01654954944386308,
+      "rescue": 0.022956847911579262
+     },
+     "random": {
+      "capture": 0.014556399217439078,
+      "net": 0.05634712092233331,
+      "rescue": 0.05384979928384105
+     },
+     "unseen": {
+      "capture": 0.011255238075698991,
+      "net": 0.016054836756316276,
+      "rescue": 0.01319553631242141
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.06827213005827296,
+      "net": 0.08862503716233766,
+      "rescue": 0.030201104312045753
+     },
+     "everyday": {
+      "capture": 0.023456578191735786,
+      "net": 0.031950988088273624,
+      "rescue": 0.018509700584334564
+     },
+     "names": {
+      "capture": 0.03135716323818318,
+      "net": 0.043851934171192056,
+      "rescue": 0.022976063686922184
+     },
+     "random": {
+      "capture": 0.05373850341778359,
+      "net": 0.06753128795600076,
+      "rescue": 0.025516843795696006
+     },
+     "unseen": {
+      "capture": 0.02379739545358437,
+      "net": 0.03861882003025561,
+      "rescue": 0.02565576631286117
+     }
+    }
+   }
+  },
+  "six measures, squares, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013148279081220725,
+      "net": 0.015784848005625737,
+      "rescue": 0.0071275722892070355
+     },
+     "everyday": {
+      "capture": 0.01191755347231435,
+      "net": 0.01745787605509975,
+      "rescue": 0.007519115501803619
+     },
+     "names": {
+      "capture": 0.011331893225374173,
+      "net": 0.016356820810166785,
+      "rescue": 0.008032243337960272
+     },
+     "random": {
+      "capture": 0.012019251108374563,
+      "net": 0.01391157647557051,
+      "rescue": 0.006359693995924161
+     },
+     "unseen": {
+      "capture": 0.016426270500496148,
+      "net": 0.04589504175575113,
+      "rescue": 0.03252324834919303
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05757323203542458,
+      "net": 0.07625941025188102,
+      "rescue": 0.02604511145538116
+     },
+     "everyday": {
+      "capture": 0.0337649195094129,
+      "net": 0.05098425597396303,
+      "rescue": 0.02457215812581138
+     },
+     "names": {
+      "capture": 0.037053488097957867,
+      "net": 0.05369146118500223,
+      "rescue": 0.025461260586622257
+     },
+     "random": {
+      "capture": 0.04194739385579902,
+      "net": 0.050202953944594196,
+      "rescue": 0.019793247796146184
+     },
+     "unseen": {
+      "capture": 0.02674697528960545,
+      "net": 0.05139690515358959,
+      "rescue": 0.043251852569570724
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.07390410696072354,
+      "net": 0.10461801567979083,
+      "rescue": 0.06424979439648662
+     },
+     "everyday": {
+      "capture": 0.007882682856547762,
+      "net": 0.010455314222729283,
+      "rescue": 0.005659331628180632
+     },
+     "names": {
+      "capture": 0.05889198110543432,
+      "net": 0.05626088428061341,
+      "rescue": 0.03767712165046866
+     },
+     "random": {
+      "capture": 0.08573046760430574,
+      "net": 0.09043039702766219,
+      "rescue": 0.05980901093747916
+     },
+     "unseen": {
+      "capture": 0.017533685844109647,
+      "net": 0.029643911806431965,
+      "rescue": 0.013819726930591247
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08998457025763774,
+      "net": 0.11918768721433129,
+      "rescue": 0.04541930103615666
+     },
+     "everyday": {
+      "capture": 0.02273500479441946,
+      "net": 0.032510498862800156,
+      "rescue": 0.017548389544827733
+     },
+     "names": {
+      "capture": 0.031182051210896965,
+      "net": 0.04025845944655325,
+      "rescue": 0.030527708432484764
+     },
+     "random": {
+      "capture": 0.062380339040927525,
+      "net": 0.07887038808874662,
+      "rescue": 0.03347364472462403
+     },
+     "unseen": {
+      "capture": 0.02468413370155645,
+      "net": 0.03615824384244827,
+      "rescue": 0.03132213686872483
+     }
+    }
+   }
+  },
+  "six measures, squares, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.014437883056630336,
+      "net": 0.02362332366902554,
+      "rescue": 0.012333377630864057
+     },
+     "everyday": {
+      "capture": 0.011031533372177884,
+      "net": 0.016514374665406836,
+      "rescue": 0.007962969212501695
+     },
+     "names": {
+      "capture": 0.011923419694346722,
+      "net": 0.019175568742918758,
+      "rescue": 0.008848521551145159
+     },
+     "random": {
+      "capture": 0.018154022347798338,
+      "net": 0.02917696231995233,
+      "rescue": 0.013936091236457964
+     },
+     "unseen": {
+      "capture": 0.01679360114822881,
+      "net": 0.03716395519157014,
+      "rescue": 0.025385437384252696
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05499927207349419,
+      "net": 0.07268491008308638,
+      "rescue": 0.024689129172648698
+     },
+     "everyday": {
+      "capture": 0.03412139201546026,
+      "net": 0.05372677772519226,
+      "rescue": 0.02688185072628107
+     },
+     "names": {
+      "capture": 0.038079869347423835,
+      "net": 0.05646212121888837,
+      "rescue": 0.028278465430912156
+     },
+     "random": {
+      "capture": 0.04181105247095508,
+      "net": 0.05025975071958222,
+      "rescue": 0.019986010396066706
+     },
+     "unseen": {
+      "capture": 0.03118161331728043,
+      "net": 0.06065860674517218,
+      "rescue": 0.0411043319912579
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.07992569630778233,
+      "net": 0.08616393116239673,
+      "rescue": 0.07247203994275152
+     },
+     "everyday": {
+      "capture": 0.009307071346763523,
+      "net": 0.010627874644663823,
+      "rescue": 0.005050237487035431
+     },
+     "names": {
+      "capture": 0.05590368731831801,
+      "net": 0.044391542033463106,
+      "rescue": 0.034655383064619655
+     },
+     "random": {
+      "capture": 0.0910503978350477,
+      "net": 0.07299351166816717,
+      "rescue": 0.0661831645239307
+     },
+     "unseen": {
+      "capture": 0.017171371463154,
+      "net": 0.03234862810500146,
+      "rescue": 0.018690605961196493
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.08149110021848426,
+      "net": 0.10542102150703832,
+      "rescue": 0.04195482567633249
+     },
+     "everyday": {
+      "capture": 0.023440362749000184,
+      "net": 0.03372570798026379,
+      "rescue": 0.018076360987621776
+     },
+     "names": {
+      "capture": 0.029797178750724684,
+      "net": 0.04081609496255899,
+      "rescue": 0.0306265757978143
+     },
+     "random": {
+      "capture": 0.05708153752791753,
+      "net": 0.06880603308535393,
+      "rescue": 0.030559849130146945
+     },
+     "unseen": {
+      "capture": 0.02479435675896456,
+      "net": 0.034683874565914805,
+      "rescue": 0.027979309422088403
+     }
+    }
+   }
+  },
+  "six measures, squares, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013041978462911772,
+      "net": 0.017639378070418234,
+      "rescue": 0.008436361042534653
+     },
+     "everyday": {
+      "capture": 0.011101021806968453,
+      "net": 0.015091145016823295,
+      "rescue": 0.005450772604513613
+     },
+     "names": {
+      "capture": 0.012904463650750254,
+      "net": 0.0175046773957157,
+      "rescue": 0.006901782123545649
+     },
+     "random": {
+      "capture": 0.023064194664712722,
+      "net": 0.033037561310170264,
+      "rescue": 0.01247088318814848
+     },
+     "unseen": {
+      "capture": 0.015841116557704715,
+      "net": 0.04168952138069175,
+      "rescue": 0.027911393456186206
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.0498658743141548,
+      "net": 0.06264436674503797,
+      "rescue": 0.022353868855205076
+     },
+     "everyday": {
+      "capture": 0.031825701218804466,
+      "net": 0.0440826464459558,
+      "rescue": 0.0202671304216169
+     },
+     "names": {
+      "capture": 0.03665722227100215,
+      "net": 0.05201503075524441,
+      "rescue": 0.02348256647084429
+     },
+     "random": {
+      "capture": 0.04431008397070055,
+      "net": 0.053668853934443775,
+      "rescue": 0.02091757062489567
+     },
+     "unseen": {
+      "capture": 0.038052916344812025,
+      "net": 0.07940819811973593,
+      "rescue": 0.0496139226529904
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.040350195477957276,
+      "net": 0.11199484795210937,
+      "rescue": 0.08340672779822643
+     },
+     "everyday": {
+      "capture": 0.007565910899099869,
+      "net": 0.00978153349368874,
+      "rescue": 0.005538392548858287
+     },
+     "names": {
+      "capture": 0.03472545616709277,
+      "net": 0.03966449298975328,
+      "rescue": 0.03689009504959546
+     },
+     "random": {
+      "capture": 0.04596173068036246,
+      "net": 0.11361719333798127,
+      "rescue": 0.08805347521093596
+     },
+     "unseen": {
+      "capture": 0.013880583023706611,
+      "net": 0.02315411127784897,
+      "rescue": 0.010573800272361872
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07897327846219473,
+      "net": 0.08771819140662657,
+      "rescue": 0.03737634566520426
+     },
+     "everyday": {
+      "capture": 0.022710349931398106,
+      "net": 0.03547565298721003,
+      "rescue": 0.019109470539885338
+     },
+     "names": {
+      "capture": 0.032814871794560586,
+      "net": 0.04643912834161473,
+      "rescue": 0.03216792142673464
+     },
+     "random": {
+      "capture": 0.0647718275743236,
+      "net": 0.06354378546557937,
+      "rescue": 0.028557073158319762
+     },
+     "unseen": {
+      "capture": 0.04360357113549852,
+      "net": 0.07992756872287393,
+      "rescue": 0.05023636478007016
+     }
+    }
+   }
+  },
+  "six measures, squares, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013396446215487945,
+      "net": 0.0199953151336829,
+      "rescue": 0.010415886090448398
+     },
+     "everyday": {
+      "capture": 0.010173615178706474,
+      "net": 0.01289118708900182,
+      "rescue": 0.0053664757463661675
+     },
+     "names": {
+      "capture": 0.01114588111629075,
+      "net": 0.015471952110815732,
+      "rescue": 0.0064545304385614025
+     },
+     "random": {
+      "capture": 0.014921582887703129,
+      "net": 0.01782650647346994,
+      "rescue": 0.00681488914326147
+     },
+     "unseen": {
+      "capture": 0.009215632501822005,
+      "net": 0.023712559076877124,
+      "rescue": 0.0193573774916442
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.050025921393609694,
+      "net": 0.06132799413702952,
+      "rescue": 0.020223597237556023
+     },
+     "everyday": {
+      "capture": 0.030120915706446125,
+      "net": 0.04257405371724863,
+      "rescue": 0.020585951705167863
+     },
+     "names": {
+      "capture": 0.034578430335767574,
+      "net": 0.048534140823634594,
+      "rescue": 0.023232084103194897
+     },
+     "random": {
+      "capture": 0.041533825309656755,
+      "net": 0.05063282619979528,
+      "rescue": 0.020654104865723933
+     },
+     "unseen": {
+      "capture": 0.03243957488362942,
+      "net": 0.06983441821839087,
+      "rescue": 0.043655008215829356
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06286865384841141,
+      "net": 0.06409694220103074,
+      "rescue": 0.09171667258193415
+     },
+     "everyday": {
+      "capture": 0.009100954110864938,
+      "net": 0.010652799141665911,
+      "rescue": 0.005554279668861608
+     },
+     "names": {
+      "capture": 0.03864177931275979,
+      "net": 0.01714527929861728,
+      "rescue": 0.03798583656350925
+     },
+     "random": {
+      "capture": 0.07372400061972699,
+      "net": 0.06378282071278757,
+      "rescue": 0.09304850798520624
+     },
+     "unseen": {
+      "capture": 0.012218959797016099,
+      "net": 0.018199235801303816,
+      "rescue": 0.008179998848321147
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.07542446555481938,
+      "net": 0.07819774645383265,
+      "rescue": 0.03462882622058118
+     },
+     "everyday": {
+      "capture": 0.023035538207119847,
+      "net": 0.035778775783278614,
+      "rescue": 0.019184329542147095
+     },
+     "names": {
+      "capture": 0.03248368408990154,
+      "net": 0.044729232362059994,
+      "rescue": 0.030649524596440974
+     },
+     "random": {
+      "capture": 0.06343373580336044,
+      "net": 0.05979072913317152,
+      "rescue": 0.026525982836283095
+     },
+     "unseen": {
+      "capture": 0.038392299639151944,
+      "net": 0.07001182026133573,
+      "rescue": 0.04377588975232201
+     }
+    }
+   }
+  },
+  "six measures, squares, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.012940740780841018,
+      "net": 0.017472763575141378,
+      "rescue": 0.008034185043032747
+     },
+     "everyday": {
+      "capture": 0.01098437515509911,
+      "net": 0.014900746462837901,
+      "rescue": 0.005358593822922346
+     },
+     "names": {
+      "capture": 0.012782848663569164,
+      "net": 0.017853691431785088,
+      "rescue": 0.007312915839547486
+     },
+     "random": {
+      "capture": 0.022703005271840205,
+      "net": 0.03342794718542745,
+      "rescue": 0.013115413747003382
+     },
+     "unseen": {
+      "capture": 0.01704410618528538,
+      "net": 0.04254668459621239,
+      "rescue": 0.026973449863809996
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05089974392013109,
+      "net": 0.06445125399847511,
+      "rescue": 0.022983806560451903
+     },
+     "everyday": {
+      "capture": 0.030597646841525793,
+      "net": 0.04057707192357274,
+      "rescue": 0.01870976163839667
+     },
+     "names": {
+      "capture": 0.03583893857275821,
+      "net": 0.050925362634429795,
+      "rescue": 0.02324321659410563
+     },
+     "random": {
+      "capture": 0.04428993077901747,
+      "net": 0.052388240323901526,
+      "rescue": 0.019462122548627177
+     },
+     "unseen": {
+      "capture": 0.027414401865438042,
+      "net": 0.059519973048975425,
+      "rescue": 0.043212003386399495
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.03492198638601855,
+      "net": 0.09457880294516087,
+      "rescue": 0.06858881672786864
+     },
+     "everyday": {
+      "capture": 0.007609287535395634,
+      "net": 0.009735668913138507,
+      "rescue": 0.005393335005602757
+     },
+     "names": {
+      "capture": 0.030732186894333047,
+      "net": 0.03243879626037829,
+      "rescue": 0.030444448487865903
+     },
+     "random": {
+      "capture": 0.03319494366936182,
+      "net": 0.08917614806836852,
+      "rescue": 0.07046515420087239
+     },
+     "unseen": {
+      "capture": 0.015796486990416882,
+      "net": 0.02402505639921761,
+      "rescue": 0.010124147163467278
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11191019445451142,
+      "net": 0.12818645894705663,
+      "rescue": 0.03468404331463946
+     },
+     "everyday": {
+      "capture": 0.019237385778288475,
+      "net": 0.02803019802311748,
+      "rescue": 0.016234374597589033
+     },
+     "names": {
+      "capture": 0.03633140390806516,
+      "net": 0.04052913516366471,
+      "rescue": 0.023402599491355848
+     },
+     "random": {
+      "capture": 0.10382116066821573,
+      "net": 0.11713504378138423,
+      "rescue": 0.027167948819434334
+     },
+     "unseen": {
+      "capture": 0.03022923583344579,
+      "net": 0.045920148343674756,
+      "rescue": 0.03489070955976087
+     }
+    }
+   }
+  },
+  "six measures, squares, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013694452689007023,
+      "net": 0.020385980630008724,
+      "rescue": 0.010066348166775188
+     },
+     "everyday": {
+      "capture": 0.010235751015472194,
+      "net": 0.013092535185662299,
+      "rescue": 0.005365626851301667
+     },
+     "names": {
+      "capture": 0.011092046800384177,
+      "net": 0.01566082073979308,
+      "rescue": 0.006678518232762449
+     },
+     "random": {
+      "capture": 0.01463416104239813,
+      "net": 0.01756821249049301,
+      "rescue": 0.006536071310850287
+     },
+     "unseen": {
+      "capture": 0.009488714746830312,
+      "net": 0.022558109401637244,
+      "rescue": 0.017505263008023363
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05055212250495036,
+      "net": 0.06445534141644842,
+      "rescue": 0.022321518216273893
+     },
+     "everyday": {
+      "capture": 0.029993116056167446,
+      "net": 0.041061414333746465,
+      "rescue": 0.019700516182861567
+     },
+     "names": {
+      "capture": 0.034836400403638335,
+      "net": 0.04902206762432417,
+      "rescue": 0.023158340647762683
+     },
+     "random": {
+      "capture": 0.04078931581551675,
+      "net": 0.048470136529643826,
+      "rescue": 0.019033215281590445
+     },
+     "unseen": {
+      "capture": 0.023979889248351108,
+      "net": 0.05005138680155373,
+      "rescue": 0.03816155975849993
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.04744893389631456,
+      "net": 0.06579653516883564,
+      "rescue": 0.08337562996257132
+     },
+     "everyday": {
+      "capture": 0.008887872071040729,
+      "net": 0.010397268538066344,
+      "rescue": 0.005186060739311165
+     },
+     "names": {
+      "capture": 0.02961587521525914,
+      "net": 0.01491124287951914,
+      "rescue": 0.03302225822419505
+     },
+     "random": {
+      "capture": 0.05281342307176354,
+      "net": 0.056695261830938065,
+      "rescue": 0.08001573460081833
+     },
+     "unseen": {
+      "capture": 0.013728950804283924,
+      "net": 0.01790583551649628,
+      "rescue": 0.007639093888552407
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11108766556148006,
+      "net": 0.12411077359514214,
+      "rescue": 0.03478087289278094
+     },
+     "everyday": {
+      "capture": 0.020370799079162134,
+      "net": 0.029940588156971683,
+      "rescue": 0.017081131456174247
+     },
+     "names": {
+      "capture": 0.03613874698073168,
+      "net": 0.04156745540876734,
+      "rescue": 0.023069201700329698
+     },
+     "random": {
+      "capture": 0.10067311314020892,
+      "net": 0.10680477905529076,
+      "rescue": 0.026149086952939476
+     },
+     "unseen": {
+      "capture": 0.024905301983929155,
+      "net": 0.038527178587245914,
+      "rescue": 0.03140189750412509
+     }
+    }
+   }
+  },
+  "three measures, boosted trees": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.027420881692086677,
+      "net": 0.04421690031218323,
+      "rescue": 0.018543825002379537
+     },
+     "everyday": {
+      "capture": 0.02157595495914855,
+      "net": 0.03774779074390137,
+      "rescue": 0.017483327909199296
+     },
+     "names": {
+      "capture": 0.022589520940339863,
+      "net": 0.03725692553874468,
+      "rescue": 0.01640887273064195
+     },
+     "random": {
+      "capture": 0.027070284594907505,
+      "net": 0.036795375516892284,
+      "rescue": 0.012625096921522748
+     },
+     "unseen": {
+      "capture": 0.022787888253615825,
+      "net": 0.05174181856461896,
+      "rescue": 0.028961127356216348
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05948299404428125,
+      "net": 0.08359222050082965,
+      "rescue": 0.03138937789426017
+     },
+     "everyday": {
+      "capture": 0.03162253500898402,
+      "net": 0.05153342002358367,
+      "rescue": 0.026547861531521482
+     },
+     "names": {
+      "capture": 0.03844945974601753,
+      "net": 0.0588319320581667,
+      "rescue": 0.027201230516641063
+     },
+     "random": {
+      "capture": 0.04383099996928168,
+      "net": 0.05659015031359317,
+      "rescue": 0.023605729608825572
+     },
+     "unseen": {
+      "capture": 0.0494782893557592,
+      "net": 0.08352569569979498,
+      "rescue": 0.0395947736920976
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.09506239191742549,
+      "net": 0.18064381751370975,
+      "rescue": 0.08558142559628423
+     },
+     "everyday": {
+      "capture": 0.013928260073707602,
+      "net": 0.020892062821847232,
+      "rescue": 0.007929783808380154
+     },
+     "names": {
+      "capture": 0.02915329083903206,
+      "net": 0.06521234460475331,
+      "rescue": 0.036831751959710037
+     },
+     "random": {
+      "capture": 0.08730683805244102,
+      "net": 0.1670523430664914,
+      "rescue": 0.07974550501405037
+     },
+     "unseen": {
+      "capture": 0.011978183138712694,
+      "net": 0.017767749506162465,
+      "rescue": 0.009340841133459793
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10991393453964872,
+      "net": 0.17683780124848833,
+      "rescue": 0.07151893607156809
+     },
+     "everyday": {
+      "capture": 0.02332944633550273,
+      "net": 0.0382997138133559,
+      "rescue": 0.022771158693725025
+     },
+     "names": {
+      "capture": 0.037202463713852246,
+      "net": 0.0627487859038324,
+      "rescue": 0.03872727383037524
+     },
+     "random": {
+      "capture": 0.09280217177727552,
+      "net": 0.1564686633011547,
+      "rescue": 0.07049234598084428
+     },
+     "unseen": {
+      "capture": 0.026954103449177137,
+      "net": 0.03474351521223425,
+      "rescue": 0.024779886536903644
+     }
+    }
+   }
+  },
+  "three measures, boosted trees, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.023215194168208716,
+      "net": 0.04217045044610943,
+      "rescue": 0.020475180739192803
+     },
+     "everyday": {
+      "capture": 0.017650952736656157,
+      "net": 0.03258924242539308,
+      "rescue": 0.016306044578053402
+     },
+     "names": {
+      "capture": 0.020496864609844713,
+      "net": 0.03631959901034832,
+      "rescue": 0.01863084811390719
+     },
+     "random": {
+      "capture": 0.019689550222169797,
+      "net": 0.030201774609742212,
+      "rescue": 0.013213040633889454
+     },
+     "unseen": {
+      "capture": 0.02508448400321347,
+      "net": 0.05305234240834261,
+      "rescue": 0.02796884004064335
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05670998240380429,
+      "net": 0.08124277441877262,
+      "rescue": 0.031211074671258936
+     },
+     "everyday": {
+      "capture": 0.030895563693279254,
+      "net": 0.05044292898415032,
+      "rescue": 0.026192490738792755
+     },
+     "names": {
+      "capture": 0.03787274758256332,
+      "net": 0.057688223867448714,
+      "rescue": 0.0274132689350602
+     },
+     "random": {
+      "capture": 0.041278457246052426,
+      "net": 0.053571122805839276,
+      "rescue": 0.022835935792908112
+     },
+     "unseen": {
+      "capture": 0.0472263812970245,
+      "net": 0.08285601201176651,
+      "rescue": 0.040592285142623995
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.08982963712395806,
+      "net": 0.1735592633235999,
+      "rescue": 0.08372962619964185
+     },
+     "everyday": {
+      "capture": 0.012588825129518992,
+      "net": 0.018351550347268642,
+      "rescue": 0.007380626591527203
+     },
+     "names": {
+      "capture": 0.027992658204898793,
+      "net": 0.06407316543536032,
+      "rescue": 0.03651302674726481
+     },
+     "random": {
+      "capture": 0.08477733253777218,
+      "net": 0.16232580985223682,
+      "rescue": 0.07754847731446465
+     },
+     "unseen": {
+      "capture": 0.011064827296031806,
+      "net": 0.017509497816880402,
+      "rescue": 0.009833205540760892
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10185477567522105,
+      "net": 0.16249623828029097,
+      "rescue": 0.06539817787195032
+     },
+     "everyday": {
+      "capture": 0.024187355056765638,
+      "net": 0.03818180436077633,
+      "rescue": 0.022330808293382163
+     },
+     "names": {
+      "capture": 0.03453998987395822,
+      "net": 0.05995187132048935,
+      "rescue": 0.037205639042906795
+     },
+     "random": {
+      "capture": 0.08465955631502407,
+      "net": 0.14129793795185167,
+      "rescue": 0.0628728153924158
+     },
+     "unseen": {
+      "capture": 0.024241706067191046,
+      "net": 0.034056324239820954,
+      "rescue": 0.025619999733932627
+     }
+    }
+   }
+  },
+  "three measures, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.016515151802044662,
+      "net": 0.023930851206964626,
+      "rescue": 0.012481280889443638
+     },
+     "everyday": {
+      "capture": 0.020033240522045522,
+      "net": 0.03364786022328454,
+      "rescue": 0.01617788769216581
+     },
+     "names": {
+      "capture": 0.01687554007083543,
+      "net": 0.026405903908653786,
+      "rescue": 0.0127810734140782
+     },
+     "random": {
+      "capture": 0.01648188003413623,
+      "net": 0.020697722820668698,
+      "rescue": 0.01140594282175619
+     },
+     "unseen": {
+      "capture": 0.01861804021681317,
+      "net": 0.040258820742306085,
+      "rescue": 0.02597455700168185
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05956457849434788,
+      "net": 0.07310151638723507,
+      "rescue": 0.03081303672813648
+     },
+     "everyday": {
+      "capture": 0.04458055036851241,
+      "net": 0.0605749440940946,
+      "rescue": 0.03358024820590336
+     },
+     "names": {
+      "capture": 0.0441413016469538,
+      "net": 0.05681819885964862,
+      "rescue": 0.028825274628300677
+     },
+     "random": {
+      "capture": 0.05048241895166988,
+      "net": 0.05262650361302421,
+      "rescue": 0.01966982598090738
+     },
+     "unseen": {
+      "capture": 0.04345364403687019,
+      "net": 0.0892233318360761,
+      "rescue": 0.05903756524858945
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.1366948805923669,
+      "net": 0.25763086625403725,
+      "rescue": 0.12093598566167038
+     },
+     "everyday": {
+      "capture": 0.010864790440437146,
+      "net": 0.014243861046815316,
+      "rescue": 0.006296271715686512
+     },
+     "names": {
+      "capture": 0.048533391972552485,
+      "net": 0.101517703836175,
+      "rescue": 0.05298431186362252
+     },
+     "random": {
+      "capture": 0.1289643529063973,
+      "net": 0.24317557602268514,
+      "rescue": 0.11421122311628784
+     },
+     "unseen": {
+      "capture": 0.03056123707629626,
+      "net": 0.08383749370201701,
+      "rescue": 0.05350369244436885
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.12108330778910845,
+      "net": 0.1805304028024483,
+      "rescue": 0.06350537304832374
+     },
+     "everyday": {
+      "capture": 0.032564151689872194,
+      "net": 0.040836422357840844,
+      "rescue": 0.028870926584954628
+     },
+     "names": {
+      "capture": 0.04637624005784118,
+      "net": 0.06906408215252414,
+      "rescue": 0.03351161528608436
+     },
+     "random": {
+      "capture": 0.1151672336488923,
+      "net": 0.16743231729918862,
+      "rescue": 0.057001574316546164
+     },
+     "unseen": {
+      "capture": 0.030105163469798874,
+      "net": 0.04618310661518801,
+      "rescue": 0.025451626892900144
+     }
+    }
+   }
+  },
+  "three measures, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015120288037515393,
+      "net": 0.0328676877073198,
+      "rescue": 0.02087500668503828
+     },
+     "everyday": {
+      "capture": 0.01465912432250832,
+      "net": 0.028750361978089337,
+      "rescue": 0.01683897333751356
+     },
+     "names": {
+      "capture": 0.014180367769644457,
+      "net": 0.022645725459415712,
+      "rescue": 0.011609660239205101
+     },
+     "random": {
+      "capture": 0.01702272590740079,
+      "net": 0.028211388085402085,
+      "rescue": 0.014270206457349784
+     },
+     "unseen": {
+      "capture": 0.01754846323322855,
+      "net": 0.03796272120888253,
+      "rescue": 0.02537604632648009
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05384949073603578,
+      "net": 0.07130023525284353,
+      "rescue": 0.03341787911393081
+     },
+     "everyday": {
+      "capture": 0.04106187720754483,
+      "net": 0.05682886744949612,
+      "rescue": 0.033654355810747764
+     },
+     "names": {
+      "capture": 0.04073830639168709,
+      "net": 0.0516943342723406,
+      "rescue": 0.02881585375336514
+     },
+     "random": {
+      "capture": 0.04601835024066248,
+      "net": 0.0510286026155426,
+      "rescue": 0.019619018314678785
+     },
+     "unseen": {
+      "capture": 0.038544199734934365,
+      "net": 0.078743938522465,
+      "rescue": 0.05699328481870582
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.05588373993945059,
+      "net": 0.13438212971902758,
+      "rescue": 0.07849838977957699
+     },
+     "everyday": {
+      "capture": 0.011951769916490483,
+      "net": 0.015706614147371276,
+      "rescue": 0.007015887953779221
+     },
+     "names": {
+      "capture": 0.02998404322436517,
+      "net": 0.0733372506174778,
+      "rescue": 0.04352927450859868
+     },
+     "random": {
+      "capture": 0.05425197760921995,
+      "net": 0.12980812160411004,
+      "rescue": 0.07555614399489013
+     },
+     "unseen": {
+      "capture": 0.02837816924305934,
+      "net": 0.07361092117299048,
+      "rescue": 0.04566715927415162
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10298596438786045,
+      "net": 0.1692058068826421,
+      "rescue": 0.07073139481757149
+     },
+     "everyday": {
+      "capture": 0.03372517525288684,
+      "net": 0.04085584847682412,
+      "rescue": 0.028754028385155294
+     },
+     "names": {
+      "capture": 0.04428364661527495,
+      "net": 0.06875093558789716,
+      "rescue": 0.03561739294981003
+     },
+     "random": {
+      "capture": 0.10048390632238256,
+      "net": 0.1602473337221673,
+      "rescue": 0.06526508865330934
+     },
+     "unseen": {
+      "capture": 0.028927563157096395,
+      "net": 0.0479767967381832,
+      "rescue": 0.02809182498682083
+     }
+    }
+   }
+  },
+  "three measures, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.019278915678347733,
+      "net": 0.027621286111903093,
+      "rescue": 0.011415770667415979
+     },
+     "everyday": {
+      "capture": 0.02019912207065268,
+      "net": 0.034531424469097835,
+      "rescue": 0.01571457922386463
+     },
+     "names": {
+      "capture": 0.01838628002791058,
+      "net": 0.032203182564845625,
+      "rescue": 0.016194248260085593
+     },
+     "random": {
+      "capture": 0.015813726889048304,
+      "net": 0.019608114388904075,
+      "rescue": 0.008733492723992878
+     },
+     "unseen": {
+      "capture": 0.015089924601563337,
+      "net": 0.03623758365416065,
+      "rescue": 0.02246844522524259
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.044825954628720945,
+      "net": 0.05321732572081178,
+      "rescue": 0.020254001801252537
+     },
+     "everyday": {
+      "capture": 0.042749646411303695,
+      "net": 0.07485822716829621,
+      "rescue": 0.03774958387717563
+     },
+     "names": {
+      "capture": 0.03944697039837261,
+      "net": 0.05755032126144748,
+      "rescue": 0.02536519192189422
+     },
+     "random": {
+      "capture": 0.04777364053807289,
+      "net": 0.06295968863282281,
+      "rescue": 0.02532248474370857
+     },
+     "unseen": {
+      "capture": 0.06013326737940183,
+      "net": 0.1109345789851728,
+      "rescue": 0.052751732666411255
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.13632676575333,
+      "net": 0.25093760934022685,
+      "rescue": 0.11461084358689681
+     },
+     "everyday": {
+      "capture": 0.012424394923607782,
+      "net": 0.01804313305092458,
+      "rescue": 0.007042597990435233
+     },
+     "names": {
+      "capture": 0.04403612535695887,
+      "net": 0.09129334371583299,
+      "rescue": 0.0473011387338322
+     },
+     "random": {
+      "capture": 0.12653194888872615,
+      "net": 0.2325260955801743,
+      "rescue": 0.10599414669144815
+     },
+     "unseen": {
+      "capture": 0.026967977707526902,
+      "net": 0.06262960159201521,
+      "rescue": 0.03652458202676626
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.12082989787517581,
+      "net": 0.18684341267218962,
+      "rescue": 0.06860768480834474
+     },
+     "everyday": {
+      "capture": 0.0282809199663553,
+      "net": 0.045674769687070155,
+      "rescue": 0.023846935230798557
+     },
+     "names": {
+      "capture": 0.03579396914081711,
+      "net": 0.06674349457705789,
+      "rescue": 0.03802845610671621
+     },
+     "random": {
+      "capture": 0.10288557649897427,
+      "net": 0.17183152695300324,
+      "rescue": 0.07259996505668177
+     },
+     "unseen": {
+      "capture": 0.024000322186689002,
+      "net": 0.03550959147872626,
+      "rescue": 0.024684473438243777
+     }
+    }
+   }
+  },
+  "three measures, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015412982916745947,
+      "net": 0.027096646064258875,
+      "rescue": 0.015597193164771476
+     },
+     "everyday": {
+      "capture": 0.015023361983610678,
+      "net": 0.027626538098889437,
+      "rescue": 0.014779525448907501
+     },
+     "names": {
+      "capture": 0.015524803457124377,
+      "net": 0.02449549571300148,
+      "rescue": 0.01122071999401724
+     },
+     "random": {
+      "capture": 0.014190070147834874,
+      "net": 0.02627668276622362,
+      "rescue": 0.014115862304964146
+     },
+     "unseen": {
+      "capture": 0.015437875146974958,
+      "net": 0.037548047374383775,
+      "rescue": 0.02439777942632969
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04267283248582062,
+      "net": 0.0541910969618156,
+      "rescue": 0.021211276068404894
+     },
+     "everyday": {
+      "capture": 0.04087519446989499,
+      "net": 0.07232189229116698,
+      "rescue": 0.03747112878316733
+     },
+     "names": {
+      "capture": 0.03759590604289534,
+      "net": 0.05565052325748339,
+      "rescue": 0.025847358047547054
+     },
+     "random": {
+      "capture": 0.043444657815085296,
+      "net": 0.057345238085791145,
+      "rescue": 0.02398046020012962
+     },
+     "unseen": {
+      "capture": 0.06109839296648545,
+      "net": 0.11384208933811193,
+      "rescue": 0.05462694564011113
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.029051598163064442,
+      "net": 0.08791548719642836,
+      "rescue": 0.06024617557442369
+     },
+     "everyday": {
+      "capture": 0.01302420163430271,
+      "net": 0.018410832775555806,
+      "rescue": 0.006766275503047965
+     },
+     "names": {
+      "capture": 0.025492597079247732,
+      "net": 0.0634234314545605,
+      "rescue": 0.038399391416967736
+     },
+     "random": {
+      "capture": 0.03256876500523502,
+      "net": 0.09059492321958902,
+      "rescue": 0.059566387363806546
+     },
+     "unseen": {
+      "capture": 0.021053305312671793,
+      "net": 0.04795866024876957,
+      "rescue": 0.027553830717082024
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10105393169556372,
+      "net": 0.15316948893164353,
+      "rescue": 0.055464639808544505
+     },
+     "everyday": {
+      "capture": 0.0292858508771769,
+      "net": 0.04577052708538145,
+      "rescue": 0.02386496616941011
+     },
+     "names": {
+      "capture": 0.03542248216497904,
+      "net": 0.06383237230246913,
+      "rescue": 0.035961725111746654
+     },
+     "random": {
+      "capture": 0.09050445128065615,
+      "net": 0.14800457146018453,
+      "rescue": 0.06195779374157411
+     },
+     "unseen": {
+      "capture": 0.02197166655588701,
+      "net": 0.03501835747448887,
+      "rescue": 0.026599498594900763
+     }
+    }
+   }
+  },
+  "three measures, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.018236936346719544,
+      "net": 0.025883021100596298,
+      "rescue": 0.011120274385660656
+     },
+     "everyday": {
+      "capture": 0.019981100388670382,
+      "net": 0.03452133120575308,
+      "rescue": 0.015637696695605104
+     },
+     "names": {
+      "capture": 0.017203503436873633,
+      "net": 0.029242824148491792,
+      "rescue": 0.01466115235957775
+     },
+     "random": {
+      "capture": 0.016357253027007596,
+      "net": 0.020080034765506224,
+      "rescue": 0.008221862141548058
+     },
+     "unseen": {
+      "capture": 0.015002173391528453,
+      "net": 0.03596696565972649,
+      "rescue": 0.02198795336115995
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04824257178980143,
+      "net": 0.05907476577061476,
+      "rescue": 0.020611126214405973
+     },
+     "everyday": {
+      "capture": 0.04054363501802683,
+      "net": 0.06746835691332427,
+      "rescue": 0.03343356603969888
+     },
+     "names": {
+      "capture": 0.037374826370522356,
+      "net": 0.05367919359649665,
+      "rescue": 0.023887060483535977
+     },
+     "random": {
+      "capture": 0.045826455846956694,
+      "net": 0.06318237667515385,
+      "rescue": 0.027829016760265037
+     },
+     "unseen": {
+      "capture": 0.04774988460536467,
+      "net": 0.09268206138760385,
+      "rescue": 0.048085769110990884
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.12458995670789139,
+      "net": 0.2287003523330409,
+      "rescue": 0.10411039562514952
+     },
+     "everyday": {
+      "capture": 0.012073471105551098,
+      "net": 0.01722035239749317,
+      "rescue": 0.0066106548247459925
+     },
+     "names": {
+      "capture": 0.037498519554259986,
+      "net": 0.08061904363635146,
+      "rescue": 0.043203063284482694
+     },
+     "random": {
+      "capture": 0.11489519090242273,
+      "net": 0.21107924186737598,
+      "rescue": 0.09618405096495324
+     },
+     "unseen": {
+      "capture": 0.02428653836260606,
+      "net": 0.05310478795748187,
+      "rescue": 0.030038943506119065
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11285125240938182,
+      "net": 0.18443930117158863,
+      "rescue": 0.07393532902636674
+     },
+     "everyday": {
+      "capture": 0.027324812725389936,
+      "net": 0.043736229039788334,
+      "rescue": 0.022965084264193844
+     },
+     "names": {
+      "capture": 0.032969651006171156,
+      "net": 0.06806698351338804,
+      "rescue": 0.04280714544507161
+     },
+     "random": {
+      "capture": 0.09475498062881,
+      "net": 0.1699995158834353,
+      "rescue": 0.07832007333694009
+     },
+     "unseen": {
+      "capture": 0.024873420586650107,
+      "net": 0.04109636509460944,
+      "rescue": 0.02688411369539946
+     }
+    }
+   }
+  },
+  "three measures, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.01470106711073511,
+      "net": 0.02656264332194021,
+      "rescue": 0.015575711712522389
+     },
+     "everyday": {
+      "capture": 0.015384871370643873,
+      "net": 0.02871169623487102,
+      "rescue": 0.01503817037357459
+     },
+     "names": {
+      "capture": 0.014457390669187683,
+      "net": 0.022461644091211753,
+      "rescue": 0.010602105324838457
+     },
+     "random": {
+      "capture": 0.013557060045467036,
+      "net": 0.02458125997472613,
+      "rescue": 0.013811086597466746
+     },
+     "unseen": {
+      "capture": 0.01657071442837941,
+      "net": 0.03899483445227413,
+      "rescue": 0.02436603234759032
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.04400501403439466,
+      "net": 0.05540809215125426,
+      "rescue": 0.02149863306775076
+     },
+     "everyday": {
+      "capture": 0.03844959364144506,
+      "net": 0.0638735411701954,
+      "rescue": 0.03229774915015637
+     },
+     "names": {
+      "capture": 0.035728975075568596,
+      "net": 0.05149734851532513,
+      "rescue": 0.024060947358895374
+     },
+     "random": {
+      "capture": 0.043583132286849346,
+      "net": 0.05978308327132547,
+      "rescue": 0.026478495592533315
+     },
+     "unseen": {
+      "capture": 0.04876087883288651,
+      "net": 0.09379494649165282,
+      "rescue": 0.04826071607475461
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.0385826800360172,
+      "net": 0.10199960478856099,
+      "rescue": 0.06363649705223626
+     },
+     "everyday": {
+      "capture": 0.012536105811476466,
+      "net": 0.017938226934794986,
+      "rescue": 0.006748520591274756
+     },
+     "names": {
+      "capture": 0.02547792204793036,
+      "net": 0.06261651105927378,
+      "rescue": 0.03755660242666563
+     },
+     "random": {
+      "capture": 0.04119159130585263,
+      "net": 0.1024087875531239,
+      "rescue": 0.0620886172816488
+     },
+     "unseen": {
+      "capture": 0.019887201979429458,
+      "net": 0.04430971889303053,
+      "rescue": 0.025219031752395128
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.09829681757243738,
+      "net": 0.1611681846402452,
+      "rescue": 0.06527843468716293
+     },
+     "everyday": {
+      "capture": 0.027876161871758676,
+      "net": 0.043431118428087515,
+      "rescue": 0.02276646512642808
+     },
+     "names": {
+      "capture": 0.033039963150725646,
+      "net": 0.06777138477673969,
+      "rescue": 0.04214365547590957
+     },
+     "random": {
+      "capture": 0.08599406900505227,
+      "net": 0.15481004237299803,
+      "rescue": 0.07200902181243224
+     },
+     "unseen": {
+      "capture": 0.02420989612543009,
+      "net": 0.03984603001067841,
+      "rescue": 0.02693188152530123
+     }
+    }
+   }
+  },
+  "three measures, squares, letters": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015803681317899783,
+      "net": 0.020061996477509496,
+      "rescue": 0.008931259382551274
+     },
+     "everyday": {
+      "capture": 0.019309285398104874,
+      "net": 0.03243855010868465,
+      "rescue": 0.014042491438734681
+     },
+     "names": {
+      "capture": 0.0165722611284747,
+      "net": 0.02896417547588247,
+      "rescue": 0.014955396302197919
+     },
+     "random": {
+      "capture": 0.015177162459780316,
+      "net": 0.018348866062704423,
+      "rescue": 0.00889601034765351
+     },
+     "unseen": {
+      "capture": 0.014360609366062833,
+      "net": 0.041566558047999594,
+      "rescue": 0.03128192930366597
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05739482054125771,
+      "net": 0.07732788835171989,
+      "rescue": 0.027201389899123424
+     },
+     "everyday": {
+      "capture": 0.03670886555305051,
+      "net": 0.05851452106071057,
+      "rescue": 0.027922846918411015
+     },
+     "names": {
+      "capture": 0.039570342117956195,
+      "net": 0.057195230047223135,
+      "rescue": 0.024529546862201778
+     },
+     "random": {
+      "capture": 0.040496020487049846,
+      "net": 0.04995030187812533,
+      "rescue": 0.021126604183191535
+     },
+     "unseen": {
+      "capture": 0.04705802243538468,
+      "net": 0.1016367521050446,
+      "rescue": 0.061139481020338275
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.15288710197712418,
+      "net": 0.27983745929888165,
+      "rescue": 0.12695035732175747
+     },
+     "everyday": {
+      "capture": 0.00965462604502135,
+      "net": 0.013531030331749324,
+      "rescue": 0.005849217312183624
+     },
+     "names": {
+      "capture": 0.0566913402070254,
+      "net": 0.11237497845304655,
+      "rescue": 0.055683638246021114
+     },
+     "random": {
+      "capture": 0.13829321176389434,
+      "net": 0.2607021127106157,
+      "rescue": 0.12240890094672141
+     },
+     "unseen": {
+      "capture": 0.02358708520754637,
+      "net": 0.05595821030083646,
+      "rescue": 0.03369183662800353
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11620578951797338,
+      "net": 0.1812926017962165,
+      "rescue": 0.06827996899322386
+     },
+     "everyday": {
+      "capture": 0.025752861053434294,
+      "net": 0.04091080285201279,
+      "rescue": 0.02175023377707043
+     },
+     "names": {
+      "capture": 0.03900474391970275,
+      "net": 0.06645702200552064,
+      "rescue": 0.037501188132690697
+     },
+     "random": {
+      "capture": 0.09950436499146886,
+      "net": 0.16217897625447503,
+      "rescue": 0.06677897971479493
+     },
+     "unseen": {
+      "capture": 0.02981703447329647,
+      "net": 0.056551781564636236,
+      "rescue": 0.03590281757923547
+     }
+    }
+   }
+  },
+  "three measures, squares, letters, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.014761775088634809,
+      "net": 0.028276361125826356,
+      "rescue": 0.016700022151658337
+     },
+     "everyday": {
+      "capture": 0.013960111409170334,
+      "net": 0.025704204779960712,
+      "rescue": 0.013426095166317164
+     },
+     "names": {
+      "capture": 0.014591708839020745,
+      "net": 0.02496390732082626,
+      "rescue": 0.012399090938046713
+     },
+     "random": {
+      "capture": 0.01570398347040234,
+      "net": 0.02739789098871407,
+      "rescue": 0.014107559302847763
+     },
+     "unseen": {
+      "capture": 0.016693752967592144,
+      "net": 0.043154359904854764,
+      "rescue": 0.033712011356155334
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05586923052721685,
+      "net": 0.07674765015856425,
+      "rescue": 0.027662591216446722
+     },
+     "everyday": {
+      "capture": 0.03542288893965789,
+      "net": 0.05737726659700064,
+      "rescue": 0.028426250784642275
+     },
+     "names": {
+      "capture": 0.036750565942762735,
+      "net": 0.05271958981164763,
+      "rescue": 0.02422616463410455
+     },
+     "random": {
+      "capture": 0.04009236419875311,
+      "net": 0.05148135490190194,
+      "rescue": 0.02265527064338176
+     },
+     "unseen": {
+      "capture": 0.04256082642200024,
+      "net": 0.09075294411216078,
+      "rescue": 0.054703542368639606
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06276187661003507,
+      "net": 0.1419329161186409,
+      "rescue": 0.07917103950860584
+     },
+     "everyday": {
+      "capture": 0.011551241851655167,
+      "net": 0.016115268363339753,
+      "rescue": 0.006288506886789589
+     },
+     "names": {
+      "capture": 0.03223435711628569,
+      "net": 0.07586256963974443,
+      "rescue": 0.043743991500830304
+     },
+     "random": {
+      "capture": 0.0601087397150381,
+      "net": 0.13697326263417778,
+      "rescue": 0.07686452291913969
+     },
+     "unseen": {
+      "capture": 0.03046046378613306,
+      "net": 0.07575235636745843,
+      "rescue": 0.0454202123193495
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10663987858860564,
+      "net": 0.16625341423894918,
+      "rescue": 0.06335270975636209
+     },
+     "everyday": {
+      "capture": 0.026270633520798115,
+      "net": 0.040786603885807876,
+      "rescue": 0.02153028914793139
+     },
+     "names": {
+      "capture": 0.03774689705937711,
+      "net": 0.06431815526311369,
+      "rescue": 0.03678245554999725
+     },
+     "random": {
+      "capture": 0.09433947836376125,
+      "net": 0.14870326063112702,
+      "rescue": 0.05916673047086725
+     },
+     "unseen": {
+      "capture": 0.029220467580983105,
+      "net": 0.05493430738544656,
+      "rescue": 0.03439584116696927
+     }
+    }
+   }
+  },
+  "three measures, squares, share": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015401425216896535,
+      "net": 0.01993076578657499,
+      "rescue": 0.00880460046321025
+     },
+     "everyday": {
+      "capture": 0.02022170759726345,
+      "net": 0.03533991141308406,
+      "rescue": 0.01588584860025762
+     },
+     "names": {
+      "capture": 0.015637829241834687,
+      "net": 0.027053527790674013,
+      "rescue": 0.014404767861407642
+     },
+     "random": {
+      "capture": 0.01503927137698412,
+      "net": 0.018104399250940453,
+      "rescue": 0.008709020221926747
+     },
+     "unseen": {
+      "capture": 0.013290362123171626,
+      "net": 0.02297735659051277,
+      "rescue": 0.01495336307050223
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05434513562453294,
+      "net": 0.07270716825014577,
+      "rescue": 0.026311599290422778
+     },
+     "everyday": {
+      "capture": 0.042661857998076154,
+      "net": 0.07382421393766166,
+      "rescue": 0.03665106626457973
+     },
+     "names": {
+      "capture": 0.03966315099353654,
+      "net": 0.057560847232197045,
+      "rescue": 0.024259425412643493
+     },
+     "random": {
+      "capture": 0.041028936843899855,
+      "net": 0.05108248612514081,
+      "rescue": 0.021442034900499098
+     },
+     "unseen": {
+      "capture": 0.04623440204976622,
+      "net": 0.08382665078941408,
+      "rescue": 0.041717625681825965
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.1589931827142151,
+      "net": 0.29790288279482924,
+      "rescue": 0.13890970008061415
+     },
+     "everyday": {
+      "capture": 0.00926652289917239,
+      "net": 0.01359322601954182,
+      "rescue": 0.005984487050920314
+     },
+     "names": {
+      "capture": 0.052405402167312036,
+      "net": 0.10102972877569943,
+      "rescue": 0.050217492451038064
+     },
+     "random": {
+      "capture": 0.14178843591710855,
+      "net": 0.26919055279149245,
+      "rescue": 0.12759771236385253
+     },
+     "unseen": {
+      "capture": 0.03620876148405815,
+      "net": 0.05839888403880568,
+      "rescue": 0.024093073268751028
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.11592338630678141,
+      "net": 0.17708436418096873,
+      "rescue": 0.06439127482767708
+     },
+     "everyday": {
+      "capture": 0.024754468892409315,
+      "net": 0.04282815485209937,
+      "rescue": 0.023822951143867687
+     },
+     "names": {
+      "capture": 0.033749870241999734,
+      "net": 0.06362038780521256,
+      "rescue": 0.04064275302549036
+     },
+     "random": {
+      "capture": 0.09759787480635634,
+      "net": 0.15952424583024608,
+      "rescue": 0.06624329426934397
+     },
+     "unseen": {
+      "capture": 0.02278586230180184,
+      "net": 0.06672266415125848,
+      "rescue": 0.05443001064531174
+     }
+    }
+   }
+  },
+  "three measures, squares, share, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013284834409751442,
+      "net": 0.02541445465739195,
+      "rescue": 0.01560643461568583
+     },
+     "everyday": {
+      "capture": 0.015277394928108581,
+      "net": 0.02877559844284217,
+      "rescue": 0.01499438017891699
+     },
+     "names": {
+      "capture": 0.01326148896547616,
+      "net": 0.021825403336521648,
+      "rescue": 0.0108739082337743
+     },
+     "random": {
+      "capture": 0.014354737173254762,
+      "net": 0.025062023011332427,
+      "rescue": 0.013427394727575405
+     },
+     "unseen": {
+      "capture": 0.013492387438571524,
+      "net": 0.02978937487337805,
+      "rescue": 0.02049765709409691
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05333087473912897,
+      "net": 0.07204789484789008,
+      "rescue": 0.026623483096922723
+     },
+     "everyday": {
+      "capture": 0.037475175339261764,
+      "net": 0.0635032202077237,
+      "rescue": 0.032350772718326724
+     },
+     "names": {
+      "capture": 0.03642530002975031,
+      "net": 0.053002532605375186,
+      "rescue": 0.02377734689666809
+     },
+     "random": {
+      "capture": 0.03870015656412444,
+      "net": 0.04979606924909946,
+      "rescue": 0.02241469000955297
+     },
+     "unseen": {
+      "capture": 0.040642388225625256,
+      "net": 0.07460973978580131,
+      "rescue": 0.0393949015366906
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.06641416579817859,
+      "net": 0.14791188939089378,
+      "rescue": 0.08149772359271519
+     },
+     "everyday": {
+      "capture": 0.011346933594045336,
+      "net": 0.015531009170938626,
+      "rescue": 0.006009537093754326
+     },
+     "names": {
+      "capture": 0.031120364585118427,
+      "net": 0.07283244756167899,
+      "rescue": 0.04181054419746461
+     },
+     "random": {
+      "capture": 0.060285035923216795,
+      "net": 0.13659061868356084,
+      "rescue": 0.07630558276034403
+     },
+     "unseen": {
+      "capture": 0.029917411989831205,
+      "net": 0.06599409902845457,
+      "rescue": 0.036446837085925776
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.10329111220243559,
+      "net": 0.15823552875317912,
+      "rescue": 0.05856179711871564
+     },
+     "everyday": {
+      "capture": 0.0256549069530632,
+      "net": 0.043865710363682336,
+      "rescue": 0.024603113079447767
+     },
+     "names": {
+      "capture": 0.03306724693637501,
+      "net": 0.06328756162129347,
+      "rescue": 0.04021495560487516
+     },
+     "random": {
+      "capture": 0.088290169643181,
+      "net": 0.14095972068214235,
+      "rescue": 0.05716122939737203
+     },
+     "unseen": {
+      "capture": 0.024097266408338695,
+      "net": 0.07306327474663299,
+      "rescue": 0.055947462906349214
+     }
+    }
+   }
+  },
+  "three measures, squares, share, weighted": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.015521315367183283,
+      "net": 0.019686573497174474,
+      "rescue": 0.009014851534059887
+     },
+     "everyday": {
+      "capture": 0.020177026212841082,
+      "net": 0.03516534439788524,
+      "rescue": 0.01572014404189681
+     },
+     "names": {
+      "capture": 0.01604145223215511,
+      "net": 0.028133432087087445,
+      "rescue": 0.014975667894760476
+     },
+     "random": {
+      "capture": 0.015038990436552312,
+      "net": 0.017800516849308282,
+      "rescue": 0.007953144976922503
+     },
+     "unseen": {
+      "capture": 0.012822876602630812,
+      "net": 0.023113213189267,
+      "rescue": 0.015451471430940288
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05452707331764562,
+      "net": 0.07213628227870493,
+      "rescue": 0.02587121854687455
+     },
+     "everyday": {
+      "capture": 0.038070849853742504,
+      "net": 0.06345473421358092,
+      "rescue": 0.03181163250934077
+     },
+     "names": {
+      "capture": 0.038308906234253016,
+      "net": 0.05543503265346391,
+      "rescue": 0.023859032139574445
+     },
+     "random": {
+      "capture": 0.042086470412564705,
+      "net": 0.05294555020701476,
+      "rescue": 0.02218807101047096
+     },
+     "unseen": {
+      "capture": 0.03934737774468455,
+      "net": 0.06760899210117702,
+      "rescue": 0.03528992481912502
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.1581051958722338,
+      "net": 0.29283081424929147,
+      "rescue": 0.13472561837705765
+     },
+     "everyday": {
+      "capture": 0.009120877391114432,
+      "net": 0.01301216726448216,
+      "rescue": 0.005678340802209268
+     },
+     "names": {
+      "capture": 0.05033516928863553,
+      "net": 0.09844030671520537,
+      "rescue": 0.0495021967585019
+     },
+     "random": {
+      "capture": 0.14136349461446837,
+      "net": 0.2651696622525949,
+      "rescue": 0.1238495875977727
+     },
+     "unseen": {
+      "capture": 0.03151373479756664,
+      "net": 0.05237493693566103,
+      "rescue": 0.022652217299429605
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.12473894879823672,
+      "net": 0.19049844061753016,
+      "rescue": 0.07163297759723086
+     },
+     "everyday": {
+      "capture": 0.02228282009485206,
+      "net": 0.03715419793419363,
+      "rescue": 0.021783125024364632
+     },
+     "names": {
+      "capture": 0.041946053804385694,
+      "net": 0.06752392759973286,
+      "rescue": 0.04103544771756479
+     },
+     "random": {
+      "capture": 0.10874401817528162,
+      "net": 0.17363701209546437,
+      "rescue": 0.07375459014830112
+     },
+     "unseen": {
+      "capture": 0.02944518444316359,
+      "net": 0.03621255642407046,
+      "rescue": 0.033319705262240235
+     }
+    }
+   }
+  },
+  "three measures, squares, share, weighted, finer EEG": {
+   "misfit_seen": {
+    "averages": {
+     "digits": {
+      "capture": 0.013467740326621054,
+      "net": 0.025228242195451812,
+      "rescue": 0.015244995801094357
+     },
+     "everyday": {
+      "capture": 0.01508629480091525,
+      "net": 0.028565656725062567,
+      "rescue": 0.014900280392514238
+     },
+     "names": {
+      "capture": 0.013381302793108762,
+      "net": 0.021883513237614526,
+      "rescue": 0.010937921935558172
+     },
+     "random": {
+      "capture": 0.013924351394245759,
+      "net": 0.024581966453720985,
+      "rescue": 0.013369562624770409
+     },
+     "unseen": {
+      "capture": 0.013434532340963973,
+      "net": 0.030987778964658798,
+      "rescue": 0.022376868300255714
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.05287835845880632,
+      "net": 0.07201075584043036,
+      "rescue": 0.027268505230759844
+     },
+     "everyday": {
+      "capture": 0.03529842766478725,
+      "net": 0.05853316753684567,
+      "rescue": 0.030023969417822875
+     },
+     "names": {
+      "capture": 0.036345057260747785,
+      "net": 0.05318878006674318,
+      "rescue": 0.024082425462660043
+     },
+     "random": {
+      "capture": 0.038862050369825395,
+      "net": 0.04889535824199431,
+      "rescue": 0.021672276345452365
+     },
+     "unseen": {
+      "capture": 0.0375583231487546,
+      "net": 0.06790392842511445,
+      "rescue": 0.037945521297410065
+     }
+    }
+   },
+   "text_that_fits": {
+    "averages": {
+     "digits": {
+      "capture": 0.0656929270905097,
+      "net": 0.14686520975477566,
+      "rescue": 0.08117228266426595
+     },
+     "everyday": {
+      "capture": 0.01142852691920266,
+      "net": 0.01572191075125494,
+      "rescue": 0.005996616941341904
+     },
+     "names": {
+      "capture": 0.03149299326103307,
+      "net": 0.07344919667942057,
+      "rescue": 0.04203498490896926
+     },
+     "random": {
+      "capture": 0.060936597042800834,
+      "net": 0.13753892222499897,
+      "rescue": 0.07660232518219812
+     },
+     "unseen": {
+      "capture": 0.02923475902606249,
+      "net": 0.06296770808722366,
+      "rescue": 0.03416372040148351
+     }
+    },
+    "one_person_at_a_time": {
+     "digits": {
+      "capture": 0.1087483487827198,
+      "net": 0.16894959391194259,
+      "rescue": 0.06461308046050447
+     },
+     "everyday": {
+      "capture": 0.023610442280290505,
+      "net": 0.037706564448151944,
+      "rescue": 0.02159733054753987
+     },
+     "names": {
+      "capture": 0.03822464923020305,
+      "net": 0.06553939873565716,
+      "rescue": 0.039904978643100074
+     },
+     "random": {
+      "capture": 0.09315261059899983,
+      "net": 0.14976725756328158,
+      "rescue": 0.06316516048178827
+     },
+     "unseen": {
+      "capture": 0.023775596445072336,
+      "net": 0.05114168543486123,
+      "rescue": 0.0390773227738969
+     }
+    }
+   }
+  }
+ },
+ "number_of_forms": 52,
+ "one_person": {
+  "capture": {
+   "audit": {
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": -0.0017089830720962338,
+     "ci_low": -0.00468284507137659,
+     "estimate": -0.0031104562244845674
+    },
+    "mean_error": {
+     "ci_high": 0.033056140140883365,
+     "ci_low": 0.02350872543787608,
+     "estimate": 0.028188184413752183
+    }
+   },
+   "audit_speller_eeg": {
+    "error_minus_forecast": {
+     "ci_high": 0.00468284507137659,
+     "ci_low": 0.0017089830720962331,
+     "estimate": 0.0031104562244845674
+    },
+    "mean_error": {
+     "ci_high": 0.03603589603612624,
+     "ci_low": 0.026883261297497067,
+     "estimate": 0.03129864063823675
+    }
+   },
+   "closest": {
+    "error_minus_forecast": {
+     "ci_high": 0.010168343053895428,
+     "ci_low": 0.0057556693703292965,
+     "estimate": 0.007810446567226223
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.007392780397204241,
+     "ci_low": 0.0022379723927588593,
+     "estimate": 0.004699990342741656
+    },
+    "form": "six measures, share, weighted, finer EEG",
+    "learned": "misfit_seen",
+    "mean_error": {
+     "ci_high": 0.0411177363046698,
+     "ci_low": 0.030992335034117777,
+     "estimate": 0.035998630980978406
+    }
+   },
+   "same_text_elsewhere": {
+    "error_minus_forecast": {
+     "ci_high": 0.030809375478975224,
+     "ci_low": 0.020295657713508417,
+     "estimate": 0.025381564521669828
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.027459483539027243,
+     "ci_low": 0.01713153545949351,
+     "estimate": 0.02227110829718526
+    },
+    "mean_error": {
+     "ci_high": 0.057486617675500146,
+     "ci_low": 0.049702472706367025,
+     "estimate": 0.05356974893542201
+    }
+   },
+   "six_measures": {
+    "error_minus_forecast": {
+     "ci_high": 0.019083865403383533,
+     "ci_low": 0.013472161386327581,
+     "estimate": 0.0162036611881299
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.01537316640815777,
+     "ci_low": 0.010892992791060525,
+     "estimate": 0.013093204963645334
+    },
+    "mean_error": {
+     "ci_high": 0.04921043307891067,
+     "ci_low": 0.03941711290586497,
+     "estimate": 0.044391845601882085
+    }
+   },
+   "six_measures|misfit_seen": {
+    "error_minus_forecast": {
+     "ci_high": 0.012058196840963405,
+     "ci_low": 0.007065842313697156,
+     "estimate": 0.009383906003225743
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.009082409467377747,
+     "ci_low": 0.003735493426690527,
+     "estimate": 0.006273449778741176
+    },
+    "mean_error": {
+     "ci_high": 0.042925694893267106,
+     "ci_low": 0.03227896345508088,
+     "estimate": 0.03757209041697793
+    }
+   }
+  },
+  "net": {
+   "audit": {
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": -0.0038129786636870804,
+     "ci_low": -0.007093374695470486,
+     "estimate": -0.005354311276780391
+    },
+    "mean_error": {
+     "ci_high": 0.04689716482050791,
+     "ci_low": 0.03457510123045148,
+     "estimate": 0.040480236169272835
+    }
+   },
+   "audit_speller_eeg": {
+    "error_minus_forecast": {
+     "ci_high": 0.007093374695470485,
+     "ci_low": 0.00381297866368708,
+     "estimate": 0.005354311276780391
+    },
+    "mean_error": {
+     "ci_high": 0.052421283740111645,
+     "ci_low": 0.039746567963852446,
+     "estimate": 0.045834547446053225
+    }
+   },
+   "closest": {
+    "error_minus_forecast": {
+     "ci_high": 0.012407499123429502,
+     "ci_low": 0.007744223602698337,
+     "estimate": 0.010131833171870483
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.007354604791389104,
+     "ci_low": 0.0020471243251558064,
+     "estimate": 0.004777521895090092
+    },
+    "form": "six measures, squares, share, weighted, finer EEG",
+    "learned": "misfit_seen",
+    "mean_error": {
+     "ci_high": 0.056766519407195605,
+     "ci_low": 0.04448990105477687,
+     "estimate": 0.05061206934114332
+    }
+   },
+   "same_text_elsewhere": {
+    "error_minus_forecast": {
+     "ci_high": 0.017458548727277524,
+     "ci_low": 0.007546788941648961,
+     "estimate": 0.012373109403838865
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.012333894180097393,
+     "ci_low": 0.0020393269748618533,
+     "estimate": 0.0070187981270584746
+    },
+    "mean_error": {
+     "ci_high": 0.05607491198644309,
+     "ci_low": 0.04984995186373783,
+     "estimate": 0.0528533455731117
+    }
+   },
+   "six_measures": {
+    "error_minus_forecast": {
+     "ci_high": 0.022976286853434155,
+     "ci_low": 0.016178801536923304,
+     "estimate": 0.019499600466532617
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.0168251447861563,
+     "ci_low": 0.011360373690121823,
+     "estimate": 0.014145289189752226
+    },
+    "mean_error": {
+     "ci_high": 0.06623291612075076,
+     "ci_low": 0.053604596144130566,
+     "estimate": 0.05997983663580545
+    }
+   },
+   "six_measures|misfit_seen": {
+    "error_minus_forecast": {
+     "ci_high": 0.015313901559602973,
+     "ci_low": 0.009773950175534295,
+     "estimate": 0.012593692781429966
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.010126679838532278,
+     "ci_low": 0.004249209401319741,
+     "estimate": 0.007239381504649575
+    },
+    "mean_error": {
+     "ci_high": 0.05993123169532386,
+     "ci_low": 0.04605435422548984,
+     "estimate": 0.0530739289507028
+    }
+   }
+  },
+  "rescue": {
+   "audit": {
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": -0.0009258397109493302,
+     "ci_low": -0.0016841716112048369,
+     "estimate": -0.00129485761879743
+    },
+    "mean_error": {
+     "ci_high": 0.023071966191931897,
+     "ci_low": 0.016642046160579217,
+     "estimate": 0.01972745946901257
+    }
+   },
+   "audit_speller_eeg": {
+    "error_minus_forecast": {
+     "ci_high": 0.0016841716112048362,
+     "ci_low": 0.0009258397109493297,
+     "estimate": 0.00129485761879743
+    },
+    "mean_error": {
+     "ci_high": 0.024581822872436706,
+     "ci_low": 0.017638941209883175,
+     "estimate": 0.02102231708781
+    }
+   },
+   "closest": {
+    "error_minus_forecast": {
+     "ci_high": 0.005620866947494425,
+     "ci_low": 0.0026253637174657716,
+     "estimate": 0.004191921039408995
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.00452414394128038,
+     "ci_low": 0.0011179282666389236,
+     "estimate": 0.0028970634206115647
+    },
+    "form": "six measures, boosted trees, finer EEG",
+    "learned": "misfit_seen",
+    "mean_error": {
+     "ci_high": 0.02676320135454189,
+     "ci_low": 0.02111834566265567,
+     "estimate": 0.023919380508421566
+    }
+   },
+   "same_text_elsewhere": {
+    "error_minus_forecast": {
+     "ci_high": 0.012657556632973011,
+     "ci_low": 0.005247162063602679,
+     "estimate": 0.008891660777974913
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.011617362115041333,
+     "ci_low": 0.003736835186782186,
+     "estimate": 0.007596803159177483
+    },
+    "mean_error": {
+     "ci_high": 0.03134564591431184,
+     "ci_low": 0.026140209841792005,
+     "estimate": 0.028619120246987484
+    }
+   },
+   "six_measures": {
+    "error_minus_forecast": {
+     "ci_high": 0.007594316893335645,
+     "ci_low": 0.004621253469861442,
+     "estimate": 0.006074854747492836
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.006253353828151679,
+     "ci_low": 0.003334008700132974,
+     "estimate": 0.004779997128695406
+    },
+    "mean_error": {
+     "ci_high": 0.029124951261069846,
+     "ci_low": 0.02244877159566727,
+     "estimate": 0.025802314216505407
+    }
+   },
+   "six_measures|misfit_seen": {
+    "error_minus_forecast": {
+     "ci_high": 0.006214124139773707,
+     "ci_low": 0.003577350435037761,
+     "estimate": 0.004943986757077322
+    },
+    "error_minus_forecast_speller_eeg": {
+     "ci_high": 0.005109106142493253,
+     "ci_low": 0.002111006866591638,
+     "estimate": 0.003649129138279892
+    },
+    "mean_error": {
+     "ci_high": 0.02797829812304263,
+     "ci_low": 0.02131266031051701,
+     "estimate": 0.024671446226089893
+    }
+   }
+  }
+ },
+ "participants": 47,
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "settings": {
+  "digits": "digits|ngram",
+  "everyday": "other_people",
+  "names": "names|ngram",
+  "random": "random|ngram",
+  "unseen": "unseen_models"
+ },
+ "used": "six measures, share, weighted"
+}

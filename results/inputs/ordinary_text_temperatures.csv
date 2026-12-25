@@ -1,0 +1,7 @@
+model,temperature,letters,bits_as_given,bits_at_the_temperature
+ngram5,1.0471,20592,2.25747,2.25567
+ngram5_kn,1.13127,20592,2.35374,2.34511
+ngram5_wiki_kn,1.14102,20592,2.53967,2.52854
+gpt2,1.97346,20592,4.46759,3.80391
+Qwen/Qwen2.5-14B,1.86795,20592,4.04082,3.4691
+Qwen/Qwen2.5-32B,1.80794,20592,3.9274,3.41558

@@ -2,7 +2,7 @@
 
 Analysis code, tests and derived results for the study *Quantifying Language Model Influence in Brain-Computer Interface Communication for Amyotrophic Lateral Sclerosis*.
 
-The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, uses it to set the weight of the language model and to tell text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
+The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, forecasts from the same two sources how many letters the language model corrected and how many it overturned, sets the weight of the language model, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
 
 ## What is measured
 
@@ -15,6 +15,7 @@ For every copy-spelled selection the neural posterior over the 36-symbol grid is
 | Unique-model fraction | Averaged over many selections, how much of the information that only one of the two sources supplied came from the language model? It equals 1 minus pooled NCF and is read without knowing the target characters. |
 | Phantom agreement | How often did fusion emit the target character when neural evidence alone would have selected another? |
 | Prior capture | How often did the prior overturn a correct neural choice? |
+| Forecast of corrected and overturned letters | How many letters did the language model correct, and how many did it overturn, read without knowing the target characters? |
 
 Priors range from a uniform null and character 5-grams to 21 neural language models across 11 architecture families.
 
@@ -30,7 +31,7 @@ No recordings are redistributed here. Download them from their sources:
 | Speech interface of one man with ALS (cued sentences and his own ratings) | Dryad, doi:10.5061/dryad.dncjsxm85 | CC0 |
 | Conversational test sentences and first names for the replay | `scripts/fetch_replay_corpora.sh` downloads them and records each licence | CC BY 4.0, CC0 |
 
-`results/inputs/als_typed_answers.tsv` holds sentences typed by a person with ALS, transcribed from a figure of Pandarinath et al., eLife 2017;6:e18554 (CC0). `copy_phrase_series.csv`, `speech_cued_sentences.csv` and `speech_home_ratings.csv` in the same folder hold counts read from the two CC0 sources above; they contain no sentences.
+`results/inputs/als_typed_answers.tsv` holds sentences typed by a person with ALS, transcribed from a figure of Pandarinath et al., eLife 2017;6:e18554 (CC0). `copy_phrase_series.csv`, `speech_cued_sentences.csv` and `speech_home_ratings.csv` in the same folder hold counts read from the two CC0 sources above; they contain no sentences. `ordinary_text_temperatures.csv` holds the language models' temperatures fitted on everyday messages, and `corrected_texts.csv` the texts of the simulated speller with a language model's version of each.
 
 ## Layout
 
@@ -60,8 +61,10 @@ Run from the repository root. Each script's module docstring describes its input
 | Rebuilt decoders against the archived online choices | `decoder_validity.py`, `decoder_ladder.py`, `reconstruction_validity.py`, `online_comparison.py`, `event_audit.py`, `phantom_audit.py`, `decision_changes.py`, `agreement_subsets.py`, `evidence_matched_fidelity.py`, `archived_choice_share.py` |
 | NCF beside simpler measures | `measure_comparison.py`, `ncf_measurement.py`, `ncf_identifiability.py`, `ncf_counterfactual.py`, `ncf_intervention.py`, `ncf_robustness_tempered.py`, `ncf_headlines.py`, `strict_measure_comparison.py`, `strict_ncf_intervention.py` |
 | Source ledger | `source_ledger.py`, `natural_experiments.py`, `information_account.py`, `probability_floor.py` |
+| Forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py` (in this order) |
+| Calibration from the setup of a session | `calibration_phase.py`, `ordinary_text.py`, `calibration_sources.py` |
 | Weight of the language model set from the ledger | `share_level.py`, `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py`, `unseen_models.py`, `message_divisions.py` |
-| Text typed without attention | `patient_in_loop.py` |
+| Text typed without attention, also after a language model has rewritten it | `patient_in_loop.py`, `corrected_text.py` |
 | Online records of errors in use | `copy_phrase_runs.py`, `speech_interface.py` |
 | Messages unknown to the language model | `hidden_message.py` |
 | Stopping rules and confirmation | `dynamic_stopping.py`, `stopping_arms.py`, `stopping_rules_audit.py`, `no_attention_outputs.py`, `confirmation_time.py`, `veto_by_decoder.py` |
@@ -73,7 +76,7 @@ Run from the repository root. Each script's module docstring describes its input
 
 Scoring the larger language models needs a GPU; `remote/score_contexts.py` scores a list of contexts on a GPU host, and `score_emitted_context_o2.sbatch` is a Slurm template for the emitted-context analysis.
 
-The scripts in the two rows on messages and weights, and `patient_in_loop.py`, read stored evidence of the further cohorts from `output/als_cohorts/` (made by `build_als_cohorts.py`) and next-character distributions of GPT-2 and the Qwen2.5 models from `output/neural_texts/`. A text that is not yet stored there is scored on the machine given with `--host`, which `hidden_message.py`, `share_level.py` and `patient_in_loop.py` accept. `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py` and `message_divisions.py` only read what is stored, so run `share_level.py` with `--neural` first.
+The scripts in the two rows on messages and weights, and `patient_in_loop.py`, read stored evidence of the further cohorts from `output/als_cohorts/` (made by `build_als_cohorts.py`) and next-character distributions of GPT-2 and the Qwen2.5 models from `output/neural_texts/`. A text that is not yet stored there is scored on the machine given with `--host`, which `hidden_message.py`, `share_level.py`, `patient_in_loop.py`, `ordinary_text.py` and `corrected_text.py` accept. `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py` and `message_divisions.py` only read what is stored, so run `share_level.py` with `--neural` first.
 
 ## Requirements
 
@@ -95,7 +98,7 @@ Five test files (`test_decoder.py`, `test_flashes.py`, `test_neural_posterior.py
 
 The statistics reported in the manuscript and its supplement are in `results/digests/`, one file per analysis.
 
-Most result files record the commit and the SHA-256 of the code that produced them, and the SHA-256 of the result files they read. Comments, messages and local file paths were edited for this release, and no number changed. The recorded commits and code fingerprints therefore refer to the versions that ran; the fingerprints of result files refer to the files published here. `strict_nesting_digest.json` sets the `*_strict_digest.json` files beside their counterparts for the values the paper quotes; its script reads the manuscript source and is not included.
+Most result files record the commit and the SHA-256 of the code that produced them, and the SHA-256 of the result files they read. Comments, messages and local file paths were edited for this release, and no number changed. The recorded commits and code fingerprints therefore refer to the versions that ran; the fingerprints of result files refer to the files published here. `dynamic_stopping_digest.json` holds nine stopping rules; the script also replays two more (P5 and P6), so a new run has more rows and the same numbers in the stored ones. `strict_nesting_digest.json` sets the `*_strict_digest.json` files beside their counterparts for the values the paper quotes; its script reads the manuscript source and is not included.
 
 | File in `results/figures/` | Label in the paper |
 |---|---|
@@ -104,7 +107,7 @@ Most result files record the commit and the SHA-256 of the code that produced th
 | `Figure2` | Figure 3 |
 | `Figure3` | Figure 4 |
 | `Figure5` to `Figure7` | Figures 5 to 7 |
-| `eFigure1` to `eFigure15` | Supplementary Figures S1 to S15 |
+| `eFigure1` to `eFigure17` | Supplementary Figures S1 to S17 |
 
 ## Licence
 

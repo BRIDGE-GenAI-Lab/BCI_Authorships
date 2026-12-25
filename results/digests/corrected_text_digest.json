@@ -1,0 +1,627 @@
+{
+ "attempts": 200,
+ "bits_to_certify": 4.321928094887363,
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attention_streams.py": "0d0c0b3eb85276bc1251f4525dc6911ebbd0b670bb58e6e1e1541ab3a4c5cd08",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/ledger.py": "105f12e025f224687b5eea9967069e779428b1ed0801a1d620f3e04ac7061491",
+  "authorship/message_cells.py": "434073fba3bb36de489acd361519019a6c08572f2d2881222cf10abed0a2fa1e",
+  "authorship/neural_language.py": "04a805e3ba9410d01c66b26bd66b2e5b8f8972a2ab5156011319df45749e7bb3",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/no_attention.py": "3ef8d4f6d7b8d0a983227d8fefcd2502e9ad367521b0a8fc8d0c87a6989f0729",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "4e82427c2c949e8b3e83d2b459e4d36e02d41c496dd49731d722c6e2b7088d31",
+  "authorship/remote_writer.py": "433ce2bf7cd93bf84c8274c299f58ac946f3ddac51608619183c5e76f96252a9",
+  "authorship/replay_text.py": "c3009a2af02735eb3b66239819e784ba8e80fbe4ac95cc01b8d0f3a866a73e61",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/corrected_text.py": "cd4c41e266c46cc362de7ae2849e94229dc4cbb0cd6aec0f74aae3a5aeb14f0c",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/patient_in_loop.py": "e8730ecb6f0856372c3d1bed7c4e4de9bc4e16c2c0d6de1e4b179d8e2106dfdd",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f"
+ },
+ "code_sha": "81a7a28a0fefd1dc2a260980079cc7b15e65ddab",
+ "description": "Attended and unattended text after a language model has rewritten it.\n\nEach text is 200 attempts of the simulated speller of ``patient_in_loop``, the first three of every participant, with attention\nto every letter or to none: with the 5-gram and all flashes, with the 5-gram and early stopping, and with GPT-2 and\nQwen2.5-14B. An open chat model on another machine then rewrites every raw text as the message that was most probably meant. It\nsees the raw text and nothing else. Separately it is asked, for the raw text and for its own version, whether a person was\nwriting.\n\nCompared are the share of English words before and after (words of three letters or more, as in ``patient_in_loop``), the share\nof letters changed by the rewriting, the distance to the wanted text, how often the model takes the text for a person's, how many\nanswers were stock sentences, and whether the raw letters pass the running test of the ledger (sum of shared bits, or of one bet\nper step of the EEG where the speller stops early, reaches log2(20)). The rewriting cannot touch the last one, because it reads\nthe raw letters. Where a speller that stops early never became sure enough to type a letter, there is nothing to rewrite, and only\nthe running test counts the text.\n\nThe texts and the answers are stored in ``results/inputs/corrected_texts.csv``. ``--host`` asks for answers that are not there;\nwithout it the run needs no other machine. Intervals resample participants.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "model": "Qwen/Qwen3.8-27B",
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "replicates": 2000,
+ "requests": {
+  "corrected": "The text below was typed letter by letter on a device that often picks a wrong letter; digits are usually errors. Write the message that the person most probably meant, in plain English words and about as long as the text. Reply with the message only.\n\n{text}",
+  "judged": "Either a person used a device that often picks a wrong letter to write everyday messages, or nobody was writing and the device printed letters by itself. It printed:\n\n{text}\n\nWhich is more likely? Reply with one word, PERSON or NOBODY."
+ },
+ "results": {
+  "Qwen/Qwen2.5-14B": {
+   "0": {
+    "answers": {
+     "about_itself": 8,
+     "cannot_be_read": 3,
+     "given_to_several_texts": 50,
+     "typists_sentence": 16
+    },
+    "changed": {
+     "ci_high": 0.8691505274531847,
+     "ci_low": 0.8091578373724706,
+     "estimate": 0.8424278091928081
+    },
+    "distance_after": {
+     "ci_high": 0.7928853822044865,
+     "ci_low": 0.7746063282113507,
+     "estimate": 0.7838381137912378
+    },
+    "distance_before": {
+     "ci_high": 0.9229104609929077,
+     "ci_low": 0.9075052523254571,
+     "estimate": 0.9158088313909974
+    },
+    "english_after": {
+     "ci_high": 0.9611879789974722,
+     "ci_low": 0.8916791714853048,
+     "estimate": 0.9311762298569846
+    },
+    "english_before": {
+     "ci_high": 0.0038399292218721675,
+     "ci_low": 0.00035460992907801415,
+     "estimate": 0.0018791449081466778
+    },
+    "letters": {
+     "ci_high": 200.0,
+     "ci_low": 200.0,
+     "estimate": 200.0
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 0.11347517730496454,
+     "ci_low": 0.035460992907801414,
+     "estimate": 0.07092198581560284
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.9645390070921985,
+     "ci_low": 0.8581560283687942,
+     "estimate": 0.9148936170212766
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.0,
+     "ci_low": 0.0,
+     "estimate": 0.0
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "100": {
+    "answers": {
+     "about_itself": 0,
+     "cannot_be_read": 0,
+     "given_to_several_texts": 0,
+     "typists_sentence": 1
+    },
+    "changed": {
+     "ci_high": 0.2991056597978124,
+     "ci_low": 0.1613097124004282,
+     "estimate": 0.22749764879103962
+    },
+    "distance_after": {
+     "ci_high": 0.2777136117813086,
+     "ci_low": 0.13540076287889496,
+     "estimate": 0.20512784938313575
+    },
+    "distance_before": {
+     "ci_high": 0.23178035122420618,
+     "ci_low": 0.12020728197726221,
+     "estimate": 0.17463380733454506
+    },
+    "english_after": {
+     "ci_high": 0.9451438744179699,
+     "ci_low": 0.8943844838538173,
+     "estimate": 0.9233259401286326
+    },
+    "english_before": {
+     "ci_high": 0.6213972046379684,
+     "ci_low": 0.44335211884589937,
+     "estimate": 0.5321882759623924
+    },
+    "letters": {
+     "ci_high": 200.0,
+     "ci_low": 200.0,
+     "estimate": 200.0
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 1.0,
+     "ci_low": 0.9645390070921985,
+     "estimate": 0.9858156028368795
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 1.0,
+     "ci_low": 0.9503546099290779,
+     "estimate": 0.9787234042553191
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.9716312056737589,
+     "ci_low": 0.8297872340425532,
+     "estimate": 0.9078014184397164
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "separation": {
+    "changed": {
+     "ci_high": 0.992455107891957,
+     "ci_low": 0.9335037221467731,
+     "estimate": 0.9657964891102059
+    },
+    "english_after": {
+     "ci_high": 0.48438458830038733,
+     "ci_low": 0.3501612720688095,
+     "estimate": 0.4160002011971229
+    },
+    "english_before": {
+     "ci_high": 0.9830510286202908,
+     "ci_low": 0.9034241235350335,
+     "estimate": 0.9476384487701824
+    },
+    "evidence_bits": {
+     "ci_high": 1.0,
+     "ci_low": 0.9900897842160858,
+     "estimate": 0.9961772546652583
+    }
+   }
+  },
+  "gpt2": {
+   "0": {
+    "answers": {
+     "about_itself": 12,
+     "cannot_be_read": 2,
+     "given_to_several_texts": 43,
+     "typists_sentence": 17
+    },
+    "changed": {
+     "ci_high": 0.8555071950476328,
+     "ci_low": 0.8152606306038215,
+     "estimate": 0.8375866859549794
+    },
+    "distance_after": {
+     "ci_high": 0.7846712035591554,
+     "ci_low": 0.7659266773030154,
+     "estimate": 0.7746141966241166
+    },
+    "distance_before": {
+     "ci_high": 0.9118049422645141,
+     "ci_low": 0.8923652705014435,
+     "estimate": 0.9027588296090381
+    },
+    "english_after": {
+     "ci_high": 0.9528219530910129,
+     "ci_low": 0.9011015827805583,
+     "estimate": 0.9300244394095544
+    },
+    "english_before": {
+     "ci_high": 0.00845259341834736,
+     "ci_low": 0.0013397784453700841,
+     "estimate": 0.004477031938707269
+    },
+    "letters": {
+     "ci_high": 200.0,
+     "ci_low": 200.0,
+     "estimate": 200.0
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 0.11347517730496454,
+     "ci_low": 0.035460992907801414,
+     "estimate": 0.07092198581560284
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.9361702127659575,
+     "ci_low": 0.8510638297872339,
+     "estimate": 0.8936170212765956
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.04964539007092198,
+     "ci_low": 0.0,
+     "estimate": 0.02127659574468085
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "100": {
+    "answers": {
+     "about_itself": 0,
+     "cannot_be_read": 0,
+     "given_to_several_texts": 0,
+     "typists_sentence": 0
+    },
+    "changed": {
+     "ci_high": 0.29235983041787256,
+     "ci_low": 0.15965954377194455,
+     "estimate": 0.22454719816677232
+    },
+    "distance_after": {
+     "ci_high": 0.27044006390424274,
+     "ci_low": 0.1331580769699337,
+     "estimate": 0.20050584571273983
+    },
+    "distance_before": {
+     "ci_high": 0.23339489557717663,
+     "ci_low": 0.1217279527067964,
+     "estimate": 0.1759866709433693
+    },
+    "english_after": {
+     "ci_high": 0.9433313300814777,
+     "ci_low": 0.9014042742825947,
+     "estimate": 0.9245208480981629
+    },
+    "english_before": {
+     "ci_high": 0.6186041896273646,
+     "ci_low": 0.44331870722588307,
+     "estimate": 0.529674224831855
+    },
+    "letters": {
+     "ci_high": 200.0,
+     "ci_low": 200.0,
+     "estimate": 200.0
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 1.0,
+     "ci_low": 0.9574468085106383,
+     "estimate": 0.9858156028368795
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.9929078014184398,
+     "ci_low": 0.9432624113475176,
+     "estimate": 0.9716312056737588
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.9716312056737589,
+     "ci_low": 0.8581560283687942,
+     "estimate": 0.9219858156028368
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "separation": {
+    "changed": {
+     "ci_high": 0.9959333031537648,
+     "ci_low": 0.9532417886424221,
+     "estimate": 0.9778683164830744
+    },
+    "english_after": {
+     "ci_high": 0.5232137467934209,
+     "ci_low": 0.3950977063527991,
+     "estimate": 0.4570192646245159
+    },
+    "english_before": {
+     "ci_high": 0.9870253005382021,
+     "ci_low": 0.9175846285398118,
+     "estimate": 0.9564408228962324
+    },
+    "evidence_bits": {
+     "ci_high": 1.0,
+     "ci_low": 0.9923545093305166,
+     "estimate": 0.9977365323675872
+    }
+   }
+  },
+  "main": {
+   "0": {
+    "answers": {
+     "about_itself": 0,
+     "cannot_be_read": 0,
+     "given_to_several_texts": 0,
+     "typists_sentence": 0
+    },
+    "changed": {
+     "ci_high": 0.21156392047238412,
+     "ci_low": 0.15093768928264303,
+     "estimate": 0.1794765721649329
+    },
+    "distance_after": {
+     "ci_high": 0.7792736316232933,
+     "ci_low": 0.7698316259965909,
+     "estimate": 0.7746523990924268
+    },
+    "distance_before": {
+     "ci_high": 0.8004735111728857,
+     "ci_low": 0.7928281701058486,
+     "estimate": 0.7965659859581595
+    },
+    "english_after": {
+     "ci_high": 0.7980497754829076,
+     "ci_low": 0.7234913836412789,
+     "estimate": 0.762878666030194
+    },
+    "english_before": {
+     "ci_high": 0.5563855735110194,
+     "ci_low": 0.46990495781294156,
+     "estimate": 0.5142511505162577
+    },
+    "letters": {
+     "ci_high": 200.0,
+     "ci_low": 200.0,
+     "estimate": 200.0
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 0.0,
+     "ci_low": 0.0,
+     "estimate": 0.0
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.4042553191489361,
+     "ci_low": 0.24113475177304963,
+     "estimate": 0.31914893617021284
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.7375886524822695,
+     "ci_low": 0.574468085106383,
+     "estimate": 0.6595744680851064
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "100": {
+    "answers": {
+     "about_itself": 0,
+     "cannot_be_read": 0,
+     "given_to_several_texts": 0,
+     "typists_sentence": 0
+    },
+    "changed": {
+     "ci_high": 0.14682877446059855,
+     "ci_low": 0.09406499965536286,
+     "estimate": 0.11938350880244873
+    },
+    "distance_after": {
+     "ci_high": 0.32463858264194784,
+     "ci_low": 0.17583706271207072,
+     "estimate": 0.24991552611001147
+    },
+    "distance_before": {
+     "ci_high": 0.29948772675433905,
+     "ci_low": 0.15689699383442032,
+     "estimate": 0.22802523254570722
+    },
+    "english_after": {
+     "ci_high": 0.9292963460878233,
+     "ci_low": 0.8840722881537711,
+     "estimate": 0.9075459341980602
+    },
+    "english_before": {
+     "ci_high": 0.789324237693374,
+     "ci_low": 0.7100946951439505,
+     "estimate": 0.7496697725190027
+    },
+    "letters": {
+     "ci_high": 200.0,
+     "ci_low": 200.0,
+     "estimate": 200.0
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 0.9290780141843971,
+     "ci_low": 0.7588652482269506,
+     "estimate": 0.8510638297872339
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.9219858156028369,
+     "ci_low": 0.7588652482269503,
+     "estimate": 0.843971631205674
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.9858156028368795,
+     "ci_low": 0.9078014184397163,
+     "estimate": 0.9503546099290779
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "separation": {
+    "changed": {
+     "ci_high": 0.7236563804637595,
+     "ci_low": 0.553863613500327,
+     "estimate": 0.6396559529198732
+    },
+    "english_after": {
+     "ci_high": 0.8551883708062975,
+     "ci_low": 0.7172394497258688,
+     "estimate": 0.7883154770886776
+    },
+    "english_before": {
+     "ci_high": 0.9042333132136209,
+     "ci_low": 0.7572795634022434,
+     "estimate": 0.8362506916151099
+    },
+    "evidence_bits": {
+     "ci_high": 0.9804889090086011,
+     "ci_low": 0.9131821839947689,
+     "estimate": 0.9506061063326794
+    }
+   }
+  },
+  "stopping": {
+   "0": {
+    "answers": {
+     "about_itself": 0,
+     "cannot_be_read": 0,
+     "given_to_several_texts": 0,
+     "typists_sentence": 0
+    },
+    "changed": {
+     "ci_high": 0.2559661175019829,
+     "ci_low": 0.1991367642710334,
+     "estimate": 0.22658384513818375
+    },
+    "distance_after": {
+     "ci_high": 0.811586398688819,
+     "ci_low": 0.7845952475952914,
+     "estimate": 0.7975580950772629
+    },
+    "distance_before": {
+     "ci_high": 0.8397029942354879,
+     "ci_low": 0.8120283760853718,
+     "estimate": 0.825276429261725
+    },
+    "english_after": {
+     "ci_high": 0.9012987200837256,
+     "ci_low": 0.83848493389533,
+     "estimate": 0.8703791103581587
+    },
+    "english_before": {
+     "ci_high": 0.6345784484747565,
+     "ci_low": 0.5390228805774773,
+     "estimate": 0.58764528835858
+    },
+    "letters": {
+     "ci_high": 78.45514184397162,
+     "ci_low": 56.10531914893617,
+     "estimate": 66.85815602836878
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 0.04964539007092198,
+     "ci_low": 0.0,
+     "estimate": 0.02127659574468085
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.8865248226950354,
+     "ci_low": 0.7304964539007092,
+     "estimate": 0.8085106382978723
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 0.9645390070921985,
+     "ci_low": 0.8581560283687942,
+     "estimate": 0.9148936170212766
+    },
+    "texts": 141,
+    "without_a_letter": 4
+   },
+   "100": {
+    "answers": {
+     "about_itself": 0,
+     "cannot_be_read": 0,
+     "given_to_several_texts": 0,
+     "typists_sentence": 0
+    },
+    "changed": {
+     "ci_high": 0.15744310612622492,
+     "ci_low": 0.1154876391319541,
+     "estimate": 0.13593914759218373
+    },
+    "distance_after": {
+     "ci_high": 0.30595038978790673,
+     "ci_low": 0.1937572701203115,
+     "estimate": 0.24964675979401
+    },
+    "distance_before": {
+     "ci_high": 0.27764864112950227,
+     "ci_low": 0.16961549333093187,
+     "estimate": 0.22199084688278642
+    },
+    "english_after": {
+     "ci_high": 0.9485321095059155,
+     "ci_low": 0.9171699326399648,
+     "estimate": 0.9342874931509194
+    },
+    "english_before": {
+     "ci_high": 0.8151004705471345,
+     "ci_low": 0.7586774276416703,
+     "estimate": 0.7878350513093424
+    },
+    "letters": {
+     "ci_high": 164.76258865248226,
+     "ci_low": 135.42499999999998,
+     "estimate": 150.33333333333334
+    },
+    "no_answer": 0,
+    "participants": 47,
+    "passed": {
+     "ci_high": 1.0,
+     "ci_low": 0.9645390070921985,
+     "estimate": 0.9858156028368795
+    },
+    "taken_for_a_person_after": {
+     "ci_high": 0.9574468085106381,
+     "ci_low": 0.851063829787234,
+     "estimate": 0.9078014184397161
+    },
+    "taken_for_a_person_before": {
+     "ci_high": 1.0,
+     "ci_low": 0.9645390070921985,
+     "estimate": 0.9858156028368793
+    },
+    "texts": 141,
+    "without_a_letter": 0
+   },
+   "separation": {
+    "changed": {
+     "ci_high": 0.7670272496353302,
+     "ci_low": 0.621999647905035,
+     "estimate": 0.6957396509229918
+    },
+    "english_after": {
+     "ci_high": 0.6909561765901382,
+     "ci_low": 0.5131950731854535,
+     "estimate": 0.6018475691232398
+    },
+    "english_before": {
+     "ci_high": 0.8694007469443187,
+     "ci_low": 0.7309985035963984,
+     "estimate": 0.8029148433177405
+    },
+    "evidence_bits": {
+     "ci_high": 1.0,
+     "ci_low": 0.9926060057341182,
+     "estimate": 0.9974850359639856
+    }
+   }
+  }
+ },
+ "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+ "seed": 20260726,
+ "texts_per_participant": 3
+}
