@@ -51,7 +51,7 @@ NEEDED = ("decoder_ladder_digest.json", "decoder_validity_digest.json",
           "free_composition_digest.json", "conversational_frontier_digest.json",
           "ncf_early_warning_digest.json", "reconstruction_validity_digest.json",
           "information_account_digest.json", "share_level_digest.json", "share_level_neural_digest.json", "hidden_message_digest.json",
-          "evidence_matched_fidelity_digest.json", "archived_choice_digest.json")
+          "evidence_matched_fidelity_digest.json", "archived_choice_digest.json", "audit_archive_digest.json", "audit_typed_digest.json", "audit_weight_digest.json")
 
 MM_PER_INCH = 25.4
 SAVE_PAD_IN = 0.08
@@ -75,6 +75,8 @@ DRAWERS = {
     "eFigure12": r2.figure_s12,
     "eFigure13": r2.figure_s13,
     "eFigure15": r2.figure_s15,
+    "eFigure16": r2.figure_s16,
+    "eFigure17": r2.figure_s17,
 }
 LETTERS = {
     "Figure5": "abcd", "eFigure7": "ab", "eFigure8": "ab", "eFigure9": "ab", "Figure6": "abcdefgh",
@@ -83,6 +85,8 @@ LETTERS = {
     "eFigure12": "abc",
     "eFigure13": "abcdefg",
     "eFigure15": "abcd",
+    "eFigure16": "abcdef",
+    "eFigure17": "ab",
 }
 
 
@@ -2483,22 +2487,35 @@ def test_figure6_draws_both_unique_lines_of_every_speller(figures, digests):
         assert f"{max(digests['ledger']['agreement'][h][line]['largest'] for h in 'AB'):.2f}" in note
 
 
-def test_figure6_draws_the_ledger_beside_ablation_when_mainly_one_source_changes(figures, digests):
-    of = digests["contrasts"]["contrasts"]["ngram5_kn"]
-    for name, *_ in r2.F6_CHANGE:
-        for value in ("unique_neural", "true_neural", "unique_model", "true_model", "posterior_entropy"):
-            assert np.allclose(_one(figures["Figure6"], f"f6-change-{name}-{value}").get_ydata(), [level[value]["estimate"] for level in of[name]["levels"]])
+def test_figure6_draws_forecast_against_count_for_every_speller(figures, digests):
+    """Corrected and overturned letters of typed text; each point is one speller of one participant split."""
+    fig, points = figures["Figure6"], digests["typed"]["points"]
+    for kind in ("rescue", "capture"):
+        for key, _, settings, _ in r2.F6_TYPED:
+            wanted = np.concatenate([np.transpose([points[s][kind]["counted"], points[s][kind]["forecast"]]) for s in settings])
+            drawn = _offsets(fig, f"f6-forecast-{kind}-{key}")
+            assert np.allclose(drawn, 100 * wanted), (kind, key)
+            ax = _by_gid(fig, f"f6-forecast-{kind}-{key}")[0].axes
+            assert drawn.min() >= ax.get_xlim()[0] and drawn[:, 0].max() <= ax.get_xlim()[1] and drawn[:, 1].max() <= ax.get_ylim()[1]
+    assert {s for _, _, settings, _ in r2.F6_TYPED for s in settings} == {"other_people", "unseen_models", *(f"{k}|{m}" for k in ("names", "random", "digits") for m in ("ngram", "unseen_models")),
+                                                                         "second_cohort", "third_cohort"}
 
 
-def test_figure6_draws_accuracy_against_the_unique_model_fraction(figures, digests):
+def test_figure6_draws_the_error_of_every_reading_in_the_settings_of_table2(figures, digests):
+    tables = pytest.importorskip("make_r2_tables", reason="the table builder is not in this copy")
+
     fig = figures["Figure6"]
-    for split in "AB":
-        e = digests["ledger"]["equal_accuracy"][split]["points"]
-        drawn = np.concatenate([_offsets(fig, f"f6-alike-{split}-{kind}") for kind in ("ngram", "neural")])
-        assert len(drawn) == 720 and np.allclose(np.sort(drawn[:, 1]), np.sort(100 * np.array(e["fraction"])))
-        assert np.allclose(np.sort(drawn[:, 0]), np.sort(100 * np.array(e["accuracy"])))
-        few = _offsets(fig, f"f6-alike-{split}-ngram")                     # three of the 24 language models are n-grams
-        assert len(few) == 720 * 3 / 24 and few[:, 1].mean() > _offsets(fig, f"f6-alike-{split}-neural")[:, 1].mean()
+    assert [key for key, _ in r2.F6_READING] == list(tables.T2_READING)
+    for kind in ("rescue", "capture"):
+        for reading, _ in r2.F6_READING:
+            drawn = []
+            for source, setting, _ in tables.T2_SELECTIONS:
+                of = (digests["kept"]["full_weight"][setting] if source == "archive" else digests["typed"]["full_weight"][setting]["averages"])[kind]["readings"]
+                if reading in of:
+                    drawn.append(100 * of[reading]["mean_error"])
+                    assert _one(fig, f"f6-reading-{kind}-{reading}-{source}-{setting}").get_xdata()[0] == pytest.approx(drawn[-1])
+            largest = _one(fig, f"f6-reading-{kind}-{reading}-largest")
+            assert largest.get_xdata()[1] == pytest.approx(max(drawn)) and max(drawn) <= largest.axes.get_xlim()[1]
 
 
 def test_figure6_draws_largest_and_further_errors_of_every_measure(figures, digests):
@@ -2514,14 +2531,20 @@ def test_figure6_draws_largest_and_further_errors_of_every_measure(figures, dige
         assert account["turned_into_the_share"][way]["measures"]["read_directly"]["largest_error"] == pytest.approx(account["share"][h]["largest_error"]["kl"])
 
 
-def test_figure6_draws_how_far_every_rule_falls_short_in_the_four_settings(figures, digests):
-    fig, settings = figures["Figure6"], digests["weight"]["settings"]
-    rules = [key for key, _ in r2.F6_SHORT]
+def test_figure6_draws_the_letters_that_every_rule_overturned_with_2_percent_accepted(figures, digests):
+    """Seven settings to a rule; the number at the right is the largest shortfall of Table 2(c)."""
+    tables = pytest.importorskip("make_r2_tables", reason="the table builder is not in this copy")
+
+    fig, settings = figures["Figure6"], digests["rules"]["settings"]
+    rules = [key for key, _ in r2.F6_RULE]
+    assert rules == [key for key, _ in tables.T2_RULES]
     for rule in rules:
-        short = [100 * max(settings[s][k]["2%"]["gain"]["estimate"] for k in rules) - 100 * settings[s][rule]["2%"]["gain"]["estimate"] for s, _, _ in r2.F6_PLACE]
-        for (s, _, _), value in zip(r2.F6_PLACE, short):
-            assert _one(fig, f"f6-short-{rule}-{s}").get_xdata()[0] == pytest.approx(value, abs=1e-9)
-        assert _text_by_gid(fig, f"f6-short-{rule}-largest") == f"{max(short):.1f}"
+        for _, _, of, _ in r2.F6_PLACE:
+            for s in of:
+                x = _one(fig, f"f6-lost-{rule}-{s}")
+                assert x.get_xdata()[0] == pytest.approx(100 * settings[s][rule]["loss"]["2%"]["estimate"]) and x.get_xdata()[0] <= x.axes.get_xlim()[1]
+        short = [100 * max(settings[s][k]["gain"]["2%"]["estimate"] for k in rules) - 100 * settings[s][rule]["gain"]["2%"]["estimate"] for s in tables.T2_SETTING]
+        assert _text_by_gid(fig, f"f6-short-{rule}") == f"{max(short):.1f}"
 
 
 def test_figure6_draws_shared_bits_by_attention_and_the_windows_that_pass(figures, digests):
@@ -2535,6 +2558,17 @@ def test_figure6_draws_shared_bits_by_attention_and_the_windows_that_pass(figure
     assert _offsets(fig, "f6-pass-shared_bits_test-0")[:, 0].max() < 6 < 90 < _offsets(fig, "f6-pass-fused_confidence-0")[:, 0].max()
 
 
+def test_figure6_draws_the_test_of_each_new_portion_of_eeg_first(figures, digests):
+    """The one test whose limit holds when a letter may end early: its windows as a mark, its whole texts in words."""
+    fig, stopped = figures["Figure6"], digests["attention"]["results"]["stopping"]
+    for attended, windows, texts in (("0", 2.4, "2.1% of texts"), ("100", 80.6, "97.4% of texts")):
+        mark = _one(fig, f"f6-pass-each_portion-{attended}")
+        assert mark.get_xdata()[0] == pytest.approx(100 * stopped["windows_that_pass"][attended]["stepwise_test"]["estimate"]) and round(mark.get_xdata()[0], 1) == windows
+        assert mark.get_ydata()[0] < min(_offsets(fig, "f6-pass-shared_bits_test-0")[:, 1])        # the first row
+        assert texts in _text_by_gid(fig, f"f6-pass-each_portion-texts-{attended}")
+        assert texts.startswith(f"{100 * stopped['stepwise_certificate'][attended]['within']['200']['estimate']:.1f}%")
+
+
 def test_figure6_draws_the_messages_of_the_digest(figures, digests):
     fig = figures["Figure6"]
     for key, _ in r2.F6_FURTHER:
@@ -2544,7 +2578,7 @@ def test_figure6_draws_the_messages_of_the_digest(figures, digests):
 
 def test_figure6_axis_labels_carry_their_units(figures):
     labels = " ".join(_axis_labels(figures["Figure6"]))
-    for unit in ("Bits per letter", "bits", "points", "Fully correct messages, %", "fraction, %", "accuracy, %"):
+    for unit in ("Bits per letter", "bits", "points", "Fully correct messages, %", "Counted with targets, %", "overturned, %"):
         assert unit in labels
 
 
@@ -2570,8 +2604,84 @@ def test_s15_draws_the_losses_of_every_speller_and_the_letters_needed(figures, d
     assert grid[0, 0] == pytest.approx(digests["hidden"]["context_check"]["swlda8"]["measures"]["shared_bits"]["names"]["auc"]["estimate"])
 
 
+# ================================================================ Figure S16 (eFigure16): single people, messages and time
+def test_s16_draws_forecast_and_count_of_every_person(figures, digests):
+    fig = figures["eFigure16"]
+    for model, _ in r2.S16_MODEL:
+        persons = digests["typed"]["persons"][f"{model}|everyday"]["persons"].values()
+        ranked = sorted(persons, key=lambda v: v["net"][1])
+        assert len(ranked) == 47
+        for which, name in ((0, "forecast"), (1, "counted")):
+            assert np.allclose(_one(fig, f"s16-person-{model}-{name}").get_ydata(), [100 * v["net"][which] for v in ranked]), (model, name)
+        few = _one(fig, f"s16-person-{model}-few")
+        assert np.allclose(few.get_xdata(), [i for i, v in enumerate(ranked) if v["recordings"] < 30]) and len(few.get_xdata()) == 8
+
+
+def test_s16_draws_messages_with_an_overturned_letter(figures, digests):
+    for text, _ in r2.S16_TEXT:
+        of = digests["typed"]["messages_with_an_overturned_letter"][text]
+        for which in ("counted", "forecast"):
+            assert _one(figures["eFigure16"], f"s16-messages-{text}-{which}").get_xdata()[0] == pytest.approx(100 * of[which]["estimate"])
+
+
+def test_s16_draws_accuracy_over_seconds_of_flashing(figures, digests):
+    rules, amounts = digests["rules"], ("1", "2", "3", "5", "99")
+    seconds = [rules["seconds_of_flashing"]["by_amount"][a] for a in amounts]
+    for setting, _ in r2.S16_SETTING:
+        alone = np.array([rules["settings"][setting]["eeg_alone"]["accuracy_by_amount"][a]["estimate"] for a in amounts])
+        for key, *_ in r2.S16_RULE:
+            line = _one(figures["eFigure16"], f"s16-seconds-{setting}-{key}")
+            added = 0 if key == "eeg_alone" else np.array([rules["settings"][setting][key]["gain_by_amount"][a]["estimate"] for a in amounts])
+            assert np.allclose(line.get_xdata(), seconds) and np.allclose(line.get_ydata(), 100 * (alone + added)), (setting, key)
+
+
+def test_s16_draws_stated_and_observed_chances(figures, digests):
+    of = digests["kept"]["stated_and_observed"]
+    for context, _ in r2.S16_CONTEXT:
+        for kind in ("rescue", "capture"):
+            n, stated, observed = (np.array(x, float) for x in of[context][kind])
+            line = _one(figures["eFigure16"], f"s16-chance-{context}-{kind}")
+            assert np.allclose(line.get_xdata(), 100 * (stated / n)[n > 0]) and np.allclose(line.get_ydata(), 100 * (observed / n)[n > 0]), (context, kind)
+
+
+# ================================================================ Figure S17 (eFigure17): the ledger as one source changes
+def test_s17_draws_the_ledger_beside_ablation_when_mainly_one_source_changes(figures, digests):
+    of = digests["contrasts"]["contrasts"]["ngram5_kn"]
+    for name, *_ in r2.S17_CHANGE:
+        for value in ("unique_neural", "true_neural", "unique_model", "true_model", "posterior_entropy"):
+            assert np.allclose(_one(figures["eFigure17"], f"s17-change-{name}-{value}").get_ydata(), [level[value]["estimate"] for level in of[name]["levels"]])
+
+
+def test_s17_draws_accuracy_against_the_unique_model_fraction(figures, digests):
+    fig = figures["eFigure17"]
+    for split in "AB":
+        e = digests["ledger"]["equal_accuracy"][split]["points"]
+        drawn = np.concatenate([_offsets(fig, f"s17-alike-{split}-{kind}") for kind in ("ngram", "neural")])
+        assert len(drawn) == 720 and np.allclose(np.sort(drawn[:, 1]), np.sort(100 * np.array(e["fraction"])))
+        assert np.allclose(np.sort(drawn[:, 0]), np.sort(100 * np.array(e["accuracy"])))
+        few = _offsets(fig, f"s17-alike-{split}-ngram")                     # three of the 24 language models are n-grams
+        assert len(few) == 720 * 3 / 24 and few[:, 1].mean() > _offsets(fig, f"s17-alike-{split}-neural")[:, 1].mean()
+
+
 def test_ledger_figures_use_one_set_of_terms(figures):
-    for name in ("Figure6", "eFigure15"):
+    for name in ("Figure6", "eFigure15", "eFigure16", "eFigure17"):
         text = " ".join(t.get_text().replace("\n", " ").lower() for t in _visible_texts(figures[name]))
         for old in ("model's share", "foretell", "usual fusion", "messages right", "letters right", "everybody", "half ", "missed"):
             assert old not in text, (name, old)
+
+
+def test_figure6_gives_a_kind_of_text_the_same_mark_in_every_panel():
+    """Panels c, d and f show the same settings; a reader must not have to learn two sets of marks."""
+    mark = {}
+    for key, _, settings, style in r2.F6_TYPED:
+        mark.update({s: style["marker"] for s in settings})
+    for _, marker, settings in r2.F6_SETTING:
+        for source, s in settings:
+            if source == "typed":
+                assert mark[s] == marker, s
+            else:
+                assert marker not in mark.values(), "recorded selections are in panel d alone"
+    same = {"first_cohort": "other_people", "names|own_letters": "names|ngram", "random|own_letters": "random|ngram", "digits|own_letters": "digits|ngram"}
+    for _, marker, settings, _ in r2.F6_PLACE:
+        for s in settings:
+            assert mark[same.get(s, s)] == marker, s

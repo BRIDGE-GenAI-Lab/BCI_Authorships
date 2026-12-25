@@ -87,7 +87,7 @@ def test_strong_and_confident_phantom_counts(frame):
 
 
 @pytest.mark.skipif(
-    not (INTERMEDIATE / "selections.parquet").exists(),
+    not ((INTERMEDIATE / "selections.parquet").exists() and (INTERMEDIATE.parent / "stats_digest.json").exists()),
     reason="real intermediates not present in this checkout",
 )
 def test_real_data_consistency():
