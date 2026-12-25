@@ -1,0 +1,3981 @@
+{
+ "chances": [
+  "output",
+  "forecast",
+  "speller_eeg",
+  "known"
+ ],
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/audit.py": "7c7f885dd03918dd284e5eb2d16d481d59bb743a71be3996c7136b086384aa51",
+  "authorship/audit_text.py": "2b2d9bc93d0882381eab58dda5d43074bbec0e04b3872cd1088a9a9ce95ece17",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/changed_letters.py": "06896d1127b6d059b68df30ebc8b268d5b12626532b06d615fce0be8d0c162f4",
+  "authorship/eeg_confidence.py": "ab98db82462a141e357e87f90b9b1ec9ed801cdc2c1963172d36f73c25c8301b",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/fusion_rules.py": "685643d902b6e94cf02b82a8321b0249e896eec7e5d0928f1b2e184fb92edf53",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/level_control.py": "9aafc4f2965e4a8a7309187355d61992995257c29cc44cdd8e95773a376bee46",
+  "authorship/message_cells.py": "434073fba3bb36de489acd361519019a6c08572f2d2881222cf10abed0a2fa1e",
+  "authorship/message_outcomes.py": "25428017953de84f29d8ee22fb690f9bf00070879270a316a6eda101242fd404",
+  "authorship/neural_language.py": "04a805e3ba9410d01c66b26bd66b2e5b8f8972a2ab5156011319df45749e7bb3",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "4e82427c2c949e8b3e83d2b459e4d36e02d41c496dd49731d722c6e2b7088d31",
+  "authorship/replay_text.py": "c3009a2af02735eb3b66239819e784ba8e80fbe4ac95cc01b8d0f3a866a73e61",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/two_units.py": "a549311344ca250b4ae14dc0f6416a4aa75665ffaa4f098f89d5ac3886b869e7",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/audit_archive.py": "9d6b86405dfec4b527b71f2afc4ca364ffc0cd9057ff8b3f60cfafef7d25dc57",
+  "scripts/audit_typed.py": "6af4b29efcb4da7b35a0a17f2228633c8496d297460b66813f0270ddd6d14af8",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/hidden_message.py": "7da5cfaf67309c7c3aefeb5f5a767ca9c9e8820560cd2dce5fe8120ccebb5f88",
+  "scripts/information_account.py": "2233c9cbd2b430cf0e51f02c62b5543fb2d48c5576c1ba53ff5bad6ca7d94896",
+  "scripts/ncf_in_letters.py": "4faaad9b4e285ddcedc0575550f65b207c09589d88c0a3cfc4f2a83ba042adaa",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/share_level.py": "ba972ded4483a800e8ee42cd047df8aa1ed3f47d6819f660621d07f7aa5dd3a5"
+ },
+ "code_sha": "8ce90ed48bc76f2019a91cc4b17338082c6f5e78",
+ "description": "NCF in bits and in letters (Proposition 5, Note S1.47): what is read without targets, against what ablation counts with them.\n\nAll numbers come from one formula (``authorship.two_units.parts``). The output, the EEG alone and the language model alone are scored, in bits or in letters;\nwhat the output gains over the language model alone is the neural part, what it gains over the EEG alone is the model's part. Every symbol\ncounts by its chance of being the target. Four kinds of chances are put in:\n\n  output        the posterior that the speller acts on; in bits this is pooled NCF;\n  forecast      the chances of the forecast (``authorship.audit``, finer EEG calibration); in letters, the model's part is the forecast of corrected minus\n                overturned letters, and the neural part is the same forecast with the language model's own choice in place of the EEG's;\n  speller_eeg   as ``forecast``, with the EEG calibrated as the speller has it;\n  known         the targets; this is ablation, the count with which the other three are compared.\n\nSettings, all at full weight of the language model and with everything calibrated in the other split of the participants:\n\n  right_context, wrong_context      copy-spelling, 720 spellers in each split, with the recorded text or with the text of another trial (20 exchanges, averaged);\n  everyday, names, random, digits   typed text with the errors left in, 90 spellers in each split (n-grams of orders 3 to 5).\n\nThe trusts of the forecast are found without targets: here for copy-spelling as in ``audit_archive.py``, for typed text they are those that ``audit_typed.py``\nstored. The model's part in letters has to agree with the forecasts that these two scripts report.\n\n``one_speller`` is the speller of ``hidden_message.py`` (SWLDA, all flashes, 5-gram, all participants, calibrated as there: the EEG with temperatures from the\nother folds of all participants, the 5-gram with the average over the folds). The finer EEG calibration of the forecast comes from the other split. Its\nintervals resample participants 2,000 times and find the trusts again in every draw; ``by_split`` gives each split alone, because the form of the forecast\nwas worked out on spellers of split B, this one among them. Averages over spellers have no intervals here; those of the model's part in letters are in\n``audit_archive`` and ``audit_typed``.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "exchanges": 20,
+ "one_speller": {
+  "digits": {
+   "bits": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.27304947579338495,
+      "ci_low": -0.8352101061279891,
+      "estimate": -0.4867490882032912
+     },
+     "model": {
+      "ci_high": -1.0703285017091761,
+      "ci_low": -2.0410739784620624,
+      "estimate": -1.5513618159505294
+     },
+     "neural": {
+      "ci_high": 5.000876157147738,
+      "ci_low": 4.451209893648544,
+      "estimate": 4.738551794419686
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.3653152853611309,
+      "ci_low": -2.383593500282968,
+      "estimate": -0.8463607854077237
+     },
+     "model": {
+      "ci_high": -1.323745525907352,
+      "ci_low": -2.939395470011487,
+      "estimate": -2.1003459230872714
+     },
+     "neural": {
+      "ci_high": 4.977250072581139,
+      "ci_low": 4.128220419330559,
+      "estimate": 4.581966006743978
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.28847650377803874,
+      "ci_low": 0.17282005556639107,
+      "estimate": 0.22823557397739658
+     },
+     "model": {
+      "ci_high": 1.4029662029708847,
+      "ci_low": 0.9058016209257901,
+      "estimate": 1.158348747084016
+     },
+     "neural": {
+      "ci_high": 4.364204845109958,
+      "ci_low": 3.4686102747111356,
+      "estimate": 3.9168843854982587
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.25936179763981576,
+      "ci_low": -0.7980028728337745,
+      "estimate": -0.46512211972988227
+     },
+     "model": {
+      "ci_high": -1.0414693183208716,
+      "ci_low": -1.955086208019733,
+      "estimate": -1.4984702385383608
+     },
+     "neural": {
+      "ci_high": 5.055700678066701,
+      "ci_low": 4.3709743820572795,
+      "estimate": 4.7201407955279775
+     }
+    }
+   },
+   "by_split": {
+    "A": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.17096849182773027,
+        "ci_low": -0.9548291451457733,
+        "estimate": -0.4107859514689447
+       },
+       "model": {
+        "ci_high": -0.760595685967374,
+        "ci_low": -2.1752966120507202,
+        "estimate": -1.4049313003651533
+       },
+       "neural": {
+        "ci_high": 5.174551823422523,
+        "ci_low": 4.443783315130742,
+        "estimate": 4.825036820870924
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.20528990158597324,
+        "ci_low": -3.452548101146022,
+        "estimate": -0.7358416043275267
+       },
+       "model": {
+        "ci_high": -0.874619899308658,
+        "ci_low": -3.1675872479204794,
+        "estimate": -1.944614193286455
+       },
+       "neural": {
+        "ci_high": 5.125382706195309,
+        "ci_low": 3.947727548477184,
+        "estimate": 4.587321783955517
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.28749770931532886,
+        "ci_low": 0.12792988985599993,
+        "estimate": 0.202213831598148
+       },
+       "model": {
+        "ci_high": 1.4128289968764436,
+        "ci_low": 0.6949297908876675,
+        "estimate": 1.0419698227538954
+       },
+       "neural": {
+        "ci_high": 4.731770897417711,
+        "ci_low": 3.4576813043010626,
+        "estimate": 4.110842002821731
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.16329712927387438,
+        "ci_low": -0.8745765051176072,
+        "estimate": -0.3891170388905967
+       },
+       "model": {
+        "ci_high": -0.7428278075648886,
+        "ci_low": -2.030102397000616,
+        "estimate": -1.3477545116303238
+       },
+       "neural": {
+        "ci_high": 5.265350325645445,
+        "ci_low": 4.312796791074007,
+        "estimate": 4.811376961762239
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.08774838011454884,
+        "ci_low": -0.3130757306521549,
+        "estimate": -0.16748689281086704
+       },
+       "model": {
+        "ci_high": -0.06480355579636514,
+        "ci_low": -0.1401105455330287,
+        "estimate": -0.09999232136084031
+       },
+       "neural": {
+        "ci_high": 0.8017423726002704,
+        "ci_low": 0.579754885170495,
+        "estimate": 0.6970081217181598
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.08560001462195999,
+        "ci_low": -0.3570980561973143,
+        "estimate": -0.17900460058552947
+       },
+       "model": {
+        "ci_high": -0.06304012345679014,
+        "ci_low": -0.15194320436507922,
+        "estimate": -0.10615079365079355
+       },
+       "neural": {
+        "ci_high": 0.8141420422335578,
+        "ci_low": 0.5658362563775495,
+        "estimate": 0.6991567460317442
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.23119349054539837,
+        "ci_low": 0.0894871954269378,
+        "estimate": 0.15320711730728553
+       },
+       "model": {
+        "ci_high": 0.17874434403557213,
+        "ci_low": 0.07973553319047189,
+        "estimate": 0.1273453414618666
+       },
+       "neural": {
+        "ci_high": 0.8058581506910467,
+        "ci_low": 0.5920824510913746,
+        "estimate": 0.7038519534160973
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.06219513828653378,
+        "ci_low": -0.2108375601586408,
+        "estimate": -0.11620402829152887
+       },
+       "model": {
+        "ci_high": -0.046739507664095126,
+        "ci_low": -0.09798082531222754,
+        "estimate": -0.07112716272811448
+       },
+       "neural": {
+        "ci_high": 0.7976742234302119,
+        "ci_low": 0.5579356827049664,
+        "estimate": 0.6832157776741733
+       }
+      }
+     },
+     "participants": 24
+    },
+    "B": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.259315895436162,
+        "ci_low": -1.2980333769765866,
+        "estimate": -0.5788292791474325
+       },
+       "model": {
+        "ci_high": -1.0148140926993752,
+        "ci_low": -2.38690055640714,
+        "estimate": -1.7041588756917914
+       },
+       "neural": {
+        "ci_high": 5.017601482309377,
+        "ci_low": 4.214453090907491,
+        "estimate": 4.648306549427088
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.2650354868994444,
+        "ci_low": -5.91885526641018,
+        "estimate": -0.9780939943591132
+       },
+       "model": {
+        "ci_high": -1.165644621796485,
+        "ci_low": -3.500880573748634,
+        "estimate": -2.2628485976620363
+       },
+       "neural": {
+        "ci_high": 5.148730748318968,
+        "ci_low": 3.9032701114572186,
+        "estimate": 4.576377369653676
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.34009409394654183,
+        "ci_low": 0.17233254576043974,
+        "estimate": 0.256250601153698
+       },
+       "model": {
+        "ci_high": 1.619389307945812,
+        "ci_low": 0.9111914553805204,
+        "estimate": 1.2797876246458808
+       },
+       "neural": {
+        "ci_high": 4.376163473552949,
+        "ci_low": 3.083758687173089,
+        "estimate": 3.7144938282911575
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.24608482392337544,
+        "ci_low": -1.254697455701939,
+        "estimate": -0.5576382095096133
+       },
+       "model": {
+        "ci_high": -0.9921748038167163,
+        "ci_low": -2.300248346933876,
+        "estimate": -1.6557388231380514
+       },
+       "neural": {
+        "ci_high": 5.10928667511713,
+        "ci_low": 4.0985544048174045,
+        "estimate": 4.624937839457444
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.138527371526817,
+        "ci_low": -0.5066515300531242,
+        "estimate": -0.2695799898140048
+       },
+       "model": {
+        "ci_high": -0.08893908132918113,
+        "ci_low": -0.18305645958314784,
+        "estimate": -0.135041806688104
+       },
+       "neural": {
+        "ci_high": 0.747901602498803,
+        "ci_low": 0.5275154353401291,
+        "estimate": 0.635975895977429
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.1255936926286513,
+        "ci_low": -0.6175617412103211,
+        "estimate": -0.28996378685980395
+       },
+       "model": {
+        "ci_high": -0.08427591891133551,
+        "ci_low": -0.2071113159937885,
+        "estimate": -0.14505693581780518
+       },
+       "neural": {
+        "ci_high": 0.7691330599225313,
+        "ci_low": 0.528617882338119,
+        "estimate": 0.6453157349896462
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.2688329276595506,
+        "ci_low": 0.12771537651557352,
+        "estimate": 0.1957459490554695
+       },
+       "model": {
+        "ci_high": 0.20131960169129423,
+        "ci_low": 0.10963473773977525,
+        "estimate": 0.15661333631133562
+       },
+       "neural": {
+        "ci_high": 0.7549812348666246,
+        "ci_low": 0.5383251306955792,
+        "estimate": 0.643471350329895
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.09807185633310038,
+        "ci_low": -0.34530364291422333,
+        "estimate": -0.19004490910008776
+       },
+       "model": {
+        "ci_high": -0.0650666934176216,
+        "ci_low": -0.13154392887457117,
+        "estimate": -0.09889165656036011
+       },
+       "neural": {
+        "ci_high": 0.7417484652494506,
+        "ci_low": 0.5013221085201418,
+        "estimate": 0.619251065442387
+       }
+      }
+     },
+     "participants": 23
+    }
+   },
+   "letters": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.13536357670024834,
+      "ci_low": -0.3266971400300966,
+      "estimate": -0.21299057602873983
+     },
+     "model": {
+      "ci_high": -0.08767877089423139,
+      "ci_low": -0.1464176613112917,
+      "estimate": -0.11714419715928849
+     },
+     "neural": {
+      "ci_high": 0.7460048306401006,
+      "ci_low": 0.589014493426781,
+      "estimate": 0.6671412878450362
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.1318079570997648,
+      "ci_low": -0.37494647377122725,
+      "estimate": -0.22860777058279425
+     },
+     "model": {
+      "ci_high": -0.08744459219858151,
+      "ci_low": -0.16324721377912843,
+      "estimate": -0.12518996960486306
+     },
+     "neural": {
+      "ci_high": 0.7578077507598763,
+      "ci_low": 0.587059903748732,
+      "estimate": 0.672809017223909
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.2271715906347561,
+      "ci_low": 0.12578933711654963,
+      "estimate": 0.1736186798250059
+     },
+     "model": {
+      "ci_high": 0.17579255613339095,
+      "ci_low": 0.1077968131546163,
+      "estimate": 0.14166797723926633
+     },
+     "neural": {
+      "ci_high": 0.7493754081059286,
+      "ci_low": 0.5987308491912468,
+      "estimate": 0.6743039987143387
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.09570076823767894,
+      "ci_low": -0.22551713881939336,
+      "estimate": -0.1493548385313166
+     },
+     "model": {
+      "ci_high": -0.06351852883885112,
+      "ci_low": -0.10558018092677274,
+      "estimate": -0.0847140426885751
+     },
+     "neural": {
+      "ci_high": 0.7350742618885381,
+      "ci_low": 0.5673093407324538,
+      "estimate": 0.6519138972203204
+     }
+    }
+   },
+   "letters_typed": 15792,
+   "participants": 47,
+   "trusts": {
+    "A": {
+     "forecast": [
+      16,
+      0,
+      4
+     ],
+     "speller_eeg": [
+      16,
+      0,
+      4
+     ]
+    },
+    "B": {
+     "forecast": [
+      16,
+      0,
+      4
+     ],
+     "speller_eeg": [
+      16,
+      0,
+      4
+     ]
+    }
+   }
+  },
+  "everyday": {
+   "bits": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.12840530371699568,
+      "ci_low": -0.5343422455349817,
+      "estimate": -0.28149264432307786
+     },
+     "model": {
+      "ci_high": -0.2923148040957094,
+      "ci_low": -0.9410038323884826,
+      "estimate": -0.5804803910532021
+     },
+     "neural": {
+      "ci_high": 2.802029364130703,
+      "ci_low": 2.497127817541186,
+      "estimate": 2.6426315795829
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.19595894656963925,
+      "ci_low": -0.953230210888668,
+      "estimate": -0.45102388113381164
+     },
+     "model": {
+      "ci_high": -0.4224006544695205,
+      "ci_low": -1.1769268922895422,
+      "estimate": -0.7859542791838193
+     },
+     "neural": {
+      "ci_high": 2.7159909779422655,
+      "ci_low": 2.323304211692028,
+      "estimate": 2.528554420905892
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.4028181332290174,
+      "ci_low": 0.26576001879965755,
+      "estimate": 0.33838679815845785
+     },
+     "model": {
+      "ci_high": 1.394122363334351,
+      "ci_low": 0.8324099668422792,
+      "estimate": 1.1138537285233208
+     },
+     "neural": {
+      "ci_high": 2.3199485855154984,
+      "ci_low": 2.0315861602543186,
+      "estimate": 2.1778046180346675
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.147468755924192,
+      "ci_low": -0.5146399771383803,
+      "estimate": -0.2968005037746644
+     },
+     "model": {
+      "ci_high": -0.3458318376093798,
+      "ci_low": -0.9077045291486768,
+      "estimate": -0.6171263651164611
+     },
+     "neural": {
+      "ci_high": 2.8442080752155814,
+      "ci_low": 2.548150704612498,
+      "estimate": 2.69638956469982
+     }
+    }
+   },
+   "by_split": {
+    "A": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.04607548054595176,
+        "ci_low": -0.6958150817775556,
+        "estimate": -0.2514520777440947
+       },
+       "model": {
+        "ci_high": -0.11010043813205768,
+        "ci_low": -1.0801654107961627,
+        "estimate": -0.52065842637769
+       },
+       "neural": {
+        "ci_high": 2.7991797357594583,
+        "ci_low": 2.4129346473707867,
+        "estimate": 2.5912654026603414
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.09744756870556369,
+        "ci_low": -1.2608067494145907,
+        "estimate": -0.4063114402507295
+       },
+       "model": {
+        "ci_high": -0.22989644682902896,
+        "ci_low": -1.2827756630773623,
+        "estimate": -0.7079416895417315
+       },
+       "neural": {
+        "ci_high": 2.6729645768462924,
+        "ci_low": 2.2205317133465723,
+        "estimate": 2.450303876303862
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.4157997087579793,
+        "ci_low": 0.2205240156003365,
+        "estimate": 0.3196963220966389
+       },
+       "model": {
+        "ci_high": 1.459614627640188,
+        "ci_low": 0.6590008951222317,
+        "estimate": 1.0295891156821326
+       },
+       "neural": {
+        "ci_high": 2.37521486622663,
+        "ci_low": 1.9969412274173495,
+        "estimate": 2.190933125330402
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.07695985989661375,
+        "ci_low": -0.6253865349287474,
+        "estimate": -0.2909998885269516
+       },
+       "model": {
+        "ci_high": -0.18924028067448573,
+        "ci_low": -1.0055496623840479,
+        "estimate": -0.6006556069464107
+       },
+       "neural": {
+        "ci_high": 2.853016882834678,
+        "ci_low": 2.479308244686448,
+        "estimate": 2.664765012578638
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": 0.003340413732586344,
+        "ci_low": -0.13517162349488454,
+        "estimate": -0.04119448292271777
+       },
+       "model": {
+        "ci_high": 0.0015302887535641725,
+        "ci_low": -0.04651537186709689,
+        "estimate": -0.01671060792267867
+       },
+       "neural": {
+        "ci_high": 0.45835962521035745,
+        "ci_low": 0.38292068802025764,
+        "estimate": 0.42236220826023657
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.011991267434355466,
+        "ci_low": -0.14435713823212964,
+        "estimate": -0.062342622101640544
+       },
+       "model": {
+        "ci_high": -0.0054041518370180385,
+        "ci_low": -0.04702777744467505,
+        "estimate": -0.024540963388157404
+       },
+       "neural": {
+        "ci_high": 0.4632248855941551,
+        "ci_low": 0.36676486532859387,
+        "estimate": 0.4181875980797007
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.32163374159946007,
+        "ci_low": 0.14059112235449134,
+        "estimate": 0.22756762840972655
+       },
+       "model": {
+        "ci_high": 0.18707793059643796,
+        "ci_low": 0.07611719181123781,
+        "estimate": 0.1273118406291305
+       },
+       "neural": {
+        "ci_high": 0.46930415673035275,
+        "ci_low": 0.38947593760459104,
+        "estimate": 0.4321343403536521
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": 0.022923101690190854,
+        "ci_low": -0.0325428953007104,
+        "estimate": -0.004273286393171594
+       },
+       "model": {
+        "ci_high": 0.010119065931255212,
+        "ci_low": -0.012516222016601105,
+        "estimate": -0.0017755669498659768
+       },
+       "neural": {
+        "ci_high": 0.4607597778064075,
+        "ci_low": 0.37079789029398874,
+        "estimate": 0.41727941726591605
+       }
+      }
+     },
+     "participants": 24
+    },
+    "B": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.10993960058417487,
+        "ci_low": -0.6646568842857349,
+        "estimate": -0.31310311189370865
+       },
+       "model": {
+        "ci_high": -0.25662332223113177,
+        "ci_low": -1.0765579436317545,
+        "estimate": -0.6429033107146062
+       },
+       "neural": {
+        "ci_high": 2.9322281864256015,
+        "ci_low": 2.457288180945023,
+        "estimate": 2.69623106854557
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.15981569776462748,
+        "ci_low": -1.4685651025369704,
+        "estimate": -0.49766732400466496
+       },
+       "model": {
+        "ci_high": -0.3818259362716405,
+        "ci_low": -1.4237688352178013,
+        "estimate": -0.8673587205494762
+       },
+       "neural": {
+        "ci_high": 2.890787113838896,
+        "ci_low": 2.2630312412719924,
+        "estimate": 2.610207163099315
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.44271644033246793,
+        "ci_low": 0.25658194383131067,
+        "estimate": 0.3570476084592852
+       },
+       "model": {
+        "ci_high": 1.5906894527866606,
+        "ci_low": 0.8032695761908307,
+        "estimate": 1.2017820201836908
+       },
+       "neural": {
+        "ci_high": 2.383928169110626,
+        "ci_low": 1.9367849331951559,
+        "estimate": 2.164105306073901
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.11757561856463372,
+        "ci_low": -0.6572296400264288,
+        "estimate": -0.30276385552016394
+       },
+       "model": {
+        "ci_high": -0.28790840158365316,
+        "ci_low": -1.0494362393980792,
+        "estimate": -0.6343132432069486
+       },
+       "neural": {
+        "ci_high": 2.984124914543913,
+        "ci_low": 2.497436757494,
+        "estimate": 2.7293890973480104
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.002918929064913897,
+        "ci_low": -0.15181301802410946,
+        "estimate": -0.06289605673386567
+       },
+       "model": {
+        "ci_high": -0.0013036903201929645,
+        "ci_low": -0.05375795901917775,
+        "estimate": -0.02522768177114152
+       },
+       "neural": {
+        "ci_high": 0.4671558933493414,
+        "ci_low": 0.3819450865322327,
+        "estimate": 0.42632884901741774
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.010870719298907323,
+        "ci_low": -0.22251308192412297,
+        "estimate": -0.09463715044729226
+       },
+       "model": {
+        "ci_high": -0.004830711955527049,
+        "ci_low": -0.07160359310943192,
+        "estimate": -0.036581864669755014
+       },
+       "neural": {
+        "ci_high": 0.4699191624898072,
+        "ci_low": 0.37134077299773177,
+        "estimate": 0.4231305350053977
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.3443650180089815,
+        "ci_low": 0.17355529068207817,
+        "estimate": 0.2621677910167307
+       },
+       "model": {
+        "ci_high": 0.20605672602916117,
+        "ci_low": 0.09870278344746755,
+        "estimate": 0.15312030642885063
+       },
+       "neural": {
+        "ci_high": 0.4723438995865846,
+        "ci_low": 0.38610480671838643,
+        "estimate": 0.43093430163350666
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": 0.026818380417605474,
+        "ci_low": -0.05132902699413423,
+        "estimate": -0.005036859317519848
+       },
+       "model": {
+        "ci_high": 0.012025574323498538,
+        "ci_low": -0.01909954148314851,
+        "estimate": -0.002097584110565934
+       },
+       "neural": {
+        "ci_high": 0.4648543420081702,
+        "ci_low": 0.36879830925022794,
+        "estimate": 0.41854441701492745
+       }
+      }
+     },
+     "participants": 23
+    }
+   },
+   "letters": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.01214916455563442,
+      "ci_low": -0.11055546921475287,
+      "estimate": -0.051753233957005484
+     },
+     "model": {
+      "ci_high": -0.005375986578314708,
+      "ci_low": -0.04021469543813988,
+      "estimate": -0.020878537678309425
+     },
+     "neural": {
+      "ci_high": 0.45196506452842566,
+      "ci_low": 0.3953286501329689,
+      "estimate": 0.4243033303328997
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.026172478949327907,
+      "ci_low": -0.1428522567623079,
+      "estimate": -0.07799951979834296
+     },
+     "model": {
+      "ci_high": -0.01136205364352245,
+      "ci_low": -0.05013267803962574,
+      "estimate": -0.030433319334471128
+     },
+     "neural": {
+      "ci_high": 0.45398248207477465,
+      "ci_low": 0.38458054072805453,
+      "estimate": 0.42060648210716944
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.30617720510393537,
+      "ci_low": 0.1801611185430174,
+      "estimate": 0.2448719269465398
+     },
+     "model": {
+      "ci_high": 0.17845611134608227,
+      "ci_low": 0.10109653473036968,
+      "estimate": 0.13994151538218502
+     },
+     "neural": {
+      "ci_high": 0.45957879971556165,
+      "ci_low": 0.4017283805035709,
+      "estimate": 0.4315470873629426
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": 0.0167193975448968,
+      "ci_low": -0.0294513509709875,
+      "estimate": -0.004647382293238911
+     },
+     "model": {
+      "ci_high": 0.00743373308353459,
+      "ci_low": -0.011626224798442598,
+      "estimate": -0.0019331498157404239
+     },
+     "neural": {
+      "ci_high": 0.4496582189882339,
+      "ci_low": 0.3845509798230428,
+      "estimate": 0.4178984596962834
+     }
+    }
+   },
+   "letters_typed": 41714,
+   "participants": 47,
+   "trusts": {
+    "A": {
+     "forecast": [
+      56,
+      8,
+      2
+     ],
+     "speller_eeg": [
+      55,
+      8,
+      2
+     ]
+    },
+    "B": {
+     "forecast": [
+      48,
+      8,
+      2
+     ],
+     "speller_eeg": [
+      48,
+      8,
+      2
+     ]
+    }
+   }
+  },
+  "names": {
+   "bits": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.04010530687984191,
+      "ci_low": -0.21660521932747356,
+      "estimate": -0.14179343095906116
+     },
+     "model": {
+      "ci_high": -0.157459999927235,
+      "ci_low": -0.6847570952458658,
+      "estimate": -0.4997593382892067
+     },
+     "neural": {
+      "ci_high": 4.255679964296673,
+      "ci_low": 3.766574832237103,
+      "estimate": 4.024318515036247
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.0843279857534701,
+      "ci_low": -0.20788775517916142,
+      "estimate": -0.1349192741642431
+     },
+     "model": {
+      "ci_high": -0.33512139002032626,
+      "ci_low": -0.620566281598317,
+      "estimate": -0.4744452185239551
+     },
+     "neural": {
+      "ci_high": 4.379071055665415,
+      "ci_low": 3.561702162928888,
+      "estimate": 3.9909570102075684
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.241004060836554,
+      "ci_low": 0.15124407918250038,
+      "estimate": 0.19355646883797228
+     },
+     "model": {
+      "ci_high": 1.0234016191472333,
+      "ci_low": 0.6977257061603336,
+      "estimate": 0.8571002855966039
+     },
+     "neural": {
+      "ci_high": 3.926447264984952,
+      "ci_low": 3.217328741235911,
+      "estimate": 3.571066288955291
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.040372806022297696,
+      "ci_low": -0.18582108336366615,
+      "estimate": -0.09485763368318101
+     },
+     "model": {
+      "ci_high": -0.1652955094975004,
+      "ci_low": -0.6182193890714023,
+      "estimate": -0.3508253240077042
+     },
+     "neural": {
+      "ci_high": 4.376156539868638,
+      "ci_low": 3.728043544257632,
+      "estimate": 4.049265927949398
+     }
+    }
+   },
+   "by_split": {
+    "A": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.01885211043286489,
+        "ci_low": -0.24918391677082413,
+        "estimate": -0.12758912264349775
+       },
+       "model": {
+        "ci_high": -0.07914237033645315,
+        "ci_low": -0.7657420467066766,
+        "estimate": -0.46409512624417043
+       },
+       "neural": {
+        "ci_high": 4.390395134041733,
+        "ci_low": 3.786615154813334,
+        "estimate": 4.101514340583613
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.04926638642131571,
+        "ci_low": -0.1913936281305892,
+        "estimate": -0.10307078670750847
+       },
+       "model": {
+        "ci_high": -0.2112426653489299,
+        "ci_low": -0.5579793647391768,
+        "estimate": -0.37493533548465924
+       },
+       "neural": {
+        "ci_high": 4.533993577426537,
+        "ci_low": 3.39733083285723,
+        "estimate": 4.01258425096874
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.2508113422192525,
+        "ci_low": 0.11744011201814919,
+        "estimate": 0.17802335780228706
+       },
+       "model": {
+        "ci_high": 1.0620672377907938,
+        "ci_low": 0.5539501501134282,
+        "estimate": 0.7989549630821111
+       },
+       "neural": {
+        "ci_high": 4.179218123977756,
+        "ci_low": 3.176197014044272,
+        "estimate": 3.688967144136154
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.02657635264342024,
+        "ci_low": -0.2577866686173493,
+        "estimate": -0.1285244403159307
+       },
+       "model": {
+        "ci_high": -0.11622397179972416,
+        "ci_low": -0.7749277333695573,
+        "estimate": -0.47140570224087747
+       },
+       "neural": {
+        "ci_high": 4.5498595893983165,
+        "ci_low": 3.702465453825528,
+        "estimate": 4.139234957766888
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.03625017243571609,
+        "ci_low": -0.1356350823825775,
+        "estimate": -0.08236389008929823
+       },
+       "model": {
+        "ci_high": -0.02529822687307168,
+        "ci_low": -0.07127998769351643,
+        "estimate": -0.05084428383176868
+       },
+       "neural": {
+        "ci_high": 0.7445749545084662,
+        "ci_low": 0.586361590163421,
+        "estimate": 0.6681570865253237
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.04032795242549463,
+        "ci_low": -0.12032443087968313,
+        "estimate": -0.0744974829774876
+       },
+       "model": {
+        "ci_high": -0.028259283821383596,
+        "ci_low": -0.06740186865324967,
+        "estimate": -0.04708736074796804
+       },
+       "neural": {
+        "ci_high": 0.7607715897943704,
+        "ci_low": 0.5897565644257455,
+        "estimate": 0.6791538261639524
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.18018008090917315,
+        "ci_low": 0.07301760028004597,
+        "estimate": 0.1206641774023286
+       },
+       "model": {
+        "ci_high": 0.12737608899858635,
+        "ci_low": 0.05856227531304738,
+        "estimate": 0.09111335953416282
+       },
+       "neural": {
+        "ci_high": 0.743585618489905,
+        "ci_low": 0.5776627846187108,
+        "estimate": 0.6639853076565563
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.017077211721610547,
+        "ci_low": -0.08214633482517897,
+        "estimate": -0.048020307357891534
+       },
+       "model": {
+        "ci_high": -0.011765902352035824,
+        "ci_low": -0.04374319851662345,
+        "estimate": -0.029943181136096814
+       },
+       "neural": {
+        "ci_high": 0.7422547538176012,
+        "ci_low": 0.5603011335036804,
+        "estimate": 0.6534956484898079
+       }
+      }
+     },
+     "participants": 24
+    },
+    "B": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.030765721545033504,
+        "ci_low": -0.2788414565937562,
+        "estimate": -0.15761870396563804
+       },
+       "model": {
+        "ci_high": -0.12206389675368556,
+        "ci_low": -0.7906905862493246,
+        "estimate": -0.5369741682492446
+       },
+       "neural": {
+        "ci_high": 4.292126674867316,
+        "ci_low": 3.5358130534123173,
+        "estimate": 3.943766349247691
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.08634051198234821,
+        "ci_low": -0.3203239381606656,
+        "estimate": -0.17057912199893477
+       },
+       "model": {
+        "ci_high": -0.3583940548664927,
+        "ci_low": -0.820944137497352,
+        "estimate": -0.5782816182171334
+       },
+       "neural": {
+        "ci_high": 4.509372830410097,
+        "ci_low": 3.3499966234428054,
+        "estimate": 3.968389454630693
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.2760210863826452,
+        "ci_low": 0.15029643384035787,
+        "estimate": 0.21021827339262578
+       },
+       "model": {
+        "ci_high": 1.129764144927012,
+        "ci_low": 0.7019382081093986,
+        "estimate": 0.9177736656117268
+       },
+       "neural": {
+        "ci_high": 3.9767246992357705,
+        "ci_low": 2.9364726280547226,
+        "estimate": 3.4480393096361284
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.03966464832772159,
+        "ci_low": -0.2172509516776087,
+        "estimate": -0.06031614658300777
+       },
+       "model": {
+        "ci_high": -0.16571227387724252,
+        "ci_low": -0.693288931392886,
+        "estimate": -0.22500232063395825
+       },
+       "neural": {
+        "ci_high": 4.445731498969647,
+        "ci_low": 3.4443567682875704,
+        "estimate": 3.9553852011833235
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.04377015253215725,
+        "ci_low": -0.1614967198745838,
+        "estimate": -0.10467772476773818
+       },
+       "model": {
+        "ci_high": -0.02657806180441577,
+        "ci_low": -0.08200119975746266,
+        "estimate": -0.059637424734142505
+       },
+       "neural": {
+        "ci_high": 0.7036517255801302,
+        "ci_low": 0.5521513323431676,
+        "estimate": 0.6293615457586262
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.053666465940227816,
+        "ci_low": -0.16155118174839325,
+        "estimate": -0.10146481692931797
+       },
+       "model": {
+        "ci_high": -0.03389088293837613,
+        "ci_low": -0.0849927040176041,
+        "estimate": -0.05883256665002858
+       },
+       "neural": {
+        "ci_high": 0.7181009709847368,
+        "ci_low": 0.554025771026914,
+        "estimate": 0.6386647531212493
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.20167626560600546,
+        "ci_low": 0.0986449871416736,
+        "estimate": 0.1474119384655862
+       },
+       "model": {
+        "ci_high": 0.1379934050465036,
+        "ci_low": 0.07635972242520148,
+        "estimate": 0.10716282970089443
+       },
+       "neural": {
+        "ci_high": 0.7003811147274615,
+        "ci_low": 0.5382295753097597,
+        "estimate": 0.6197988452920163
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.01602690649838121,
+        "ci_low": -0.08111017386005936,
+        "estimate": -0.0345499689933777
+       },
+       "model": {
+        "ci_high": -0.009443252529879476,
+        "ci_low": -0.045313250024434204,
+        "estimate": -0.02059102894848804
+       },
+       "neural": {
+        "ci_high": 0.6980603505442969,
+        "ci_low": 0.5291369437328244,
+        "estimate": 0.6165692468286512
+       }
+      }
+     },
+     "participants": 23
+    }
+   },
+   "letters": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.05302472155851134,
+      "ci_low": -0.12828934074766699,
+      "estimate": -0.09283672541361421
+     },
+     "model": {
+      "ci_high": -0.03412065238992947,
+      "ci_low": -0.07009185314314796,
+      "estimate": -0.05514731023080268
+     },
+     "neural": {
+      "ci_high": 0.7042662732698938,
+      "ci_low": 0.5940699569635676,
+      "estimate": 0.6491720346607697
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.05839386082306272,
+      "ci_low": -0.123038094662533,
+      "estimate": -0.0871138965872007
+     },
+     "model": {
+      "ci_high": -0.03778178762311714,
+      "ci_low": -0.0691256197321449,
+      "estimate": -0.05283501470004023
+     },
+     "neural": {
+      "ci_high": 0.7189559684992446,
+      "ci_low": 0.600210048909022,
+      "estimate": 0.6593400244622041
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.17247684760118112,
+      "ci_low": 0.0985830210640753,
+      "estimate": 0.13349982088521983
+     },
+     "model": {
+      "ci_high": 0.12222565664300719,
+      "ci_low": 0.07591149274813229,
+      "estimate": 0.0989673555732017
+     },
+     "neural": {
+      "ci_high": 0.7013368169267237,
+      "ci_low": 0.5842236336833955,
+      "estimate": 0.6423621452228453
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.021891515827270874,
+      "ci_low": -0.06827970084020597,
+      "estimate": -0.04158058334019654
+     },
+     "model": {
+      "ci_high": -0.013911246252610471,
+      "ci_low": -0.03881849917101687,
+      "estimate": -0.025366596023011667
+     },
+     "neural": {
+      "ci_high": 0.6974882571119193,
+      "ci_low": 0.5731997881943132,
+      "estimate": 0.6354252817194547
+     }
+    }
+   },
+   "letters_typed": 12630,
+   "participants": 47,
+   "trusts": {
+    "A": {
+     "forecast": [
+      24,
+      8,
+      1
+     ],
+     "speller_eeg": [
+      24,
+      8,
+      2
+     ]
+    },
+    "B": {
+     "forecast": [
+      24,
+      8,
+      1
+     ],
+     "speller_eeg": [
+      24,
+      16,
+      0
+     ]
+    }
+   }
+  },
+  "random": {
+   "bits": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.18686950441536057,
+      "ci_low": -0.42288348350399707,
+      "estimate": -0.28352602476903543
+     },
+     "model": {
+      "ci_high": -0.8818549417413337,
+      "ci_low": -1.4525620371587864,
+      "estimate": -1.1519679315452422
+     },
+     "neural": {
+      "ci_high": 5.6088924455758775,
+      "ci_low": 4.813592543381599,
+      "estimate": 5.214973902456208
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.21181376963678678,
+      "ci_low": -0.5260371154109054,
+      "estimate": -0.3380359124887
+     },
+     "model": {
+      "ci_high": -0.9953989358757255,
+      "ci_low": -1.614897862324199,
+      "estimate": -1.3094542841845236
+     },
+     "neural": {
+      "ci_high": 5.738060768679035,
+      "ci_low": 4.595106327451102,
+      "estimate": 5.183167803390257
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.27543817303908724,
+      "ci_low": 0.17929985615636682,
+      "estimate": 0.22525122357310778
+     },
+     "model": {
+      "ci_high": 1.4404135482377993,
+      "ci_low": 1.053796918924987,
+      "estimate": 1.2498420084910948
+     },
+     "neural": {
+      "ci_high": 4.843897918496771,
+      "ci_low": 3.7671089149837553,
+      "estimate": 4.298816012829019
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.17100503793729716,
+      "ci_low": -0.38567126369180615,
+      "estimate": -0.25654032068038113
+     },
+     "model": {
+      "ci_high": -0.8374675941858912,
+      "ci_low": -1.3382794303751504,
+      "estimate": -1.0723892310490644
+     },
+     "neural": {
+      "ci_high": 5.748816737355517,
+      "ci_low": 4.774331555827251,
+      "estimate": 5.2525868241796
+     }
+    }
+   },
+   "by_split": {
+    "A": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.13154015291897178,
+        "ci_low": -0.4454102920034556,
+        "estimate": -0.24268614277562373
+       },
+       "model": {
+        "ci_high": -0.6810709185534244,
+        "ci_low": -1.485339865901927,
+        "estimate": -1.0461070654025353
+       },
+       "neural": {
+        "ci_high": 5.860957933122013,
+        "ci_low": 4.798208555675055,
+        "estimate": 5.3566418715439665
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.1510319629403559,
+        "ci_low": -0.5874674166355077,
+        "estimate": -0.29582773315139343
+       },
+       "model": {
+        "ci_high": -0.7693897470435203,
+        "ci_low": -1.6508618358683096,
+        "estimate": -1.1966963729328963
+       },
+       "neural": {
+        "ci_high": 5.948588307501282,
+        "ci_low": 4.384028430011307,
+        "estimate": 5.241943788328101
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.28270096641749803,
+        "ci_low": 0.14477348644876573,
+        "estimate": 0.20671112830580518
+       },
+       "model": {
+        "ci_high": 1.4694378621850415,
+        "ci_low": 0.8869963533166403,
+        "estimate": 1.173173133165278
+       },
+       "neural": {
+        "ci_high": 5.26479085291037,
+        "ci_low": 3.7261028715588846,
+        "estimate": 4.502250066255821
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.12351089781085522,
+        "ci_low": -0.41820685813758346,
+        "estimate": -0.22367546502287805
+       },
+       "model": {
+        "ci_high": -0.6651177070907667,
+        "ci_low": -1.379110689847433,
+        "estimate": -0.9863450878946572
+       },
+       "neural": {
+        "ci_high": 6.039642924021096,
+        "ci_low": 4.71033356058525,
+        "estimate": 5.396060242812393
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.12287434701520454,
+        "ci_low": -0.347256973092241,
+        "estimate": -0.20700394011511025
+       },
+       "model": {
+        "ci_high": -0.08085441420965948,
+        "ci_low": -0.14908574578751435,
+        "estimate": -0.11353222260329067
+       },
+       "neural": {
+        "ci_high": 0.7578309659435601,
+        "ci_low": 0.5617517277621732,
+        "estimate": 0.6619866266120161
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.13395110149515546,
+        "ci_low": -0.425681874545,
+        "estimate": -0.23938982667458397
+       },
+       "model": {
+        "ci_high": -0.08771578216022655,
+        "ci_low": -0.1694590481534924,
+        "estimate": -0.12726220538720526
+       },
+       "neural": {
+        "ci_high": 0.763710317460316,
+        "ci_low": 0.5462630700711222,
+        "estimate": 0.6588729557479543
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.23530229776074985,
+        "ci_low": 0.10439673900554637,
+        "estimate": 0.1631370952401211
+       },
+       "model": {
+        "ci_high": 0.1744974010182667,
+        "ci_low": 0.08912493577547584,
+        "estimate": 0.1300987379490667
+       },
+       "neural": {
+        "ci_high": 0.765551020504002,
+        "ci_low": 0.5675891808107258,
+        "estimate": 0.6673822871824319
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.09226596505445396,
+        "ci_low": -0.23650632337993158,
+        "estimate": -0.14679057732427858
+       },
+       "model": {
+        "ci_high": -0.06164131004059738,
+        "ci_low": -0.10759695731937115,
+        "estimate": -0.08330372335956944
+       },
+       "neural": {
+        "ci_high": 0.7581669432630098,
+        "ci_low": 0.5391931913448309,
+        "estimate": 0.6508042051891442
+       }
+      }
+     },
+     "participants": 24
+    },
+    "B": {
+     "bits": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.18306203168955168,
+        "ci_low": -0.5843654764662083,
+        "estimate": -0.3318070972265683
+       },
+       "model": {
+        "ci_high": -0.8658513636321827,
+        "ci_low": -1.6719300416947112,
+        "estimate": -1.2624314440419797
+       },
+       "neural": {
+        "ci_high": 5.64158886986793,
+        "ci_low": 4.472950323891818,
+        "estimate": 5.0671464564515905
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.19997093307267538,
+        "ci_low": -0.7620087062862074,
+        "estimate": -0.3862577095614115
+       },
+       "model": {
+        "ci_high": -0.9706801652359932,
+        "ci_low": -1.8642075006135626,
+        "estimate": -1.4271147133166564
+       },
+       "neural": {
+        "ci_high": 5.9016942843128355,
+        "ci_low": 4.273782470875817,
+        "estimate": 5.121836340846419
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.32116084501446723,
+        "ci_low": 0.1761582993473453,
+        "estimate": 0.24552265362231562
+       },
+       "model": {
+        "ci_high": 1.585670515228878,
+        "ci_low": 1.0431597361026164,
+        "estimate": 1.3298443131789037
+       },
+       "neural": {
+        "ci_high": 4.9000169349399965,
+        "ci_low": 3.322589946311768,
+        "estimate": 4.0865370005575725
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.16569298523701903,
+        "ci_low": -0.5246885809521128,
+        "estimate": -0.2949156563427846
+       },
+       "model": {
+        "ci_high": -0.8193918598607138,
+        "ci_low": -1.5233875330349216,
+        "estimate": -1.1621744239058371
+       },
+       "neural": {
+        "ci_high": 5.811253785489193,
+        "ci_low": 4.372493508821872,
+        "estimate": 5.1028754308236435
+       }
+      }
+     },
+     "letters": {
+      "forecast": {
+       "fraction": {
+        "ci_high": -0.17397722213502045,
+        "ci_low": -0.5113142629926739,
+        "estimate": -0.30376120084598845
+       },
+       "model": {
+        "ci_high": -0.09916530661034618,
+        "ci_low": -0.1832878300287708,
+        "estimate": -0.14061195340912414
+       },
+       "neural": {
+        "ci_high": 0.7026488621534793,
+        "ci_low": 0.5079641214462416,
+        "estimate": 0.6035148949879485
+       }
+      },
+      "known": {
+       "fraction": {
+        "ci_high": -0.1843981445480349,
+        "ci_low": -0.6432456869230798,
+        "estimate": -0.35035315403082734
+       },
+       "model": {
+        "ci_high": -0.10688123227347353,
+        "ci_low": -0.20629160556130627,
+        "estimate": -0.15793807641633703
+       },
+       "neural": {
+        "ci_high": 0.7127266695245574,
+        "ci_low": 0.503761012906845,
+        "estimate": 0.6087348641696455
+       }
+      },
+      "output": {
+       "fraction": {
+        "ci_high": 0.2650207535581026,
+        "ci_low": 0.12970440934435973,
+        "estimate": 0.19416929550800965
+       },
+       "model": {
+        "ci_high": 0.18838778652055932,
+        "ci_low": 0.10624332343839635,
+        "estimate": 0.14788925414658827
+       },
+       "neural": {
+        "ci_high": 0.712666874424476,
+        "ci_low": 0.5201458693557095,
+        "estimate": 0.6137618285318658
+       }
+      },
+      "speller_eeg": {
+       "fraction": {
+        "ci_high": -0.12417478284432781,
+        "ci_low": -0.33315532251581004,
+        "estimate": -0.206755407905578
+       },
+       "model": {
+        "ci_high": -0.07389251750417075,
+        "ci_low": -0.12927899406425133,
+        "estimate": -0.10153784394010001
+       },
+       "neural": {
+        "ci_high": 0.7020597414252226,
+        "ci_low": 0.48705655630668143,
+        "estimate": 0.5926391165436722
+       }
+      }
+     },
+     "participants": 23
+    }
+   },
+   "letters": {
+    "forecast": {
+     "fraction": {
+      "ci_high": -0.17412528181914458,
+      "ci_low": -0.35902309199702825,
+      "estimate": -0.25027005547967995
+     },
+     "model": {
+      "ci_high": -0.10146379578626102,
+      "ci_low": -0.154899506742013,
+      "estimate": -0.12678400576359214
+     },
+     "neural": {
+      "ci_high": 0.7014877800082072,
+      "ci_low": 0.5655890747941934,
+      "estimate": 0.6333728004981107
+     }
+    },
+    "known": {
+     "fraction": {
+      "ci_high": -0.19317947804190874,
+      "ci_low": -0.4308314739512784,
+      "estimate": -0.28913708117551673
+     },
+     "model": {
+      "ci_high": -0.1106721661907831,
+      "ci_low": -0.1748831399097354,
+      "estimate": -0.14227380184826974
+     },
+     "neural": {
+      "ci_high": 0.7081121818488825,
+      "ci_low": 0.560282248779588,
+      "estimate": 0.6343372939117606
+     }
+    },
+    "output": {
+     "fraction": {
+      "ci_high": 0.2258454505938139,
+      "ci_low": 0.13505566009822406,
+      "estimate": 0.1779668303880173
+     },
+     "model": {
+      "ci_high": 0.16761942682184683,
+      "ci_low": 0.11005677777788564,
+      "estimate": 0.13880473523721557
+     },
+     "neural": {
+      "ci_high": 0.7080656966816357,
+      "ci_low": 0.5736910202606021,
+      "estimate": 0.6411424882683251
+     }
+    },
+    "speller_eeg": {
+     "fraction": {
+      "ci_high": -0.1252761683989496,
+      "ci_low": -0.24380336049439996,
+      "estimate": -0.1739755358021431
+     },
+     "model": {
+      "ci_high": -0.07542704342050432,
+      "ci_low": -0.11122560193852542,
+      "estimate": -0.09222680364365889
+     },
+     "neural": {
+      "ci_high": 0.6966583201430389,
+      "ci_low": 0.5471906311928543,
+      "estimate": 0.6223404384051897
+     }
+    }
+   },
+   "letters_typed": 12000,
+   "participants": 47,
+   "trusts": {
+    "A": {
+     "forecast": [
+      8,
+      6,
+      3
+     ],
+     "speller_eeg": [
+      8,
+      7,
+      3
+     ]
+    },
+    "B": {
+     "forecast": [
+      8,
+      6,
+      0
+     ],
+     "speller_eeg": [
+      8,
+      7,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "replicates": 2000,
+ "seed": 20260726,
+ "settings": {
+  "digits": {
+   "counted": {
+    "A": {
+     "bits": {
+      "fraction": {
+       "highest": 101.75493994482416,
+       "lowest": -874.8660547038737,
+       "median": -0.5656717556803824
+      },
+      "model_part": {
+       "highest": -1.069961939275144,
+       "lowest": -8.372919295972958,
+       "median": -2.7620982610616824
+      },
+      "neural_part": {
+       "highest": 4.91881563719697,
+       "lowest": 1.7977760177560285,
+       "median": 3.861227107484669
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 15.929824561403311,
+       "lowest": -41.333333333335005,
+       "median": -0.2562368651443283
+      },
+      "model_part": {
+       "highest": -0.050099206349206345,
+       "lowest": -0.23201884920634916,
+       "median": -0.11879960317460314
+      },
+      "neural_part": {
+       "highest": 0.7837301587301566,
+       "lowest": 0.11036706349206343,
+       "median": 0.5479910714285703
+      }
+     }
+    },
+    "B": {
+     "bits": {
+      "fraction": {
+       "highest": 84.0357733651784,
+       "lowest": -100.28420230356006,
+       "median": -0.400709663461732
+      },
+      "model_part": {
+       "highest": -1.223412933147488,
+       "lowest": -9.734477726716923,
+       "median": -3.829273855231686
+      },
+      "neural_part": {
+       "highest": 5.073330703294277,
+       "lowest": 1.609646279648034,
+       "median": 3.834331170602832
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 87.50000000000414,
+       "lowest": -10.236111111111043,
+       "median": -0.4143283816923099
+      },
+      "model_part": {
+       "highest": -0.0419254658385093,
+       "lowest": -0.22748447204968936,
+       "median": -0.15663819875776397
+      },
+      "neural_part": {
+       "highest": 0.7586697722567305,
+       "lowest": 0.10688405797101447,
+       "median": 0.46933229813664645
+      }
+     }
+    }
+   },
+   "largest_difference_from_the_stored_forecast": 1.0956127283190398e-08,
+   "read_in": {
+    "A": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 16.54015847149361,
+       "median_error": 1.4014004113567218
+      },
+      "model_part": {
+       "largest_error": 3.613657872523339,
+       "mean_difference": 1.3344435103385928,
+       "mean_error": 1.3344435103385928,
+       "rank": 0.9829608593653537
+      },
+      "neural_part": {
+       "largest_error": 0.32648283118403754,
+       "mean_difference": -0.0013455048087208704,
+       "mean_error": 0.153557087255908,
+       "rank": 0.9609828373873318
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 13.818284106555925,
+       "median_error": 1.4671639834354164
+      },
+      "model_part": {
+       "largest_error": 10.421017085802973,
+       "mean_difference": 4.447412742736853,
+       "mean_error": 4.447412742736853,
+       "rank": -0.9619706136560068
+      },
+      "neural_part": {
+       "largest_error": 1.2459960763002467,
+       "mean_difference": -0.6522202077021941,
+       "mean_error": 0.6522202077021941,
+       "rank": 0.9400090546157961
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 18.19329928885121,
+       "median_error": 1.4150900210683894
+      },
+      "model_part": {
+       "largest_error": 3.706176788063928,
+       "mean_difference": 1.3537966397881405,
+       "mean_error": 1.3537966397881405,
+       "rank": 0.9841955797011975
+      },
+      "neural_part": {
+       "largest_error": 0.3931293778284628,
+       "mean_difference": 0.05422211904761516,
+       "mean_error": 0.13747571459279148,
+       "rank": 0.9583158414619088
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 2.1122946953893695,
+       "median_error": 0.0810120234080518
+      },
+      "model_part": {
+       "largest_error": 0.1030679278319176,
+       "mean_difference": 0.03711299087386784,
+       "mean_error": 0.037127488992429666,
+       "rank": 0.8975511380005761
+      },
+      "neural_part": {
+       "largest_error": 0.024437297999462704,
+       "mean_difference": -0.004822278975502142,
+       "mean_error": 0.010650612882620234,
+       "rank": 0.9980573733382722
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 1.61972190689186,
+       "median_error": 0.5171331309873258
+      },
+      "model_part": {
+       "largest_error": 0.5370076399189029,
+       "mean_difference": 0.2954791377398773,
+       "mean_error": 0.2954791377398773,
+       "rank": -0.9657570893525949
+      },
+      "neural_part": {
+       "largest_error": 0.08986702091072449,
+       "mean_difference": 0.03453076421635965,
+       "mean_error": 0.03459816620099879,
+       "rank": 0.9982549285920072
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 1.3019665111042191,
+       "median_error": 0.10709410344932746
+      },
+      "model_part": {
+       "largest_error": 0.1268521576344912,
+       "mean_difference": 0.04964214054334631,
+       "mean_error": 0.04964214054334631,
+       "rank": 0.9044491089434908
+      },
+      "neural_part": {
+       "largest_error": 0.028103274702413694,
+       "mean_difference": -0.009007713693361875,
+       "mean_error": 0.010832078056455583,
+       "rank": 0.9988146684775897
+      }
+     }
+    },
+    "B": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 9.600651316104896,
+       "median_error": 2.1915627386295666
+      },
+      "model_part": {
+       "largest_error": 4.602523060451731,
+       "mean_difference": 1.7751559890357513,
+       "mean_error": 1.7751559890357513,
+       "rank": 0.9738897806313536
+      },
+      "neural_part": {
+       "largest_error": 0.17877603984695734,
+       "mean_difference": 0.0793069883706433,
+       "mean_error": 0.09261551980914443,
+       "rank": 0.9956537844178291
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 5.6061885511315985,
+       "median_error": 1.6235519451553055
+      },
+      "model_part": {
+       "largest_error": 11.843248503951505,
+       "mean_difference": 5.576600394006457,
+       "mean_error": 5.576600394006457,
+       "rank": -0.9211919166975345
+      },
+      "neural_part": {
+       "largest_error": 1.409902998352853,
+       "mean_difference": -0.8042487881035177,
+       "mean_error": 0.8042487881035177,
+       "rank": 0.9489813557229287
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 10.898386154981436,
+       "median_error": 2.2448672403259895
+      },
+      "model_part": {
+       "largest_error": 4.620242486670268,
+       "mean_difference": 1.818873524138185,
+       "mean_error": 1.818873524138185,
+       "rank": 0.9753714450343662
+      },
+      "neural_part": {
+       "largest_error": 0.27819693775386156,
+       "mean_difference": 0.0430387622646415,
+       "mean_error": 0.11206825745510961,
+       "rank": 0.9858089476067003
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 2.7252992131601483,
+       "median_error": 0.18154594375150213
+      },
+      "model_part": {
+       "largest_error": 0.07579788290784327,
+       "mean_difference": 0.03612690142921941,
+       "mean_error": 0.036129498279573846,
+       "rank": 0.8930686630880392
+      },
+      "neural_part": {
+       "largest_error": 0.04109837422162474,
+       "mean_difference": 0.010782349012116745,
+       "mean_error": 0.01499292584039303,
+       "rank": 0.9984854097213647
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 3.132803414733207,
+       "median_error": 0.7728305110231531
+      },
+      "model_part": {
+       "largest_error": 0.5194943104735967,
+       "mean_difference": 0.3404695841170684,
+       "mean_error": 0.3404695841170684,
+       "rank": -0.8114697759865246
+      },
+      "neural_part": {
+       "largest_error": 0.1289695097971315,
+       "mean_difference": 0.051384779768451634,
+       "mean_error": 0.055690966612902515,
+       "rank": 0.9896448121167222
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 2.7457694231539986,
+       "median_error": 0.21104648253384628
+      },
+      "model_part": {
+       "largest_error": 0.09383978832206116,
+       "mean_difference": 0.05393945497850721,
+       "mean_error": 0.05393945497850721,
+       "rank": 0.8503389321343457
+      },
+      "neural_part": {
+       "largest_error": 0.04779893313917305,
+       "mean_difference": 0.0005540393508387443,
+       "mean_error": 0.016866312571379414,
+       "rank": 0.9953903774128492
+      }
+     }
+    }
+   },
+   "spellers": 90,
+   "took_away": {
+    "bits_forecast": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    },
+    "bits_output": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 0,
+     "spellers": 180
+    },
+    "bits_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    },
+    "letters_forecast": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    },
+    "letters_output": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 0,
+     "spellers": 180
+    },
+    "letters_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    }
+   }
+  },
+  "everyday": {
+   "counted": {
+    "A": {
+     "bits": {
+      "fraction": {
+       "highest": 125.59887846054136,
+       "lowest": -38.57467826062402,
+       "median": -0.12109600628431338
+      },
+      "model_part": {
+       "highest": 0.18270140881106772,
+       "lowest": -3.287343207546423,
+       "median": -0.42186593257605404
+      },
+      "neural_part": {
+       "highest": 2.7596640812588524,
+       "lowest": 1.3537107272040076,
+       "median": 2.3771006904650136
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.17939726491022145,
+       "lowest": -0.4118493690491043,
+       "median": 0.0390321776603203
+      },
+      "model_part": {
+       "highest": 0.07329248027490631,
+       "lowest": -0.05629233192848512,
+       "median": 0.01851625733351135
+      },
+      "neural_part": {
+       "highest": 0.5577117705864308,
+       "lowest": 0.16579466732691403,
+       "median": 0.39835468709610444
+      }
+     }
+    },
+    "B": {
+     "bits": {
+      "fraction": {
+       "highest": 148.48070394722723,
+       "lowest": -33.49993578578357,
+       "median": -0.16162175978487336
+      },
+      "model_part": {
+       "highest": 0.1407688384506563,
+       "lowest": -3.9273098564081965,
+       "median": -0.7134016621131549
+      },
+      "neural_part": {
+       "highest": 2.7735692757347272,
+       "lowest": 1.2451794163868237,
+       "median": 2.3788075101471513
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.23471169003946712,
+       "lowest": -0.39452230661341847,
+       "median": 0.035943708406702635
+      },
+      "model_part": {
+       "highest": 0.08901724198144968,
+       "lowest": -0.06608698658469501,
+       "median": 0.01575263724243595
+      },
+      "neural_part": {
+       "highest": 0.541737923469721,
+       "lowest": 0.14606765230739366,
+       "median": 0.38690196242767094
+      }
+     }
+    }
+   },
+   "largest_difference_from_the_stored_forecast": 9.1180149403014e-09,
+   "read_in": {
+    "A": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 3.9124457596176545,
+       "median_error": 0.11501289504234835
+      },
+      "model_part": {
+       "largest_error": 0.8083683510286939,
+       "mean_difference": 0.20589755068796503,
+       "mean_error": 0.23421703102935368,
+       "rank": 0.9141622422521299
+      },
+      "neural_part": {
+       "largest_error": 0.2477956908518335,
+       "mean_difference": -0.02359284049373556,
+       "mean_error": 0.10266882039663548,
+       "rank": 0.8133761369716425
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 3.007347378088349,
+       "median_error": 0.5486168944881213
+      },
+      "model_part": {
+       "largest_error": 5.806525385785184,
+       "mean_difference": 1.8053746396925912,
+       "mean_error": 1.8053746396925912,
+       "rank": -0.8844466395028192
+      },
+      "neural_part": {
+       "largest_error": 0.8530334478009063,
+       "mean_difference": -0.2909684710688642,
+       "mean_error": 0.312776106820246,
+       "rank": 0.6707247808371404
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 3.586426609907686,
+       "median_error": 0.11103402655159234
+      },
+      "model_part": {
+       "largest_error": 0.8156873109259792,
+       "mean_difference": 0.21389344793278597,
+       "mean_error": 0.2357535489456485,
+       "rank": 0.9128122813516072
+      },
+      "neural_part": {
+       "largest_error": 0.3193447288232014,
+       "mean_difference": 0.03174320403475675,
+       "mean_error": 0.10064389423810928,
+       "rank": 0.7910853191752069
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.0599648279903355,
+       "median_error": 0.039955603202169176
+      },
+      "model_part": {
+       "largest_error": 0.06082116590066816,
+       "mean_difference": 0.018164680946948057,
+       "mean_error": 0.019166049624250513,
+       "rank": 0.883771659052558
+      },
+      "neural_part": {
+       "largest_error": 0.029816240464682064,
+       "mean_difference": -0.003805419180073396,
+       "mean_error": 0.007364664455847825,
+       "rank": 0.9958513396715643
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.28197101447398776,
+       "median_error": 0.22963779306032667
+      },
+      "model_part": {
+       "largest_error": 0.4297669204718106,
+       "mean_difference": 0.15781937002627816,
+       "mean_error": 0.15781937002627816,
+       "rank": -0.44544593982796227
+      },
+      "neural_part": {
+       "largest_error": 0.0453583998091549,
+       "mean_difference": 0.015850791937834077,
+       "mean_error": 0.01640553036398583,
+       "rank": 0.9943696752685517
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.08171166580892601,
+       "median_error": 0.05178627791929574
+      },
+      "model_part": {
+       "largest_error": 0.0818538841961815,
+       "mean_difference": 0.027004609072390492,
+       "mean_error": 0.02708050364527665,
+       "rank": 0.8370498415442235
+      },
+      "neural_part": {
+       "largest_error": 0.03495138343957449,
+       "mean_difference": -0.005971239398372636,
+       "mean_error": 0.008415385533474982,
+       "rank": 0.9946330822735316
+      }
+     }
+    },
+    "B": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 4.967776054278806,
+       "median_error": 0.0914146633768696
+      },
+      "model_part": {
+       "largest_error": 0.7190612965371268,
+       "mean_difference": 0.16375316377660173,
+       "mean_error": 0.19218271465766626,
+       "rank": 0.9736099106885623
+      },
+      "neural_part": {
+       "largest_error": 0.23563027898480904,
+       "mean_difference": 0.0845226817457222,
+       "mean_error": 0.08844585561406007,
+       "rank": 0.9751574268428201
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 4.9300792273853755,
+       "median_error": 0.7862007940935729
+      },
+      "model_part": {
+       "largest_error": 6.627242785501338,
+       "mean_difference": 2.251259968517727,
+       "mean_error": 2.251259968517727,
+       "rank": -0.9342799522574802
+      },
+      "neural_part": {
+       "largest_error": 0.8200656581669241,
+       "mean_difference": -0.3336619851870022,
+       "mean_error": 0.3404340616081298,
+       "rank": 0.6952216323002839
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 4.348081204445755,
+       "median_error": 0.149774400707119
+      },
+      "model_part": {
+       "largest_error": 0.8593751721842859,
+       "mean_difference": 0.22458724041666,
+       "mean_error": 0.2492583815054971,
+       "rank": 0.9574762316335349
+      },
+      "neural_part": {
+       "largest_error": 0.26974004703193977,
+       "mean_difference": 0.07920670546837187,
+       "mean_error": 0.10525086941970103,
+       "rank": 0.9466600814915421
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.03957879105841159,
+       "median_error": 0.02493796502862633
+      },
+      "model_part": {
+       "largest_error": 0.044607245847344455,
+       "mean_difference": 0.009471648291248436,
+       "mean_error": 0.012734182948843459,
+       "rank": 0.9486520969667036
+      },
+      "neural_part": {
+       "largest_error": 0.021269168542595362,
+       "mean_difference": 0.005311178991654915,
+       "mean_error": 0.006924089709487813,
+       "rank": 0.9963123019302795
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.3129818034553568,
+       "median_error": 0.2722051473572593
+      },
+      "model_part": {
+       "largest_error": 0.4420533207699823,
+       "mean_difference": 0.18345263961489278,
+       "mean_error": 0.18345263961489278,
+       "rank": -0.35378030209490885
+      },
+      "neural_part": {
+       "largest_error": 0.0593250917422844,
+       "mean_difference": 0.023895333601674364,
+       "mean_error": 0.02594684096228704,
+       "rank": 0.9824340453553935
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.06917258290508303,
+       "median_error": 0.049654377287303764
+      },
+      "model_part": {
+       "largest_error": 0.06506277649308974,
+       "mean_difference": 0.022320359842614688,
+       "mean_error": 0.023065959962904274,
+       "rank": 0.8809235708112113
+      },
+      "neural_part": {
+       "largest_error": 0.03901558176406417,
+       "mean_difference": -0.0015903879088270008,
+       "mean_error": 0.01020015470258262,
+       "rank": 0.9891344610445734
+      }
+     }
+    }
+   },
+   "spellers": 90,
+   "took_away": {
+    "bits_forecast": {
+     "called_wrongly": 1,
+     "counted": 142,
+     "found": 118,
+     "spellers": 180
+    },
+    "bits_output": {
+     "called_wrongly": 0,
+     "counted": 142,
+     "found": 0,
+     "spellers": 180
+    },
+    "bits_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 142,
+     "found": 115,
+     "spellers": 180
+    },
+    "letters_forecast": {
+     "called_wrongly": 1,
+     "counted": 62,
+     "found": 36,
+     "spellers": 180
+    },
+    "letters_output": {
+     "called_wrongly": 0,
+     "counted": 62,
+     "found": 0,
+     "spellers": 180
+    },
+    "letters_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 62,
+     "found": 13,
+     "spellers": 180
+    }
+   }
+  },
+  "names": {
+   "counted": {
+    "A": {
+     "bits": {
+      "fraction": {
+       "highest": 0.0006018030806234087,
+       "lowest": -4.360513738224255,
+       "median": -0.10401093848050302
+      },
+      "model_part": {
+       "highest": 0.0021433187229117556,
+       "lowest": -1.3862231212770408,
+       "median": -0.31725248615723844
+      },
+      "neural_part": {
+       "highest": 4.3640066172938194,
+       "lowest": 1.5291061931080352,
+       "median": 3.34558277498902
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.024750795987108276,
+       "lowest": -0.21333708470147372,
+       "median": -0.03470412183216254
+      },
+      "model_part": {
+       "highest": 0.016499981268292566,
+       "lowest": -0.05785898783097386,
+       "median": -0.018522954132036005
+      },
+      "neural_part": {
+       "highest": 0.7508444919075635,
+       "lowest": 0.24834803911084727,
+       "median": 0.5769905860831468
+      }
+     }
+    },
+    "B": {
+     "bits": {
+      "fraction": {
+       "highest": 0.002220680587964985,
+       "lowest": -44.00679915853804,
+       "median": -0.16042860030648698
+      },
+      "model_part": {
+       "highest": 0.007979581536037844,
+       "lowest": -1.6223468688086364,
+       "median": -0.5382308647142795
+      },
+      "neural_part": {
+       "highest": 4.401563052273235,
+       "lowest": 1.4445415149759295,
+       "median": 3.193678473627303
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.0880157640867365,
+       "lowest": -0.26338427147171894,
+       "median": -0.035595790855825094
+      },
+      "model_part": {
+       "highest": 0.035083172267760455,
+       "lowest": -0.08339620681964605,
+       "median": -0.019224248545846714
+      },
+      "neural_part": {
+       "highest": 0.7297518490506272,
+       "lowest": 0.21956250771872574,
+       "median": 0.5327888478743847
+      }
+     }
+    }
+   },
+   "largest_difference_from_the_stored_forecast": 8.597850841007837e-09,
+   "read_in": {
+    "A": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 0.2436605132458525,
+       "median_error": 0.04462039609612778
+      },
+      "model_part": {
+       "largest_error": 0.5977203947824337,
+       "mean_difference": 0.08948526732623825,
+       "mean_error": 0.18259844986111673,
+       "rank": 0.935168950899288
+      },
+      "neural_part": {
+       "largest_error": 0.2934274216311268,
+       "mean_difference": -0.10136487008420746,
+       "mean_error": 0.1294327653945977,
+       "rank": 0.9854961517882865
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 0.4756104925783543,
+       "median_error": 0.3378311297018012
+      },
+      "model_part": {
+       "largest_error": 3.0704117128840016,
+       "mean_difference": 1.2930181363343107,
+       "mean_error": 1.2930181363343107,
+       "rank": -0.8888587068362347
+      },
+      "neural_part": {
+       "largest_error": 0.7370577512112146,
+       "mean_difference": -0.3627994372899297,
+       "mean_error": 0.3658487757385048,
+       "rank": 0.9612791702679342
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.16151006631802528,
+       "median_error": 0.049840258075908306
+      },
+      "model_part": {
+       "largest_error": 1.0166245356841848,
+       "mean_difference": 0.12677568261951075,
+       "mean_error": 0.19482109713572582,
+       "rank": 0.9348396921430628
+      },
+      "neural_part": {
+       "largest_error": 0.24393374972182702,
+       "mean_difference": -0.03064221435846341,
+       "mean_error": 0.10308523632787536,
+       "rank": 0.9820224719101123
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.035272117229441194,
+       "median_error": 0.017471304984398306
+      },
+      "model_part": {
+       "largest_error": 0.06392539597681945,
+       "mean_difference": 0.011664933729983375,
+       "mean_error": 0.0144808956373498,
+       "rank": 0.6861670165040952
+      },
+      "neural_part": {
+       "largest_error": 0.0525164612028394,
+       "mean_difference": -0.01916202366505055,
+       "mean_error": 0.019214940069589327,
+       "rank": 0.9967074124377495
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.2417226809117641,
+       "median_error": 0.2034943175687246
+      },
+      "model_part": {
+       "largest_error": 0.28354463289163545,
+       "mean_difference": 0.14374572300726204,
+       "mean_error": 0.14374572300726204,
+       "rank": -0.5407498868173025
+      },
+      "neural_part": {
+       "largest_error": 0.03662466707325315,
+       "mean_difference": -0.010418480388880613,
+       "mean_error": 0.013069744509467716,
+       "rank": 0.9940733423879491
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.05328512580636375,
+       "median_error": 0.028984950953924005
+      },
+      "model_part": {
+       "largest_error": 0.08320294475812542,
+       "mean_difference": 0.0216540568523577,
+       "mean_error": 0.022114619845984358,
+       "rank": 0.5577890274519488
+      },
+      "neural_part": {
+       "largest_error": 0.05100347624905588,
+       "mean_difference": -0.02403325518194294,
+       "mean_error": 0.024095998533260627,
+       "rank": 0.9949952669053791
+      }
+     }
+    },
+    "B": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 1.616842593946364,
+       "median_error": 0.0647607337368914
+      },
+      "model_part": {
+       "largest_error": 0.6044698589535,
+       "mean_difference": -0.10161295112780565,
+       "mean_error": 0.20010008640848043,
+       "rank": 0.9454418240935094
+      },
+      "neural_part": {
+       "largest_error": 0.1603889482421974,
+       "mean_difference": 0.04044594732773716,
+       "mean_error": 0.06710077743511178,
+       "rank": 0.9930361773058402
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 1.0760946717349982,
+       "median_error": 0.45200034975467845
+      },
+      "model_part": {
+       "largest_error": 3.443544608991627,
+       "mean_difference": 1.5947968567548512,
+       "mean_error": 1.5947968567548512,
+       "rank": -0.9378030209490884
+      },
+      "neural_part": {
+       "largest_error": 0.8986198271383974,
+       "mean_difference": -0.39684958771134055,
+       "mean_error": 0.39684958771134055,
+       "rank": 0.9429888463596329
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.99155767229737,
+       "median_error": 0.06565694897260022
+      },
+      "model_part": {
+       "largest_error": 0.6082628080019321,
+       "mean_difference": -0.06701450474519756,
+       "mean_error": 0.20261785970324256,
+       "rank": 0.9324690290982426
+      },
+      "neural_part": {
+       "largest_error": 0.271608936388386,
+       "mean_difference": 0.0255598395538789,
+       "mean_error": 0.09721674216857687,
+       "rank": 0.9836852286290488
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.03551087068001957,
+       "median_error": 0.026757632144568055
+      },
+      "model_part": {
+       "largest_error": 0.04032843969019315,
+       "mean_difference": -0.0008815380674550319,
+       "mean_error": 0.013520940131142058,
+       "rank": 0.7901469317199654
+      },
+      "neural_part": {
+       "largest_error": 0.03194500244554721,
+       "mean_difference": -0.00926008219803487,
+       "mean_error": 0.00995681353829704,
+       "rank": 0.9982549285920072
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.28373237141557034,
+       "median_error": 0.2607701530603246
+      },
+      "model_part": {
+       "largest_error": 0.3074257340746893,
+       "mean_difference": 0.1671705427989935,
+       "mean_error": 0.1671705427989935,
+       "rank": -0.23465448409268633
+      },
+      "neural_part": {
+       "largest_error": 0.050884278340323275,
+       "mean_difference": 0.00034716868059141457,
+       "mean_error": 0.0169973527693414,
+       "rank": 0.9827633041116186
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.040871772747862356,
+       "median_error": 0.034032305687379194
+      },
+      "model_part": {
+       "largest_error": 0.04882025051721833,
+       "mean_difference": 0.011016419064152488,
+       "mean_error": 0.017736379037943135,
+       "rank": 0.7373173642836564
+      },
+      "neural_part": {
+       "largest_error": 0.05728396711628009,
+       "mean_difference": -0.021241396620535882,
+       "mean_error": 0.02142351145286653,
+       "rank": 0.9907149030744536
+      }
+     }
+    }
+   },
+   "spellers": 90,
+   "took_away": {
+    "bits_forecast": {
+     "called_wrongly": 1,
+     "counted": 178,
+     "found": 170,
+     "spellers": 180
+    },
+    "bits_output": {
+     "called_wrongly": 0,
+     "counted": 178,
+     "found": 0,
+     "spellers": 180
+    },
+    "bits_speller_eeg": {
+     "called_wrongly": 2,
+     "counted": 178,
+     "found": 171,
+     "spellers": 180
+    },
+    "letters_forecast": {
+     "called_wrongly": 3,
+     "counted": 149,
+     "found": 115,
+     "spellers": 180
+    },
+    "letters_output": {
+     "called_wrongly": 0,
+     "counted": 149,
+     "found": 0,
+     "spellers": 180
+    },
+    "letters_speller_eeg": {
+     "called_wrongly": 1,
+     "counted": 149,
+     "found": 91,
+     "spellers": 180
+    }
+   }
+  },
+  "random": {
+   "counted": {
+    "A": {
+     "bits": {
+      "fraction": {
+       "highest": 747.5927299993572,
+       "lowest": -22.456375240555186,
+       "median": -0.42518771811758715
+      },
+      "model_part": {
+       "highest": -0.6275505516865597,
+       "lowest": -2.800832624599621,
+       "median": -1.3145781886193424
+      },
+      "neural_part": {
+       "highest": 5.728369458589493,
+       "lowest": 1.7267839167890795,
+       "median": 4.279852229698095
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": -0.09977420108338975,
+       "lowest": -2.364785733297843,
+       "median": -0.29322745591722965
+      },
+      "model_part": {
+       "highest": -0.06685155122655123,
+       "lowest": -0.1607067700817701,
+       "median": -0.11452320827320828
+      },
+      "neural_part": {
+       "highest": 0.743093133718134,
+       "lowest": 0.19001773689273693,
+       "median": 0.5263498075998077
+      }
+     }
+    },
+    "B": {
+     "bits": {
+      "fraction": {
+       "highest": 59.69191674338909,
+       "lowest": -92.6362795626115,
+       "median": -0.5387415209135576
+      },
+      "model_part": {
+       "highest": -0.6218334816898684,
+       "lowest": -3.1825901116517077,
+       "median": -1.6086898191764432
+      },
+      "neural_part": {
+       "highest": 5.81257562608518,
+       "lowest": 1.6214171738950032,
+       "median": 4.152443070025617
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": -0.08867850677626099,
+       "lowest": -1.5735660847880304,
+       "median": -0.43228066532240017
+      },
+      "model_part": {
+       "highest": -0.056857393813915566,
+       "lowest": -0.195016939582157,
+       "median": -0.11572244180939834
+      },
+      "neural_part": {
+       "highest": 0.7152111173850304,
+       "lowest": 0.16996047430830039,
+       "median": 0.4631328816111424
+      }
+     }
+    }
+   },
+   "largest_difference_from_the_stored_forecast": 1.0367346509054798e-08,
+   "read_in": {
+    "A": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 12.375179939873277,
+       "median_error": 0.06411437665254571
+      },
+      "model_part": {
+       "largest_error": 0.6239720100090334,
+       "mean_difference": 0.19925931375397196,
+       "mean_error": 0.20382241339486692,
+       "rank": 0.9802774005021195
+      },
+      "neural_part": {
+       "largest_error": 0.2729613399012383,
+       "mean_difference": -0.09282481554271939,
+       "mean_error": 0.13093004161217425,
+       "rank": 0.9898423673704572
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 9.825977640598836,
+       "median_error": 0.7403689350525469
+      },
+      "model_part": {
+       "largest_error": 4.652674371765111,
+       "mean_difference": 2.6177482700352517,
+       "mean_error": 2.6177482700352517,
+       "rank": -0.9762933695517965
+      },
+      "neural_part": {
+       "largest_error": 1.373056032564533,
+       "mean_difference": -0.7578188516687708,
+       "mean_error": 0.7578188516687708,
+       "rank": 0.9764744618677201
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 9.164406847555746,
+       "median_error": 0.08955046332322825
+      },
+      "model_part": {
+       "largest_error": 0.6315454272756491,
+       "mean_difference": 0.2132103501144405,
+       "mean_error": 0.2154921895826887,
+       "rank": 0.9860723546116803
+      },
+      "neural_part": {
+       "largest_error": 0.28356711226920606,
+       "mean_difference": -0.013610485267288546,
+       "mean_error": 0.10575847909182154,
+       "rank": 0.9888875169774046
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.15417241726373632,
+       "median_error": 0.05876718939750358
+      },
+      "model_part": {
+       "largest_error": 0.070694423052437,
+       "mean_difference": 0.02699909940578873,
+       "mean_error": 0.02699909940578873,
+       "rank": 0.7435897435897435
+      },
+      "neural_part": {
+       "largest_error": 0.027785098295099786,
+       "mean_difference": -0.008765760842184358,
+       "mean_error": 0.009596246684751059,
+       "rank": 0.9982055397785735
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.6501701718158779,
+       "median_error": 0.5191190676288733
+      },
+      "model_part": {
+       "largest_error": 0.4084049225923768,
+       "mean_difference": 0.27071089048166286,
+       "mean_error": 0.27071089048166286,
+       "rank": -0.7143844919125818
+      },
+      "neural_part": {
+       "largest_error": 0.04725783041249304,
+       "mean_difference": 0.022269596839937053,
+       "mean_error": 0.022563310594175916,
+       "rank": 0.9946660081491542
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.19929185957356882,
+       "median_error": 0.09771740685855079
+      },
+      "model_part": {
+       "largest_error": 0.09186254162480251,
+       "mean_difference": 0.03914459331777806,
+       "mean_error": 0.03914459331777806,
+       "rank": 0.5547104580812446
+      },
+      "neural_part": {
+       "largest_error": 0.03055770634665253,
+       "mean_difference": -0.012979011756223345,
+       "mean_error": 0.013333540007442626,
+       "rank": 0.9978598180845372
+      }
+     }
+    },
+    "B": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 6.033117090943213,
+       "median_error": 0.12096468992730769
+      },
+      "model_part": {
+       "largest_error": 0.5476263147438818,
+       "mean_difference": 0.07619493881646877,
+       "mean_error": 0.1666638538977134,
+       "rank": 0.9826151376713174
+      },
+      "neural_part": {
+       "largest_error": 0.16247828768581174,
+       "mean_difference": 0.03369327659774978,
+       "mean_error": 0.07223451832695253,
+       "rank": 0.9968555788780508
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 4.7953248043946894,
+       "median_error": 0.9995640160342936
+      },
+      "model_part": {
+       "largest_error": 5.145109328925301,
+       "mean_difference": 3.1283735867084728,
+       "mean_error": 3.1283735867084728,
+       "rank": -0.9695271021113717
+      },
+      "neural_part": {
+       "largest_error": 1.4727573014057636,
+       "mean_difference": -0.8480183284448461,
+       "mean_error": 0.8480183284448461,
+       "rank": 0.9688191957854879
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 5.246803751252223,
+       "median_error": 0.149884943329182
+      },
+      "model_part": {
+       "largest_error": 0.4684166587118892,
+       "mean_difference": 0.1411490371704795,
+       "mean_error": 0.19295836522441323,
+       "rank": 0.9783347738403917
+      },
+      "neural_part": {
+       "largest_error": 0.30059240868705084,
+       "mean_difference": 0.017304701346440923,
+       "mean_error": 0.10968790751231915,
+       "rank": 0.9914228094003374
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.12260509659491146,
+       "median_error": 0.08238133450320595
+      },
+      "model_part": {
+       "largest_error": 0.056507042638230975,
+       "mean_difference": 0.017354566190199826,
+       "mean_error": 0.020114147384310787,
+       "rank": 0.873663415236449
+      },
+      "neural_part": {
+       "largest_error": 0.01610356924365991,
+       "mean_difference": 0.001492324942087477,
+       "mean_error": 0.004991792746013101,
+       "rank": 0.998567724410421
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.7555882812909633,
+       "median_error": 0.6832070414292035
+      },
+      "model_part": {
+       "largest_error": 0.4358563418037633,
+       "mean_difference": 0.30475237531635074,
+       "mean_error": 0.30475237531635074,
+       "rank": -0.29828373873317693
+      },
+      "neural_part": {
+       "largest_error": 0.08013060622319407,
+       "mean_difference": 0.03620035876075827,
+       "mean_error": 0.03874001549610991,
+       "rank": 0.9867637979997529
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.18243702576468487,
+       "median_error": 0.14263827449920663
+      },
+      "model_part": {
+       "largest_error": 0.0787527367187681,
+       "mean_difference": 0.035426679940919276,
+       "mean_error": 0.035474330285912375,
+       "rank": 0.8080750709964192
+      },
+      "neural_part": {
+       "largest_error": 0.03746569729601218,
+       "mean_difference": -0.007207211213577675,
+       "mean_error": 0.011313020728042937,
+       "rank": 0.9933325101864426
+      }
+     }
+    }
+   },
+   "spellers": 90,
+   "took_away": {
+    "bits_forecast": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    },
+    "bits_output": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 0,
+     "spellers": 180
+    },
+    "bits_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    },
+    "letters_forecast": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    },
+    "letters_output": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 0,
+     "spellers": 180
+    },
+    "letters_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 180,
+     "found": 180,
+     "spellers": 180
+    }
+   }
+  },
+  "right_context": {
+   "counted": {
+    "A": {
+     "bits": {
+      "fraction": {
+       "highest": 0.5952483995634507,
+       "lowest": 0.005748136519163616,
+       "median": 0.0587932131822298
+      },
+      "model_part": {
+       "highest": 1.4799305118378057,
+       "lowest": 0.022844956248388105,
+       "median": 0.18222852396592099
+      },
+      "neural_part": {
+       "highest": 4.23415113029173,
+       "lowest": 1.0063097080824361,
+       "median": 2.9569708089801976
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.47318965656790635,
+       "lowest": -0.01947758445181358,
+       "median": 0.04131316223349191
+      },
+      "model_part": {
+       "highest": 0.23035521262585296,
+       "lowest": -0.010624175340721636,
+       "median": 0.025750771394960473
+      },
+      "neural_part": {
+       "highest": 0.8522418980184167,
+       "lowest": 0.23909669728826166,
+       "median": 0.5903233732564068
+      }
+     }
+    },
+    "B": {
+     "bits": {
+      "fraction": {
+       "highest": 0.620384962349199,
+       "lowest": 0.00893520001871495,
+       "median": 0.0649098112416508
+      },
+      "model_part": {
+       "highest": 1.4565790473271971,
+       "lowest": 0.035572303096938006,
+       "median": 0.1907872913734851
+      },
+      "neural_part": {
+       "highest": 4.031690877738499,
+       "lowest": 0.8912841919937543,
+       "median": 2.809561127624657
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.4773921613237522,
+       "lowest": -0.02185398342237055,
+       "median": 0.044822420209764235
+      },
+      "model_part": {
+       "highest": 0.218760821134963,
+       "lowest": -0.006727038005642122,
+       "median": 0.026850262734130013
+      },
+      "neural_part": {
+       "highest": 0.8220560459118817,
+       "lowest": 0.2033304880558885,
+       "median": 0.5586792312907878
+      }
+     }
+    }
+   },
+   "largest_difference_from_the_stored_forecast": 4.995320882335286e-06,
+   "read_in": {
+    "A": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 0.011017928480334964,
+       "median_error": 0.0064845963758954905
+      },
+      "model_part": {
+       "largest_error": 0.17666415611290098,
+       "mean_difference": -0.006525969891225036,
+       "mean_error": 0.028642685312216563,
+       "rank": 0.9353104462007062
+      },
+      "neural_part": {
+       "largest_error": 0.2723267274730836,
+       "mean_difference": -0.07387299956184487,
+       "mean_error": 0.12555081940197832,
+       "rank": 0.9839617424673529
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 0.00778674996615966,
+       "median_error": 0.005005600532558108
+      },
+      "model_part": {
+       "largest_error": 0.0837677874735051,
+       "mean_difference": -0.0006733367146716466,
+       "mean_error": 0.017977493079229703,
+       "rank": 0.9787601827935624
+      },
+      "neural_part": {
+       "largest_error": 0.372509543232332,
+       "mean_difference": 0.012770239257369436,
+       "mean_error": 0.10789840711506381,
+       "rank": 0.9799758165685761
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.010777224737086885,
+       "median_error": 0.00635314662703057
+      },
+      "model_part": {
+       "largest_error": 0.17464371479694218,
+       "mean_difference": -0.014274036036053891,
+       "mean_error": 0.028872188982374158,
+       "rank": 0.9456904495057539
+      },
+      "neural_part": {
+       "largest_error": 0.3904158330496461,
+       "mean_difference": 0.014929987676063898,
+       "mean_error": 0.10837156701550477,
+       "rank": 0.9794931445984012
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.01390177614839878,
+       "median_error": 0.009636810281615282
+      },
+      "model_part": {
+       "largest_error": 0.031431828716092854,
+       "mean_difference": 0.0010143076253662114,
+       "mean_error": 0.007693096655855237,
+       "rank": 0.854236923039332
+      },
+      "neural_part": {
+       "largest_error": 0.11171339693837218,
+       "mean_difference": -0.028222223323088855,
+       "mean_error": 0.029001147698486242,
+       "rank": 0.991099230515491
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.017589143292930338,
+       "median_error": 0.009795976522652294
+      },
+      "model_part": {
+       "largest_error": 0.044182853260503675,
+       "mean_difference": 0.003951948931824728,
+       "mean_error": 0.008269945723365509,
+       "rank": 0.8645310208288725
+      },
+      "neural_part": {
+       "largest_error": 0.13592634809603668,
+       "mean_difference": -0.03797662554424984,
+       "mean_error": 0.038712709334468055,
+       "rank": 0.9884707532229036
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.017370952949161373,
+       "median_error": 0.010158875863147454
+      },
+      "model_part": {
+       "largest_error": 0.03356417894976831,
+       "mean_difference": 0.003179737459216841,
+       "mean_error": 0.008102304246425815,
+       "rank": 0.8514308155172623
+      },
+      "neural_part": {
+       "largest_error": 0.14091402237925874,
+       "mean_difference": -0.03916578742687801,
+       "mean_error": 0.039492122932094254,
+       "rank": 0.9893078175948127
+      }
+     }
+    },
+    "B": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 0.014594202649248484,
+       "median_error": 0.007914139312736823
+      },
+      "model_part": {
+       "largest_error": 0.6097381653490395,
+       "mean_difference": -0.02134215280364503,
+       "mean_error": 0.03918971408045809,
+       "rank": 0.9190053414454888
+      },
+      "neural_part": {
+       "largest_error": 0.19973098268580114,
+       "mean_difference": 0.055970731166496694,
+       "mean_error": 0.07921865496380683,
+       "rank": 0.9948905829936656
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 0.007392536265288723,
+       "median_error": 0.005515313800763255
+      },
+      "model_part": {
+       "largest_error": 0.08802897157676726,
+       "mean_difference": 0.006894695948014751,
+       "mean_error": 0.01971258997284363,
+       "rank": 0.9761654632821436
+      },
+      "neural_part": {
+       "largest_error": 0.28605608937231963,
+       "mean_difference": 0.044536763217448185,
+       "mean_error": 0.10441540322124077,
+       "rank": 0.9859685621821543
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.014522422868474317,
+       "median_error": 0.00869895443140739
+      },
+      "model_part": {
+       "largest_error": 0.6073474087937281,
+       "mean_difference": -0.015499005923498382,
+       "mean_error": 0.038655511915799495,
+       "rank": 0.9084741675813417
+      },
+      "neural_part": {
+       "largest_error": 0.2803280175641727,
+       "mean_difference": 0.04734986390708844,
+       "mean_error": 0.10698806010697538,
+       "rank": 0.9856241685136995
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.01715440668426867,
+       "median_error": 0.011147413337136758
+      },
+      "model_part": {
+       "largest_error": 0.05972465026664028,
+       "mean_difference": 0.0025681527242506085,
+       "mean_error": 0.009541855434085852,
+       "rank": 0.8713030246328922
+      },
+      "neural_part": {
+       "largest_error": 0.06153992268133357,
+       "mean_difference": -0.012426597563753252,
+       "mean_error": 0.016285065363532518,
+       "rank": 0.9934902137799905
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.020187085699456396,
+       "median_error": 0.015263966013905117
+      },
+      "model_part": {
+       "largest_error": 0.041461235688690146,
+       "mean_difference": 0.00752002974049914,
+       "mean_error": 0.010354193561786223,
+       "rank": 0.9094311524520686
+      },
+      "neural_part": {
+       "largest_error": 0.11983733352639936,
+       "mean_difference": -0.03263123638612428,
+       "mean_error": 0.03476828061566073,
+       "rank": 0.9681473472492552
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.019714690803607514,
+       "median_error": 0.014477447510582497
+      },
+      "model_part": {
+       "largest_error": 0.04940794167122731,
+       "mean_difference": 0.006095240519408939,
+       "mean_error": 0.010270640375071888,
+       "rank": 0.8809888715063107
+      },
+      "neural_part": {
+       "largest_error": 0.11983733352639936,
+       "mean_difference": -0.03368442322375823,
+       "mean_error": 0.03542256176760709,
+       "rank": 0.9688206060068273
+      }
+     }
+    }
+   },
+   "spellers": 720,
+   "took_away": {
+    "bits_forecast": {
+     "called_wrongly": 0,
+     "counted": 0,
+     "found": 0,
+     "spellers": 1440
+    },
+    "bits_output": {
+     "called_wrongly": 0,
+     "counted": 0,
+     "found": 0,
+     "spellers": 1440
+    },
+    "bits_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 0,
+     "found": 0,
+     "spellers": 1440
+    },
+    "letters_forecast": {
+     "called_wrongly": 4,
+     "counted": 30,
+     "found": 0,
+     "spellers": 1440
+    },
+    "letters_output": {
+     "called_wrongly": 0,
+     "counted": 30,
+     "found": 0,
+     "spellers": 1440
+    },
+    "letters_speller_eeg": {
+     "called_wrongly": 0,
+     "counted": 30,
+     "found": 0,
+     "spellers": 1440
+    }
+   }
+  },
+  "wrong_context": {
+   "counted": {
+    "A": {
+     "bits": {
+      "fraction": {
+       "highest": 3.77713251315255,
+       "lowest": -14.597562644628919,
+       "median": 0.0022475450590292434
+      },
+      "model_part": {
+       "highest": 0.1566091504766009,
+       "lowest": -2.5543760239638633,
+       "median": 0.00736324782311582
+      },
+      "neural_part": {
+       "highest": 6.18154967596511,
+       "lowest": 1.405078305594911,
+       "median": 3.2869563550991434
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.047890953624388444,
+       "lowest": -3.652192224303935,
+       "median": -0.011954258751628033
+      },
+      "model_part": {
+       "highest": 0.033423286464580905,
+       "lowest": -0.16148777563420794,
+       "median": -0.007141686556474203
+      },
+      "neural_part": {
+       "highest": 0.8502917350379937,
+       "lowest": 0.14713028743102144,
+       "median": 0.6098569638124121
+      }
+     }
+    },
+    "B": {
+     "bits": {
+      "fraction": {
+       "highest": 997.747319141439,
+       "lowest": -113.70318896143496,
+       "median": 0.005240374384510416
+      },
+      "model_part": {
+       "highest": 0.1732085804664024,
+       "lowest": -2.7998865461459963,
+       "median": 0.013990541649144777
+      },
+      "neural_part": {
+       "highest": 5.884520290791262,
+       "lowest": 1.2336818317426694,
+       "median": 3.101108913744609
+      }
+     },
+     "letters": {
+      "fraction": {
+       "highest": 0.11944735736883705,
+       "lowest": -1.408959063838115,
+       "median": -0.011599470809164458
+      },
+      "model_part": {
+       "highest": 0.043507119360699925,
+       "lowest": -0.17613627321811465,
+       "median": -0.006616369901056602
+      },
+      "neural_part": {
+       "highest": 0.8203173454493788,
+       "lowest": 0.15208170580485159,
+       "median": 0.5784354725860479
+      }
+     }
+    }
+   },
+   "largest_difference_from_the_stored_forecast": 5.000987877627153e-06,
+   "read_in": {
+    "A": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 0.026241324927304324,
+       "median_error": 0.005685920262078148
+      },
+      "model_part": {
+       "largest_error": 0.23674553969954681,
+       "mean_difference": 0.0011004603792679974,
+       "mean_error": 0.026400332656097644,
+       "rank": 0.8830888626971374
+      },
+      "neural_part": {
+       "largest_error": 0.2341844533929569,
+       "mean_difference": -0.08007329824426385,
+       "mean_error": 0.10952579332741023,
+       "rank": 0.9912906532098504
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 0.2685077062208352,
+       "median_error": 0.054168953823297894
+      },
+      "model_part": {
+       "largest_error": 4.518428054464923,
+       "mean_difference": 0.5212736229276492,
+       "mean_error": 0.5221880606123139,
+       "rank": -0.48597955757373495
+      },
+      "neural_part": {
+       "largest_error": 1.6702213240851558,
+       "mean_difference": -0.15452068979785952,
+       "mean_error": 0.20530182550480447,
+       "rank": 0.9334496851524277
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.025780974158134264,
+       "median_error": 0.0061302557594239415
+      },
+      "model_part": {
+       "largest_error": 0.20484527507271255,
+       "mean_difference": 0.0040960340709843696,
+       "mean_error": 0.029518021968055762,
+       "rank": 0.8437305691819107
+      },
+      "neural_part": {
+       "largest_error": 0.2769138994299878,
+       "mean_difference": -0.003985490073549405,
+       "mean_error": 0.08508196031191725,
+       "rank": 0.9893258860453047
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.03328372066761922,
+       "median_error": 0.00965965165444338
+      },
+      "model_part": {
+       "largest_error": 0.056056652448307126,
+       "mean_difference": 0.008169483836585946,
+       "mean_error": 0.010579332196486407,
+       "rank": 0.6602046878948455
+      },
+      "neural_part": {
+       "largest_error": 0.1028457105199832,
+       "mean_difference": -0.025606398879498584,
+       "mean_error": 0.025675093858019762,
+       "rank": 0.9955016631333522
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.15519089122964316,
+       "median_error": 0.06473542882165334
+      },
+      "model_part": {
+       "largest_error": 0.41297074617617,
+       "mean_difference": 0.07154831204565243,
+       "mean_error": 0.07170498389679862,
+       "rank": -0.6459582933866256
+      },
+      "neural_part": {
+       "largest_error": 0.10968949782333573,
+       "mean_difference": -0.03347477242246818,
+       "mean_error": 0.04000144423153091,
+       "rank": 0.9868481292080682
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.04626524350491275,
+       "median_error": 0.01402966624544738
+      },
+      "model_part": {
+       "largest_error": 0.08184103483052448,
+       "mean_difference": 0.013661454912451422,
+       "mean_error": 0.014754897874899918,
+       "rank": 0.5196334290768307
+      },
+      "neural_part": {
+       "largest_error": 0.11338886147501404,
+       "mean_difference": -0.03690331434785549,
+       "mean_error": 0.0369074193137191,
+       "rank": 0.9949700906058846
+      }
+     }
+    },
+    "B": {
+     "bits_forecast": {
+      "fraction": {
+       "mean_error": 2.067449606477455,
+       "median_error": 0.007589063998064582
+      },
+      "model_part": {
+       "largest_error": 0.22405148072451242,
+       "mean_difference": -0.004022119661805656,
+       "mean_error": 0.03636921605392342,
+       "rank": 0.9058069813663477
+      },
+      "neural_part": {
+       "largest_error": 0.22142173947556243,
+       "mean_difference": 0.08398529030031505,
+       "mean_error": 0.10544096921373555,
+       "rank": 0.9944260437745184
+      }
+     },
+     "bits_output": {
+      "fraction": {
+       "mean_error": 2.014240703675495,
+       "median_error": 0.05848868117570677
+      },
+      "model_part": {
+       "largest_error": 4.800527538058342,
+       "mean_difference": 0.5723906846538742,
+       "mean_error": 0.572797263285173,
+       "rank": -0.4342443433211355
+      },
+      "neural_part": {
+       "largest_error": 1.6149876767348923,
+       "mean_difference": -0.09347057325695712,
+       "mean_error": 0.21587046822655565,
+       "rank": 0.9198327607370641
+      }
+     },
+     "bits_speller_eeg": {
+      "fraction": {
+       "mean_error": 2.055404979772787,
+       "median_error": 0.008562929012812526
+      },
+      "model_part": {
+       "largest_error": 0.31136320865388667,
+       "mean_difference": 0.005133242075878906,
+       "mean_error": 0.04161956559682067,
+       "rank": 0.8637020583244437
+      },
+      "neural_part": {
+       "largest_error": 0.26098264203944765,
+       "mean_difference": 0.06437705598310416,
+       "mean_error": 0.13799911242460816,
+       "rank": 0.9823130124350806
+      }
+     },
+     "letters_forecast": {
+      "fraction": {
+       "mean_error": 0.028817139196279394,
+       "median_error": 0.014096918184108187
+      },
+      "model_part": {
+       "largest_error": 0.05578458226361255,
+       "mean_difference": 0.00409380820210906,
+       "mean_error": 0.00989096646404202,
+       "rank": 0.7307309620581829
+      },
+      "neural_part": {
+       "largest_error": 0.06161838318306645,
+       "mean_difference": -0.011962236333671245,
+       "mean_error": 0.015449165743794903,
+       "rank": 0.9938827363993114
+      }
+     },
+     "letters_output": {
+      "fraction": {
+       "mean_error": 0.15428907798346142,
+       "median_error": 0.07216843756540237
+      },
+      "model_part": {
+       "largest_error": 0.40058128515330904,
+       "mean_difference": 0.07333266967257014,
+       "mean_error": 0.0734208148985666,
+       "rank": -0.357593282394449
+      },
+      "neural_part": {
+       "largest_error": 0.11209863930132669,
+       "mean_difference": -0.02808510302953081,
+       "mean_error": 0.037635783026719,
+       "rank": 0.9618287908219987
+      }
+     },
+     "letters_speller_eeg": {
+      "fraction": {
+       "mean_error": 0.037419395634843707,
+       "median_error": 0.01904051502716908
+      },
+      "model_part": {
+       "largest_error": 0.07791185580882086,
+       "mean_difference": 0.011052634512026267,
+       "mean_error": 0.013662005787206041,
+       "rank": 0.6697208456549234
+      },
+      "neural_part": {
+       "largest_error": 0.11209863930132669,
+       "mean_difference": -0.03237386183749823,
+       "mean_error": 0.03393340221209303,
+       "rank": 0.9739547144188162
+      }
+     }
+    }
+   },
+   "spellers": 720,
+   "took_away": {
+    "bits_forecast": {
+     "called_wrongly": 157,
+     "counted": 599,
+     "found": 562,
+     "spellers": 1440
+    },
+    "bits_output": {
+     "called_wrongly": 0,
+     "counted": 599,
+     "found": 0,
+     "spellers": 1440
+    },
+    "bits_speller_eeg": {
+     "called_wrongly": 155,
+     "counted": 599,
+     "found": 535,
+     "spellers": 1440
+    },
+    "letters_forecast": {
+     "called_wrongly": 93,
+     "counted": 1012,
+     "found": 712,
+     "spellers": 1440
+    },
+    "letters_output": {
+     "called_wrongly": 0,
+     "counted": 1012,
+     "found": 0,
+     "spellers": 1440
+    },
+    "letters_speller_eeg": {
+     "called_wrongly": 57,
+     "counted": 1012,
+     "found": 561,
+     "spellers": 1440
+    }
+   }
+  }
+ },
+ "units": [
+  "bits",
+  "letters"
+ ],
+ "units_agree": {
+  "A": {
+   "as_read": {
+    "bits": {
+     "highest": 0.6113260692030336,
+     "lowest": 0.006904599558918312,
+     "median": 0.057961229766995914
+    },
+    "letters": {
+     "highest": 0.521213381206834,
+     "lowest": 0.002147171040352336,
+     "median": 0.0458367052792808
+    }
+   },
+   "rank_as_read": 0.9514913544714914,
+   "rank_by_ablation": 0.8963526485712099
+  },
+  "B": {
+   "as_read": {
+    "bits": {
+     "highest": 0.5872612282152403,
+     "lowest": 0.006886733165911596,
+     "median": 0.06725964900399833
+    },
+    "letters": {
+     "highest": 0.4974867278193762,
+     "lowest": -0.004032182210121027,
+     "median": 0.05605364570215915
+    }
+   },
+   "rank_as_read": 0.9295391837818616,
+   "rank_by_ablation": 0.9301099153354847
+  }
+ }
+}

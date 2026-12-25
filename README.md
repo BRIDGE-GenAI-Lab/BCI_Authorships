@@ -2,7 +2,7 @@
 
 Analysis code, tests and derived results for the study *Quantifying Language Model Influence in Brain-Computer Interface Communication for Amyotrophic Lateral Sclerosis*.
 
-The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, forecasts from the same two sources how many letters the language model corrected and how many it overturned, sets the weight of the language model so that the letters lost stay near a chosen limit, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
+The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, counts the same two parts in letters to forecast how many the language model corrected and how many it overturned, sets the weight of the language model so that the letters lost stay near a chosen limit, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
 
 ## What is measured
 
@@ -15,7 +15,7 @@ For every copy-spelled selection the neural posterior over the 36-symbol grid is
 | Unique-model fraction | Averaged over many selections, how much of the information that only one of the two sources supplied came from the language model? It equals 1 minus pooled NCF and is read without knowing the target characters. |
 | Corrected selections | How often did fusion emit the target character when neural evidence alone would have selected another? |
 | Overturned selections | How often did the prior overturn a correct neural choice? |
-| Forecast of corrected and overturned letters | How many letters did the language model correct, and how many did it overturn, read without knowing the target characters? |
+| NCF in letters: forecast of corrected and overturned letters | How many letters did the language model correct, and how many did it overturn, read without knowing the target characters? The same formula as pooled NCF, which counts in bits, with probabilities that both sources support. |
 
 In code and result files, corrected selections are called `phantom` (phantom agreement) or `rescue`, overturned selections `capture` (prior capture), and the forecast `audit`.
 
@@ -64,7 +64,8 @@ Run from the repository root. Each script's module docstring describes its input
 | Rebuilt decoders against the archived online choices | `decoder_validity.py`, `decoder_ladder.py`, `reconstruction_validity.py`, `online_comparison.py`, `event_audit.py`, `phantom_audit.py`, `decision_changes.py`, `agreement_subsets.py`, `evidence_matched_fidelity.py`, `archived_choice_share.py` |
 | NCF beside simpler measures | `measure_comparison.py`, `ncf_measurement.py`, `ncf_identifiability.py`, `ncf_counterfactual.py`, `ncf_intervention.py`, `ncf_robustness_tempered.py`, `ncf_headlines.py`, `strict_measure_comparison.py`, `strict_ncf_intervention.py` |
 | Source ledger | `source_ledger.py`, `natural_experiments.py`, `information_account.py`, `probability_floor.py` |
-| Forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py`, `limit_on_harm.py` (in this order) |
+| Which spellers lose the most letters when the context is wrong | `later_losses.py` |
+| NCF in letters: forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `ncf_in_letters.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py`, `limit_on_harm.py` (in this order) |
 | Calibration from the setup of a session | `calibration_phase.py`, `ordinary_text.py`, `calibration_sources.py` |
 | Weight of the language model set from the ledger | `share_level.py`, `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py`, `unseen_models.py`, `message_divisions.py` |
 | Text typed without attention, also after a language model has rewritten it | `patient_in_loop.py`, `corrected_text.py` |

@@ -1880,8 +1880,8 @@ F6_READING = (("audit", "Forecast, no targets"), ("audit_speller_eeg", "The same
 F6_SETTING = (("Recorded selections", "v", (("archive", "other_people"), ("archive", "wrong_context"))), ("Everyday messages, n-grams", "o", (("typed", "other_people"),)),
               ("Everyday messages, unseen models", "D", (("typed", "unseen_models"),)), ("Names, random strings, digits", "^", tuple(("typed", f"{k}|ngram") for k in OTHER_TEXT)),
               ("Further cohorts", "s", (("typed", "second_cohort"), ("typed", "third_cohort"))))
-F6_LIMIT = (("audit", "Forecast loss"), ("audit_speller_eeg", "Same, EEG as in the speller"), ("posterior_entropy_fitted", "Curve, posterior entropy"), ("disagreement_fitted", "Curve, disagreement"), ("fixed_weight", "One tuned weight"),
-            ("confidence_fitted", "Curve, neural confidence"), ("ncf_share_fitted", "Curve, pooled NCF"))  # from the nearest to the accepted loss to the farthest (limit_on_harm.py)
+F6_LIMIT = (("audit", "Forecast loss (NCF in letters)"), ("audit_speller_eeg", "Same, EEG as in the speller"), ("posterior_entropy_fitted", "Curve, posterior entropy"), ("disagreement_fitted", "Curve, disagreement"), ("fixed_weight", "One tuned weight"),
+            ("confidence_fitted", "Curve, neural confidence"), ("ncf_share_fitted", "Curve, pooled NCF (bits)"))  # from the nearest to the accepted loss to the farthest (limit_on_harm.py)
 F6_PLACE = (("Everyday messages: first cohort", "o", ("first_cohort",)), ("Further cohorts", "s", ("second_cohort", "third_cohort")), ("Unseen models", "D", ("unseen_models",)),
             ("Names, random strings, digits", "^", tuple(f"{k}|own_letters" for k in OTHER_TEXT)))
 F6_SPELLER = (("main", "5-gram", dict(color=INK, marker="o")), ("gpt2", "GPT-2", dict(color=LEARNED, marker="^")), ("Qwen/Qwen2.5-14B", "Qwen2.5-14B", dict(color=MUTED, marker="v")),
@@ -2005,21 +2005,20 @@ def _f6_readings(fig, size, digests, top, height):
 
 def _f6_limit(fig, size, rules, same_eeg, top, height):
     """Letters that each rule in fact overturned when it accepted 1, 2 or 3%: a mark for each of seven settings, a bar over their range, a dashed line at the limit."""
-    ledger = ("audit", "audit_speller_eeg", "ncf_share_fitted")  # the rules that read the ledger
+    letters = ("audit", "audit_speller_eeg")  # NCF counted in letters: the overturned part of what the language model contributed
     own = {s: x["speller_eeg"] for s, x in same_eeg["settings"].items()}  # the further cohorts have one EEG calibration: there the forecast itself
     settings = {s: {**of, "audit_speller_eeg": own.get(s, of["audit"])} for s, of in rules["settings"].items()}
     for column, aim in enumerate(("1%", "2%", "3%")):
         ax = _axes_in(fig, size, 3.66 + 1.11 * column, top + 0.20, 1.03, height - 0.20)
         ax.axvline(float(aim[:-1]), color=INK, lw=0.7, ls=(0, (3, 2)), zorder=2).set_gid(f"f6-limit-{aim}")
         for row, (rule, _) in enumerate(F6_LIMIT):
-            colour, found = ACCENT3 if rule in ledger else INK, []
+            colour, found = ACCENT3 if rule in letters else INK, []
             for _, marker, of in F6_PLACE:
                 for s in of:
                     found.append(100 * settings[s][rule]["loss"][aim]["estimate"])
                     ax.plot([found[-1]], [row], ls="", marker=marker, ms=2.9, color=colour, mfc="white", mew=0.6, zorder=3)[0].set_gid(f"f6-limit-{aim}-{rule}-{s}")
             ax.add_line(Line2D([min(found), max(found)], [row, row], color=colour, alpha=0.30, lw=1.0, zorder=1, solid_capstyle="butt", gid=f"f6-limit-{aim}-{rule}-range"))
         _rows_axis(ax, [name for _, name in F6_LIMIT])
-        ax.get_yticklabels()[-1].set_color(ACCENT3)
         if column:
             ax.set_yticklabels([])
         ax.set_xlim(0, 8.6)
@@ -2111,7 +2110,7 @@ def figure6(digests: dict, path) -> None:
         _f6_readings(fig, size, digests, second, height + 0.08)
         _f6_limit(fig, size, digests["rules"], digests["same_eeg"], second, height + 0.08)
         _f6_attention(fig, size, digests["attention"], third, height)
-        for x, y, letter in ((0.0, first, "a"), (2.62, first, "b"), (4.20, first, "c"), (0.0, second, "d"), (2.46, second, "e"), (0.0, third, "f"), (0.0, fourth, "g")):
+        for x, y, letter in ((0.0, first, "a"), (2.62, first, "b"), (4.20, first, "c"), (0.0, second, "d"), (2.38, second, "e"), (0.0, third, "f"), (0.0, fourth, "g")):
             _letter(fig, size, x, y - 0.14, letter)
         return _f6_messages(fig, size, digests["hidden"], fourth + 0.12, 0.95)
 
@@ -2368,7 +2367,8 @@ def _s17_change(fig, size, contrasts, top, height):
 
 
 def _s17_alike(fig, size, digests, top, height):
-    """Fused accuracy against the unique-model fraction, coloured by the choices lost with another trial's context."""
+    """Fused accuracy against the unique-model fraction, both with the right context, the fraction read without targets; the colour says how many correct choices are
+    lost with another trial's context."""
     ax = _axes_in(fig, size, 4.80, top, 1.45, height)
     models = digests["account"]["models"]
     ngram = np.array([m.startswith("ngram") for m in models])
@@ -2376,7 +2376,7 @@ def _s17_alike(fig, size, digests, top, height):
         e = {k: 100 * np.array(v) for k, v in digests["ledger"]["equal_accuracy"][split]["points"].items()}
         kind = np.tile(ngram, len(e["accuracy"]) // len(models))
         for name, keep, marker, area in (("neural", ~kind, "o", 4), ("ngram", kind, "^", 7)):
-            drawn = ax.scatter(e["accuracy"][keep], e["fraction"][keep], c=e["overturned"][keep], s=area, marker=marker, cmap="viridis", vmin=0, vmax=20, lw=0, alpha=0.85, zorder=2, rasterized=True)
+            drawn = ax.scatter(e["accuracy"][keep], e["fraction_without_target"][keep], c=e["overturned"][keep], s=area, marker=marker, cmap="viridis", vmin=0, vmax=20, lw=0, alpha=0.85, zorder=2, rasterized=True)
             drawn.set_gid(f"s17-alike-{split}-{name}")
     ax.set_xlim(20, 95)
     ax.set_ylim(0, 66)

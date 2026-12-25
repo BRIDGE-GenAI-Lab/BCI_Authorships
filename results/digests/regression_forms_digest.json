@@ -2,14 +2,14 @@
  "beside": {
   "averages": {
    "audit": {
-    "capture": 0.010633617927112742,
-    "net": 0.02209549746677545,
-    "rescue": 0.012957387695975719
+    "capture": 0.01061515368028106,
+    "net": 0.022215507687289252,
+    "rescue": 0.013093168562111845
    },
    "audit_speller_eeg": {
-    "capture": 0.0174902227779362,
-    "net": 0.03165146051479584,
-    "rescue": 0.01474274641337052
+    "capture": 0.017578834944059662,
+    "net": 0.03188863990835091,
+    "rescue": 0.014886807048943778
    },
    "same_text_elsewhere": {
     "capture": 0.013369478066327054,
@@ -19,14 +19,14 @@
   },
   "one_person_at_a_time": {
    "audit": {
-    "capture": 0.028188184413752183,
-    "net": 0.040480236169272835,
-    "rescue": 0.01972745946901257
+    "capture": 0.02817591933205802,
+    "net": 0.04048450012570927,
+    "rescue": 0.019794274948935004
    },
    "audit_speller_eeg": {
-    "capture": 0.03129864063823675,
-    "net": 0.04583454744605322,
-    "rescue": 0.021022317087809998
+    "capture": 0.031329707491427626,
+    "net": 0.045875809760328935,
+    "rescue": 0.02106781321753941
    },
    "same_text_elsewhere": {
     "capture": 0.05356974893542201,
@@ -198,7 +198,7 @@
   "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
   "authorship/audit.py": "7c7f885dd03918dd284e5eb2d16d481d59bb743a71be3996c7136b086384aa51",
-  "authorship/audit_text.py": "5a9962a095c257b8334683f803f602559223579beb2ff66beef54e5d2df759b7",
+  "authorship/audit_text.py": "2b2d9bc93d0882381eab58dda5d43074bbec0e04b3872cd1088a9a9ce95ece17",
   "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
   "authorship/changed_letters.py": "06896d1127b6d059b68df30ebc8b268d5b12626532b06d615fce0be8d0c162f4",
   "authorship/eeg_confidence.py": "ab98db82462a141e357e87f90b9b1ec9ed801cdc2c1963172d36f73c25c8301b",
@@ -228,7 +228,7 @@
   "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
   "scripts/share_level.py": "ba972ded4483a800e8ee42cd047df8aa1ed3f47d6819f660621d07f7aa5dd3a5"
  },
- "code_sha": "a25e0045f0127b302934b435913564f8a853dfd6",
+ "code_sha": "8ce90ed48bc76f2019a91cc4b17338082c6f5e78",
  "description": "How close to the counts can a reading come that learns from known counts? Many forms, learned and read as in ``audit_typed.py``.\n\nThe forecast of corrected and overturned letters needs no letter with a known target. Beside it stand readings that were learned from\nthe counts of other participants, and how close those come depends on their form. Here 26 forms are learned from the same measures: linear\nfunctions of three to six measures, with their squares or without, of the letters corrected (or overturned) themselves or of their share\nof the changed letters, every speller counting alike or as much as it has changed letters; and boosted trees on three and on six measures.\nThe forecast reads the EEG with a finer calibration than the one temperature that the speller uses. Every form is therefore learned from\nmeasures of either kind, 52 readings in all, and the forecast is also read with the speller's own (``audit_speller_eeg``). Each is learned once from everyday text and once with misfitting text as well (first names, random strings, digit strings, never the kind\nthat is read), and read in the other participants, averaged over them and one person at a time. ``closest`` names the form with the\nsmallest mean error over the five kinds of typed text, chosen by these very errors and for every number anew, which favours it.\n``one_person`` sets the forecast for one person with one speller beside the regression of the tables, the closest of all readings and the\ncounts of other people who typed the same kind of text: mean errors over the five kinds of text, with participants resampled.\n\nReads the letters stored by ``audit_typed.py`` (typed text, language model at full weight) and its digest, and the measures with the finer\nEEG calibration stored by ``same_eeg.py``.\n",
  "environment": {
   "machine": "arm64",
@@ -6182,38 +6182,38 @@
   "capture": {
    "audit": {
     "error_minus_forecast_speller_eeg": {
-     "ci_high": -0.0017089830720962338,
-     "ci_low": -0.00468284507137659,
-     "estimate": -0.0031104562244845674
+     "ci_high": -0.0017572676292269144,
+     "ci_low": -0.0047118223008861156,
+     "estimate": -0.0031537881593696054
     },
     "mean_error": {
-     "ci_high": 0.033056140140883365,
-     "ci_low": 0.02350872543787608,
-     "estimate": 0.028188184413752183
+     "ci_high": 0.033034446803009834,
+     "ci_low": 0.023527059788352712,
+     "estimate": 0.02817591933205802
     }
    },
    "audit_speller_eeg": {
     "error_minus_forecast": {
-     "ci_high": 0.00468284507137659,
-     "ci_low": 0.0017089830720962331,
-     "estimate": 0.0031104562244845674
+     "ci_high": 0.0047118223008861156,
+     "ci_low": 0.0017572676292269144,
+     "estimate": 0.0031537881593696054
     },
     "mean_error": {
-     "ci_high": 0.03603589603612624,
-     "ci_low": 0.026883261297497067,
-     "estimate": 0.03129864063823675
+     "ci_high": 0.03605717546719411,
+     "ci_low": 0.0269055370217797,
+     "estimate": 0.031329707491427626
     }
    },
    "closest": {
     "error_minus_forecast": {
-     "ci_high": 0.010168343053895428,
-     "ci_low": 0.0057556693703292965,
-     "estimate": 0.007810446567226223
+     "ci_high": 0.010196411502812936,
+     "ci_low": 0.005778045520198217,
+     "estimate": 0.007822711648920386
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.007392780397204241,
-     "ci_low": 0.0022379723927588593,
-     "estimate": 0.004699990342741656
+     "ci_high": 0.007354030288377637,
+     "ci_low": 0.0022101382213953703,
+     "estimate": 0.00466892348955078
     },
     "form": "six measures, share, weighted, finer EEG",
     "learned": "misfit_seen",
@@ -6225,14 +6225,14 @@
    },
    "same_text_elsewhere": {
     "error_minus_forecast": {
-     "ci_high": 0.030809375478975224,
-     "ci_low": 0.020295657713508417,
-     "estimate": 0.025381564521669828
+     "ci_high": 0.030810173409626378,
+     "ci_low": 0.020307847831026613,
+     "estimate": 0.02539382960336399
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.027459483539027243,
-     "ci_low": 0.01713153545949351,
-     "estimate": 0.02227110829718526
+     "ci_high": 0.027433254204179656,
+     "ci_low": 0.01710063431456678,
+     "estimate": 0.022240041443994385
     },
     "mean_error": {
      "ci_high": 0.057486617675500146,
@@ -6242,14 +6242,14 @@
    },
    "six_measures": {
     "error_minus_forecast": {
-     "ci_high": 0.019083865403383533,
-     "ci_low": 0.013472161386327581,
-     "estimate": 0.0162036611881299
+     "ci_high": 0.019107479487086004,
+     "ci_low": 0.013480646495215428,
+     "estimate": 0.016215926269824064
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.01537316640815777,
-     "ci_low": 0.010892992791060525,
-     "estimate": 0.013093204963645334
+     "ci_high": 0.01534733597798078,
+     "ci_low": 0.01087923575496199,
+     "estimate": 0.013062138110454459
     },
     "mean_error": {
      "ci_high": 0.04921043307891067,
@@ -6259,14 +6259,14 @@
    },
    "six_measures|misfit_seen": {
     "error_minus_forecast": {
-     "ci_high": 0.012058196840963405,
-     "ci_low": 0.007065842313697156,
-     "estimate": 0.009383906003225743
+     "ci_high": 0.012049357418219006,
+     "ci_low": 0.007060775839329669,
+     "estimate": 0.009396171084919906
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.009082409467377747,
-     "ci_low": 0.003735493426690527,
-     "estimate": 0.006273449778741176
+     "ci_high": 0.009046047817050441,
+     "ci_low": 0.003707311489965229,
+     "estimate": 0.006242382925550301
     },
     "mean_error": {
      "ci_high": 0.042925694893267106,
@@ -6278,38 +6278,38 @@
   "net": {
    "audit": {
     "error_minus_forecast_speller_eeg": {
-     "ci_high": -0.0038129786636870804,
-     "ci_low": -0.007093374695470486,
-     "estimate": -0.005354311276780391
+     "ci_high": -0.0038476083596713207,
+     "ci_low": -0.0071204998552144615,
+     "estimate": -0.005391309634619666
     },
     "mean_error": {
-     "ci_high": 0.04689716482050791,
-     "ci_low": 0.03457510123045148,
-     "estimate": 0.040480236169272835
+     "ci_high": 0.046880755609771486,
+     "ci_low": 0.03458361104433909,
+     "estimate": 0.04048450012570927
     }
    },
    "audit_speller_eeg": {
     "error_minus_forecast": {
-     "ci_high": 0.007093374695470485,
-     "ci_low": 0.00381297866368708,
-     "estimate": 0.005354311276780391
+     "ci_high": 0.0071204998552144615,
+     "ci_low": 0.00384760835967132,
+     "estimate": 0.005391309634619666
     },
     "mean_error": {
-     "ci_high": 0.052421283740111645,
-     "ci_low": 0.039746567963852446,
-     "estimate": 0.045834547446053225
+     "ci_high": 0.05241999094722268,
+     "ci_low": 0.03981066433115554,
+     "estimate": 0.045875809760328935
     }
    },
    "closest": {
     "error_minus_forecast": {
-     "ci_high": 0.012407499123429502,
-     "ci_low": 0.007744223602698337,
-     "estimate": 0.010131833171870483
+     "ci_high": 0.01237766436442703,
+     "ci_low": 0.0077423199621360315,
+     "estimate": 0.010127569215434049
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.007354604791389104,
-     "ci_low": 0.0020471243251558064,
-     "estimate": 0.004777521895090092
+     "ci_high": 0.007300436714170056,
+     "ci_low": 0.0020179104274408053,
+     "estimate": 0.004736259580814382
     },
     "form": "six measures, squares, share, weighted, finer EEG",
     "learned": "misfit_seen",
@@ -6321,14 +6321,14 @@
    },
    "same_text_elsewhere": {
     "error_minus_forecast": {
-     "ci_high": 0.017458548727277524,
-     "ci_low": 0.007546788941648961,
-     "estimate": 0.012373109403838865
+     "ci_high": 0.017454855371986256,
+     "ci_low": 0.007570938700736355,
+     "estimate": 0.012368845447402431
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.012333894180097393,
-     "ci_low": 0.0020393269748618533,
-     "estimate": 0.0070187981270584746
+     "ci_high": 0.012319142479763732,
+     "ci_low": 0.001997114709015611,
+     "estimate": 0.006977535812782765
     },
     "mean_error": {
      "ci_high": 0.05607491198644309,
@@ -6338,14 +6338,14 @@
    },
    "six_measures": {
     "error_minus_forecast": {
-     "ci_high": 0.022976286853434155,
-     "ci_low": 0.016178801536923304,
-     "estimate": 0.019499600466532617
+     "ci_high": 0.022958491040961034,
+     "ci_low": 0.01619845245316158,
+     "estimate": 0.019495336510096183
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.0168251447861563,
-     "ci_low": 0.011360373690121823,
-     "estimate": 0.014145289189752226
+     "ci_high": 0.016716693438391276,
+     "ci_low": 0.01135233065139873,
+     "estimate": 0.014104026875476516
     },
     "mean_error": {
      "ci_high": 0.06623291612075076,
@@ -6355,14 +6355,14 @@
    },
    "six_measures|misfit_seen": {
     "error_minus_forecast": {
-     "ci_high": 0.015313901559602973,
-     "ci_low": 0.009773950175534295,
-     "estimate": 0.012593692781429966
+     "ci_high": 0.015313218232629959,
+     "ci_low": 0.009764635936790054,
+     "estimate": 0.012589428824993532
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.010126679838532278,
-     "ci_low": 0.004249209401319741,
-     "estimate": 0.007239381504649575
+     "ci_high": 0.010106244224862736,
+     "ci_low": 0.004230082169238938,
+     "estimate": 0.007198119190373865
     },
     "mean_error": {
      "ci_high": 0.05993123169532386,
@@ -6374,38 +6374,38 @@
   "rescue": {
    "audit": {
     "error_minus_forecast_speller_eeg": {
-     "ci_high": -0.0009258397109493302,
-     "ci_low": -0.0016841716112048369,
-     "estimate": -0.00129485761879743
+     "ci_high": -0.0009034478795069105,
+     "ci_low": -0.0016582013090290701,
+     "estimate": -0.0012735382686044072
     },
     "mean_error": {
-     "ci_high": 0.023071966191931897,
-     "ci_low": 0.016642046160579217,
-     "estimate": 0.01972745946901257
+     "ci_high": 0.023166674682921176,
+     "ci_low": 0.016704553916873345,
+     "estimate": 0.019794274948935004
     }
    },
    "audit_speller_eeg": {
     "error_minus_forecast": {
-     "ci_high": 0.0016841716112048362,
-     "ci_low": 0.0009258397109493297,
-     "estimate": 0.00129485761879743
+     "ci_high": 0.00165820130902907,
+     "ci_low": 0.0009034478795069104,
+     "estimate": 0.0012735382686044072
     },
     "mean_error": {
-     "ci_high": 0.024581822872436706,
-     "ci_low": 0.017638941209883175,
-     "estimate": 0.02102231708781
+     "ci_high": 0.02460749405013107,
+     "ci_low": 0.017677614004183773,
+     "estimate": 0.02106781321753941
     }
    },
    "closest": {
     "error_minus_forecast": {
-     "ci_high": 0.005620866947494425,
-     "ci_low": 0.0026253637174657716,
-     "estimate": 0.004191921039408995
+     "ci_high": 0.005556319331816118,
+     "ci_low": 0.002535906885936839,
+     "estimate": 0.004125105559486562
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.00452414394128038,
-     "ci_low": 0.0011179282666389236,
-     "estimate": 0.0028970634206115647
+     "ci_high": 0.00448353087514717,
+     "ci_low": 0.001040857534896324,
+     "estimate": 0.0028515672908821545
     },
     "form": "six measures, boosted trees, finer EEG",
     "learned": "misfit_seen",
@@ -6417,14 +6417,14 @@
    },
    "same_text_elsewhere": {
     "error_minus_forecast": {
-     "ci_high": 0.012657556632973011,
-     "ci_low": 0.005247162063602679,
-     "estimate": 0.008891660777974913
+     "ci_high": 0.01261321021487292,
+     "ci_low": 0.005148246700315568,
+     "estimate": 0.00882484529805248
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.011617362115041333,
-     "ci_low": 0.003736835186782186,
-     "estimate": 0.007596803159177483
+     "ci_high": 0.011575660913550155,
+     "ci_low": 0.003673106563782142,
+     "estimate": 0.007551307029448073
     },
     "mean_error": {
      "ci_high": 0.03134564591431184,
@@ -6434,14 +6434,14 @@
    },
    "six_measures": {
     "error_minus_forecast": {
-     "ci_high": 0.007594316893335645,
-     "ci_low": 0.004621253469861442,
-     "estimate": 0.006074854747492836
+     "ci_high": 0.007516166111963137,
+     "ci_low": 0.004550920501754874,
+     "estimate": 0.006008039267570403
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.006253353828151679,
-     "ci_low": 0.003334008700132974,
-     "estimate": 0.004779997128695406
+     "ci_high": 0.006199005013152619,
+     "ci_low": 0.0032839814991407405,
+     "estimate": 0.004734500998965996
     },
     "mean_error": {
      "ci_high": 0.029124951261069846,
@@ -6451,14 +6451,14 @@
    },
    "six_measures|misfit_seen": {
     "error_minus_forecast": {
-     "ci_high": 0.006214124139773707,
-     "ci_low": 0.003577350435037761,
-     "estimate": 0.004943986757077322
+     "ci_high": 0.006146991071674351,
+     "ci_low": 0.0034890146339476335,
+     "estimate": 0.004877171277154889
     },
     "error_minus_forecast_speller_eeg": {
-     "ci_high": 0.005109106142493253,
-     "ci_low": 0.002111006866591638,
-     "estimate": 0.003649129138279892
+     "ci_high": 0.005085931072651689,
+     "ci_low": 0.002053517147151102,
+     "estimate": 0.0036036330085504817
     },
     "mean_error": {
      "ci_high": 0.02797829812304263,
