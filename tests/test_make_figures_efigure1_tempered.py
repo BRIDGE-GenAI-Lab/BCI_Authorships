@@ -182,8 +182,8 @@ def test_every_other_element_of_the_figure_is_still_there(efigure1):
     fig = efigure1
     assert len(fig.axes) == 4
     ylabels = sorted(a.get_ylabel() for a in fig.axes)
-    assert ylabels == ["Neural contribution fraction", "Neural contribution fraction",
-                       "Phantom agreement (%)", "Phantom agreement (%)"]
+    assert ylabels == ["Corrected selections (%)", "Corrected selections (%)",
+                       "Neural contribution fraction", "Neural contribution fraction"]
     # the three other panels carry no legend and no dashed series
     for axes in fig.axes:
         if axes is _panel_d(fig):

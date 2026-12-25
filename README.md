@@ -1,8 +1,8 @@
-# Neural contribution and phantom agreement in language-model-assisted P300 spelling
+# What the EEG and the language model each contribute to P300 spelling
 
 Analysis code, tests and derived results for the study *Quantifying Language Model Influence in Brain-Computer Interface Communication for Amyotrophic Lateral Sclerosis*.
 
-The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, forecasts from the same two sources how many letters the language model corrected and how many it overturned, sets the weight of the language model, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
+The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, forecasts from the same two sources how many letters the language model corrected and how many it overturned, sets the weight of the language model so that the letters lost stay near a chosen limit, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling.
 
 ## What is measured
 
@@ -13,9 +13,11 @@ For every copy-spelled selection the neural posterior over the 36-symbol grid is
 | Neural contribution fraction (NCF) | How much of the displacement of the fused posterior from the prior came from neural evidence? |
 | Source ledger | How many bits did only the neural evidence supply (unique neural), only the language model (unique model), and either of them (shared)? The three lines add up exactly to what the fused output says about a character. |
 | Unique-model fraction | Averaged over many selections, how much of the information that only one of the two sources supplied came from the language model? It equals 1 minus pooled NCF and is read without knowing the target characters. |
-| Phantom agreement | How often did fusion emit the target character when neural evidence alone would have selected another? |
-| Prior capture | How often did the prior overturn a correct neural choice? |
+| Corrected selections | How often did fusion emit the target character when neural evidence alone would have selected another? |
+| Overturned selections | How often did the prior overturn a correct neural choice? |
 | Forecast of corrected and overturned letters | How many letters did the language model correct, and how many did it overturn, read without knowing the target characters? |
+
+In code and result files, corrected selections are called `phantom` (phantom agreement) or `rescue`, overturned selections `capture` (prior capture), and the forecast `audit`.
 
 Priors range from a uniform null and character 5-grams to 21 neural language models across 11 architecture families.
 
@@ -37,6 +39,7 @@ No recordings are redistributed here. Download them from their sources:
 
 ```
 authorship/   attribution, calibration, decoders, priors, stopping rules, replay
+bigp3_als/    reading the EDF recordings and rebuilding trials and calibration epochs
 scripts/      pipeline, validation, statistics and figure scripts
 tests/        unit and regression tests
 results/
@@ -61,7 +64,7 @@ Run from the repository root. Each script's module docstring describes its input
 | Rebuilt decoders against the archived online choices | `decoder_validity.py`, `decoder_ladder.py`, `reconstruction_validity.py`, `online_comparison.py`, `event_audit.py`, `phantom_audit.py`, `decision_changes.py`, `agreement_subsets.py`, `evidence_matched_fidelity.py`, `archived_choice_share.py` |
 | NCF beside simpler measures | `measure_comparison.py`, `ncf_measurement.py`, `ncf_identifiability.py`, `ncf_counterfactual.py`, `ncf_intervention.py`, `ncf_robustness_tempered.py`, `ncf_headlines.py`, `strict_measure_comparison.py`, `strict_ncf_intervention.py` |
 | Source ledger | `source_ledger.py`, `natural_experiments.py`, `information_account.py`, `probability_floor.py` |
-| Forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py` (in this order) |
+| Forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py`, `limit_on_harm.py` (in this order) |
 | Calibration from the setup of a session | `calibration_phase.py`, `ordinary_text.py`, `calibration_sources.py` |
 | Weight of the language model set from the ledger | `share_level.py`, `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py`, `unseen_models.py`, `message_divisions.py` |
 | Text typed without attention, also after a language model has rewritten it | `patient_in_loop.py`, `corrected_text.py` |
@@ -82,7 +85,16 @@ The scripts in the two rows on messages and weights, and `patient_in_loop.py`, r
 
 Python 3.9 or later with `numpy`, `pandas`, `scipy`, `scikit-learn`, `statsmodels`, `matplotlib`, `mne`, `torch` and `transformers`. `requirements-pinned.txt` lists the versions behind the reported numbers; run the statistics with single-threaded BLAS to reproduce them exactly.
 
-The EDF parsing and trial reconstruction helpers (`bigp3_als`) come from the companion BigP3BCI calibration project. The scripts expect it at `../study_bigp3_als_calibration/src` and the downloaded archive under `../study_bigp3_als_calibration/data/source_cache`.
+Everything needed to decode the recordings is in this repository. The helpers in `bigp3_als/` that read the EDF files and rebuild trials come from our companion project, [P300 speller performance in ALS](https://github.com/Alon-Gorenshtein/P300-speller-performance-in-amyotrophic-lateral-sclerosis-In-BigP3BCI-) (version 1.0.17); the code of every function is unchanged.
+
+Set `P3X_COMPANION` to a folder for the recordings and keep the folder names of PhysioNet below `data/source_cache`:
+
+```
+export P3X_COMPANION=/path/to/recordings
+# $P3X_COMPANION/data/source_cache/bigP3BCI-data/StudyB/B_01/SE001/Train/.../*.edf
+```
+
+Without the variable the scripts look in `../study_bigp3_als_calibration`.
 
 ## Tests
 
@@ -92,7 +104,7 @@ python -m pytest -q
 
 Tests that exercise the full pipeline need the intermediate outputs in `output/` and are skipped without them.
 
-Five test files (`test_decoder.py`, `test_flashes.py`, `test_neural_posterior.py`, `test_pool_decoder.py`, `test_swlda.py`) import `mne` and the companion package. Without these, add `--continue-on-collection-errors` to run all the others.
+Five test files (`test_decoder.py`, `test_flashes.py`, `test_neural_posterior.py`, `test_pool_decoder.py`, `test_swlda.py`) import `mne`. Without it, add `--continue-on-collection-errors` to run all the others. Tests that read recordings are skipped when the EDF files are absent.
 
 ## Results and figure labels
 

@@ -186,9 +186,7 @@ def literal_length(description: str, path: Path, line: int | None, name: str, *,
 
 def collect_constants() -> dict:
     """Every design constant the text states, from the module or file that defines it."""
-    from authorship.paths import companion_root
-
-    companion = companion_root() / "src" / "bigp3_als"
+    companion = PROJECT / "bigp3_als"
     mne = "the module imports mne, which the pinned environment does not carry"
     utility = PROJECT / "scripts" / "dynamic_stopping.py"
     utility_pattern = r"np\.where\(p > ([\d.]+), \(([\d.]+) \* p - ([\d.]+)\)"

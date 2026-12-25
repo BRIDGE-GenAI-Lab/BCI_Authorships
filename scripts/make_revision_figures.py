@@ -216,9 +216,9 @@ def efigure5(revision_digest: dict, path) -> None:
     neither = np.array([100 * bands[b]["both_wrong"] / bands[b]["n_reversals"] for b in BAND_ORDER])
 
     ax_a.bar(x, helped, width=0.62, color=ACCENT3, zorder=2,
-             label="phantom agreement (helped)")
+             label="corrected (helped)")
     ax_a.bar(x, harmed, width=0.62, bottom=helped, color=ERROR, hatch="///",
-             edgecolor="white", linewidth=0.5, zorder=2, label="prior capture (harmed)")
+             edgecolor="white", linewidth=0.5, zorder=2, label="overturned (harmed)")
     ax_a.bar(x, neither, width=0.62, bottom=helped + harmed, color=CONTEXT, zorder=2,
              label="both wrong")
     for index, b in enumerate(BAND_ORDER):
@@ -283,7 +283,7 @@ def efigure5(revision_digest: dict, path) -> None:
     ax_b.set_xlim(0, max(list(mx) + list(nx)) * 1.18)
     ax_b.set_ylim(0, 108)
     ax_b.set_xlabel("selections flagged for confirmation (%)", fontsize=7.6)
-    ax_b.set_ylabel("prior captures surfaced (%)", fontsize=7.6)
+    ax_b.set_ylabel("overturned selections surfaced (%)", fontsize=7.6)
     ax_b.grid(color="#E5E7EB", lw=0.6, zorder=0)
     ax_b.set_axisbelow(True)
     ax_b.legend(loc="lower right", fontsize=6.4, frameon=False)
@@ -323,9 +323,9 @@ def efigure6(ladder_digest: dict, validity_digest: dict, path) -> None:
         left, width, height, pitch = 0.78, 5.95, 1.34, 1.78
         specs = [
             ("prior_share", ACCENT3, "Prior share of posterior\ndisplacement (%)"),
-            ("phantom_agreement", ACCENT3, "Phantom agreement\n(% of selections)"),
-            ("rescue_rate", INK, "Rescue rate\n(% of neural errors)"),
-            ("capture_rate", INK, "Capture rate\n(% of neural-correct)"),
+            ("phantom_agreement", ACCENT3, "Corrected\n(% of selections)"),
+            ("rescue_rate", INK, "Correction rate\n(% of neural errors)"),
+            ("capture_rate", INK, "Overturn rate\n(% of neural-correct)"),
         ]
         xmin, xmax = 68.0, 88.0
         for index, (measure, colour, ylabel) in enumerate(specs):
@@ -344,7 +344,7 @@ def efigure6(ladder_digest: dict, validity_digest: dict, path) -> None:
             if measure == "phantom_agreement":
                 line_x = np.linspace(xmin, xmax, 50)
                 ax.plot(line_x, 100 - line_x, ls=(0, (4, 3)), lw=0.9, color=MUTED, zorder=1)
-                ax.text(0.985, 0.93, "ceiling: phantom agreement cannot exceed\n"
+                ax.text(0.985, 0.93, "ceiling: corrected selections cannot exceed\n"
                         "the neural error rate", transform=ax.transAxes, fontsize=6.3,
                         color=MUTED, ha="right", va="top")
                 top_limit = 100 - xmin + 2

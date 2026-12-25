@@ -529,7 +529,7 @@ def figure1(digest):
             "6 x 6 speller grid", fontsize=7.4, fontweight="bold", color=INK,
             ha="center", va="bottom")
     ax.text(grid_x + 3 * cell_w, grid_y - 0.010,
-            f"one flash shaded,\nintended '{target_symbol}' outlined",
+            f"one flash shaded,\ntarget '{target_symbol}' outlined",
             fontsize=6.4, color=MUTED, ha="center", va="top")
 
     erp = ax.inset_axes([0.150, 0.860, 0.105, 0.090], transform=ax.transData)
@@ -572,7 +572,7 @@ def figure1(digest):
     tiles_x, tile_w = 0.046, 0.020
     _draw_context_tiles(ax, tiles_x, 0.724, tile_w, 0.046, context_prefix)
     tiles_center = tiles_x + tile_w * (len(context_prefix) + 1) / 2
-    ax.text(tiles_center, 0.784, "intended preceding characters", fontsize=7.4, fontweight="bold",
+    ax.text(tiles_center, 0.784, "correct preceding characters", fontsize=7.4, fontweight="bold",
             color=INK, ha="center", va="bottom")
     ax.text(tiles_center, 0.712, "(primary analysis basis)", fontsize=6.4, color=MUTED,
             ha="center", va="top")
@@ -618,7 +618,7 @@ def figure1(digest):
             f"neural evidence alone: '{label_of(neural_pick)}'\n"
             f"prior alone: '{label_of(prior_pick)}'{prior_note}\n"
             f"fused: '{label_of(emitted_index)}', "
-            + ("the intended symbol" if fused_correct else "not the intended symbol"),
+            + ("the target symbol" if fused_correct else "not the target symbol"),
             fontsize=6.9, color=INK, ha="left", va="top")
 
     # ------------------------------------------- panel b: the three aligned distributions
@@ -627,7 +627,7 @@ def figure1(digest):
     # three sub-panels and into panel c's letter.
     ax.text(0.036, 0.638,
             _wrap(f"Median-prior-share selection: after '{context_prefix}', "
-                  f"intended '{target_symbol}'",
+                  f"target '{target_symbol}'",
                   _budget(66, FIGURE1_SIZE, FIGURE1_WRAP_REFERENCE_IN)),
             fontsize=8.4, fontweight="bold", color=INK, ha="left", va="top")
 
@@ -765,7 +765,7 @@ def figure1(digest):
     # an arrow, in place of the full-sentence definition, echoing panel a's own pipeline
     # arrows. Starts at the same col_top as the NCF column rather than continuing that
     # column's cursor, since the two columns sit side by side, not stacked.
-    cursor = _flow(ax, right_x0, col_top, "Phantom agreement", 8.0, 38, weight="bold",
+    cursor = _flow(ax, right_x0, col_top, "Corrected selection", 8.0, 38, weight="bold",
                    colour=ACCENT3, gap=0.016)
     cursor = _flow(ax, right_x0, cursor,
                    "Correct, but not neural's own top choice.", 6.6, 45,
@@ -797,10 +797,10 @@ def figure1(digest):
     # be selected: the median-prior-share rule guarantees neither correctness nor phantom
     # status, so a hardcoded caption here would go quietly wrong on a rerun.
     if is_phantom:
-        caption = f"one of the {phantom_rate:.1f}% classified as phantom agreement"
+        caption = f"one of the {phantom_rate:.1f}% that the prior corrected"
         caption_colour = ACCENT3
     else:
-        caption = f"not one of the {phantom_rate:.1f}% classified as phantom agreement"
+        caption = f"not one of the {phantom_rate:.1f}% that the prior corrected"
         caption_colour = MUTED
     right_bottom = _flow(ax, right_x0, chip_y - chip_h / 2 - 0.050, caption, 6.6, 34,
                          colour=caption_colour, weight="bold")
@@ -889,7 +889,7 @@ def figure1(digest):
     # left margin every row's own label uses.
     measure_headline = {
         "prior_share": "Prior share of posterior displacement",
-        "phantom_agreement": "Phantom agreement",
+        "phantom_agreement": "Corrected selections",
     }
     for measure_name, centre in zip(("prior_share", "phantom_agreement"), header_centres):
         ax.text(0.036, centre, measure_headline[measure_name], fontsize=7.2, fontweight="bold",
@@ -1290,7 +1290,7 @@ def figure2(digest, attribution):
     # ------------------------------------------------------------ headers and tile strip
     for column, (left, _), letter, title, note in (
         ("a", FIGURE2_COLUMNS[0], "a", "Language-model influence increases with context",
-         "tiles: intended preceding characters (filled) before the one being decided (outlined)"),
+         "tiles: correct preceding characters (filled) before the one being decided (outlined)"),
         ("b", FIGURE2_COLUMNS[1], "b", "Calibration decoder discriminability",
          "one circle and one rug tick per session, area scales with selections;\n"
          "both panels calibrated"),
@@ -1336,7 +1336,7 @@ def figure2(digest, attribution):
     phantom_axis.text(position_lim[0] + 0.06, 100 * overall["estimate"] + 1.6,
                       f"overall {100 * overall['estimate']:.1f}%", color=CONTEXT, fontsize=6.4,
                       ha="left", va="bottom")
-    phantom_axis.set_ylabel("Phantom agreement (%)", color=PHANTOM_COLOR)
+    phantom_axis.set_ylabel("Corrected selections (%)", color=PHANTOM_COLOR)
 
     ncf_axis = axes[("a", "ncf")][0]
     _estimate_points(ncf_axis, x, [by_position[key]["ncf"] for key in positions], 1, NCF_COLOR)
@@ -2084,7 +2084,7 @@ def _parameter_count_phantom_scatter(ax, rows, digest):
     ax.set_xticks([8.5, 9.5, 10.5], minor=True)
     ax.set_yticks([0, 2, 4, 6, 8])
     ax.set_xlabel("Prior parameter count (log scale)")
-    ax.set_ylabel("Phantom agreement (%)", color=PHANTOM_COLOR)
+    ax.set_ylabel("Corrected selections (%)", color=PHANTOM_COLOR)
     # Every label below is collected here as it is decided and drawn from the list further down,
     # so the boxes the primary's leader is searched against are the boxes on the page.
     placed = [("priors with no\nparameter count", FIGURE3_LABEL_FONTSIZE,
@@ -2213,9 +2213,9 @@ def _figure3_panel_a(ax, rows, digest):
     # renders wider than the whole page and runs off its left edge.
     ax.set_xlabel(
         "Projected next-character negative log-likelihood\n"
-        "of the intended character (lower = more predictive)"
+        "of the target character (lower = more predictive)"
     )
-    ax.set_ylabel("Phantom agreement (%)", color=PHANTOM_COLOR)
+    ax.set_ylabel("Corrected selections (%)", color=PHANTOM_COLOR)
 
     neural = [row for row in rows if row["neural"]]
     ngrams = [row for row in rows if not row["neural"]]
@@ -2539,10 +2539,10 @@ def figure3(digest):
     # calibrated basis (character_model_vs_llm_accuracy: ngram5 beats DeepSeek-V2-Lite by 6.4
     # points, 95% CI 4.3 to 8.6, P < .001; participant-cluster bootstrap).
     for letter, title, note in (
-        ("a", "Phantom agreement against next-character NLL",
+        ("a", "Corrected selections against next-character NLL",
          "one point per prior; circles are neural language models, filled when instruction-tuned "
          "(Table S19) and hollow when base; diamonds are character 5-grams; colour is family"),
-        ("b", "Character 5-grams occupy the accuracy-override frontier",
+        ("b", "Accuracy gained against selections overturned",
          "all 24 priors on one plane; up and to the left is better; the ringed point is the "
          "reference prior and diamonds are the character 5-grams"),
     ):
@@ -2827,7 +2827,7 @@ def _figure4_panel_a(ax, cases, profiles):
     ax.grid(axis="y", color="#EDEFF2", lw=0.6)
     ax.set_axisbelow(True)
     ax.set_xticks([])
-    ax.set_ylabel("Neural probability on the\nintended character", labelpad=1.5)
+    ax.set_ylabel("Neural probability on the\ntarget character", labelpad=1.5)
 
     for threshold in (0.10, 0.40):
         ax.axhline(threshold, color="#C9CDD2", ls=(0, (3, 2)), lw=0.8, zorder=1)
@@ -2887,7 +2887,7 @@ def _figure4_panel_b(ax, cases, profiles):
     ax.set_ylim(-0.72, 3.78)
     ax.set_yticks([])
     ax.set_xticks([0, 50, 100])
-    ax.set_xlabel(f"Phantom-agreement selections (n = {total})")
+    ax.set_xlabel(f"Corrected selections (n = {total})")
     ax.grid(axis="x", color="#EDEFF2", lw=0.6)
     ax.set_axisbelow(True)
     # Category names above their own bars rather than as y tick labels: as tick labels they are
@@ -2916,7 +2916,7 @@ def _figure4_panel_c(ax, cases, profiles):
     ax.set_xlim(-0.03, 1.03)
     ax.set_ylim(0, 1.04)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
-    ax.set_xlabel("Neural margin against the\nintended character")
+    ax.set_xlabel("Neural margin against the\ntarget character")
     ax.set_ylabel("Cumulative fraction of cases")
     ax.grid(color="#EDEFF2", lw=0.6)
     ax.set_axisbelow(True)
@@ -2985,7 +2985,7 @@ def _figure4_panel_d(ax, profile, number, first):
     # it. The two top-choice labels lean away from each other, the neural one to the right of its
     # column and the prior one to the left of its own, so that neither can reach the other and
     # neither runs off the edge of a panel this narrow.
-    ax.annotate(f"'{label_of(target_index)}'\nintended,\nemitted", (2, max(fused[target_index],
+    ax.annotate(f"'{label_of(target_index)}'\ntarget,\nemitted", (2, max(fused[target_index],
                 FIGURE4_FLOOR)), textcoords="offset points", xytext=(6, 0), fontsize=6.7,
                 fontweight="bold", color=INK, ha="left", va="center")
     ax.annotate(f"top '{label_of(neural_pick)}'", (0, neural[neural_pick]),
@@ -3027,13 +3027,13 @@ def figure4(digest):
     p_target = cases["neural_p_target"]
     for (left, width), letter, title, note in zip(
         FIGURE4_COLUMNS, "abc",
-        ("Neural probability on the\nintended character",
-         "Neural rank of the\nintended character",
+        ("Neural probability on the\ntarget character",
+         "Neural rank of the\ntarget character",
          "Neural margin from its\nown top choice"),
         (f"median {p_target.median():.2f}, IQR {p_target.quantile(0.25):.2f}-"
          f"{p_target.quantile(0.75):.2f} (bar at left)",
          "rank = symbols scored higher by the neural posterior",
-         "gap: neural top probability minus intended character's"),
+         "gap: neural top probability minus target character's"),
     ):
         fig.text(left - 0.062, 0.988, letter, fontsize=13, fontweight="bold", color=INK,
                  ha="left", va="top")
@@ -3045,7 +3045,7 @@ def figure4(digest):
     fig.text(FIGURE4_COLUMNS[0][0] - 0.062, 0.590, "d", fontsize=13, fontweight="bold",
              color=INK, ha="left", va="top")
     fig.text(FIGURE4_COLUMNS[0][0] - 0.036, 0.588,
-             "Representative prior-mediated reclassifications", fontsize=8.2, fontweight="bold",
+             "Three corrected selections in full", fontsize=8.2, fontweight="bold",
              color=INK, ha="left", va="top")
 
     for number, ((left, width), profile) in enumerate(zip(FIGURE4_COLUMNS, profiles), start=1):
@@ -3238,7 +3238,7 @@ def _fusion_exponent_row(ax_phantom, ax_ncf, records, basis_title, tempered=None
     sensitivity_only = [index for index in range(len(records)) if index != primary]
 
     for ax, measure, colour, scale, ylabel in (
-        (ax_phantom, "phantom_agreement", PHANTOM_COLOR, 100.0, "Phantom agreement (%)"),
+        (ax_phantom, "phantom_agreement", PHANTOM_COLOR, 100.0, "Corrected selections (%)"),
         (ax_ncf, "ncf", NCF_COLOR, 1.0, "Neural contribution fraction"),
     ):
         estimate = np.array([record[measure]["estimate"] for record in records]) * scale
@@ -3459,7 +3459,7 @@ def efigure2(digest, attribution):
         if ax is not axes[-1]:
             ax.tick_params(axis="x", labelbottom=False)
 
-    axes[-1].set_xlabel("Phantom agreement (%)")
+    axes[-1].set_xlabel("Corrected selections (%)")
     axes[0].text(EFIGURE2_N_COLUMN, -0.60, "Selections", fontsize=7, color=MUTED,
                  ha="left", va="center", style="italic",
                  transform=axes[0].get_yaxis_transform(), clip_on=False)

@@ -211,14 +211,14 @@ def _all_text(figure):
 
 
 def test_figure2_no_stale_already_emitted_or_tertile_callout_wording(figure):
-    """Panel a's tile label reads "intended preceding characters", matching Figure 1 (both
-    describe the same oracle-context primary analysis basis), and there is no "tertile
+    """Panel a's tile label reads "correct preceding characters", matching Figure 1 (both
+    describe the same analysis with correct text so far), and there is no "tertile
     estimate, 95% CI" leader-line annotation.
     """
     texts = _all_text(figure)
     assert "already emitted" not in texts
     assert "tertile estimate" not in texts
-    assert "intended preceding characters" in texts
+    assert "correct preceding characters" in texts
 
 
 def test_figure2_panel_titles_match_current_framing(figure):
