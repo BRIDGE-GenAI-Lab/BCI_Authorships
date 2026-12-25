@@ -2545,7 +2545,12 @@ def test_figure6_sets_the_letters_lost_beside_every_limit(figures, digests):
                 assert mark.get_xdata()[0] == pytest.approx(value) and mark.get_ydata()[0] == row and mark.axes is limit.axes and value <= mark.axes.get_xlim()[1], (aim, rule, s)
             bar = _one(fig, f"f6-limit-{aim}-{rule}-range")
             assert np.allclose(bar.get_xdata(), [min(lost), max(lost)])
+        colours = {rule: _one(fig, f"f6-limit-{aim}-{rule}-range").get_color() for rule in rules}
+        assert {rule for rule, c in colours.items() if c == r2.ACCENT3} == {"audit", "audit_speller_eeg"} and len(set(colours.values())) == 2      # only NCF in letters stands out
     axes = [_one(fig, f"f6-limit-{aim}").axes for aim in ("1%", "2%", "3%")]
+    names = {t.get_text(): t.get_color() for t in axes[0].get_yticklabels()}
+    assert dict(r2.F6_LIMIT)["audit"] == "Forecast loss (NCF in letters)" and dict(r2.F6_LIMIT)["ncf_share_fitted"] == "Curve, pooled NCF (bits)"
+    assert names["Curve, pooled NCF (bits)"] == names["Curve, neural confidence"] != names["Forecast loss (NCF in letters)"]
     assert len({ax.get_xlim() for ax in axes}) == 1 and [ax.get_title() for ax in axes] == ["1% accepted", "2% accepted", "3% accepted"]
 
 
@@ -2664,11 +2669,12 @@ def test_s17_draws_the_ledger_beside_ablation_when_mainly_one_source_changes(fig
 
 
 def test_s17_draws_accuracy_against_the_unique_model_fraction(figures, digests):
+    """The fraction as it is read with the right context and without targets: this is what is known before the context goes wrong."""
     fig = figures["eFigure17"]
     for split in "AB":
         e = digests["ledger"]["equal_accuracy"][split]["points"]
         drawn = np.concatenate([_offsets(fig, f"s17-alike-{split}-{kind}") for kind in ("ngram", "neural")])
-        assert len(drawn) == 720 and np.allclose(np.sort(drawn[:, 1]), np.sort(100 * np.array(e["fraction"])))
+        assert len(drawn) == 720 and np.allclose(np.sort(drawn[:, 1]), np.sort(100 * np.array(e["fraction_without_target"])))
         assert np.allclose(np.sort(drawn[:, 0]), np.sort(100 * np.array(e["accuracy"])))
         few = _offsets(fig, f"s17-alike-{split}-ngram")                     # three of the 24 language models are n-grams
         assert len(few) == 720 * 3 / 24 and few[:, 1].mean() > _offsets(fig, f"s17-alike-{split}-neural")[:, 1].mean()
