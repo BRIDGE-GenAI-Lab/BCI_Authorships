@@ -59,6 +59,12 @@ def picks(values, levels):
     return np.minimum(np.stack([np.searchsorted(v, levels) for v in values]), values.shape[1] - 1)
 
 
+def last_within(values, levels):
+    """Last grid position at which each speller's dial is at or below each level; -1 where it lies above it from the start."""
+    levels = np.atleast_1d(np.asarray(levels, float))
+    return np.stack([np.searchsorted(v, levels, side="right") for v in values]) - 1
+
+
 def fit_level(c, dial, aims, steps: int = 200):
     """Level of a dial at which mean harm over the spellers is nearest each aim."""
     v = c["dial"][dial]

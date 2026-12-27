@@ -115,6 +115,40 @@ def new_cells(people: Sequence[str], texts: Sequence[str], per_person: int, owne
     return Cells(np.array(who), np.array(targets), messages, rows, np.asarray(row_targets)[rows])
 
 
+def halved(owner, rng) -> np.ndarray:
+    """Every person's recorded selections in two halves drawn at random: True for ``n // 2`` of a person's ``n``."""
+    owner, out = np.asarray(owner), np.zeros(len(owner), bool)
+    for person in sorted(set(owner)):
+        own = np.flatnonzero(owner == person)
+        if len(own) < 2:
+            raise ValueError(f"{person} has one recorded selection, which cannot be divided")
+        out[rng.permutation(own)[:len(own) // 2]] = True
+    return out
+
+
+def drawn_from(cells: Cells, letter_side, recording_side, owner, row_targets, movable, rng) -> Cells:
+    """The same letters of the same people with new recorded selections: a letter with ``letter_side`` True gets one of the person's selections
+    with ``recording_side`` True, every other letter one of the rest. Where that side has a selection of the wanted symbol it is taken from
+    those, otherwise from the ``movable`` ones, which may stand for another symbol. A selection returns only after all others of its kind."""
+    letter_side, recording_side, owner, row_targets, movable = (np.asarray(x) for x in (letter_side, recording_side, owner, row_targets, movable))
+    rows = np.full(len(cells.targets), -1)
+
+    def deal(letters, pool):
+        rows[letters] = np.concatenate([rng.permutation(pool) for _ in range(-(-len(letters) // len(pool)))])[:len(letters)]
+    for person in sorted(set(cells.people)):
+        for side in (True, False):
+            letters = np.flatnonzero((cells.people == person) & (letter_side == side))
+            own = np.flatnonzero((owner == person) & (recording_side == side))
+            there = np.isin(cells.targets[letters], row_targets[own])
+            for symbol in np.unique(cells.targets[letters[there]]):
+                deal(letters[cells.targets[letters] == symbol], own[row_targets[own] == symbol])
+            if not there.all():
+                if not movable[own].any():
+                    raise ValueError(f"{person}: no recorded selection on this side may stand for another symbol")
+                deal(letters[~there], own[movable[own]])
+    return Cells(cells.people, cells.targets, cells.messages, rows, row_targets[rows])
+
+
 class SecondCohort:
     """Eight people with ALS, row and column flashes, ten repetitions."""
 

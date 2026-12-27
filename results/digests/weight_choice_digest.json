@@ -1,0 +1,2266 @@
+{
+ "aims": [
+  0.01,
+  0.02,
+  0.03
+ ],
+ "both_readings": {
+  "digits|own_letters": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.013975155279503104,
+     "never_reached": 0,
+     "none_within": 2,
+     "reaching": {
+      "gained": 0.0030858937422437085,
+      "lost": 0.012608153886644363
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.003141135088247894,
+      "lost": 0.012155776807454494
+     }
+    },
+    "2%": {
+     "largest_change": 0.0013513396434522706,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.0001983132726911736,
+      "lost": 0.0249306008864083
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 9.653848352705576e-05,
+      "lost": 0.02430198475946493
+     }
+    },
+    "3%": {
+     "largest_change": 0.001511470574817965,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.006455924630561326,
+      "lost": 0.036137604746991334
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.005882617558393602,
+      "lost": 0.03528139283499908
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.013975155279503104,
+     "never_reached": 0,
+     "none_within": 1,
+     "reaching": {
+      "gained": 0.0025488124571949387,
+      "lost": 0.014518777470001186
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.002651069255232342,
+      "lost": 0.014062814013074723
+     }
+    },
+    "2%": {
+     "largest_change": 0.0016466908245759207,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.002380588627134947,
+      "lost": 0.028717223101743086
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.0019846956706388685,
+      "lost": 0.028011733847939115
+     }
+    },
+    "3%": {
+     "largest_change": 0.0021228423883087114,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.010503500630320515,
+      "lost": 0.04136334670526376
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.00975421126354158,
+      "lost": 0.04036821198716922
+     }
+    }
+   }
+  },
+  "first_cohort": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.0005466327240614861,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.04080813461387206,
+      "lost": 0.010435620394726744
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.04041805708823744,
+      "lost": 0.010169619836067208
+     }
+    },
+    "2%": {
+     "largest_change": 0.0009866140976907967,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.050335414223891775,
+      "lost": 0.020770390554858745
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.05019129073191837,
+      "lost": 0.020263044679912457
+     }
+    },
+    "3%": {
+     "largest_change": 0.001264476492974613,
+     "never_reached": 11,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.050800410642598395,
+      "lost": 0.03069610438179426
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.05093686517592381,
+      "lost": 0.030019493483146982
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.0007543155552574132,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.0429439294601303,
+      "lost": 0.012063143136252669
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.042586917677267896,
+      "lost": 0.011754887896299703
+     }
+    },
+    "2%": {
+     "largest_change": 0.001352695019491857,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.050857921987073944,
+      "lost": 0.024121136904267093
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.050845042793753376,
+      "lost": 0.02352861964278498
+     }
+    },
+    "3%": {
+     "largest_change": 0.0016461628354033364,
+     "never_reached": 16,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.049296434615262785,
+      "lost": 0.03541152422286104
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.04959069735628587,
+      "lost": 0.03464605211866449
+     }
+    }
+   }
+  },
+  "names|own_letters": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.0006924485631004777,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.023747156831630138,
+      "lost": 0.010776227790676983
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.023529151215398655,
+      "lost": 0.010527572735139192
+     }
+    },
+    "2%": {
+     "largest_change": 0.0011321526344496326,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.02631049843316715,
+      "lost": 0.02175595043660332
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.026491179662833098,
+      "lost": 0.021189851778846584
+     }
+    },
+    "3%": {
+     "largest_change": 0.0015644179660153218,
+     "never_reached": 3,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.02132439166342774,
+      "lost": 0.03247008630409147
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.021830012057786976,
+      "lost": 0.03166547017426135
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.0008191390664640738,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.0248411891107793,
+      "lost": 0.012106163686640992
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.024656610815815754,
+      "lost": 0.011810837908041098
+     }
+    },
+    "2%": {
+     "largest_change": 0.0013590378082312046,
+     "never_reached": 1,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.024745277991811063,
+      "lost": 0.025374552200286046
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.025056967996016748,
+      "lost": 0.024716281922345533
+     }
+    },
+    "3%": {
+     "largest_change": 0.002035646743155664,
+     "never_reached": 3,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.017788738917190686,
+      "lost": 0.03753939518902911
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.018466747145587766,
+      "lost": 0.036613672779151694
+     }
+    }
+   }
+  },
+  "random|own_letters": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.008234519104084322,
+     "never_reached": 0,
+     "none_within": 7,
+     "reaching": {
+      "gained": 0.0025941507825710127,
+      "lost": 0.009769550032006585
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.002358039342826365,
+      "lost": 0.009361519445451431
+     }
+    },
+    "2%": {
+     "largest_change": 0.001379306471078215,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.0005034305885462716,
+      "lost": 0.020757695066073428
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.00021640611874291536,
+      "lost": 0.02019035811617581
+     }
+    },
+    "3%": {
+     "largest_change": 0.001960067090479606,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.007058997571999792,
+      "lost": 0.03195008434824963
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.006426064512633009,
+      "lost": 0.031068970790134386
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.008234519104084322,
+     "never_reached": 0,
+     "none_within": 3,
+     "reaching": {
+      "gained": 0.002310238487374703,
+      "lost": 0.011034748789980417
+     },
+     "spellers": 180,
+     "within": {
+      "gained": 0.0022471522461857806,
+      "lost": 0.010681147374884084
+     }
+    },
+    "2%": {
+     "largest_change": 0.0013793064710782114,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.002300231803866863,
+      "lost": 0.02375776523551891
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.0019341098305315533,
+      "lost": 0.02311313580621025
+     }
+    },
+    "3%": {
+     "largest_change": 0.002272541554179261,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": -0.01056395082811198,
+      "lost": 0.03667519790927893
+     },
+     "spellers": 180,
+     "within": {
+      "gained": -0.00980249376355667,
+      "lost": 0.0356669130630698
+     }
+    }
+   }
+  },
+  "second_cohort": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.0004923804055498478,
+     "never_reached": 1,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.05012461003874477,
+      "lost": 0.010472595916130497
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.04967399124162763,
+      "lost": 0.010185401465565447
+     }
+    },
+    "2%": {
+     "largest_change": 0.0008858882833240461,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.058838277490183645,
+      "lost": 0.020634717657830506
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.05867431021528405,
+      "lost": 0.020064608600032608
+     }
+    },
+    "3%": {
+     "largest_change": 0.0013368351436933712,
+     "never_reached": 4,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.0594746494026487,
+      "lost": 0.02923417419418391
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.05958157204568247,
+      "lost": 0.028513073351881787
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.0004923804055498478,
+     "never_reached": 1,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.05012461003874477,
+      "lost": 0.010472595916130497
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.04967399124162763,
+      "lost": 0.010185401465565447
+     }
+    },
+    "2%": {
+     "largest_change": 0.0008858882833240461,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.058838277490183645,
+      "lost": 0.020634717657830506
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.05867431021528405,
+      "lost": 0.020064608600032608
+     }
+    },
+    "3%": {
+     "largest_change": 0.0013368351436933712,
+     "never_reached": 4,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.0594746494026487,
+      "lost": 0.02923417419418391
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.05958157204568247,
+      "lost": 0.028513073351881787
+     }
+    }
+   }
+  },
+  "third_cohort": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.001311054906370573,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.03504331758548029,
+      "lost": 0.008802484418046114
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.03507517550559491,
+      "lost": 0.008397152951906203
+     }
+    },
+    "2%": {
+     "largest_change": 0.002139686956685396,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.032793031174677634,
+      "lost": 0.019355540357898885
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.0332474733083592,
+      "lost": 0.018570405853038652
+     }
+    },
+    "3%": {
+     "largest_change": 0.002483319703658178,
+     "never_reached": 3,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.027147698198373284,
+      "lost": 0.030078161672570585
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.02797109532530536,
+      "lost": 0.028904435774328854
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.001311054906370573,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.03504331758548029,
+      "lost": 0.008802484418046114
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.03507517550559491,
+      "lost": 0.008397152951906203
+     }
+    },
+    "2%": {
+     "largest_change": 0.002139686956685396,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.032793031174677634,
+      "lost": 0.019355540357898885
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.0332474733083592,
+      "lost": 0.018570405853038652
+     }
+    },
+    "3%": {
+     "largest_change": 0.002483319703658178,
+     "never_reached": 3,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.027147698198373284,
+      "lost": 0.030078161672570585
+     },
+     "spellers": 15,
+     "within": {
+      "gained": 0.02797109532530536,
+      "lost": 0.028904435774328854
+     }
+    }
+   }
+  },
+  "unseen_models": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.010655727213102718,
+     "never_reached": 0,
+     "none_within": 2,
+     "reaching": {
+      "gained": 0.03126563546515844,
+      "lost": 0.011750878552992556
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.029687401237088552,
+      "lost": 0.011279250531593907
+     }
+    },
+    "2%": {
+     "largest_change": 0.0010716755323414567,
+     "never_reached": 1,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.04034206219376372,
+      "lost": 0.023367761801741473
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.04026398916756829,
+      "lost": 0.02281368772062712
+     }
+    },
+    "3%": {
+     "largest_change": 0.0018472187231143924,
+     "never_reached": 3,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.04016703856845984,
+      "lost": 0.035177882016713694
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.04043806055840553,
+      "lost": 0.03433158973975958
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.010655727213102718,
+     "never_reached": 0,
+     "none_within": 1,
+     "reaching": {
+      "gained": 0.03339925758612798,
+      "lost": 0.013651863921730978
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.032598078794401464,
+      "lost": 0.01322795694945712
+     }
+    },
+    "2%": {
+     "largest_change": 0.0018472187231143924,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.040457951378958426,
+      "lost": 0.028160891706598645
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.040515910274296574,
+      "lost": 0.027477548378916184
+     }
+    },
+    "3%": {
+     "largest_change": 0.0025291915919259528,
+     "never_reached": 6,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.037425929201618524,
+      "lost": 0.04187289898205996
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.037961486911563466,
+      "lost": 0.040860591099381505
+     }
+    }
+   }
+  }
+ },
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/audit.py": "7c7f885dd03918dd284e5eb2d16d481d59bb743a71be3996c7136b086384aa51",
+  "authorship/audit_text.py": "2b2d9bc93d0882381eab58dda5d43074bbec0e04b3872cd1088a9a9ce95ece17",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/changed_letters.py": "06896d1127b6d059b68df30ebc8b268d5b12626532b06d615fce0be8d0c162f4",
+  "authorship/eeg_confidence.py": "ab98db82462a141e357e87f90b9b1ec9ed801cdc2c1963172d36f73c25c8301b",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/fusion_rules.py": "685643d902b6e94cf02b82a8321b0249e896eec7e5d0928f1b2e184fb92edf53",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/level_control.py": "36694ef00eebd9a86e81225e0d4d3d0ecc0820c75d2f44e34ae93254735f8dd0",
+  "authorship/message_cells.py": "e0edd1b3cc604eeb12107ce07f2bfe99a9c38d15929eea95ceca4b80da4998fd",
+  "authorship/neural_language.py": "04a805e3ba9410d01c66b26bd66b2e5b8f8972a2ab5156011319df45749e7bb3",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "4e82427c2c949e8b3e83d2b459e4d36e02d41c496dd49731d722c6e2b7088d31",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/spelling_time.py": "b82c20dbbefd3449ece15437e0191634a7ea6b4bce730d14352d27b1b902f234",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/audit_archive.py": "9d6b86405dfec4b527b71f2afc4ca364ffc0cd9057ff8b3f60cfafef7d25dc57",
+  "scripts/audit_typed.py": "6af4b29efcb4da7b35a0a17f2228633c8496d297460b66813f0270ddd6d14af8",
+  "scripts/audit_weight.py": "361c21c89561e0f84b13906978df3251701eb91f9b2053ea8d1175526cca2347",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/information_account.py": "2233c9cbd2b430cf0e51f02c62b5543fb2d48c5576c1ba53ff5bad6ca7d94896",
+  "scripts/label_free_weight.py": "7354f71bb32ccbb3c9a223475fa1757633b12d8b8f1ac64745f6074d9c049fa6",
+  "scripts/limit_on_harm.py": "93f665afcea16ddfe39350072b14c14ac06f78d22dafec1ef0ecb741a4e21a18",
+  "scripts/message_divisions.py": "90735af366b4217de2c30ecdebb4b4412e1b091abaf16d1bf84bbde49e324bce",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/same_eeg.py": "861c2d2ac03cc609568bca19a1d4c002570cc27f70755504187b4cf0673e0278",
+  "scripts/share_level.py": "ba972ded4483a800e8ee42cd047df8aa1ed3f47d6819f660621d07f7aa5dd3a5",
+  "scripts/share_level_one_person.py": "4aee7e422c1b2df3ddf2066e02f75c00bf4005b6b140068ebb4e292d0e511d65",
+  "scripts/weight_choice.py": "f05cbfa20546720fbb65cd0e44be5357ca09b70e4fd4a5aaf23a08deee77c27a"
+ },
+ "code_sha": "6a92a088449c08fbe8276c08c1b6e6e6dee74a7f",
+ "description": "What the rule that sets the language model's weight from the forecast depends on: the reading of the accepted loss, and the typed weights.\n\nThe rule ``audit`` of ``audit_weight.py`` goes up from the smallest weight and takes the first one at which the letters expected to be lost\nreach the accepted share (1, 2 or 3%). It is applied on the grid of ``authorship.level_control`` (160 weights, neighbours about 2% apart),\nand forecast and letters lost are interpolated between ten (eight) typed weights. Here, with everybody once:\n\n  ``both_readings``: letters lost and gained with that weight (``reaching``) and with the last weight at which the forecast is still at or\n     below the accepted loss (``within``), in the seven settings of ``limit_on_harm.py`` and with either EEG calibration of the forecast\n     (the two further cohorts have one only). Where the smallest weight is above the accepted loss already (``none_within``) the second\n     reading leaves the EEG alone: nothing lost, nothing gained. ``never_reached``: spellers whose forecast stays below it at every weight;\n  ``sign_and_size``: for every rule with an accepted loss, in how many of the 21 comparisons (seven settings, three accepted losses) more\n     letters were lost than accepted, the mean distance whatever its sign, and the mean and largest excess and the largest shortfall;\n  ``exact_weight``: letters typed again at exactly the weight that a rule gives a speller, beside those interpolated between the typed\n     weights: n-gram spellers with every kind of text, and the two small models (letter frequencies, bigram).\n\nThe letters lost with ``reaching`` must be those of ``limit_on_harm.py``. Input: output/intermediate/audit_typed_<group>_<half>.npz and\nsame_eeg_<group>_<half>.npz.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "exact_weight": {
+  "digits|own_letters": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0030858937422437085,
+      "lost": 0.012608153886644363
+     },
+     "largest_change": 0.002101250259104832,
+     "typed": {
+      "gained": 0.003154773886205042,
+      "lost": 0.012288467621348042
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.0001983132726911736,
+      "lost": 0.0249306008864083
+     },
+     "largest_change": 0.0029347654244470597,
+     "typed": {
+      "gained": 0.0002328593474426812,
+      "lost": 0.024604552469135794
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.006455924630561326,
+      "lost": 0.036137604746991334
+     },
+     "largest_change": 0.005259069540728002,
+     "typed": {
+      "gained": -0.005782304366996394,
+      "lost": 0.035548762077294696
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0025488124571949387,
+      "lost": 0.014518777470001186
+     },
+     "largest_change": 0.0031100685694960013,
+     "typed": {
+      "gained": 0.0027506398090637175,
+      "lost": 0.014050338835212024
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.002380588627134947,
+      "lost": 0.028717223101743086
+     },
+     "largest_change": 0.004084167973726155,
+     "typed": {
+      "gained": -0.0018830635112338002,
+      "lost": 0.02829483695652174
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.010503500630320515,
+      "lost": 0.04136334670526376
+     },
+     "largest_change": 0.003658964618906149,
+     "typed": {
+      "gained": -0.009839041292845645,
+      "lost": 0.040884098707921195
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0006022565466230534,
+      "lost": 0.02238549227715863
+     },
+     "largest_change": 0.003591586941194033,
+     "typed": {
+      "gained": 0.0010015288321447743,
+      "lost": 0.022007394946706532
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.012509171624492037,
+      "lost": 0.043829358970982224
+     },
+     "largest_change": 0.004064876132537365,
+     "typed": {
+      "gained": -0.011791836803159265,
+      "lost": 0.04331998600567444
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.031030614637492945,
+      "lost": 0.06521533079499979
+     },
+     "largest_change": 0.005750216744329732,
+     "typed": {
+      "gained": -0.030154596560846535,
+      "lost": 0.06460310271451575
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0015241362523649056,
+      "lost": 0.019234202610406332
+     },
+     "largest_change": 0.003986565700846736,
+     "typed": {
+      "gained": 0.0017605532551184721,
+      "lost": 0.018789718484011956
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.008349499372245016,
+      "lost": 0.0381670113162383
+     },
+     "largest_change": 0.0061773110192489405,
+     "typed": {
+      "gained": -0.007821366267924236,
+      "lost": 0.03775322780078216
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.023549355752838192,
+      "lost": 0.05708333351367012
+     },
+     "largest_change": 0.004403655993309483,
+     "typed": {
+      "gained": -0.022839326451192393,
+      "lost": 0.0565646926040948
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.000411060629255051,
+      "lost": 0.021791156404547783
+     },
+     "largest_change": 0.003906863329830208,
+     "typed": {
+      "gained": 0.0009646259872709159,
+      "lost": 0.021266043152365615
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.009925825127036806,
+      "lost": 0.041049904879500804
+     },
+     "largest_change": 0.005196640205484923,
+     "typed": {
+      "gained": -0.008830922666973393,
+      "lost": 0.04023877818035426
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.02536427139099416,
+      "lost": 0.06021244431437293
+     },
+     "largest_change": 0.005438043162722679,
+     "typed": {
+      "gained": -0.024419259450962346,
+      "lost": 0.05956754179127369
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": -0.001896918090299555,
+      "lost": 0.028336898715859413
+     },
+     "largest_change": 0.0032781551125516777,
+     "typed": {
+      "gained": -0.0015537535465071691,
+      "lost": 0.028009798424200608
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.022390857890647833,
+      "lost": 0.055644424422851495
+     },
+     "largest_change": 0.00497852060424174,
+     "typed": {
+      "gained": -0.021719001610305964,
+      "lost": 0.05513614513840962
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.04667722932237538,
+      "lost": 0.08115789789878715
+     },
+     "largest_change": 0.008732766371551737,
+     "typed": {
+      "gained": -0.04577204825166784,
+      "lost": 0.08052326556629093
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0027337296057876903,
+      "lost": 0.014485309054016593
+     },
+     "largest_change": 0.003819024832580037,
+     "typed": {
+      "gained": 0.0029131081780538284,
+      "lost": 0.014162425235794791
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.003640979102617706,
+      "lost": 0.031189870649547004
+     },
+     "largest_change": 0.005891355452891343,
+     "typed": {
+      "gained": -0.0030837838355954298,
+      "lost": 0.030723116037880544
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.015301517390363496,
+      "lost": 0.048377941523509604
+     },
+     "largest_change": 0.0038608223169198166,
+     "typed": {
+      "gained": -0.01488394774173759,
+      "lost": 0.048066794149221694
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": -0.040390975776279356,
+      "lost": 0.07160214293642901
+     },
+     "largest_change": 0.007185732466173267,
+     "typed": {
+      "gained": -0.03987484184495053,
+      "lost": 0.07125106634843952
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.08498891598174181,
+      "lost": 0.11697785550264873
+     },
+     "largest_change": 0.008143706986592919,
+     "typed": {
+      "gained": -0.08433030921708459,
+      "lost": 0.11649539193696798
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.11698543793718733,
+      "lost": 0.1455454073099039
+     },
+     "largest_change": 0.005846686423465919,
+     "typed": {
+      "gained": -0.11686789500421745,
+      "lost": 0.14547880243079508
+     }
+    }
+   }
+  },
+  "first_cohort": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04080813461387206,
+      "lost": 0.010435620394726744
+     },
+     "largest_change": 0.0020632120822765485,
+     "typed": {
+      "gained": 0.04085040619433189,
+      "lost": 0.010214408962172414
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.050335414223891775,
+      "lost": 0.020770390554858745
+     },
+     "largest_change": 0.002160039428837905,
+     "typed": {
+      "gained": 0.050710580092353,
+      "lost": 0.020526280556235003
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.050800410642598395,
+      "lost": 0.03069610438179426
+     },
+     "largest_change": 0.0037793969481005607,
+     "typed": {
+      "gained": 0.051362026660359855,
+      "lost": 0.03040382791735999
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0429439294601303,
+      "lost": 0.012063143136252669
+     },
+     "largest_change": 0.0020632120822765485,
+     "typed": {
+      "gained": 0.0430197177404496,
+      "lost": 0.011852256330581177
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.050857921987073944,
+      "lost": 0.024121136904267093
+     },
+     "largest_change": 0.002136272353866823,
+     "typed": {
+      "gained": 0.05127502094274983,
+      "lost": 0.02378469098738723
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.049296434615262785,
+      "lost": 0.03541152422286104
+     },
+     "largest_change": 0.0037793969481005607,
+     "typed": {
+      "gained": 0.0497314861521958,
+      "lost": 0.03520116422277583
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04022918311112285,
+      "lost": 0.010212244583513323
+     },
+     "largest_change": 0.0026095002767011696,
+     "typed": {
+      "gained": 0.040280178995005585,
+      "lost": 0.010041787286282676
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.049255654477972935,
+      "lost": 0.020917881729120444
+     },
+     "largest_change": 0.002604837519692843,
+     "typed": {
+      "gained": 0.04966902410069058,
+      "lost": 0.020689369740048088
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.04854714527297552,
+      "lost": 0.031807601738394246
+     },
+     "largest_change": 0.005371307901951929,
+     "typed": {
+      "gained": 0.0490999787577835,
+      "lost": 0.03142802574957351
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04032276191135542,
+      "lost": 0.010065750332560935
+     },
+     "largest_change": 0.0020345620072397316,
+     "typed": {
+      "gained": 0.04028321558088433,
+      "lost": 0.00993176065026278
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.04951621174162231,
+      "lost": 0.020430374363246386
+     },
+     "largest_change": 0.0024175986230955335,
+     "typed": {
+      "gained": 0.049762688905866534,
+      "lost": 0.020224722029073727
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.04928170487029123,
+      "lost": 0.031044000707148457
+     },
+     "largest_change": 0.004356411170868643,
+     "typed": {
+      "gained": 0.049679732372151494,
+      "lost": 0.03074963508246769
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.041260395795923874,
+      "lost": 0.01001464143608704
+     },
+     "largest_change": 0.0023806478340187426,
+     "typed": {
+      "gained": 0.041293237821820504,
+      "lost": 0.009762896177375855
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.0512808632045671,
+      "lost": 0.01997576987511993
+     },
+     "largest_change": 0.0032110784395339292,
+     "typed": {
+      "gained": 0.05189096205364424,
+      "lost": 0.019600303498707398
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05165123914088221,
+      "lost": 0.030226416405006725
+     },
+     "largest_change": 0.0036106300410077147,
+     "typed": {
+      "gained": 0.051986413785469844,
+      "lost": 0.02999539690351313
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.041248223938837536,
+      "lost": 0.009964823314532254
+     },
+     "largest_change": 0.0014123295206572052,
+     "typed": {
+      "gained": 0.04130092904627482,
+      "lost": 0.009797518763215197
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.051196987492403104,
+      "lost": 0.019821023059080227
+     },
+     "largest_change": 0.0022917082860784248,
+     "typed": {
+      "gained": 0.051526196962983314,
+      "lost": 0.019602490562233704
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05159412760827945,
+      "lost": 0.02980889164895773
+     },
+     "largest_change": 0.0028805591251344145,
+     "typed": {
+      "gained": 0.052123768347967184,
+      "lost": 0.029495344533595143
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04090985007653234,
+      "lost": 0.01064090347956612
+     },
+     "largest_change": 0.0026095002767011696,
+     "typed": {
+      "gained": 0.040936359195330764,
+      "lost": 0.01049959250864781
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.049358299051450734,
+      "lost": 0.021929344531764556
+     },
+     "largest_change": 0.002813500974600161,
+     "typed": {
+      "gained": 0.049751856594085465,
+      "lost": 0.021709177966398017
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.047887154600066574,
+      "lost": 0.0332934726014596
+     },
+     "largest_change": 0.003673644171444279,
+     "typed": {
+      "gained": 0.04847556571929519,
+      "lost": 0.03296085346048596
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04038710255809525,
+      "lost": 0.009896319265706497
+     },
+     "largest_change": 0.0017038651412850754,
+     "typed": {
+      "gained": 0.040375462715092986,
+      "lost": 0.009735196881529563
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.05020520622171188,
+      "lost": 0.019881979240460132
+     },
+     "largest_change": 0.0024003007365030193,
+     "typed": {
+      "gained": 0.050556765635016106,
+      "lost": 0.019659646548540834
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05104014110998087,
+      "lost": 0.029822471245997663
+     },
+     "largest_change": 0.0028612250140412215,
+     "typed": {
+      "gained": 0.05166443021021804,
+      "lost": 0.02948775926444174
+     }
+    }
+   }
+  },
+  "names|own_letters": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.023747156831630138,
+      "lost": 0.010776227790676983
+     },
+     "largest_change": 0.0017617809165141954,
+     "typed": {
+      "gained": 0.023813314685031405,
+      "lost": 0.010590304891071009
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.02631049843316715,
+      "lost": 0.02175595043660332
+     },
+     "largest_change": 0.0038823500356931287,
+     "typed": {
+      "gained": 0.026679153332833067,
+      "lost": 0.021519114630769266
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.02132439166342774,
+      "lost": 0.03247008630409147
+     },
+     "largest_change": 0.003111698047728151,
+     "typed": {
+      "gained": 0.02166860762690281,
+      "lost": 0.03216387109822684
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0248411891107793,
+      "lost": 0.012106163686640992
+     },
+     "largest_change": 0.002901795504298324,
+     "typed": {
+      "gained": 0.02510594775820201,
+      "lost": 0.011830031126946437
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.024745277991811063,
+      "lost": 0.025374552200286046
+     },
+     "largest_change": 0.0038823500356931287,
+     "typed": {
+      "gained": 0.025146684863870332,
+      "lost": 0.025126882825498777
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.017788738917190686,
+      "lost": 0.03753939518902911
+     },
+     "largest_change": 0.004785326429390176,
+     "typed": {
+      "gained": 0.01818788649745706,
+      "lost": 0.03721508674275489
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.02269620538872889,
+      "lost": 0.010000983326144713
+     },
+     "largest_change": 0.0022600148097130096,
+     "typed": {
+      "gained": 0.02281247697001764,
+      "lost": 0.009787239539458693
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.02576370208451812,
+      "lost": 0.019794878366376615
+     },
+     "largest_change": 0.0032312055156854588,
+     "typed": {
+      "gained": 0.026123382470218465,
+      "lost": 0.019499762633540606
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.021288878817206574,
+      "lost": 0.03064637430978568
+     },
+     "largest_change": 0.0032581372309351195,
+     "typed": {
+      "gained": 0.021691043632404802,
+      "lost": 0.030389768881740907
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.024930964835382104,
+      "lost": 0.01195170718601311
+     },
+     "largest_change": 0.002901795504298324,
+     "typed": {
+      "gained": 0.025199557456091527,
+      "lost": 0.011661379635884695
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.0249449453043046,
+      "lost": 0.023940828432501105
+     },
+     "largest_change": 0.0036992458031349894,
+     "typed": {
+      "gained": 0.025288691527631687,
+      "lost": 0.02363260949840743
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.017813774661334488,
+      "lost": 0.036650394615392164
+     },
+     "largest_change": 0.004239367676439537,
+     "typed": {
+      "gained": 0.018248118315240713,
+      "lost": 0.03628769297259256
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.02314673100784981,
+      "lost": 0.009712923196213467
+     },
+     "largest_change": 0.0026289583275785518,
+     "typed": {
+      "gained": 0.023345693845436537,
+      "lost": 0.009429726242306861
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.027975835433907047,
+      "lost": 0.01797153945382985
+     },
+     "largest_change": 0.003046280396699696,
+     "typed": {
+      "gained": 0.028492243916056516,
+      "lost": 0.01757016312503363
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.025663933350122677,
+      "lost": 0.027011876225099277
+     },
+     "largest_change": 0.003069089447798285,
+     "typed": {
+      "gained": 0.02620899005427596,
+      "lost": 0.02662394320018125
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.026822467457593556,
+      "lost": 0.01530005923011357
+     },
+     "largest_change": 0.002522539308145019,
+     "typed": {
+      "gained": 0.027045624509984004,
+      "lost": 0.01504948533841959
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.02115895289536818,
+      "lost": 0.031792977463280955
+     },
+     "largest_change": 0.0031644110698143477,
+     "typed": {
+      "gained": 0.021427802196395382,
+      "lost": 0.031598066055783976
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.009364485053941348,
+      "lost": 0.0475191275034473
+     },
+     "largest_change": 0.005906310889506827,
+     "typed": {
+      "gained": 0.009718441135868254,
+      "lost": 0.04723615235360233
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.019115605129766722,
+      "lost": 0.007509556582012523
+     },
+     "largest_change": 0.0014978660771939555,
+     "typed": {
+      "gained": 0.019069770849521724,
+      "lost": 0.007310919211052611
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.02658511420571696,
+      "lost": 0.014632924567542352
+     },
+     "largest_change": 0.0022490371239241216,
+     "typed": {
+      "gained": 0.02679191554253792,
+      "lost": 0.014387297165015831
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.0261430306587141,
+      "lost": 0.02311415157008398
+     },
+     "largest_change": 0.0038823500356931287,
+     "typed": {
+      "gained": 0.02655849923704851,
+      "lost": 0.02283792522978322
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.024340936787857866,
+      "lost": 0.01685720111840045
+     },
+     "largest_change": 0.003069089447798285,
+     "typed": {
+      "gained": 0.024657075428201204,
+      "lost": 0.01655806859514776
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.013559409548345296,
+      "lost": 0.03937970916306544
+     },
+     "largest_change": 0.00324552108160521,
+     "typed": {
+      "gained": 0.013910154329698974,
+      "lost": 0.038972694140906476
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.0006983958612294098,
+      "lost": 0.057594187962788645
+     },
+     "largest_change": 0.004777426954685443,
+     "typed": {
+      "gained": -0.0003978616952682769,
+      "lost": 0.05729339895912606
+     }
+    }
+   }
+  },
+  "random|own_letters": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0025941507825710127,
+      "lost": 0.009769550032006585
+     },
+     "largest_change": 0.0026759870595578807,
+     "typed": {
+      "gained": 0.0027398074952422785,
+      "lost": 0.009541291538574151
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.0005034305885462716,
+      "lost": 0.020757695066073428
+     },
+     "largest_change": 0.005049797205778927,
+     "typed": {
+      "gained": 5.41343385546163e-06,
+      "lost": 0.02031821841604452
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.007058997571999792,
+      "lost": 0.03195008434824963
+     },
+     "largest_change": 0.004525897172636781,
+     "typed": {
+      "gained": -0.006479956570536282,
+      "lost": 0.03142795710730496
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.002310238487374703,
+      "lost": 0.011034748789980417
+     },
+     "largest_change": 0.002476704940898272,
+     "typed": {
+      "gained": 0.002396855023666618,
+      "lost": 0.010834034792368125
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.002300231803866863,
+      "lost": 0.02375776523551891
+     },
+     "largest_change": 0.0037624331872658477,
+     "typed": {
+      "gained": -0.0017489203630507986,
+      "lost": 0.023229120919338295
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.01056395082811198,
+      "lost": 0.03667519790927893
+     },
+     "largest_change": 0.004379665094248045,
+     "typed": {
+      "gained": -0.009899950592885379,
+      "lost": 0.03613428975747819
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.00015594502082607074,
+      "lost": 0.01769732069346734
+     },
+     "largest_change": 0.004938760552743487,
+     "typed": {
+      "gained": 0.0006110318157419596,
+      "lost": 0.017241405601912865
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.012490835469999226,
+      "lost": 0.03781990692876543
+     },
+     "largest_change": 0.0038462664016387857,
+     "typed": {
+      "gained": -0.011742500487971496,
+      "lost": 0.03728643622212465
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.029945670305820706,
+      "lost": 0.059001247065474
+     },
+     "largest_change": 0.005853089832033809,
+     "typed": {
+      "gained": -0.029311075733177164,
+      "lost": 0.058423379324647425
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0013442476949922875,
+      "lost": 0.015594209110072286
+     },
+     "largest_change": 0.004771152857800838,
+     "typed": {
+      "gained": 0.0015833150344019898,
+      "lost": 0.015305149929244142
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.008397727793223791,
+      "lost": 0.03314118007413838
+     },
+     "largest_change": 0.005085251444546683,
+     "typed": {
+      "gained": -0.00780579039184112,
+      "lost": 0.03265894146781829
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.023925023940969917,
+      "lost": 0.05259757577586552
+     },
+     "largest_change": 0.004403493236840944,
+     "typed": {
+      "gained": -0.02325313826672521,
+      "lost": 0.05198368040306447
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.002342778588619546,
+      "lost": 0.015962164787383888
+     },
+     "largest_change": 0.0034473535388788307,
+     "typed": {
+      "gained": 0.002694136412433513,
+      "lost": 0.015577346532962468
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.006330760404789812,
+      "lost": 0.03249998923986687
+     },
+     "largest_change": 0.004771152857800838,
+     "typed": {
+      "gained": -0.005017871956277755,
+      "lost": 0.03151205594593274
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.020353743855213914,
+      "lost": 0.05050593540849084
+     },
+     "largest_change": 0.0052784832528420395,
+     "typed": {
+      "gained": -0.019623087761674728,
+      "lost": 0.04988639413458253
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": -0.002325355490164748,
+      "lost": 0.024099806815616593
+     },
+     "largest_change": 0.0034473535388788307,
+     "typed": {
+      "gained": -0.0018970654613770566,
+      "lost": 0.023731655321329228
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.023626240003981773,
+      "lost": 0.05197104661423716
+     },
+     "largest_change": 0.00425386976575428,
+     "typed": {
+      "gained": -0.022770580198116428,
+      "lost": 0.05126262626262628
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.04765241409714106,
+      "lost": 0.07866201815532044
+     },
+     "largest_change": 0.004143246457384009,
+     "typed": {
+      "gained": -0.0470377079978529,
+      "lost": 0.07818271787927585
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0026750976288841,
+      "lost": 0.01051876114402078
+     },
+     "largest_change": 0.002282625538295103,
+     "typed": {
+      "gained": 0.002711596642756062,
+      "lost": 0.01026920777826574
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.0014972416798814112,
+      "lost": 0.02333211467898796
+     },
+     "largest_change": 0.0030274896347508157,
+     "typed": {
+      "gained": -0.0009989691602010453,
+      "lost": 0.022957229297808985
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.011704019813806999,
+      "lost": 0.0386936261952272
+     },
+     "largest_change": 0.005116773070837827,
+     "typed": {
+      "gained": -0.010984695993753964,
+      "lost": 0.03810950690479679
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": -0.03200976904133785,
+      "lost": 0.059184096817369705
+     },
+     "largest_change": 0.005722577737184764,
+     "typed": {
+      "gained": -0.03142345862001664,
+      "lost": 0.05870297174645005
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": -0.07202226571488697,
+      "lost": 0.10328539304499186
+     },
+     "largest_change": 0.005930484216899956,
+     "typed": {
+      "gained": -0.07166761211145269,
+      "lost": 0.1029135710974479
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": -0.09891628568845623,
+      "lost": 0.13092986477993973
+     },
+     "largest_change": 0.004081690064138915,
+     "typed": {
+      "gained": -0.0988406864539111,
+      "lost": 0.1307907730688527
+     }
+    }
+   }
+  },
+  "small_models": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.043467016329780374,
+      "lost": 0.010221913086701978
+     },
+     "largest_change": 0.0017138530443286705,
+     "typed": {
+      "gained": 0.04336961743401065,
+      "lost": 0.010007090256286433
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.056382173005180246,
+      "lost": 0.020674264813293552
+     },
+     "largest_change": 0.0037322813226537688,
+     "typed": {
+      "gained": 0.05646453447485198,
+      "lost": 0.02047224835724206
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05797790230254159,
+      "lost": 0.03135978030447836
+     },
+     "largest_change": 0.004426879010796272,
+     "typed": {
+      "gained": 0.058886432460546936,
+      "lost": 0.030892815672129193
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04628685321854779,
+      "lost": 0.011859326672021723
+     },
+     "largest_change": 0.0032591718657049643,
+     "typed": {
+      "gained": 0.04661677945563907,
+      "lost": 0.011534967506551025
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.0574472474526859,
+      "lost": 0.024631994945720197
+     },
+     "largest_change": 0.0029144203123039718,
+     "typed": {
+      "gained": 0.0578498681510923,
+      "lost": 0.024318553986515664
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05651431650808738,
+      "lost": 0.03645097362214684
+     },
+     "largest_change": 0.0037867331215170053,
+     "typed": {
+      "gained": 0.0570874627504542,
+      "lost": 0.03633971725220803
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.02433040229366621,
+      "lost": 0.004557112851041433
+     },
+     "largest_change": 0.0011141358682343948,
+     "typed": {
+      "gained": 0.024388342482898014,
+      "lost": 0.0044363866144037645
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.032398128399834226,
+      "lost": 0.006737128354477748
+     },
+     "largest_change": 0.00251942077582366,
+     "typed": {
+      "gained": 0.03223421687317739,
+      "lost": 0.006460567419087569
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.03982570224444877,
+      "lost": 0.009330045163516602
+     },
+     "largest_change": 0.001759473971733661,
+     "typed": {
+      "gained": 0.039594439516060884,
+      "lost": 0.009252175511086414
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.030963051838984686,
+      "lost": 0.006232260770011268
+     },
+     "largest_change": 0.002934975766389191,
+     "typed": {
+      "gained": 0.03086237658739858,
+      "lost": 0.006067180917864559
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.04289570495458226,
+      "lost": 0.010177988922574658
+     },
+     "largest_change": 0.0015709055762249445,
+     "typed": {
+      "gained": 0.0432766646836651,
+      "lost": 0.010044175417814393
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.049647360805972464,
+      "lost": 0.01418310520166452
+     },
+     "largest_change": 0.002445582337484785,
+     "typed": {
+      "gained": 0.04987548453380369,
+      "lost": 0.013932079702889243
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0245793542252436,
+      "lost": 0.004671609371946166
+     },
+     "largest_change": 0.001836653773392408,
+     "typed": {
+      "gained": 0.02459550202784679,
+      "lost": 0.00445313893079459
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.03540510101249533,
+      "lost": 0.007365774328784968
+     },
+     "largest_change": 0.003525540708167428,
+     "typed": {
+      "gained": 0.03510783593964075,
+      "lost": 0.007083804266907541
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.04360807758286102,
+      "lost": 0.010470097395741007
+     },
+     "largest_change": 0.002455839319817561,
+     "typed": {
+      "gained": 0.04353682415133114,
+      "lost": 0.010264615520183863
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.042190014104030546,
+      "lost": 0.009197819864390468
+     },
+     "largest_change": 0.0014978925175662475,
+     "typed": {
+      "gained": 0.04199242034804473,
+      "lost": 0.009119530630221685
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.0543899059585529,
+      "lost": 0.017085036072890893
+     },
+     "largest_change": 0.0027396192103344708,
+     "typed": {
+      "gained": 0.05481758346914932,
+      "lost": 0.01677919787899459
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05854095257133414,
+      "lost": 0.024243450721056943
+     },
+     "largest_change": 0.0018330716507615058,
+     "typed": {
+      "gained": 0.059155391677892,
+      "lost": 0.02394431427138337
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.02178939706250523,
+      "lost": 0.0040067453532169825
+     },
+     "largest_change": 0.0008560554420951483,
+     "typed": {
+      "gained": 0.02183611814509614,
+      "lost": 0.003967072794672394
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.027319444991878262,
+      "lost": 0.005373640525126877
+     },
+     "largest_change": 0.002208459385085409,
+     "typed": {
+      "gained": 0.027417620201030862,
+      "lost": 0.005200644238891533
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.035948101596891366,
+      "lost": 0.007670453542818123
+     },
+     "largest_change": 0.001275213246132471,
+     "typed": {
+      "gained": 0.035801433005991985,
+      "lost": 0.007443103137752258
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.03814827624850792,
+      "lost": 0.008561096249607991
+     },
+     "largest_change": 0.002701671800093477,
+     "typed": {
+      "gained": 0.03818322105248585,
+      "lost": 0.008318276983304913
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.04858512470590832,
+      "lost": 0.014770982720593785
+     },
+     "largest_change": 0.003262838020412411,
+     "typed": {
+      "gained": 0.04888908815424595,
+      "lost": 0.014578932717937
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.052831013025989935,
+      "lost": 0.02281670778368535
+     },
+     "largest_change": 0.0037257609146882607,
+     "typed": {
+      "gained": 0.0534411273018469,
+      "lost": 0.022433188130877583
+     }
+    }
+   }
+  }
+ },
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "seed": 20260726,
+ "settings": [
+  "first_cohort",
+  "second_cohort",
+  "third_cohort",
+  "unseen_models",
+  "names|own_letters",
+  "random|own_letters",
+  "digits|own_letters"
+ ],
+ "sign_and_size": {
+  "audit": {
+   "above": 17,
+   "largest_excess": 0.006137604746991349,
+   "largest_shortfall": 0.0011975155819538858,
+   "mean_distance": 0.001790893686331544,
+   "mean_excess": 0.0016557388769094245,
+   "of": 21
+  },
+  "audit_one_trust": {
+   "above": 18,
+   "largest_excess": 0.01940060154751031,
+   "largest_shortfall": 0.0019185999142289824,
+   "mean_distance": 0.00568835790862596,
+   "mean_excess": 0.005548509719056702,
+   "of": 21
+  },
+  "audit_speller_eeg": {
+   "above": 18,
+   "largest_excess": 0.011872898982059968,
+   "largest_shortfall": 0.0011975155819538858,
+   "mean_distance": 0.004293424068472167,
+   "mean_excess": 0.004169243067049734,
+   "of": 21
+  },
+  "audit_speller_eeg|within": {
+   "above": 17,
+   "largest_excess": 0.010860591099381506,
+   "largest_shortfall": 0.0016028470480937973,
+   "mean_distance": 0.00392406413913486,
+   "mean_excess": 0.0036566864215708365,
+   "of": 21
+  },
+  "audit|within": {
+   "above": 16,
+   "largest_excess": 0.00528139283499908,
+   "largest_shortfall": 0.0016028470480937973,
+   "mean_distance": 0.0015124517465035336,
+   "mean_excess": 0.0012146701930086257,
+   "of": 21
+  },
+  "capped": {
+   "above": 7,
+   "largest_excess": 0.035039558352518305,
+   "largest_shortfall": 0.019877924074020874,
+   "mean_distance": 0.00974793875850454,
+   "mean_excess": 0.005958452735314666,
+   "of": 21
+  },
+  "confidence_fitted": {
+   "above": 13,
+   "largest_excess": 0.03521533079499979,
+   "largest_shortfall": 0.019877924074020874,
+   "mean_distance": 0.008901389299135507,
+   "mean_excess": 0.006703630610938321,
+   "of": 21
+  },
+  "disagreement_fitted": {
+   "above": 13,
+   "largest_excess": 0.027083333513670108,
+   "largest_shortfall": 0.012469911566184426,
+   "mean_distance": 0.007170178003524866,
+   "mean_excess": 0.005446486543219945,
+   "of": 21
+  },
+  "fixed_weight": {
+   "above": 10,
+   "largest_excess": 0.03021244431437292,
+   "largest_shortfall": 0.0185624185805302,
+   "mean_distance": 0.007719585078943772,
+   "mean_excess": 0.00516061263468548,
+   "of": 21
+  },
+  "ncf_share_fitted": {
+   "above": 13,
+   "largest_excess": 0.05115789789878718,
+   "largest_shortfall": 0.007114704280240901,
+   "mean_distance": 0.012905335368410256,
+   "mean_excess": 0.011841418519065925,
+   "of": 21
+  },
+  "posterior_entropy_fitted": {
+   "above": 12,
+   "largest_excess": 0.018377941523509606,
+   "largest_shortfall": 0.022209323629844884,
+   "mean_distance": 0.006174471034637065,
+   "mean_excess": 0.0029807979266930577,
+   "of": 21
+  },
+  "six_measures": {
+   "above": 17,
+   "largest_excess": 0.03996863376420823,
+   "largest_shortfall": 0.005586689694476885,
+   "mean_distance": 0.01360350976716326,
+   "mean_excess": 0.01289668059883923,
+   "of": 21
+  },
+  "six_measures|misfit_seen": {
+   "above": 9,
+   "largest_excess": 0.034270798287348886,
+   "largest_shortfall": 0.012956904015953213,
+   "mean_distance": 0.009707630713696732,
+   "mean_excess": 0.006877493163738571,
+   "of": 21
+  },
+  "three_measures_fitted": {
+   "above": 15,
+   "largest_excess": 0.11554540730990384,
+   "largest_shortfall": 0.010021256446257624,
+   "mean_distance": 0.03158476696708587,
+   "mean_excess": 0.030607634484674177,
+   "of": 21
+  },
+  "tuned_or_smallest": {
+   "above": 7,
+   "largest_excess": 0.019945873105803508,
+   "largest_shortfall": 0.026445966305567753,
+   "mean_distance": 0.008248793332552826,
+   "mean_excess": 0.0030710451293510027,
+   "of": 21
+  }
+ },
+ "weights": [
+  0.03,
+  0.06,
+  0.1,
+  0.15,
+  0.2,
+  0.3,
+  0.4,
+  0.55,
+  0.75,
+  1.0
+ ]
+}

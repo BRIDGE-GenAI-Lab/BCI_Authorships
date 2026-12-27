@@ -2,7 +2,7 @@
 
 Analysis code, tests and derived results for the study *Quantifying Language Model Influence in Brain-Computer Interface Communication for Amyotrophic Lateral Sclerosis*.
 
-The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and what either would have supplied. The study tests what this ledger adds to simpler measures, counts the same two parts in letters to forecast how many the language model corrected and how many it overturned, sets the weight of the language model so that the letters lost stay near a chosen limit, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling, also with a small language model that writes the sentence and is checked with the ledger.
+The study re-decodes archived online P300-speller sessions from people with amyotrophic lateral sclerosis (ALS) and attributes each emitted character to two sources: the participant's neural evidence and a language-model prior. A source ledger in bits separates what only the neural evidence supplied, what only the language model supplied, and the overlap of the two, which is negative when they conflict. The study tests what this ledger adds to simpler measures, counts the same two parts in letters to forecast how many the language model corrected and how many it overturned, sets the weight of the language model so that the letters lost stay near a chosen level, tells text typed with attention from text typed without it, and replays the decoded evidence as conversational spelling, also with a small language model that writes the sentence and is checked with the ledger.
 
 ## What is measured
 
@@ -11,7 +11,7 @@ For every copy-spelled selection the neural posterior over the 36-symbol grid is
 | Measure | Question it answers |
 |---|---|
 | Neural contribution fraction (NCF) | How much of the displacement of the fused posterior from the prior came from neural evidence? |
-| Source ledger | How many bits did only the neural evidence supply (unique neural), only the language model (unique model), and either of them (shared)? The three lines add up exactly to what the fused output says about a character. |
+| Source ledger | How many bits did only the neural evidence supply (unique neural) and only the language model (unique model), and how large is their overlap (shared; negative when the two conflict)? The three lines add up exactly to what the fused output says about a character. |
 | Unique-model fraction | Averaged over many selections, how much of the information that only one of the two sources supplied came from the language model? It equals 1 minus pooled NCF and is read without knowing the target characters. |
 | Corrected selections | How often did fusion emit the target character when neural evidence alone would have selected another? |
 | Overturned selections | How often did the prior overturn a correct neural choice? |
@@ -34,7 +34,7 @@ No recordings are redistributed here. Download them from their sources:
 | Conversational test sentences and first names for the replay | `scripts/fetch_replay_corpora.sh` downloads them and records each licence | CC BY 4.0, CC0 |
 | English sentences added after the small language model was published | [Tatoeba](https://tatoeba.org); number, contributor and date of each stand in `results/inputs/new_sentences.csv` | CC BY 2.0 FR |
 
-`results/inputs/als_typed_answers.tsv` holds sentences typed by a person with ALS, transcribed from a figure of Pandarinath et al., eLife 2017;6:e18554 (CC0). `copy_phrase_series.csv`, `speech_cued_sentences.csv` and `speech_home_ratings.csv` in the same folder hold counts read from the two CC0 sources above; they contain no sentences. `ordinary_text_temperatures.csv` holds the language models' temperatures fitted on everyday messages, and `corrected_texts.csv` the texts of the simulated speller with a language model's version of each. `repaired_texts.csv` holds the sentences that the small language models wrote for the replayed messages, with the bits of each source (rank 0 is the target text, ranks 1 to 3 are the most probable sentences found; the bits and the probability were summed over all sentences found, at most nine, so that `--write` is needed to compute them anew), and `message_reading.csv` decoded messages with the answers of one of the authors and of a language model that judged them.
+`results/inputs/als_typed_answers.tsv` holds sentences typed by a person with ALS, transcribed from a figure of Pandarinath et al., eLife 2017;6:e18554 (CC0). `copy_phrase_series.csv`, `speech_cued_sentences.csv` and `speech_home_ratings.csv` in the same folder hold counts read from the two CC0 sources above; they contain no sentences. `ordinary_text_temperatures.csv` holds the language models' temperatures fitted on everyday messages, and `corrected_texts.csv` the texts of the simulated speller with a language model's version of each. `repaired_texts.csv` holds the sentences that the small language models wrote for the replayed messages, with the bits of each source (rank 0 is the target text, ranks 1 to 3 are the most probable sentences found; the bits and the probability were summed over all sentences found, at most nine, so that `--write` is needed to compute them anew). `corrected_texts.csv` and `repaired_texts.csv` hold target messages from COMM2 (K. Vertanen, 2013; [aactext.org/comm2](https://aactext.org/comm2); CC BY 4.0 on its page, CC BY-ND 3.0 in its readme) and the Imagine test set (K. Vertanen and P. O. Kristensson, 2011; [aactext.org/imagine](https://aactext.org/imagine); CC BY 4.0), in capitals and without punctuation, beside the decoded texts.
 
 ## Layout
 
@@ -67,13 +67,13 @@ Run from the repository root. Each script's module docstring describes its input
 | Source ledger | `source_ledger.py`, `natural_experiments.py`, `information_account.py`, `probability_floor.py` |
 | Which spellers lose the most letters when the context is wrong | `later_losses.py` |
 | NCF in letters: forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `ncf_in_letters.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py`, `limit_on_harm.py` (in this order) |
+| Checks of the weight that the forecast sets: the first weight that reaches the accepted loss or the last within it, the exact weight, and recordings divided between setting and counting | `weight_choice.py`, `split_recordings.py` |
 | Calibration from the setup of a session | `calibration_phase.py`, `ordinary_text.py`, `calibration_sources.py` |
 | Weight of the language model set from the ledger | `share_level.py`, `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py`, `unseen_models.py`, `message_divisions.py` |
 | Text typed without attention, also after a language model has rewritten it | `patient_in_loop.py`, `corrected_text.py` |
 | Online records of errors in use | `copy_phrase_runs.py`, `speech_interface.py` |
 | Messages unknown to the language model | `hidden_message.py` |
 | Sentences written by a small language model, checked with shared bits | `sentence_repair.py` |
-| Whether decoded messages were still understood | `reader_kit.py`, `reader_workbooks.py`, `message_reading.py` (in this order) |
 | Stopping rules and confirmation | `dynamic_stopping.py`, `stopping_arms.py`, `stopping_rules_audit.py`, `no_attention_outputs.py`, `confirmation_time.py`, `veto_by_decoder.py` |
 | Conversational replay | `replay_temperatures.py`, `score_word_boundary_prefixes.py`, `word_boundary_smoke_digest.py`, `free_composition.py`, `conversational_replay.py`, `conversational_frontiers.py` |
 | Early warning | `ncf_early_warning.py`, `strict_early_warning.py`, `closed_loop_warning.py`, `closed_loop_emitted.py`, `source_separation_value.py` |
@@ -85,7 +85,7 @@ Scoring the larger language models needs a GPU; `remote/score_contexts.py` score
 
 The scripts in the two rows on messages and weights, and `patient_in_loop.py`, read stored evidence of the further cohorts from `output/als_cohorts/` (made by `build_als_cohorts.py`) and next-character distributions of GPT-2 and the Qwen2.5 models from `output/neural_texts/`. A text that is not yet stored there is scored on the machine given with `--host`, which `hidden_message.py`, `share_level.py`, `patient_in_loop.py`, `ordinary_text.py` and `corrected_text.py` accept. `share_level_by_eeg.py`, `share_level_one_person.py`, `label_free_weight.py` and `message_divisions.py` only read what is stored, so run `share_level.py` with `--neural` first.
 
-`sentence_repair.py` counts the stored sentences. With `--write URL` it has them written by a language model that a local [llama.cpp](https://github.com/ggml-org/llama.cpp) server runs; `authorship/word_pieces.py` names the server options that give exact probabilities. The models are LFM3-1.7B (LFM Open License 1.0) and Nemotron-3.5-Bolt-E2B (OpenMDW 1.1), both in 4-bit files. `reader_workbooks.py` needs `openpyxl`.
+`sentence_repair.py` counts the stored sentences. With `--write URL` it has them written by a language model that a local [llama.cpp](https://github.com/ggml-org/llama.cpp) server runs; `authorship/word_pieces.py` names the server options that give exact probabilities. The models are LFM3-1.7B (LFM Open License 1.0) and Nemotron-3.5-Bolt-E2B (OpenMDW 1.1), both in 4-bit files.
 
 ## Requirements
 

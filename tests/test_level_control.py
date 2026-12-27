@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from authorship.free_text import MEASURES
-from authorship.level_control import DIALS, FINE, curves, fit_level, outcome, picks, rates, weighted
+from authorship.level_control import DIALS, FINE, curves, fit_level, last_within, outcome, picks, rates, weighted
 
 
 def spellers(n=12, seed=0):
@@ -36,6 +36,13 @@ def test_picks_reach_the_level_or_stop_at_the_last_weight():
     at = picks(v, [0.5])[:, 0]
     assert v[0, at[0]] >= 0.5 > v[0, at[0] - 1]
     assert at[1] == FINE - 1
+
+
+@pytest.mark.parametrize("values, reaching, within", [([1.1, 1.9, 2.1], 2, 1), ([1.0, 2.0, 2.0], 1, 2), ([2.1, 2.2, 2.4], 0, -1), ([0.5, 1.1, 1.2], 2, 2)])
+def test_first_weight_that_reaches_a_level_and_last_one_within_it(values, reaching, within):
+    """Between two weights, on the level itself, above it from the start (no weight is within it), and never at it."""
+    v = np.array([values])
+    assert picks(v, [2.0])[0, 0] == reaching and last_within(v, [2.0])[0, 0] == within
 
 
 def test_participants_count_equally_and_missing_ones_are_left_out():

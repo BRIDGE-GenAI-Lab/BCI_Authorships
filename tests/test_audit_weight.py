@@ -148,7 +148,7 @@ def follows_its_measures(rng, sets=7):
     return out
 
 
-def test_the_regression_sets_the_largest_weight_that_costs_no_more_than_accepted():
+def test_the_regression_sets_the_first_weight_that_reaches_the_accepted_loss():
     rng = np.random.default_rng(8)
     learned = aw.learned_rules({k: follows_its_measures(rng) for k in ("everyday", "names", "random", "digits")})["everyday"]["main"]
     use = follows_its_measures(rng)

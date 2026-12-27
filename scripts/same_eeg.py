@@ -7,7 +7,7 @@ temperature per decoder and amount of EEG, and so have all measures that the oth
   the six measures of ``authorship.changed_letters`` at full weight with the finer EEG calibration, for every speller and participant;
   ``regression_forms.py`` learns every form of reading from them as well;
   a weight of the language model from a forecast that reads the EEG with the speller's own temperature, by the rule ``audit`` of
-  ``audit_weight.py`` (the largest weight up to which the forecast loses no more letters than accepted): ``speller_eeg`` beside
+  ``audit_weight.py`` (the first weight, going up, at which the letters expected to be lost reach the accepted share): ``speller_eeg`` beside
   ``finer``, which must be the rule stored by ``audit_weight.py``, and their difference ``minus_finer``.
 
 The two further ALS cohorts have one EEG calibration only and are left out. The letters typed here must be those of
@@ -108,7 +108,7 @@ def one_half(job) -> dict:
 
 
 def read_at(parts) -> tuple:
-    """(loss, gain) [speller, accepted losses] at the largest weight up to which the forecast loses no more letters than accepted. ``parts``
+    """(loss, gain) [speller, accepted losses] at the first weight, going up, at which the letters expected to be lost reach the accepted share. ``parts``
     lists (rates, forecast [speller, weight, 2], how much every participant counts, typed weights, (set of letters that sets the weight, set
     that counts), further arguments of ``audit_weight.read_rules``)."""
     found = []

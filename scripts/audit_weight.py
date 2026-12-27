@@ -3,11 +3,12 @@
 ``share_level.py`` and ``label_free_weight.py`` compare rules that set one weight per speller from unlabelled letters. Seven more stand
 beside them here, in the same settings and with the same letters:
 
-  ``audit``: the largest weight up to which the forecast of ``audit_typed.py`` loses no more letters than accepted (1, 2 or 3%); the
-     forecast is made at every weight from the letters typed at that weight, and nothing is learned from the counts of others;
+  ``audit``: going up from the smallest weight, the first one at which the letters that the forecast of ``audit_typed.py`` expects to be
+     lost reach the accepted share (1, 2 or 3%); the largest weight where they never do. The forecast is made at every weight from the
+     letters typed at that weight, and nothing is learned from the counts of others;
   ``audit_one_trust``: the same with one trust in the language model for all letters;
-  ``six_measures``: the largest weight up to which the regression on six measures (``authorship.changed_letters``) expects no more letters
-     lost than accepted; it is learned from the counts of other participants with everyday text at every weight, and once more
+  ``six_measures``: the first weight, going up, at which the letters that the regression on six measures (``authorship.changed_letters``)
+     expects to be lost reach the accepted share; it is learned from the counts of other participants with everyday text at every weight, and once more
      (``six_measures|misfit_seen``) with the other kinds of text added, the one that is read left out;
   ``most_forecast_gain``: the weight at which the forecast gains the most letters, corrected minus overturned, whatever it loses;
   ``capped``: the smaller of the weights that the NCF curve and the neural-confidence curve give;

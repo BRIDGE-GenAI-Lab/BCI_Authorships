@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from authorship.grid import symbol_index
-from authorship.message_cells import Cells, exchange, new_cells, typed_answers
+from authorship.message_cells import Cells, drawn_from, exchange, halved, new_cells, typed_answers
 from authorship.message_outcomes import only_real_words, word_errors, words_right
 from authorship.speller_systems import halves, held_out_temperature, normalised, person_means, product, scaled
 
@@ -47,6 +47,70 @@ def test_cells_of_some_people_keep_their_messages():
     part = cells.of(["b"])
     assert part.people.tolist() == ["b"] * 3 and part.targets.tolist() == [2, 3, 4] and part.rows.tolist() == [12, 13, 14]
     assert [m.tolist() for m in part.messages] == [[0, 1, 2]] and part.message_code.tolist() == [0, 0, 0]
+
+
+def test_halves_share_no_recording_and_cover_everybody():
+    owner = np.array(list("aaaabbb"))
+    seen = [halved(owner, np.random.default_rng(seed)) for seed in range(12)]
+    assert all(h.dtype == bool and h[owner == "a"].sum() == 2 and h[owner == "b"].sum() == 1 for h in seen)
+    assert len({h.tobytes() for h in seen}) > 3  # drawn at random
+
+
+def test_a_person_with_one_recording_is_refused():
+    with pytest.raises(ValueError, match="only"):
+        halved(np.array(["a", "a", "only"]), np.random.default_rng(0))
+
+
+def divided_letters(seed=0, letters=600, recordings=40):
+    """Two people with recordings of eight symbols, letters of twelve symbols; which side every letter and recording is on; a quarter of the
+    recordings may not stand for another symbol."""
+    rng = np.random.default_rng(seed)
+    owner, recorded = np.repeat(["a", "b"], recordings), rng.integers(0, 8, 2 * recordings)
+    people, targets = np.repeat(["a", "b"], letters // 2), rng.integers(0, 12, letters)
+    cells = Cells(people, targets, [np.arange(i, i + 10) for i in range(0, letters, 10)], np.zeros(letters, int), np.zeros(letters, int))
+    side, half, movable = rng.random(letters) < 0.5, halved(owner, rng), np.arange(2 * recordings) % 4 > 0
+    return cells, side, half, owner, recorded, movable, drawn_from(cells, side, half, owner, recorded, movable, rng)
+
+
+def test_every_letter_comes_from_its_person_and_its_side():
+    cells, side, half, owner, recorded, _, drawn = divided_letters()
+    assert (owner[drawn.rows] == drawn.people).all() and (half[drawn.rows] == side).all()
+    assert (recorded[drawn.rows] == drawn.row_targets).all()
+    assert not set(drawn.rows[side]) & set(drawn.rows[~side])
+
+
+def test_the_same_symbol_is_taken_where_the_side_has_one():
+    cells, side, half, owner, recorded, _, drawn = divided_letters()
+    there = np.array([((owner == p) & (half == s) & (recorded == t)).any() for p, s, t in zip(cells.people, side, cells.targets)])
+    assert 0.2 < there.mean() < 1 and ((drawn.row_targets == drawn.targets) == there).all()
+
+
+def test_row_column_recordings_never_stand_for_another_symbol():
+    cells, _, _, _, _, movable, drawn = divided_letters()
+    moved = drawn.row_targets != drawn.targets
+    assert moved.any() and movable[drawn.rows[moved]].all() and not movable[drawn.rows[~moved]].all()
+
+
+def test_a_side_without_a_movable_recording_is_refused():
+    cells = Cells(np.array(["a"] * 4), np.array([5, 5, 5, 5]), [np.arange(4)], np.zeros(4, int), np.zeros(4, int))
+    with pytest.raises(ValueError, match="a: "):
+        drawn_from(cells, np.array([True, True, False, False]), np.array([True, True, False, False]), np.array(["a"] * 4), np.array([1, 2, 3, 4]), np.array([False, False, True, True]), np.random.default_rng(0))
+
+
+def test_a_person_with_four_recordings_keeps_every_letter():
+    """150 letters on each side, none of a recorded symbol: two recordings on each side, every one used 75 times."""
+    cells = Cells(np.array(["a"] * 300), np.full(300, 9), [np.arange(300)], np.zeros(300, int), np.zeros(300, int))
+    owner, recorded, side = np.array(["a"] * 4), np.arange(4), np.arange(300) < 150
+    half = halved(owner, np.random.default_rng(3))
+    drawn = drawn_from(cells, side, half, owner, recorded, np.ones(4, bool), np.random.default_rng(4))
+    assert np.bincount(drawn.rows, minlength=4).tolist() == [75] * 4
+    assert (half[drawn.rows] == side).all()
+
+
+def test_people_wanted_letters_and_messages_stay():
+    cells, *_, drawn = divided_letters()
+    assert (drawn.people == cells.people).all() and (drawn.targets == cells.targets).all()
+    assert [m.tolist() for m in drawn.messages] == [m.tolist() for m in cells.messages]
 
 
 def test_answers_typed_by_a_person_with_als():

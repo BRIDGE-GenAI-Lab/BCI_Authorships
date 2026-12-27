@@ -1,0 +1,2828 @@
+{
+ "aims": [
+  0.01,
+  0.02,
+  0.03
+ ],
+ "both_readings": {
+  "low": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.020196548152262326,
+     "never_reached": 0,
+     "none_within": 6,
+     "reaching": {
+      "gained": 0.04406450034851188,
+      "lost": 0.009551765768471806
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.040105801628636674,
+      "lost": 0.008515939876064313
+     }
+    },
+    "2%": {
+     "largest_change": 0.0007167625971276556,
+     "never_reached": 1,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.057967978394289424,
+      "lost": 0.019944764138867414
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.0577693211744353,
+      "lost": 0.01954694590396126
+     }
+    },
+    "3%": {
+     "largest_change": 0.0010546277636614282,
+     "never_reached": 8,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.060030605879561896,
+      "lost": 0.029686854116758747
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.06009889673454087,
+      "lost": 0.029126017216298462
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.009882468392689253,
+     "never_reached": 0,
+     "none_within": 2,
+     "reaching": {
+      "gained": 0.0473884365326759,
+      "lost": 0.011318267840848249
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.04593519541928437,
+      "lost": 0.010851662636135464
+     }
+    },
+    "2%": {
+     "largest_change": 0.001250565154090555,
+     "never_reached": 4,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.05908530532710088,
+      "lost": 0.023841057194786387
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.0590129194712025,
+      "lost": 0.023354645406415048
+     }
+    },
+    "3%": {
+     "largest_change": 0.0014228329448141216,
+     "never_reached": 13,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.0588555781865868,
+      "lost": 0.035089190615204734
+     },
+     "spellers": 80,
+     "within": {
+      "gained": 0.059100847938644896,
+      "lost": 0.03445480762907181
+     }
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "largest_change": 0.0006147166173219951,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.0410289715357906,
+      "lost": 0.010458511981363171
+     },
+     "spellers": 360,
+     "within": {
+      "gained": 0.04063212809489228,
+      "lost": 0.010191148390415091
+     }
+    },
+    "2%": {
+     "largest_change": 0.001059839148172849,
+     "never_reached": 2,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.050791194658900744,
+      "lost": 0.020834381648055504
+     },
+     "spellers": 360,
+     "within": {
+      "gained": 0.05063466813090349,
+      "lost": 0.020328417270268663
+     }
+    },
+    "3%": {
+     "largest_change": 0.0013464567666158292,
+     "never_reached": 18,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.05145942603835544,
+      "lost": 0.030473324665834214
+     },
+     "spellers": 360,
+     "within": {
+      "gained": 0.05162449934001755,
+      "lost": 0.029778580086917347
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "largest_change": 0.0007528995432662389,
+     "never_reached": 0,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.04305438212897173,
+      "lost": 0.012065639494730397
+     },
+     "spellers": 360,
+     "within": {
+      "gained": 0.04267495721982283,
+      "lost": 0.011761528794304746
+     }
+    },
+    "2%": {
+     "largest_change": 0.0015165907628680378,
+     "never_reached": 3,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.05111484381768586,
+      "lost": 0.024241448341431396
+     },
+     "spellers": 360,
+     "within": {
+      "gained": 0.05109253313736838,
+      "lost": 0.023648537349982762
+     }
+    },
+    "3%": {
+     "largest_change": 0.001653516229818991,
+     "never_reached": 28,
+     "none_within": 0,
+     "reaching": {
+      "gained": 0.05006400500608304,
+      "lost": 0.035059032236530535
+     },
+     "spellers": 360,
+     "within": {
+      "gained": 0.05034640575316276,
+      "lost": 0.034305471447189255
+     }
+    }
+   }
+  }
+ },
+ "code_dirty": false,
+ "code_files_sha256": {
+  "authorship/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "authorship/attribution.py": "579ad376a16f72d4fab1135f78d60f0df5854f5ab85aebf45e369ebf1f34503b",
+  "authorship/audit.py": "7c7f885dd03918dd284e5eb2d16d481d59bb743a71be3996c7136b086384aa51",
+  "authorship/audit_text.py": "2b2d9bc93d0882381eab58dda5d43074bbec0e04b3872cd1088a9a9ce95ece17",
+  "authorship/calibration.py": "26d22ff1f81f5909d55510dc9e15e2e5f403ca55c97b9f6d6be88953a720d951",
+  "authorship/changed_letters.py": "06896d1127b6d059b68df30ebc8b268d5b12626532b06d615fce0be8d0c162f4",
+  "authorship/eeg_confidence.py": "ab98db82462a141e357e87f90b9b1ec9ed801cdc2c1963172d36f73c25c8301b",
+  "authorship/flashes.py": "f5f80685f6058e3ca0bcb733bfbd189aad57724361addd6bce92e5ea7b8e6e95",
+  "authorship/free_text.py": "7ff494259b75a7bb3ef215538f5dfdf2a0faf835a38bf1ac360b38e453c7eef9",
+  "authorship/fusion_rules.py": "685643d902b6e94cf02b82a8321b0249e896eec7e5d0928f1b2e184fb92edf53",
+  "authorship/grid.py": "50c0e96acfb4c8b8fe71530406e15928dbf8a19a76494406aa4f7bd1f7ce33c6",
+  "authorship/information_share.py": "ecdf2936d73642c3a8767da130714da6054641e2e89732c7cc90639eb7a9994a",
+  "authorship/level_control.py": "36694ef00eebd9a86e81225e0d4d3d0ecc0820c75d2f44e34ae93254735f8dd0",
+  "authorship/message_cells.py": "e0edd1b3cc604eeb12107ce07f2bfe99a9c38d15929eea95ceca4b80da4998fd",
+  "authorship/neural_language.py": "04a805e3ba9410d01c66b26bd66b2e5b8f8972a2ab5156011319df45749e7bb3",
+  "authorship/ngram_fast.py": "2553475d5ce52af672aae6ccf321d3485f4106508032caa4a79cee6090db93bb",
+  "authorship/ngram_language.py": "6601a58dada9610100a5fa50b3b50ab8f4763a6d784c3096bab2fed94b920ad7",
+  "authorship/priors.py": "891d05490b250649ea4f540b6e6e669d9cd4ea6ddbf7e98f115b3b8aa5e5be70",
+  "authorship/provenance.py": "07d6aedde2909af55382d90ac4b6f9ecbce396cc2586d52a8081bfcc3cd3de9d",
+  "authorship/remote_scorer.py": "4e82427c2c949e8b3e83d2b459e4d36e02d41c496dd49731d722c6e2b7088d31",
+  "authorship/replay.py": "c6c236afe331e63d24db3756cfd206d599cab5be7e3a9e390bd0afe107979c6c",
+  "authorship/sequential.py": "04d74501916c63ee0c728cbceba383be76c5056d616594b85e66c13384fefb23",
+  "authorship/speller_systems.py": "0fa8c4fda8c0b6cb1d22277668eb7a62d104b855f69029e5aa61b864c0d1ff11",
+  "authorship/spelling_time.py": "b82c20dbbefd3449ece15437e0191634a7ea6b4bce730d14352d27b1b902f234",
+  "authorship/validity.py": "7a66d21c769887b1ed1490bedb2d95709db8c4bc5c080c651c3131662f3e9860",
+  "scripts/audit_archive.py": "9d6b86405dfec4b527b71f2afc4ca364ffc0cd9057ff8b3f60cfafef7d25dc57",
+  "scripts/audit_typed.py": "6af4b29efcb4da7b35a0a17f2228633c8496d297460b66813f0270ddd6d14af8",
+  "scripts/audit_weight.py": "361c21c89561e0f84b13906978df3251701eb91f9b2053ea8d1175526cca2347",
+  "scripts/decoder_validity.py": "8a6529ba4e8c57ed74bc43feacaeba0a7d82491a5ff9ac9bd9616fb885dae897",
+  "scripts/information_account.py": "2233c9cbd2b430cf0e51f02c62b5543fb2d48c5576c1ba53ff5bad6ca7d94896",
+  "scripts/label_free_weight.py": "7354f71bb32ccbb3c9a223475fa1757633b12d8b8f1ac64745f6074d9c049fa6",
+  "scripts/limit_on_harm.py": "93f665afcea16ddfe39350072b14c14ac06f78d22dafec1ef0ecb741a4e21a18",
+  "scripts/message_divisions.py": "90735af366b4217de2c30ecdebb4b4412e1b091abaf16d1bf84bbde49e324bce",
+  "scripts/phantom_audit.py": "d0bd664b7bc9f59171540eb1d7dc287857bc3792c849fc08890ab6166743f9e1",
+  "scripts/revision_analyses.py": "0f52ebb1bd6e77782ca55034c7fa30e0bf539eea9b500fc8dbc2b399cd492b2e",
+  "scripts/run_stats.py": "d171eb7d03a68b189cc438270ee134ad1a5082e8c739ac1c29f3db58dc018b5f",
+  "scripts/same_eeg.py": "861c2d2ac03cc609568bca19a1d4c002570cc27f70755504187b4cf0673e0278",
+  "scripts/share_level.py": "ba972ded4483a800e8ee42cd047df8aa1ed3f47d6819f660621d07f7aa5dd3a5",
+  "scripts/share_level_one_person.py": "4aee7e422c1b2df3ddf2066e02f75c00bf4005b6b140068ebb4e292d0e511d65",
+  "scripts/split_recordings.py": "6fcbf5765dae14f766504e68173b419eb6db86f9f7cbbbd3c6a6794cd990a22a",
+  "scripts/weight_choice.py": "f05cbfa20546720fbb65cd0e44be5357ca09b70e4fd4a5aaf23a08deee77c27a"
+ },
+ "code_sha": "817f6b24e93dce0d0231a518bfeace2087d80fee",
+ "description": "The forecast's weight when no recorded selection serves both the letters that set it and the letters that count.\n\nIn ``audit_weight.py`` a person's messages are divided by their text into letters that set the weight and letters that count, but a recorded\nselection returns in several messages, so most counted letters come from recordings that also stand among the letters that set the weight\n(``shared_recordings``). Here every person's recordings are divided in two at random first (``message_cells.halved``). The same people type\nthe same everyday messages, divided by text as before; only the recordings behind the letters are drawn again (``message_cells.drawn_from``):\nthe letters that set the weight from one half, the letters that count from the other (direction 1) and the reverse (direction 2). A letter\ngets a recording of its own symbol where that half has one, otherwise a recording of another symbol with the two symbols exchanged; row and\ncolumn recordings never stand for another symbol, as in the main analysis.\n\nSpellers: n-gram orders 3 to 5 with six decoders and five amounts of EEG (180, ``ngram``), and letter frequencies and a bigram model with two\ndecoders (40, ``low``). GPT-2 and Qwen2.5-14B would have to score texts that nobody has typed yet and are left out. Decoders, temperatures and\ntyped weights are those of ``audit_typed.py``; the rules that learn from letters with known targets learned them from the other participants\nin the main analysis, whose recordings have no part here.\n\n``lost`` and ``gained``: letters lost and gained, a speller's value being the mean of both directions, for the forecast with either EEG\ncalibration and six rules beside it; ``same_spellers_main``: the same spellers in the main analysis; ``..._minus_main`` the difference.\n``both_readings``, ``sign_and_size`` and ``exact_weight`` as in ``weight_choice.py``; in the first, every speller counts once per direction.\nIntervals resample participants with the draws of ``audit_weight.py``.\n\nWhat is typed is kept in output/intermediate/split_recordings_<group>_<decoder>_<half>_<direction>.npz; a file that exists is not made again.\n",
+ "environment": {
+  "machine": "arm64",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Darwin",
+  "pyarrow": "21.0.0",
+  "python": "3.9.6",
+  "scikit_learn": "1.6.1",
+  "scipy": "1.13.1",
+  "statsmodels": "0.14.6",
+  "threads": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "exact_weight": {
+  "low": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.044064500348511886,
+      "lost": 0.009551765768471806
+     },
+     "largest_change": 0.0009038454114493315,
+     "typed": {
+      "gained": 0.044088128271440465,
+      "lost": 0.009487445992112407
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.057967978394289424,
+      "lost": 0.019944764138867414
+     },
+     "largest_change": 0.0016433813607156303,
+     "typed": {
+      "gained": 0.058145372378031066,
+      "lost": 0.019654601055775964
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.06003060587956188,
+      "lost": 0.029686854116758754
+     },
+     "largest_change": 0.003399030714193497,
+     "typed": {
+      "gained": 0.06080706117499925,
+      "lost": 0.029193157655487877
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.0473884365326759,
+      "lost": 0.011318267840848249
+     },
+     "largest_change": 0.0022848125911038436,
+     "typed": {
+      "gained": 0.04763676351504003,
+      "lost": 0.010984707092427116
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.05908530532710088,
+      "lost": 0.023841057194786387
+     },
+     "largest_change": 0.0024154893578510854,
+     "typed": {
+      "gained": 0.059199512606998274,
+      "lost": 0.023499380831606884
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.0588555781865868,
+      "lost": 0.035089190615204734
+     },
+     "largest_change": 0.0035717182764699595,
+     "typed": {
+      "gained": 0.05975048940813225,
+      "lost": 0.03471163882018104
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.024364091417235785,
+      "lost": 0.004271489230580764
+     },
+     "largest_change": 0.0009730585877589732,
+     "typed": {
+      "gained": 0.02429620863826055,
+      "lost": 0.004172572833681941
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.03293130890346324,
+      "lost": 0.006477548902890625
+     },
+     "largest_change": 0.0021312338128159844,
+     "typed": {
+      "gained": 0.03288869268276905,
+      "lost": 0.006239207710899872
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.040752460759018304,
+      "lost": 0.009152888146247751
+     },
+     "largest_change": 0.0013813714960199414,
+     "typed": {
+      "gained": 0.04032427285680566,
+      "lost": 0.009042809157399054
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.03171201781924725,
+      "lost": 0.0058474434611423326
+     },
+     "largest_change": 0.001416463293600359,
+     "typed": {
+      "gained": 0.03142325579252521,
+      "lost": 0.005761567209618264
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.04406024413472227,
+      "lost": 0.009756551482182884
+     },
+     "largest_change": 0.00201756597799747,
+     "typed": {
+      "gained": 0.0442861713408927,
+      "lost": 0.00949724172794209
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.050761559340482695,
+      "lost": 0.013902429232635826
+     },
+     "largest_change": 0.001494572759171921,
+     "typed": {
+      "gained": 0.05110041476230861,
+      "lost": 0.013573771010626078
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.024662919278590583,
+      "lost": 0.004436448789681823
+     },
+     "largest_change": 0.002276870305494859,
+     "typed": {
+      "gained": 0.024319149621517145,
+      "lost": 0.004209762680308064
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.03595608444633038,
+      "lost": 0.007163443575298691
+     },
+     "largest_change": 0.0010505935390098427,
+     "typed": {
+      "gained": 0.03577051763829635,
+      "lost": 0.007156464021331023
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.04440743034551183,
+      "lost": 0.010186994667520795
+     },
+     "largest_change": 0.001899470252832153,
+     "typed": {
+      "gained": 0.04421356724139784,
+      "lost": 0.010092937165945597
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04329105469015991,
+      "lost": 0.008723811647471155
+     },
+     "largest_change": 0.0021404257385350192,
+     "typed": {
+      "gained": 0.04310223444137795,
+      "lost": 0.008558348302636649
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.055960513108225765,
+      "lost": 0.016566694510810682
+     },
+     "largest_change": 0.0023025733367281996,
+     "typed": {
+      "gained": 0.056297906014127916,
+      "lost": 0.016245881958440705
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.060199983431479455,
+      "lost": 0.023482664975015666
+     },
+     "largest_change": 0.0012503655704253283,
+     "typed": {
+      "gained": 0.060463930287288956,
+      "lost": 0.023187182891080085
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.02168688847965745,
+      "lost": 0.0037493372488264553
+     },
+     "largest_change": 0.0006883849299116861,
+     "typed": {
+      "gained": 0.021563317045375615,
+      "lost": 0.0037151966226857897
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.02762194056830162,
+      "lost": 0.00506520013641063
+     },
+     "largest_change": 0.0020470421569095017,
+     "typed": {
+      "gained": 0.027627887977440875,
+      "lost": 0.0049163577068249645
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.0363372218950203,
+      "lost": 0.00749721101085158
+     },
+     "largest_change": 0.0014432727483285456,
+     "typed": {
+      "gained": 0.03621806637439946,
+      "lost": 0.007392416532807565
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.03932553631205552,
+      "lost": 0.008074902878087842
+     },
+     "largest_change": 0.0025434677542282326,
+     "typed": {
+      "gained": 0.03930102141943422,
+      "lost": 0.007810053147985668
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.04957690650980175,
+      "lost": 0.014617981389126542
+     },
+     "largest_change": 0.0020053080925173626,
+     "typed": {
+      "gained": 0.049800023872677304,
+      "lost": 0.01438188230345371
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.054083335609221087,
+      "lost": 0.022622712425931092
+     },
+     "largest_change": 0.002633907216894344,
+     "typed": {
+      "gained": 0.05455291438423783,
+      "lost": 0.022251890744826475
+     }
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04102897153579059,
+      "lost": 0.010458511981363171
+     },
+     "largest_change": 0.0013706869553185008,
+     "typed": {
+      "gained": 0.04104661544040486,
+      "lost": 0.010254522682944632
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.05079119465890074,
+      "lost": 0.020834381648055508
+     },
+     "largest_change": 0.0016867223657963532,
+     "typed": {
+      "gained": 0.05105022920042942,
+      "lost": 0.020576565869419455
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05145942603835544,
+      "lost": 0.030473324665834214
+     },
+     "largest_change": 0.0018452445222941968,
+     "typed": {
+      "gained": 0.05200549647818273,
+      "lost": 0.03011546065808682
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04305438212897173,
+      "lost": 0.012065639494730395
+     },
+     "largest_change": 0.001717458014595774,
+     "typed": {
+      "gained": 0.043166627787759475,
+      "lost": 0.011854294739481946
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.051114843817685864,
+      "lost": 0.02424144834143139
+     },
+     "largest_change": 0.001626506641997625,
+     "typed": {
+      "gained": 0.05146881307189357,
+      "lost": 0.023989221221849405
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05006400500608304,
+      "lost": 0.03505903223653053
+     },
+     "largest_change": 0.002344455021885329,
+     "typed": {
+      "gained": 0.050559309481728106,
+      "lost": 0.034763360453706565
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04034262665526541,
+      "lost": 0.01019539743212419
+     },
+     "largest_change": 0.0015922878321067233,
+     "typed": {
+      "gained": 0.040375961901537236,
+      "lost": 0.009984166584097525
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.04961630079004641,
+      "lost": 0.020976204003953246
+     },
+     "largest_change": 0.0021427069494240544,
+     "typed": {
+      "gained": 0.049927906496460915,
+      "lost": 0.02072330142903709
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.04913733149804578,
+      "lost": 0.03186154614111034
+     },
+     "largest_change": 0.0037958526984645177,
+     "typed": {
+      "gained": 0.04966915611183442,
+      "lost": 0.03152545958414822
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.040440994723282435,
+      "lost": 0.010053583287593577
+     },
+     "largest_change": 0.001848649667548257,
+     "typed": {
+      "gained": 0.04050546768636185,
+      "lost": 0.009835120280898467
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.05008258892291156,
+      "lost": 0.020594303522058634
+     },
+     "largest_change": 0.0020290860830725864,
+     "typed": {
+      "gained": 0.050362167176081156,
+      "lost": 0.02031940761182953
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.049916964737311345,
+      "lost": 0.031205442362313325
+     },
+     "largest_change": 0.0023847872572656525,
+     "typed": {
+      "gained": 0.050475918299704166,
+      "lost": 0.0308669590787004
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04125915320784727,
+      "lost": 0.009866097908731728
+     },
+     "largest_change": 0.0016867223657963532,
+     "typed": {
+      "gained": 0.04126452471931009,
+      "lost": 0.009604615341897754
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.05189684057609644,
+      "lost": 0.019636712301494684
+     },
+     "largest_change": 0.0026227574292302935,
+     "typed": {
+      "gained": 0.05270403972465059,
+      "lost": 0.019132982855593523
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05256310847573968,
+      "lost": 0.029804693438986094
+     },
+     "largest_change": 0.0025959280915549693,
+     "typed": {
+      "gained": 0.052980179561737936,
+      "lost": 0.0294877821067225
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04113542171046583,
+      "lost": 0.00984388493928628
+     },
+     "largest_change": 0.0015583511972583168,
+     "typed": {
+      "gained": 0.04115226763045858,
+      "lost": 0.009684529955062478
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.051660137648123924,
+      "lost": 0.01976396545216303
+     },
+     "largest_change": 0.0017369589051084086,
+     "typed": {
+      "gained": 0.0520465037902971,
+      "lost": 0.019482963968164246
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.052250323135558246,
+      "lost": 0.029663553112304026
+     },
+     "largest_change": 0.00233093551649256,
+     "typed": {
+      "gained": 0.052588624789435094,
+      "lost": 0.029397130269834253
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04095852889593913,
+      "lost": 0.010639185188088707
+     },
+     "largest_change": 0.0015852704203556736,
+     "typed": {
+      "gained": 0.04105399838531979,
+      "lost": 0.010417648262400131
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.0497879286567744,
+      "lost": 0.02192437395426948
+     },
+     "largest_change": 0.0017390409857836464,
+     "typed": {
+      "gained": 0.050077973839871545,
+      "lost": 0.021672363824814574
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.04860212733052292,
+      "lost": 0.033225227819465075
+     },
+     "largest_change": 0.0025478531666127263,
+     "typed": {
+      "gained": 0.04912763011679407,
+      "lost": 0.032919855134192086
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "interpolated": {
+      "gained": 0.04042177792449194,
+      "lost": 0.009774838565852085
+     },
+     "largest_change": 0.0014632328822746267,
+     "typed": {
+      "gained": 0.04046890195349643,
+      "lost": 0.009569013451356403
+     }
+    },
+    "2%": {
+     "interpolated": {
+      "gained": 0.0506138449932697,
+      "lost": 0.019715259299450432
+     },
+     "largest_change": 0.0021955938856385616,
+     "typed": {
+      "gained": 0.05100757443903647,
+      "lost": 0.019419933024071967
+     }
+    },
+    "3%": {
+     "interpolated": {
+      "gained": 0.05148584543272303,
+      "lost": 0.02962958365217579
+     },
+     "largest_change": 0.0022698500400137045,
+     "typed": {
+      "gained": 0.05192570058867854,
+      "lost": 0.029334372433832447
+     }
+    }
+   }
+  }
+ },
+ "gained": {
+  "low": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.04727357889352068,
+     "ci_low": 0.04040065836989006,
+     "estimate": 0.04406450034851189
+    },
+    "2%": {
+     "ci_high": 0.061432002634800885,
+     "ci_low": 0.05190774602650685,
+     "estimate": 0.05796797839428943
+    },
+    "3%": {
+     "ci_high": 0.06549256443909157,
+     "ci_low": 0.05220657867917398,
+     "estimate": 0.060030605879561896
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.05068665163959206,
+     "ci_low": 0.04338778172008799,
+     "estimate": 0.047388436532675896
+    },
+    "2%": {
+     "ci_high": 0.06341306101156248,
+     "ci_low": 0.052481777214294104,
+     "estimate": 0.05908530532710088
+    },
+    "3%": {
+     "ci_high": 0.0650391375301212,
+     "ci_low": 0.050392571179869776,
+     "estimate": 0.05885557818658682
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.026969061662854003,
+     "ci_low": 0.022000778767146754,
+     "estimate": 0.02436409141723578
+    },
+    "2%": {
+     "ci_high": 0.03621294268155959,
+     "ci_low": 0.029831753861717984,
+     "estimate": 0.032931308903463234
+    },
+    "3%": {
+     "ci_high": 0.04424124941193421,
+     "ci_low": 0.03670874360788148,
+     "estimate": 0.040752460759018304
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.03528518582577636,
+     "ci_low": 0.028521521722234256,
+     "estimate": 0.03171201781924725
+    },
+    "2%": {
+     "ci_high": 0.04741390517824614,
+     "ci_low": 0.039858763452902964,
+     "estimate": 0.044060244134722266
+    },
+    "3%": {
+     "ci_high": 0.054537304982529934,
+     "ci_low": 0.046114772388091745,
+     "estimate": 0.050761559340482695
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.029749379775216103,
+     "ci_low": 0.020635121741087965,
+     "estimate": 0.024662919278590576
+    },
+    "2%": {
+     "ci_high": 0.0419468405510635,
+     "ci_low": 0.0313785090449009,
+     "estimate": 0.03595608444633038
+    },
+    "3%": {
+     "ci_high": 0.04995401426251701,
+     "ci_low": 0.03899872250768251,
+     "estimate": 0.04440743034551183
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.04868019836869901,
+     "ci_low": 0.03799170089671407,
+     "estimate": 0.04329105469015991
+    },
+    "2%": {
+     "ci_high": 0.06035744774176945,
+     "ci_low": 0.05025286397159808,
+     "estimate": 0.055960513108225765
+    },
+    "3%": {
+     "ci_high": 0.06492717801752937,
+     "ci_low": 0.05399114396285369,
+     "estimate": 0.060199983431479476
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.025868794003179037,
+     "ci_low": 0.019441106130351292,
+     "estimate": 0.02168688847965745
+    },
+    "2%": {
+     "ci_high": 0.03416096518250004,
+     "ci_low": 0.025119015712929293,
+     "estimate": 0.02762194056830162
+    },
+    "3%": {
+     "ci_high": 0.041915259544599646,
+     "ci_low": 0.03136581694522548,
+     "estimate": 0.0363372218950203
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.04534351915636895,
+     "ci_low": 0.03126158782770234,
+     "estimate": 0.03932553631205553
+    },
+    "2%": {
+     "ci_high": 0.05522935564711612,
+     "ci_low": 0.04200822591095679,
+     "estimate": 0.049576906509801746
+    },
+    "3%": {
+     "ci_high": 0.060532548978207874,
+     "ci_low": 0.047448260374018884,
+     "estimate": 0.054083335609221087
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.04543278781272454,
+     "ci_low": 0.03633505147875596,
+     "estimate": 0.04102897153579059
+    },
+    "2%": {
+     "ci_high": 0.05482707073083566,
+     "ci_low": 0.04572295851443718,
+     "estimate": 0.050791194658900744
+    },
+    "3%": {
+     "ci_high": 0.05630284836817706,
+     "ci_low": 0.04551181200996285,
+     "estimate": 0.05145942603835544
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.04738237030542822,
+     "ci_low": 0.03851531118617468,
+     "estimate": 0.04305438212897171
+    },
+    "2%": {
+     "ci_high": 0.055488734412777206,
+     "ci_low": 0.04583931265295032,
+     "estimate": 0.05111484381768582
+    },
+    "3%": {
+     "ci_high": 0.0550942673030108,
+     "ci_low": 0.04361264452024311,
+     "estimate": 0.05006400500608303
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.04471347264943348,
+     "ci_low": 0.036263126696243736,
+     "estimate": 0.040342626655265425
+    },
+    "2%": {
+     "ci_high": 0.05446510775129498,
+     "ci_low": 0.04399221673639279,
+     "estimate": 0.04961630079004641
+    },
+    "3%": {
+     "ci_high": 0.05475226722965395,
+     "ci_low": 0.043030633078901086,
+     "estimate": 0.04913733149804577
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.045060518956762746,
+     "ci_low": 0.03607001844022959,
+     "estimate": 0.04044099472328245
+    },
+    "2%": {
+     "ci_high": 0.05479346974847745,
+     "ci_low": 0.04451729193627119,
+     "estimate": 0.05008258892291155
+    },
+    "3%": {
+     "ci_high": 0.05551975731681213,
+     "ci_low": 0.04380444453389441,
+     "estimate": 0.0499169647373113
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.047686533739214484,
+     "ci_low": 0.03560108832087825,
+     "estimate": 0.04125915320784725
+    },
+    "2%": {
+     "ci_high": 0.05679379320174788,
+     "ci_low": 0.047144679725288886,
+     "estimate": 0.05189684057609645
+    },
+    "3%": {
+     "ci_high": 0.05737331469773383,
+     "ci_low": 0.046884996017305,
+     "estimate": 0.05256310847573967
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.04546592439000785,
+     "ci_low": 0.037008567155810856,
+     "estimate": 0.04113542171046583
+    },
+    "2%": {
+     "ci_high": 0.0562105034055901,
+     "ci_low": 0.04623703321652332,
+     "estimate": 0.051660137648123924
+    },
+    "3%": {
+     "ci_high": 0.05767167985947467,
+     "ci_low": 0.046383465122494846,
+     "estimate": 0.05225032313555828
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.045382310230850695,
+     "ci_low": 0.036672711055525074,
+     "estimate": 0.040958528895939116
+    },
+    "2%": {
+     "ci_high": 0.05467035012372296,
+     "ci_low": 0.044282390185010144,
+     "estimate": 0.049787928656774394
+    },
+    "3%": {
+     "ci_high": 0.054249095660463764,
+     "ci_low": 0.04293750800574174,
+     "estimate": 0.0486021273305229
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.04479754908579758,
+     "ci_low": 0.036794574706285714,
+     "estimate": 0.040421777924491926
+    },
+    "2%": {
+     "ci_high": 0.05544637294974298,
+     "ci_low": 0.04483530229955303,
+     "estimate": 0.05061384499326967
+    },
+    "3%": {
+     "ci_high": 0.05710944533968139,
+     "ci_low": 0.04502317275545492,
+     "estimate": 0.05148584543272304
+    }
+   }
+  }
+ },
+ "gained_minus_main": {
+  "low": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.002824288406830983,
+     "ci_low": -0.0010280871307664394,
+     "estimate": 0.0005974840187315186
+    },
+    "2%": {
+     "ci_high": 0.003769876671978436,
+     "ci_low": -0.0012619975547175965,
+     "estimate": 0.001585805389109192
+    },
+    "3%": {
+     "ci_high": 0.004320080879957065,
+     "ci_low": -0.0009611921156372789,
+     "estimate": 0.0020527035770203095
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.0033090828868530043,
+     "ci_low": -0.0006963718314515931,
+     "estimate": 0.0011015833141281225
+    },
+    "2%": {
+     "ci_high": 0.003927182315623202,
+     "ci_low": -0.0012057523613679172,
+     "estimate": 0.0016380578744149762
+    },
+    "3%": {
+     "ci_high": 0.004911179150913158,
+     "ci_low": -0.0007883870115064928,
+     "estimate": 0.002341261678499462
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.0012616456745192018,
+     "ci_low": -0.0013057700548885446,
+     "estimate": 3.368912356957812e-05
+    },
+    "2%": {
+     "ci_high": 0.00197108964915516,
+     "ci_low": -0.0008500995240921425,
+     "estimate": 0.0005331805036290146
+    },
+    "3%": {
+     "ci_high": 0.002505098732214928,
+     "ci_low": -0.0006348994299727415,
+     "estimate": 0.0009267585145695326
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.0021642925416410627,
+     "ci_low": -0.0006716143610410003,
+     "estimate": 0.0007489659802625698
+    },
+    "2%": {
+     "ci_high": 0.0028085527153904047,
+     "ci_low": -0.0004626464213476753,
+     "estimate": 0.0011645391801400062
+    },
+    "3%": {
+     "ci_high": 0.0030080762335411284,
+     "ci_low": -0.0008253106248024392,
+     "estimate": 0.0011141985345102315
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.001190989212701424,
+     "ci_low": -0.0010810841279229363,
+     "estimate": 8.35650533469734e-05
+    },
+    "2%": {
+     "ci_high": 0.002043789931708089,
+     "ci_low": -0.000974874209869038,
+     "estimate": 0.000550983433835063
+    },
+    "3%": {
+     "ci_high": 0.002654708114758836,
+     "ci_low": -0.0010421438322310772,
+     "estimate": 0.0007993527626508137
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.0027682529987372185,
+     "ci_low": -0.0005548227615247028,
+     "estimate": 0.001101040586129351
+    },
+    "2%": {
+     "ci_high": 0.003716361408034548,
+     "ci_low": -0.0006816606027924792,
+     "estimate": 0.001570607149672859
+    },
+    "3%": {
+     "ci_high": 0.0042215880180618715,
+     "ci_low": -0.0008598258284010786,
+     "estimate": 0.0016590308601453635
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.0010365484926981529,
+     "ci_low": -0.0013750678978225574,
+     "estimate": -0.00010250858284777467
+    },
+    "2%": {
+     "ci_high": 0.0015265899853155343,
+     "ci_low": -0.0010379239773265353,
+     "estimate": 0.0003024955764233568
+    },
+    "3%": {
+     "ci_high": 0.0019711510588524273,
+     "ci_low": -0.0009895133216428205,
+     "estimate": 0.000389120298128931
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.002649313677408927,
+     "ci_low": -0.0007774245307019537,
+     "estimate": 0.001177260063547618
+    },
+    "2%": {
+     "ci_high": 0.0032341521070236206,
+     "ci_low": -0.0011013013418042106,
+     "estimate": 0.000991781803893435
+    },
+    "3%": {
+     "ci_high": 0.0038240628584272117,
+     "ci_low": -0.001315628323279631,
+     "estimate": 0.001252322583231151
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.0016951526571869042,
+     "ci_low": -0.0008225200964074011,
+     "estimate": 0.00022083692191855742
+    },
+    "2%": {
+     "ci_high": 0.002086321023896694,
+     "ci_low": -0.0010014245618510942,
+     "estimate": 0.0004557804350089831
+    },
+    "3%": {
+     "ci_high": 0.0024304206007753583,
+     "ci_low": -0.0011303258450946524,
+     "estimate": 0.0006590153957570441
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.0016932559493830148,
+     "ci_low": -0.00088114654805765,
+     "estimate": 0.00011045266884143062
+    },
+    "2%": {
+     "ci_high": 0.002190456178735546,
+     "ci_low": -0.0010660257691200623,
+     "estimate": 0.00025692183061189894
+    },
+    "3%": {
+     "ci_high": 0.002638673891017822,
+     "ci_low": -0.0011271097205878015,
+     "estimate": 0.0007675703908202325
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.0012260556187350033,
+     "ci_low": -0.0009450226581785159,
+     "estimate": 0.00011344354414257601
+    },
+    "2%": {
+     "ci_high": 0.0019801156167563224,
+     "ci_low": -0.0011118578897410007,
+     "estimate": 0.0003606463120734635
+    },
+    "3%": {
+     "ci_high": 0.0024277580363225235,
+     "ci_low": -0.0011764646006246036,
+     "estimate": 0.0005901862250702744
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.0013505329582876502,
+     "ci_low": -0.0008606786790933219,
+     "estimate": 0.00011823281192704233
+    },
+    "2%": {
+     "ci_high": 0.002121969407366219,
+     "ci_low": -0.0009489827170035151,
+     "estimate": 0.0005663771812892404
+    },
+    "3%": {
+     "ci_high": 0.0024923883117322094,
+     "ci_low": -0.0011031877502204188,
+     "estimate": 0.0006352598670200521
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.0012270594498545542,
+     "ci_low": -0.0010502788481516268,
+     "estimate": -1.242588076634521e-06
+    },
+    "2%": {
+     "ci_high": 0.002184419514977942,
+     "ci_low": -0.0008249499015648979,
+     "estimate": 0.0006159773715293387
+    },
+    "3%": {
+     "ci_high": 0.002723319241024576,
+     "ci_low": -0.0008334594116709079,
+     "estimate": 0.0009118693348574222
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.0011275377556380104,
+     "ci_low": -0.001030535635650009,
+     "estimate": -0.00011280222837169174
+    },
+    "2%": {
+     "ci_high": 0.0020755179496805437,
+     "ci_low": -0.000993393115743083,
+     "estimate": 0.0004631501557208484
+    },
+    "3%": {
+     "ci_high": 0.002426356078732733,
+     "ci_low": -0.0010878291196220044,
+     "estimate": 0.0006561955272788508
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.001253219550458611,
+     "ci_low": -0.0010247266435019936,
+     "estimate": 4.867881940677499e-05
+    },
+    "2%": {
+     "ci_high": 0.002067492190163793,
+     "ci_low": -0.0010698782733059942,
+     "estimate": 0.00042962960532367395
+    },
+    "3%": {
+     "ci_high": 0.002593560589122967,
+     "ci_low": -0.001087831669764824,
+     "estimate": 0.0007149727304563563
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.001190772405529104,
+     "ci_low": -0.001072552689575953,
+     "estimate": 3.467536639668173e-05
+    },
+    "2%": {
+     "ci_high": 0.0019492310856118779,
+     "ci_low": -0.0011451973837709782,
+     "estimate": 0.0004086387715577858
+    },
+    "3%": {
+     "ci_high": 0.002313588621895212,
+     "ci_low": -0.0013036880280363804,
+     "estimate": 0.0004457043227421714
+    }
+   }
+  }
+ },
+ "letters": {
+  "counting": 21618,
+  "same_symbol": {
+   "divided": 0.5967061418228892,
+   "main": 0.6821211104185645
+  },
+  "setting": 20096
+ },
+ "lost": {
+  "low": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.011898967638942425,
+     "ci_low": 0.008131117746901619,
+     "estimate": 0.009551765768471806
+    },
+    "2%": {
+     "ci_high": 0.02287868411708223,
+     "ci_low": 0.01724454986014528,
+     "estimate": 0.019944764138867414
+    },
+    "3%": {
+     "ci_high": 0.03339884289390705,
+     "ci_low": 0.026000409598999286,
+     "estimate": 0.029686854116758747
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.013853778128645702,
+     "ci_low": 0.009836286757797377,
+     "estimate": 0.011318267840848247
+    },
+    "2%": {
+     "ci_high": 0.026832994339747895,
+     "ci_low": 0.020987391817038164,
+     "estimate": 0.02384105719478638
+    },
+    "3%": {
+     "ci_high": 0.03883156514676224,
+     "ci_low": 0.031339708845733755,
+     "estimate": 0.03508919061520474
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.005390570353744256,
+     "ci_low": 0.003348698597835037,
+     "estimate": 0.004271489230580765
+    },
+    "2%": {
+     "ci_high": 0.007784079446805609,
+     "ci_low": 0.005345107959981826,
+     "estimate": 0.006477548902890623
+    },
+    "3%": {
+     "ci_high": 0.010634333007990536,
+     "ci_low": 0.007668444540910041,
+     "estimate": 0.009152888146247751
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.00724850416971115,
+     "ci_low": 0.004663518219800462,
+     "estimate": 0.005847443461142333
+    },
+    "2%": {
+     "ci_high": 0.011765267844036484,
+     "ci_low": 0.007991323761604706,
+     "estimate": 0.009756551482182883
+    },
+    "3%": {
+     "ci_high": 0.0161430964038979,
+     "ci_low": 0.011584979643128547,
+     "estimate": 0.013902429232635825
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.005960033811832523,
+     "ci_low": 0.00317444240645289,
+     "estimate": 0.004436448789681823
+    },
+    "2%": {
+     "ci_high": 0.009372815133270465,
+     "ci_low": 0.005436521272103358,
+     "estimate": 0.007163443575298689
+    },
+    "3%": {
+     "ci_high": 0.01307327319127995,
+     "ci_low": 0.007724983764076988,
+     "estimate": 0.010186994667520795
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.011092058794718187,
+     "ci_low": 0.006905351050747806,
+     "estimate": 0.008723811647471155
+    },
+    "2%": {
+     "ci_high": 0.019483810910617082,
+     "ci_low": 0.01337694437924123,
+     "estimate": 0.016566694510810685
+    },
+    "3%": {
+     "ci_high": 0.02636825266005941,
+     "ci_low": 0.01951388735554059,
+     "estimate": 0.02348266497501567
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.005103007673510922,
+     "ci_low": 0.0028596471662128667,
+     "estimate": 0.0037493372488264544
+    },
+    "2%": {
+     "ci_high": 0.007210945249880007,
+     "ci_low": 0.004099689963030976,
+     "estimate": 0.00506520013641063
+    },
+    "3%": {
+     "ci_high": 0.009747152245255684,
+     "ci_low": 0.005867526134293983,
+     "estimate": 0.007497211010851578
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.011036495394117189,
+     "ci_low": 0.005610727054738178,
+     "estimate": 0.008074902878087844
+    },
+    "2%": {
+     "ci_high": 0.018961885091600725,
+     "ci_low": 0.011021282408558921,
+     "estimate": 0.014617981389126539
+    },
+    "3%": {
+     "ci_high": 0.02747736206924178,
+     "ci_low": 0.01793927485193576,
+     "estimate": 0.022622712425931092
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.01213907373422628,
+     "ci_low": 0.008975853219530669,
+     "estimate": 0.010458511981363177
+    },
+    "2%": {
+     "ci_high": 0.02345595700030227,
+     "ci_low": 0.01848777240774138,
+     "estimate": 0.020834381648055508
+    },
+    "3%": {
+     "ci_high": 0.0335217761839631,
+     "ci_low": 0.02757643696191501,
+     "estimate": 0.03047332466583422
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.01389293619301169,
+     "ci_low": 0.010564052650507185,
+     "estimate": 0.0120656394947304
+    },
+    "2%": {
+     "ci_high": 0.027051322264155988,
+     "ci_low": 0.02185552261589873,
+     "estimate": 0.024241448341431396
+    },
+    "3%": {
+     "ci_high": 0.03820346981757938,
+     "ci_low": 0.03214614236841331,
+     "estimate": 0.035059032236530535
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.012016288421388034,
+     "ci_low": 0.008620459272763434,
+     "estimate": 0.010195397432124187
+    },
+    "2%": {
+     "ci_high": 0.023765689318277345,
+     "ci_low": 0.018005679889141295,
+     "estimate": 0.020976204003953256
+    },
+    "3%": {
+     "ci_high": 0.03531898550401212,
+     "ci_low": 0.027853240759661245,
+     "estimate": 0.03186154614111036
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.012083295234397981,
+     "ci_low": 0.00847560426611205,
+     "estimate": 0.010053583287593577
+    },
+    "2%": {
+     "ci_high": 0.0238237042492865,
+     "ci_low": 0.017398003397260338,
+     "estimate": 0.020594303522058637
+    },
+    "3%": {
+     "ci_high": 0.035250859914956745,
+     "ci_low": 0.02689370814408589,
+     "estimate": 0.031205442362313318
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.01320336872357537,
+     "ci_low": 0.007301020131582937,
+     "estimate": 0.009866097908731726
+    },
+    "2%": {
+     "ci_high": 0.02586837824723076,
+     "ci_low": 0.015052532630818112,
+     "estimate": 0.019636712301494687
+    },
+    "3%": {
+     "ci_high": 0.03851907909749207,
+     "ci_low": 0.02330963982320929,
+     "estimate": 0.0298046934389861
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.011402788472289212,
+     "ci_low": 0.008504400968547156,
+     "estimate": 0.009843884939286287
+    },
+    "2%": {
+     "ci_high": 0.021975347120347544,
+     "ci_low": 0.01717813857520882,
+     "estimate": 0.01976396545216304
+    },
+    "3%": {
+     "ci_high": 0.03263735778016461,
+     "ci_low": 0.026173997087387366,
+     "estimate": 0.029663553112304036
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.012468279044745213,
+     "ci_low": 0.00902345511535184,
+     "estimate": 0.010639185188088708
+    },
+    "2%": {
+     "ci_high": 0.024590481306240503,
+     "ci_low": 0.018613514206770865,
+     "estimate": 0.021924373954269487
+    },
+    "3%": {
+     "ci_high": 0.03680625092128692,
+     "ci_low": 0.028796510606756098,
+     "estimate": 0.03322522781946509
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.011642167201405887,
+     "ci_low": 0.008588199176538153,
+     "estimate": 0.009774838565852094
+    },
+    "2%": {
+     "ci_high": 0.022592627424268697,
+     "ci_low": 0.01738592916315302,
+     "estimate": 0.019715259299450442
+    },
+    "3%": {
+     "ci_high": 0.033443744501365606,
+     "ci_low": 0.026107434329513214,
+     "estimate": 0.029629583652175825
+    }
+   }
+  }
+ },
+ "lost_minus_main": {
+  "low": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.0003029982670558247,
+     "ci_low": -0.0009477668278920958,
+     "estimate": -0.0006701473182301743
+    },
+    "2%": {
+     "ci_high": 0.00038186570229182127,
+     "ci_low": -0.0019220921091009952,
+     "estimate": -0.000729500674426134
+    },
+    "3%": {
+     "ci_high": 0.00028084989024051125,
+     "ci_low": -0.0029771243096968028,
+     "estimate": -0.0016729261877196297
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.00041003744401762836,
+     "ci_low": -0.000904234776210105,
+     "estimate": -0.000541058831173476
+    },
+    "2%": {
+     "ci_high": 0.00041753993109909694,
+     "ci_low": -0.002162335396730546,
+     "estimate": -0.0007909377509338136
+    },
+    "3%": {
+     "ci_high": 0.0005560344035069082,
+     "ci_low": -0.0031660221400117527,
+     "estimate": -0.001361783006942105
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 4.541443722992771e-05,
+     "ci_low": -0.0005858948219521505,
+     "estimate": -0.00028562362046066856
+    },
+    "2%": {
+     "ci_high": 0.00019042707438980422,
+     "ci_low": -0.000699097750243284,
+     "estimate": -0.00025957945158712296
+    },
+    "3%": {
+     "ci_high": 0.0003204536166231904,
+     "ci_low": -0.0006923383180831206,
+     "estimate": -0.0001771570172688485
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 7.784653609546855e-05,
+     "ci_low": -0.0008348221298713417,
+     "estimate": -0.00038481730886893474
+    },
+    "2%": {
+     "ci_high": 0.00019827029358929248,
+     "ci_low": -0.000967930082941597,
+     "estimate": -0.00042143744039177533
+    },
+    "3%": {
+     "ci_high": 0.0003565168963756834,
+     "ci_low": -0.0009932017906505717,
+     "estimate": -0.0002806759690286986
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 7.98644739500323e-05,
+     "ci_low": -0.0005500528816903457,
+     "estimate": -0.0002351605822643434
+    },
+    "2%": {
+     "ci_high": 0.0002512400348675977,
+     "ci_low": -0.0006342620254120579,
+     "estimate": -0.00020233075348627914
+    },
+    "3%": {
+     "ci_high": 0.00033746649634136067,
+     "ci_low": -0.0009634124951001237,
+     "estimate": -0.00028310272822021365
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.0001373930039664955,
+     "ci_low": -0.0010477282140291411,
+     "estimate": -0.00047400821691931383
+    },
+    "2%": {
+     "ci_high": 0.0002357164022613113,
+     "ci_low": -0.0012978054451032893,
+     "estimate": -0.0005183415620802038
+    },
+    "3%": {
+     "ci_high": 0.00031148545044143715,
+     "ci_low": -0.0018028843544547436,
+     "estimate": -0.0007607857460412704
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 7.896925138021101e-05,
+     "ci_low": -0.000558463956439928,
+     "estimate": -0.0002574081043905281
+    },
+    "2%": {
+     "ci_high": 0.0001015001742231934,
+     "ci_low": -0.0006264346283393633,
+     "estimate": -0.0003084403887162459
+    },
+    "3%": {
+     "ci_high": 0.00027791887514910156,
+     "ci_low": -0.0006592077043989903,
+     "estimate": -0.00017324253196654687
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.00020627234368844583,
+     "ci_low": -0.0008845749590093697,
+     "estimate": -0.00048619337152014733
+    },
+    "2%": {
+     "ci_high": 0.0005699521840642661,
+     "ci_low": -0.0010935443923740685,
+     "estimate": -0.00015300133146724584
+    },
+    "3%": {
+     "ci_high": 0.0008003244553627761,
+     "ci_low": -0.0015245675286299526,
+     "estimate": -0.00019399535775425567
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "ci_high": 0.0006301555294485327,
+     "ci_low": -0.0006683787988494193,
+     "estimate": 2.2891586636436187e-05
+    },
+    "2%": {
+     "ci_high": 0.0009772364691662194,
+     "ci_low": -0.0009366604999623502,
+     "estimate": 6.399109319676216e-05
+    },
+    "3%": {
+     "ci_high": 0.0010503515340597534,
+     "ci_low": -0.001305746201456707,
+     "estimate": -0.00022277971596003018
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "ci_high": 0.0007488595868147419,
+     "ci_low": -0.0006363048577257371,
+     "estimate": 2.4963584777312753e-06
+    },
+    "2%": {
+     "ci_high": 0.0011793058794741938,
+     "ci_low": -0.0010190927805282864,
+     "estimate": 0.00012031143716430617
+    },
+    "3%": {
+     "ci_high": 0.0011034881164067134,
+     "ci_low": -0.0014444443727428368,
+     "estimate": -0.00035249198633049983
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "ci_high": 0.0004593300235192775,
+     "ci_low": -0.0006067713418927204,
+     "estimate": -1.6847151389129053e-05
+    },
+    "2%": {
+     "ci_high": 0.0008029910791940566,
+     "ci_low": -0.0007227489571410455,
+     "estimate": 5.83222748328123e-05
+    },
+    "3%": {
+     "ci_high": 0.0010498683620881971,
+     "ci_low": -0.0010241545103737385,
+     "estimate": 5.3944402716089856e-05
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "ci_high": 0.0005233575813563954,
+     "ci_low": -0.0005611488597573074,
+     "estimate": -1.2167044967361859e-05
+    },
+    "2%": {
+     "ci_high": 0.0009016459726688112,
+     "ci_low": -0.0006605840806847956,
+     "estimate": 0.0001639291588122621
+    },
+    "3%": {
+     "ci_high": 0.0011379343445788361,
+     "ci_low": -0.000890915384407641,
+     "estimate": 0.00016144165516486855
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "ci_high": 0.0002152643856925453,
+     "ci_low": -0.0005637937232301242,
+     "estimate": -0.00014854352735531838
+    },
+    "2%": {
+     "ci_high": 0.00033665138254351004,
+     "ci_low": -0.0010771099380741883,
+     "estimate": -0.00033905757362523437
+    },
+    "3%": {
+     "ci_high": 0.0005151287518725512,
+     "ci_low": -0.001451337603558498,
+     "estimate": -0.0004217229660206101
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "ci_high": 0.0003589119786799753,
+     "ci_low": -0.000664336396885383,
+     "estimate": -0.00012093837524597244
+    },
+    "2%": {
+     "ci_high": 0.0006948632874276108,
+     "ci_low": -0.0008720352004112375,
+     "estimate": -5.705760691719283e-05
+    },
+    "3%": {
+     "ci_high": 0.000823103111398342,
+     "ci_low": -0.0010854305201077274,
+     "estimate": -0.0001453385366536851
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "ci_high": 0.0004470019706165377,
+     "ci_low": -0.000554249827974507,
+     "estimate": -1.7182914774128977e-06
+    },
+    "2%": {
+     "ci_high": 0.0007175539955864108,
+     "ci_low": -0.000780493147449651,
+     "estimate": -4.970577495065631e-06
+    },
+    "3%": {
+     "ci_high": 0.0009598105759649405,
+     "ci_low": -0.0011078373605643782,
+     "estimate": -6.824478199451978e-05
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "ci_high": 0.00043578131780499824,
+     "ci_low": -0.0006817510981369022,
+     "estimate": -0.00012148069985439859
+    },
+    "2%": {
+     "ci_high": 0.0007295253251457557,
+     "ci_low": -0.0009362238134017669,
+     "estimate": -0.0001667199410097034
+    },
+    "3%": {
+     "ci_high": 0.0008755264751392223,
+     "ci_low": -0.0011761845966471438,
+     "estimate": -0.0001928875938218451
+    }
+   }
+  }
+ },
+ "most_lost_by_one_speller": {
+  "low": {
+   "audit": {
+    "1%": 0.015797577326972578,
+    "2%": 0.03206255629672054,
+    "3%": 0.044860814962352474
+   },
+   "audit_speller_eeg": {
+    "1%": 0.020368078963155012,
+    "2%": 0.04112753382443087,
+    "3%": 0.059097589613575606
+   },
+   "confidence_fitted": {
+    "1%": 0.015249973331215017,
+    "2%": 0.0172239108691347,
+    "3%": 0.02208144098353728
+   },
+   "disagreement_fitted": {
+    "1%": 0.015249973331215017,
+    "2%": 0.020381305443496377,
+    "3%": 0.02548648574390277
+   },
+   "fixed_weight": {
+    "1%": 0.018407367905576698,
+    "2%": 0.027180093281160674,
+    "3%": 0.03521397227106052
+   },
+   "ncf_share_fitted": {
+    "1%": 0.01745304395135582,
+    "2%": 0.02599029630638267,
+    "3%": 0.032762054122473246
+   },
+   "posterior_entropy_fitted": {
+    "1%": 0.015249973331215017,
+    "2%": 0.017678738388416305,
+    "3%": 0.024586811711622383
+   },
+   "three_measures_fitted": {
+    "1%": 0.015249973331215017,
+    "2%": 0.023602956191468405,
+    "3%": 0.03539479909380115
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": 0.0236028991299799,
+    "2%": 0.03540045735564408,
+    "3%": 0.047587869330898924
+   },
+   "audit_speller_eeg": {
+    "1%": 0.025312342270446736,
+    "2%": 0.03997478089066624,
+    "3%": 0.05710503142822878
+   },
+   "confidence_fitted": {
+    "1%": 0.022873488105326453,
+    "2%": 0.03867751792517289,
+    "3%": 0.058271650638013206
+   },
+   "disagreement_fitted": {
+    "1%": 0.023753866544385462,
+    "2%": 0.0353021185872137,
+    "3%": 0.05650988472499962
+   },
+   "fixed_weight": {
+    "1%": 0.0377211764965356,
+    "2%": 0.0675564648496971,
+    "3%": 0.09237488606444424
+   },
+   "ncf_share_fitted": {
+    "1%": 0.02609144954465243,
+    "2%": 0.03514254100237009,
+    "3%": 0.044412484734838914
+   },
+   "posterior_entropy_fitted": {
+    "1%": 0.02725459067914006,
+    "2%": 0.046040019871621915,
+    "3%": 0.06898054864058892
+   },
+   "three_measures_fitted": {
+    "1%": 0.021982041235252794,
+    "2%": 0.03155356725916894,
+    "3%": 0.042451960244857485
+   }
+  }
+ },
+ "people": 47,
+ "pinned_environment": {
+  "mismatches": {},
+  "override": false,
+  "pinned": {
+   "numpy": "2.0.2",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.13.1"
+  }
+ },
+ "recordings": {
+  "least": 4,
+  "median": 84.0,
+  "most": 154
+ },
+ "replicates": 2000,
+ "rules": [
+  "audit",
+  "audit_speller_eeg",
+  "fixed_weight",
+  "posterior_entropy_fitted",
+  "disagreement_fitted",
+  "confidence_fitted",
+  "ncf_share_fitted",
+  "three_measures_fitted"
+ ],
+ "same_spellers_main": {
+  "low": {
+   "audit": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.04642509520883967,
+      "ci_low": 0.03936920039318065,
+      "estimate": 0.043467016329780374
+     },
+     "lost": {
+      "ci_high": 0.012220009511229037,
+      "ci_low": 0.008349505816759053,
+      "estimate": 0.01022191308670198
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.06087461547010975,
+      "ci_low": 0.05003205483925311,
+      "estimate": 0.05638217300518024
+     },
+     "lost": {
+      "ci_high": 0.02396004212114516,
+      "ci_low": 0.0177578639125103,
+      "estimate": 0.02067426481329355
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.06443795547384013,
+      "ci_low": 0.05000142264104638,
+      "estimate": 0.05797790230254159
+     },
+     "lost": {
+      "ci_high": 0.03545156874540999,
+      "ci_low": 0.026738880970513232,
+      "estimate": 0.03135978030447838
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.04959491162959329,
+      "ci_low": 0.04182844052959486,
+      "estimate": 0.04628685321854777
+     },
+     "lost": {
+      "ci_high": 0.01409229209882251,
+      "ci_low": 0.009977475118710822,
+      "estimate": 0.011859326672021723
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.06256711487881256,
+      "ci_low": 0.05043548872169198,
+      "estimate": 0.0574472474526859
+     },
+     "lost": {
+      "ci_high": 0.028279160662990393,
+      "ci_low": 0.02138818166543973,
+      "estimate": 0.024631994945720194
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.06365294792469713,
+      "ci_low": 0.04806352020380029,
+      "estimate": 0.05651431650808736
+     },
+     "lost": {
+      "ci_high": 0.0411513247385205,
+      "ci_low": 0.03187579319302993,
+      "estimate": 0.036450973622146846
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.02702392467603018,
+      "ci_low": 0.021757785243186667,
+      "estimate": 0.024330402293666203
+     },
+     "lost": {
+      "ci_high": 0.0057232987531061616,
+      "ci_low": 0.0035678957498602774,
+      "estimate": 0.004557112851041434
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.03566999318492459,
+      "ci_low": 0.029254874247285855,
+      "estimate": 0.03239812839983422
+     },
+     "lost": {
+      "ci_high": 0.008255667814243247,
+      "ci_low": 0.005496638666022413,
+      "estimate": 0.006737128354477746
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.04325712075666878,
+      "ci_low": 0.035679322583174744,
+      "estimate": 0.03982570224444877
+     },
+     "lost": {
+      "ci_high": 0.010928579105899578,
+      "ci_low": 0.0077523628841390715,
+      "estimate": 0.0093300451635166
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.03444583893181147,
+      "ci_low": 0.02770860723894991,
+      "estimate": 0.03096305183898468
+     },
+     "lost": {
+      "ci_high": 0.0077993616042980884,
+      "ci_low": 0.004940242233768874,
+      "estimate": 0.006232260770011268
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.04643217400610552,
+      "ci_low": 0.03845345687679664,
+      "estimate": 0.04289570495458226
+     },
+     "lost": {
+      "ci_high": 0.01230323064108116,
+      "ci_low": 0.008283303860941948,
+      "estimate": 0.010177988922574658
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05367808841550083,
+      "ci_low": 0.04476849653781989,
+      "estimate": 0.049647360805972464
+     },
+     "lost": {
+      "ci_high": 0.016582455337210537,
+      "ci_low": 0.01180955886935902,
+      "estimate": 0.014183105201664523
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.029527085239437218,
+      "ci_low": 0.0206353180609345,
+      "estimate": 0.024579354225243603
+     },
+     "lost": {
+      "ci_high": 0.006315906471909235,
+      "ci_low": 0.0033563363443017942,
+      "estimate": 0.004671609371946167
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.04156247696981833,
+      "ci_low": 0.030750984819157567,
+      "estimate": 0.03540510101249532
+     },
+     "lost": {
+      "ci_high": 0.009710165399583678,
+      "ci_low": 0.0055397065013174426,
+      "estimate": 0.007365774328784968
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.049183861621687835,
+      "ci_low": 0.038114834414537994,
+      "estimate": 0.04360807758286102
+     },
+     "lost": {
+      "ci_high": 0.013390548964267614,
+      "ci_low": 0.007944669892020214,
+      "estimate": 0.010470097395741009
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.04755590192996577,
+      "ci_low": 0.036799795310995836,
+      "estimate": 0.04219001410403056
+     },
+     "lost": {
+      "ci_high": 0.01175145405475382,
+      "ci_low": 0.007275557991448315,
+      "estimate": 0.009197819864390468
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.0589897585178778,
+      "ci_low": 0.04862937216198452,
+      "estimate": 0.054389905958552906
+     },
+     "lost": {
+      "ci_high": 0.020109803614714192,
+      "ci_low": 0.013905957488236111,
+      "estimate": 0.01708503607289089
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.0637810056944497,
+      "ci_low": 0.05200487623520792,
+      "estimate": 0.05854095257133411
+     },
+     "lost": {
+      "ci_high": 0.027246821539620474,
+      "ci_low": 0.020165914272852997,
+      "estimate": 0.02424345072105694
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.025947762329855288,
+      "ci_low": 0.01941805026334937,
+      "estimate": 0.021789397062505225
+     },
+     "lost": {
+      "ci_high": 0.005441391140033964,
+      "ci_low": 0.0030307259238656482,
+      "estimate": 0.0040067453532169825
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.034157492615770634,
+      "ci_low": 0.024591981352427284,
+      "estimate": 0.027319444991878262
+     },
+     "lost": {
+      "ci_high": 0.007494730654717239,
+      "ci_low": 0.0042822272390220404,
+      "estimate": 0.005373640525126876
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.04161647676927353,
+      "ci_low": 0.03060374801542364,
+      "estimate": 0.035948101596891366
+     },
+     "lost": {
+      "ci_high": 0.010005033955077224,
+      "ci_low": 0.005989668999902766,
+      "estimate": 0.0076704535428181245
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.04424756759290546,
+      "ci_low": 0.03061279320421671,
+      "estimate": 0.03814827624850791
+     },
+     "lost": {
+      "ci_high": 0.01159133744067567,
+      "ci_low": 0.005820561870854243,
+      "estimate": 0.008561096249607991
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05449805302118101,
+      "ci_low": 0.04081228956144815,
+      "estimate": 0.04858512470590831
+     },
+     "lost": {
+      "ci_high": 0.019318351861930382,
+      "ci_low": 0.01117660316981218,
+      "estimate": 0.014770982720593785
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.059886919850447196,
+      "ci_low": 0.045763600406562445,
+      "estimate": 0.052831013025989935
+     },
+     "lost": {
+      "ci_high": 0.028208571583282147,
+      "ci_low": 0.018171376822869265,
+      "estimate": 0.022816707783685348
+     }
+    }
+   }
+  },
+  "ngram": {
+   "audit": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.04505262681309995,
+      "ci_low": 0.036155044739875346,
+      "estimate": 0.04080813461387203
+     },
+     "lost": {
+      "ci_high": 0.012412471591908187,
+      "ci_low": 0.008801195391284895,
+      "estimate": 0.01043562039472674
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05450312766522866,
+      "ci_low": 0.04500827756999647,
+      "estimate": 0.05033541422389176
+     },
+     "lost": {
+      "ci_high": 0.02361226454388998,
+      "ci_low": 0.0182995113279767,
+      "estimate": 0.020770390554858745
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05587553647191051,
+      "ci_low": 0.044700792836775576,
+      "estimate": 0.050800410642598395
+     },
+     "lost": {
+      "ci_high": 0.033957476715302526,
+      "ci_low": 0.027548572287756996,
+      "estimate": 0.03069610438179425
+     }
+    }
+   },
+   "audit_speller_eeg": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.0470491856606337,
+      "ci_low": 0.03831356241557247,
+      "estimate": 0.04294392946013028
+     },
+     "lost": {
+      "ci_high": 0.014073353176636874,
+      "ci_low": 0.010347282609045452,
+      "estimate": 0.012063143136252669
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05514242851561857,
+      "ci_low": 0.045204585429477286,
+      "estimate": 0.05085792198707392
+     },
+     "lost": {
+      "ci_high": 0.02723409420398335,
+      "ci_low": 0.021652857982881853,
+      "estimate": 0.02412113690426709
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05459810061624726,
+      "ci_low": 0.04290788911772666,
+      "estimate": 0.0492964346152628
+     },
+     "lost": {
+      "ci_high": 0.038706773600571995,
+      "ci_low": 0.03213637768124797,
+      "estimate": 0.035411524222861035
+     }
+    }
+   },
+   "confidence_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.044749648825019105,
+      "ci_low": 0.03597886703854117,
+      "estimate": 0.04022918311112285
+     },
+     "lost": {
+      "ci_high": 0.012176816389673868,
+      "ci_low": 0.00852819110929118,
+      "estimate": 0.010212244583513316
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05419793604297131,
+      "ci_low": 0.0434933747548239,
+      "estimate": 0.04925565447797295
+     },
+     "lost": {
+      "ci_high": 0.02364560636570758,
+      "ci_low": 0.017865037834504528,
+      "estimate": 0.020917881729120444
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.054415595830991745,
+      "ci_low": 0.042335154816526534,
+      "estimate": 0.048547145272975496
+     },
+     "lost": {
+      "ci_high": 0.035331411257577466,
+      "ci_low": 0.027761512957529676,
+      "estimate": 0.03180760173839427
+     }
+    }
+   },
+   "disagreement_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.0448505110297989,
+      "ci_low": 0.03580092667712472,
+      "estimate": 0.040322761911355406
+     },
+     "lost": {
+      "ci_high": 0.012201632659202117,
+      "ci_low": 0.008360654523360324,
+      "estimate": 0.010065750332560939
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05437977270391129,
+      "ci_low": 0.043846803159217546,
+      "estimate": 0.04951621174162231
+     },
+     "lost": {
+      "ci_high": 0.02360982651505372,
+      "ci_low": 0.01724322417287074,
+      "estimate": 0.020430374363246375
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05493640668144018,
+      "ci_low": 0.04312632287820079,
+      "estimate": 0.04928170487029125
+     },
+     "lost": {
+      "ci_high": 0.035133132832416765,
+      "ci_low": 0.02662443784833922,
+      "estimate": 0.03104400070714845
+     }
+    }
+   },
+   "fixed_weight": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.0476117727852424,
+      "ci_low": 0.03583543579104157,
+      "estimate": 0.04126039579592389
+     },
+     "lost": {
+      "ci_high": 0.013437765985804075,
+      "ci_low": 0.007340697441101272,
+      "estimate": 0.010014641436087044
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.056062861243350456,
+      "ci_low": 0.04652175522212587,
+      "estimate": 0.05128086320456711
+     },
+     "lost": {
+      "ci_high": 0.026208874448466316,
+      "ci_low": 0.01532862199449705,
+      "estimate": 0.019975769875119922
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05647520582599449,
+      "ci_low": 0.04627207840151391,
+      "estimate": 0.051651239140882245
+     },
+     "lost": {
+      "ci_high": 0.03878905001640604,
+      "ci_low": 0.023656030391672786,
+      "estimate": 0.03022641640500671
+     }
+    }
+   },
+   "ncf_share_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.045536078935370934,
+      "ci_low": 0.0369482873302787,
+      "estimate": 0.04124822393883752
+     },
+     "lost": {
+      "ci_high": 0.011720835278741628,
+      "ci_low": 0.008471084182879167,
+      "estimate": 0.009964823314532259
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05586984800726778,
+      "ci_low": 0.0456420911011234,
+      "estimate": 0.051196987492403076
+     },
+     "lost": {
+      "ci_high": 0.022132588114246,
+      "ci_low": 0.017133418393235737,
+      "estimate": 0.019821023059080234
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05722414723097187,
+      "ci_low": 0.04570735204710501,
+      "estimate": 0.05159412760827943
+     },
+     "lost": {
+      "ci_high": 0.03281842829342414,
+      "ci_low": 0.02613312429774002,
+      "estimate": 0.02980889164895772
+     }
+    }
+   },
+   "posterior_entropy_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.045338629561942914,
+      "ci_low": 0.036593690665441284,
+      "estimate": 0.04090985007653234
+     },
+     "lost": {
+      "ci_high": 0.012665614274842788,
+      "ci_low": 0.008933379997532638,
+      "estimate": 0.010640903479566121
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.05435146449690496,
+      "ci_low": 0.043906001676373735,
+      "estimate": 0.04935829905145072
+     },
+     "lost": {
+      "ci_high": 0.024696689015592143,
+      "ci_low": 0.01859839283708112,
+      "estimate": 0.021929344531764552
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.05366168459302148,
+      "ci_low": 0.04220760220657734,
+      "estimate": 0.047887154600066546
+     },
+     "lost": {
+      "ci_high": 0.03692468431656916,
+      "ci_low": 0.02876139357897563,
+      "estimate": 0.03329347260145961
+     }
+    }
+   },
+   "three_measures_fitted": {
+    "1%": {
+     "gained": {
+      "ci_high": 0.04485117828327535,
+      "ci_low": 0.03660655091163808,
+      "estimate": 0.040387102558095245
+     },
+     "lost": {
+      "ci_high": 0.011954799493295906,
+      "ci_low": 0.008525528654602998,
+      "estimate": 0.009896319265706492
+     }
+    },
+    "2%": {
+     "gained": {
+      "ci_high": 0.055315941333157724,
+      "ci_low": 0.0444299488005272,
+      "estimate": 0.05020520622171189
+     },
+     "lost": {
+      "ci_high": 0.022799620196118062,
+      "ci_low": 0.017319421257490485,
+      "estimate": 0.019881979240460146
+     }
+    },
+    "3%": {
+     "gained": {
+      "ci_high": 0.0566632432961053,
+      "ci_low": 0.04460400705067332,
+      "estimate": 0.05104014110998087
+     },
+     "lost": {
+      "ci_high": 0.033686097452233645,
+      "ci_low": 0.026349802197157237,
+      "estimate": 0.02982247124599767
+     }
+    }
+   }
+  }
+ },
+ "seed": 20260726,
+ "shared_recordings": {
+  "divided": {
+   "low": 0.0,
+   "ngram": 0.0
+  },
+  "main": {
+   "low": 0.9316092159971626,
+   "ngram": 0.9874103588177197
+  }
+ },
+ "sign_and_size": {
+  "audit": {
+   "above": 3,
+   "largest_excess": 0.0008343816480555072,
+   "largest_shortfall": 0.00044823423152819467,
+   "mean_distance": 0.000430472378525823,
+   "mean_excess": 0.0002943697158754842,
+   "of": 6
+  },
+  "audit_speller_eeg": {
+   "above": 6,
+   "largest_excess": 0.005089190615204742,
+   "largest_shortfall": 0.0,
+   "mean_distance": 0.003602439287255283,
+   "mean_excess": 0.003602439287255283,
+   "of": 6
+  },
+  "audit_speller_eeg|within": {
+   "above": 6,
+   "largest_excess": 0.004454807629071814,
+   "largest_shortfall": 0.0,
+   "mean_distance": 0.0030627755438498478,
+   "mean_excess": 0.0030627755438498478,
+   "of": 6
+  },
+  "audit|within": {
+   "above": 2,
+   "largest_excess": 0.0003284172702686626,
+   "largest_shortfall": 0.001484060123935687,
+   "mean_distance": 0.0005920137629070616,
+   "mean_excess": 8.659427678062565e-05,
+   "of": 6
+  },
+  "confidence_fitted": {
+   "above": 3,
+   "largest_excess": 0.0018615461411103582,
+   "largest_shortfall": 0.020847111853752247,
+   "mean_distance": 0.007188536882911443,
+   "mean_excess": 0.0005055245961979668,
+   "of": 6
+  },
+  "disagreement_fitted": {
+   "above": 3,
+   "largest_excess": 0.0012054423623133192,
+   "largest_shortfall": 0.016097570767364174,
+   "mean_distance": 0.005391150832667416,
+   "mean_excess": 0.0003088881953275888,
+   "of": 6
+  },
+  "fixed_weight": {
+   "above": 0,
+   "largest_excess": 0.0,
+   "largest_shortfall": 0.019813005332479205,
+   "mean_distance": 0.0064842682197143635,
+   "mean_excess": 0.0,
+   "of": 6
+  },
+  "ncf_share_fitted": {
+   "above": 0,
+   "largest_excess": 0.0,
+   "largest_shortfall": 0.00651733502498433,
+   "mean_distance": 0.0019925708938248543,
+   "mean_excess": 0.0,
+   "of": 6
+  },
+  "posterior_entropy_fitted": {
+   "above": 3,
+   "largest_excess": 0.00322522781946509,
+   "largest_shortfall": 0.022502788989148422,
+   "mean_distance": 0.008246173094289105,
+   "mean_excess": 0.0009647978269705475,
+   "of": 6
+  },
+  "three_measures_fitted": {
+   "above": 0,
+   "largest_excess": 0.0,
+   "largest_shortfall": 0.007377287574068907,
+   "mean_distance": 0.0025941202982293606,
+   "mean_excess": 0.0,
+   "of": 6
+  }
+ },
+ "sign_and_size_main": {
+  "audit": {
+   "above": 6,
+   "largest_excess": 0.001359780304478378,
+   "largest_shortfall": 0.0,
+   "mean_distance": 0.0006930122559756072,
+   "mean_excess": 0.0006930122559756072,
+   "of": 6
+  },
+  "audit_speller_eeg": {
+   "above": 6,
+   "largest_excess": 0.006450973622146847,
+   "largest_shortfall": 0.0,
+   "mean_distance": 0.004089683250544926,
+   "mean_excess": 0.004089683250544926,
+   "of": 6
+  },
+  "confidence_fitted": {
+   "above": 3,
+   "largest_excess": 0.0018076017383942683,
+   "largest_shortfall": 0.0206699548364834,
+   "mean_distance": 0.007052240280332041,
+   "mean_excess": 0.0004896213418380046,
+   "of": 6
+  },
+  "disagreement_fitted": {
+   "above": 3,
+   "largest_excess": 0.0010440007071484507,
+   "largest_shortfall": 0.015816894798335476,
+   "mean_distance": 0.0051577950847842184,
+   "mean_excess": 0.000256687567159294,
+   "of": 6
+  },
+  "fixed_weight": {
+   "above": 2,
+   "largest_excess": 0.0002264164050067123,
+   "largest_shortfall": 0.019529902604258992,
+   "mean_distance": 0.006292967811583615,
+   "mean_excess": 4.017630684895942e-05,
+   "of": 6
+  },
+  "ncf_share_fitted": {
+   "above": 0,
+   "largest_excess": 0.0,
+   "largest_shortfall": 0.005756549278943059,
+   "mean_distance": 0.0016464925531819146,
+   "mean_excess": 0.0,
+   "of": 6
+  },
+  "posterior_entropy_fitted": {
+   "above": 3,
+   "largest_excess": 0.00329347260145961,
+   "largest_shortfall": 0.022329546457181874,
+   "mean_distance": 0.008135480198604716,
+   "mean_excess": 0.0009772867687983806,
+   "of": 6
+  },
+  "three_measures_fitted": {
+   "above": 0,
+   "largest_excess": 0.0,
+   "largest_shortfall": 0.007183292216314651,
+   "mean_distance": 0.0023750739156580946,
+   "mean_excess": 0.0,
+   "of": 6
+  }
+ },
+ "spellers": {
+  "low": 40,
+  "ngram": 180
+ }
+}
