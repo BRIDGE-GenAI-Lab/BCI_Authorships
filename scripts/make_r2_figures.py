@@ -287,7 +287,7 @@ def load_digests() -> dict:
                       ("hidden", "hidden_message_digest.json"), ("ledger", "source_ledger_digest.json"),
                       ("contrasts", "natural_experiments_digest.json"), ("attention", "patient_in_loop_digest.json"),
                       ("kept", "audit_archive_digest.json"), ("typed", "audit_typed_digest.json"), ("rules", "audit_weight_digest.json"),
-                      ("limit", "limit_on_harm_digest.json"), ("same_eeg", "same_eeg_digest.json")):
+                      ("limit", "limit_on_harm_digest.json"), ("same_eeg", "same_eeg_digest.json"), ("sentences", "sentence_repair_digest.json")):
         if (DIGESTS / name).exists():
             digests[key] = _load(name)
     return digests
@@ -1897,6 +1897,7 @@ F6_FURTHER = (("second|2|everyday", "Second, 2 repetitions"), ("second|3|everyda
               ("third|everyday", "Third cohort"))
 F6_WAY = (("eeg_alone", "EEG alone", dict(color=KEY, marker="o")), ("usual_fusion", "Full-weight fusion, letter by letter", dict(color=MUTED, marker="s", mfc="white")),
           ("whole_text", "Whole message decoded at a low weight", dict(color=INK, marker="D")))
+F6_SMALL = ("Small language model, checked by shared bits", dict(mfc=SHARED, mec="white", mew=0.5, ms=5.2, marker="P"))
 WAYS = (("A_to_B", True, -0.14), ("B_to_A", False, 0.14))  # filled: read in split B or the second cohort; open: split A or the third
 
 
@@ -2072,7 +2073,7 @@ def _f6_attention(fig, size, attention, top, height):
         ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
 
 
-def _f6_messages(fig, size, hidden, top, height):
+def _f6_messages(fig, size, hidden, sentences, top, height):
     first = {k: v["outcomes"] for k, v in hidden["first_cohort"]["swlda8"].items() if k in dict(F6_FIRST)}
     first["written"] = hidden["written_text"]["swlda8"]["outcomes"]
     further = {k: hidden["further_cohorts"][k]["outcomes"] for k, _ in F6_FURTHER}
@@ -2084,17 +2085,20 @@ def _f6_messages(fig, size, hidden, top, height):
             for way, _, style in F6_WAY:
                 mark, = ax.plot([value[way]], [row], ls="", ms=4.0, mew=0.7, zorder=3 if way != "usual_fusion" else 2.5, **{"mfc": style["color"], **style})
                 mark.set_gid(f"f6-{name}-{key}-{way}")
+            small = sentences["settings"][key.replace("|everyday", "").replace("|", "_")]["ways"]["checked"]["messages"]["estimate"]
+            ax.plot([small], [row], ls="", zorder=3.5, **F6_SMALL[1])[0].set_gid(f"f6-{name}-{key}-small_model")  # on top: for names, strings and digits it nearly equals the 5-gram
             gain = cells[key]["whole_text"]["messages"]["minus_eeg_alone"]
             ax.text(1.03, row, f"{gain['estimate']:+.1f} ({gain['ci_low']:.1f} to {gain['ci_high']:.1f})", transform=ax.get_yaxis_transform(),
                     fontsize=NOTE_PT, ha="left", va="center", color=INK).set_gid(f"f6-gain-{name}-{key}")
         _rows_axis(ax, [n for _, n in rows], None)
-        ax.set_xlim(-2, 82)
-        ax.set_xticks([0, 20, 40, 60, 80])
+        ax.set_xlim(-3, 103)
+        ax.set_xticks([0, 25, 50, 75, 100])
         ax.set_xlabel("Fully correct messages, %")
         ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
         ax.text(1.03, 1.03, "Whole minus\nEEG alone", transform=ax.transAxes, fontsize=NOTE_PT, ha="left", va="bottom", color=MUTED)
     handles = [Line2D([0], [0], ls="", ms=4.0, mew=0.7, label=label, **{"mfc": style["color"], **style}) for _, label, style in F6_WAY]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1 - (top + height + 0.36) / size[1]), ncol=3, frameon=False, fontsize=NOTE_PT, columnspacing=1.8, handletextpad=0.3)
+    handles.append(Line2D([0], [0], ls="", label=F6_SMALL[0], **F6_SMALL[1]))
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1 - (top + height + 0.36) / size[1]), ncol=4, frameon=False, fontsize=NOTE_PT, columnspacing=1.2, handletextpad=0.2)
     return top + height + 0.36 + 0.20
 
 
@@ -2112,7 +2116,7 @@ def figure6(digests: dict, path) -> None:
         _f6_attention(fig, size, digests["attention"], third, height)
         for x, y, letter in ((0.0, first, "a"), (2.62, first, "b"), (4.20, first, "c"), (0.0, second, "d"), (2.38, second, "e"), (0.0, third, "f"), (0.0, fourth, "g")):
             _letter(fig, size, x, y - 0.14, letter)
-        return _f6_messages(fig, size, digests["hidden"], fourth + 0.12, 0.95)
+        return _f6_messages(fig, size, digests["hidden"], digests["sentences"], fourth + 0.12, 0.95)
 
     save(_fit(build), str(path))
 

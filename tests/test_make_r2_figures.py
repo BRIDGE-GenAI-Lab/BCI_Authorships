@@ -52,7 +52,7 @@ NEEDED = ("decoder_ladder_digest.json", "decoder_validity_digest.json",
           "ncf_early_warning_digest.json", "reconstruction_validity_digest.json",
           "information_account_digest.json", "share_level_digest.json", "share_level_neural_digest.json", "hidden_message_digest.json",
           "evidence_matched_fidelity_digest.json", "archived_choice_digest.json", "audit_archive_digest.json", "audit_typed_digest.json", "audit_weight_digest.json",
-          "limit_on_harm_digest.json")
+          "limit_on_harm_digest.json", "same_eeg_digest.json", "sentence_repair_digest.json")
 
 MM_PER_INCH = 25.4
 SAVE_PAD_IN = 0.08
@@ -2590,6 +2590,20 @@ def test_figure6_draws_the_messages_of_the_digest(figures, digests):
     for key, _ in r2.F6_FURTHER:
         for way, _, _ in r2.F6_WAY:
             assert _one(fig, f"f6-further-{key}-{way}").get_xdata()[0] == pytest.approx(digests["hidden"]["further_cohorts"][key]["outcomes"][way]["messages"]["estimate"])
+
+
+def test_figure6_draws_the_small_model_with_its_check_in_every_row(figures, digests):
+    fig, settings = figures["Figure6"], digests["sentences"]["settings"]
+    for panel, rows in (("first", r2.F6_FIRST), ("further", r2.F6_FURTHER)):
+        for key, _ in rows:
+            name = {"third|everyday": "third"}.get(key, key.replace("second|", "second_").replace("|everyday", ""))
+            mark = _one(fig, f"f6-{panel}-{key}-small_model")
+            assert mark.get_xdata()[0] == pytest.approx(settings[name]["ways"]["checked"]["messages"]["estimate"]), key
+            low, high = mark.axes.get_xlim()
+            assert low < mark.get_xdata()[0] < high and mark.get_ydata()[0] == [k for k, _ in rows].index(key)
+            others = [_one(fig, f"f6-{panel}-{key}-{way}") for way, _, _ in r2.F6_WAY]  # names, strings and digits: nearly the 5-gram's value, so the mark must lie on top, set off by a white edge
+            assert mark.get_zorder() > max(m.get_zorder() for m in others) and matplotlib.colors.to_hex(mark.get_markeredgecolor()) == "#ffffff" and mark.get_markeredgewidth() > 0, key
+    assert any("checked by shared bits" in t.get_text() for t in _visible_texts(fig))
 
 
 def test_figure6_axis_labels_carry_their_units(figures):
