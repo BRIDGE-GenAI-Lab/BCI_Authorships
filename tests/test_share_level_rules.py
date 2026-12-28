@@ -102,3 +102,14 @@ def test_the_weight_of_one_speller_is_named_by_the_half_that_uses_it():
     for rule in mean:
         assert np.exp(np.mean([np.log(w[rule][h]) for w in each for h in "AB"])) == pytest.approx(mean[rule])
     assert each[0]["fixed_weight"]["B"] > each[0]["fixed_weight"]["A"]      # half B uses what half A learned, from the weaker language model
+
+
+def test_the_three_measures_with_ncf_are_set_against_the_three_without():
+    kept, rules = ("sd", "worst", "gain", "mean", "sd_of_right", "distance"), ("ncf_share", "ncf_share_fitted", "fixed_weight", "three_measures_fitted", "four_measures_fitted")
+    all_at = lambda x: [{k: x for k in kept} for _ in script.AIMS]  # noqa: E731
+    table = lambda d: {r: all_at(v + w * d) for r, v, w in zip(rules, (0.01, 0.02, 0.04, 0.03, 0.05), (0, 0, 0, 1, 3))}  # noqa: E731
+    out = script.with_intervals(table(0), [table(d) for d in np.linspace(-0.01, 0.01, 201)])
+    for k in kept:
+        e = out["four_measures_fitted"]["2%"][f"{k}_minus_three_measures"]
+        assert [e[x] for x in ("estimate", "ci_low", "ci_high")] == pytest.approx([0.02, 0.001, 0.039])  # paired within each draw
+    assert not [k for r in rules[:4] for k in out[r]["2%"] if "three_measures" in k]

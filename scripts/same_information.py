@@ -12,6 +12,7 @@ Spellers, posteriors, temperatures and curves are those of ``information_account
 for every interval; temperatures are kept. Intervals of a mean error come from a jackknife over the participants of both
 halves (``audit_archive.py``), those of the 95th percentile and of the largest error from participants drawn again. Drawing
 participants again adds noise to the fraction by ablation, so the latter reach further above an error than below it.
+``mean_minus_ncf`` is the mean error of a reading minus that of NCF, from the same jackknife.
 """
 from __future__ import annotations
 
@@ -76,8 +77,11 @@ def with_intervals(source, target, replicates):
         found = errors(resampled(source, learned), resampled(target, drawn))
         draws.append([[spread(found[k])[s] for s in ("p95", "largest")] for k in point])
     draws = np.array(draws)
-    return {k: {"mean": jackknife(point[k]["mean"], {g: [one[k] for one in v] for g, v in left_out.items()}, least=0.0),
-                **{s: interval(point[k][s], draws[:, i, j]) for j, s in enumerate(("p95", "largest"))}} for i, k in enumerate(point)}
+    out = {k: {"mean": jackknife(point[k]["mean"], {g: [one[k] for one in v] for g, v in left_out.items()}, least=0.0),
+               **{s: interval(point[k][s], draws[:, i, j]) for j, s in enumerate(("p95", "largest"))}} for i, k in enumerate(point)}
+    for k in point.keys() - {"read_directly"}:
+        out[k]["mean_minus_ncf"] = jackknife(point[k]["mean"] - point["read_directly"]["mean"], {g: [one[k] - one["read_directly"] for one in v] for g, v in left_out.items()})
+    return out
 
 
 def main(argv=None):

@@ -171,10 +171,12 @@ def losses(pairs, aim=0.02):
 
 
 def with_intervals(point, draws, kept=("sd", "worst", "gain", "mean", "sd_of_right", "distance")):
-    """Each value and its differences from one level of the NCF share and from the curve that reads it, with intervals. The
-    spread and the largest loss grow with every resampling, so their intervals are given for the differences only."""
+    """Each value and its differences from one level of the NCF share and from the curve that reads it, with intervals; for
+    the curve from the three simpler measures and NCF also its differences from the same curve without NCF. The spread and
+    the largest loss grow with every resampling, so their intervals are given for the differences only."""
     out = {}
     for rule, by_aim in point.items():
+        bases = {"ncf": "ncf_share", "ncf_curve": "ncf_share_fitted", **({"three_measures": "three_measures_fitted"} if rule == "four_measures_fitted" else {})}
         out[rule] = {}
         for a, aim in enumerate(AIMS):
             entry = {k: float(v) for k, v in by_aim[a].items()}
@@ -182,7 +184,7 @@ def with_intervals(point, draws, kept=("sd", "worst", "gain", "mean", "sd_of_rig
                 x = np.array([d[rule][a][k] for d in draws])
                 if k in ("gain", "mean"):
                     entry[k] = interval(by_aim[a][k], x)
-                for label, base in (("ncf", "ncf_share"), ("ncf_curve", "ncf_share_fitted")):
+                for label, base in bases.items():
                     if rule != base:
                         entry[f"{k}_minus_{label}"] = interval(by_aim[a][k] - point[base][a][k], x - np.array([d[base][a][k] for d in draws]))
             out[rule][f"{round(100 * aim)}%"] = entry

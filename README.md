@@ -66,6 +66,7 @@ Run from the repository root. Each script's module docstring describes its input
 | NCF beside simpler measures | `measure_comparison.py`, `ncf_measurement.py`, `ncf_identifiability.py`, `ncf_counterfactual.py`, `ncf_intervention.py`, `ncf_robustness_tempered.py`, `ncf_headlines.py`, `strict_measure_comparison.py`, `strict_ncf_intervention.py` |
 | Source ledger | `source_ledger.py`, `natural_experiments.py`, `information_account.py`, `probability_floor.py` |
 | Which spellers lose the most letters when the context is wrong | `later_losses.py` |
+| Which of several about equally accurate configurations to choose | `configuration_choice.py` |
 | NCF in letters: forecast of corrected and overturned letters | `audit_archive.py`, `audit_typed.py`, `ncf_in_letters.py`, `audit_weight.py`, `same_eeg.py`, `regression_forms.py`, `limit_on_harm.py` (in this order) |
 | Checks of the weight that the forecast sets: the first weight that reaches the accepted loss or the last within it, the exact weight, and recordings divided between setting and counting | `weight_choice.py`, `split_recordings.py` |
 | Calibration from the setup of a session | `calibration_phase.py`, `ordinary_text.py`, `calibration_sources.py` |
