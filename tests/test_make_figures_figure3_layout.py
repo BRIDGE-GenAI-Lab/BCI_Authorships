@@ -449,7 +449,7 @@ def test_the_primary_prior_is_among_the_markers_both_panels_draw(digest):
     for letter in ("a", "b"):
         markers, _, _ = _panel(digest, letter)
         # The calibrated ladder has 24 priors (the uniform null has no calibrated basis;
-        # Table 2's note), and both panels now draw every one of them.
+        # Table S72's note), and both panels now draw every one of them.
         assert len(markers) >= 24
 
 

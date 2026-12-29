@@ -128,7 +128,7 @@ def test_cross_family_scale_check_excludes_zero_parameter_priors_from_the_correl
 
 
 def test_cross_family_scale_check_prior_capture_and_accuracy_gained_match_independent_computation():
-    """eTable 9 reports prior capture and accuracy-gained correlations alongside ncf and
+    """Table S9 reports prior capture and accuracy-gained correlations alongside ncf and
     phantom agreement; cross-check the digest values against a correlation computed
     directly from the fixture rather than through the function under test.
     """

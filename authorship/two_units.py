@@ -1,4 +1,4 @@
-"""NCF in two units (Proposition 5, Note S1.47).
+"""NCF in two units (Proposition 4, Note S1.47).
 
 Score the output of a speller, the choice of the EEG alone and the choice of the language model alone. What the output gains over the
 language model alone is the neural contribution, what it gains over the EEG alone is the model's, and NCF is the neural

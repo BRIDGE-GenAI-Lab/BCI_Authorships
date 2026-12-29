@@ -1,4 +1,4 @@
-"""How often each stopping rule emits a character when the EEG carries no attention signal (Table S64, Note S1.38).
+"""How often each stopping rule emits a character when the EEG carries no attention signal (Table S70, Note S1.38).
 
 SWLDA, static-collection selections, calibrated paths and priors of the dynamic-stopping analysis. Each selection is
 replayed twice under the same rule and prior: with its recorded evidence (attention) and with evidence built from

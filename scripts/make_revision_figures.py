@@ -131,7 +131,7 @@ def figure1_panel_d_rows(stats_digest: dict, revision_digest: dict,
     # name wraps at its bracket so that both rows are two bold lines.
     reference_label = f"{r2.DECODER_NAME['logistic']}\n(decoder in Figures 2 to 4)"
     reconstruction_label = r2.DECODER_NAME[headline].replace(" (", "\n(", 1)
-    range_label = "21 neural language models, median (min to max)"
+    range_label = f"{r2.DECODER_NAME['logistic']}, median of 21 neural language models"  # the range is printed at its right
 
     rows: list[dict] = []
     for measure, complement, headline_block in (

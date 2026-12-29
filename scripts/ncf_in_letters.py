@@ -1,4 +1,4 @@
-"""NCF in bits and in letters (Proposition 5, Note S1.47): what is read without targets, against what ablation counts with them.
+"""NCF in bits and in letters (Proposition 4, Note S1.47): what is read without targets, against what ablation counts with them.
 
 All numbers come from one formula (``authorship.two_units.parts``). The output, the EEG alone and the language model alone are scored, in bits or in letters;
 what the output gains over the language model alone is the neural part, what it gains over the EEG alone is the model's part. Every symbol

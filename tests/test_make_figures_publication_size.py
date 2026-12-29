@@ -275,7 +275,7 @@ def test_panel_d_draws_the_two_decoder_rows_at_equal_weight(figure1_live):
     colour, dot, interval and printed value: neither is the one the panel leads with."""
     ax = figure1_live.axes[0]
     d_axis = _panel_d_axes(figure1_live)
-    logistic = [t for t in ax.texts if t.get_text().startswith("Logistic")]
+    logistic = [t for t in ax.texts if t.get_text().startswith("Logistic\n")]  # the range over 21 models names the same decoder in small grey type
     rebuilt = [t for t in ax.texts if t.get_text().startswith("SWLDA")]
     assert len(logistic) == len(rebuilt) == 2
     for one, other in zip(logistic, rebuilt):

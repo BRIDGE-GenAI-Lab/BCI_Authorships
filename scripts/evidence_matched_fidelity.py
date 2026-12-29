@@ -1,4 +1,4 @@
-"""Prior influence in high- and low-agreement sessions at equal neural evidence (Table S63, Figure S13, Note S1.37).
+"""Prior influence in high- and low-agreement sessions at equal neural evidence (Table S63, Figure S8, Note S1.37).
 
 Static-collection selections only. A session's agreement is the share of its archived online choices that the
 full-length SWLDA posterior reproduces (all conditions, as in Table S55); it is never recomputed on shortened

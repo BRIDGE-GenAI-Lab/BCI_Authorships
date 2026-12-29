@@ -13,7 +13,7 @@ Two ways to be misled:
 Groups to choose from, by the accuracy of the output in the choosing half:
   eeg_fixed      same decoder and amount of EEG: from each configuration up to one point more accurate, at least two; every EEG setting counts the same;
   best_group     same, but only the group that reaches from the most accurate configuration one point down; settings that leave no choice are left out;
-  nothing_fixed  (another context only) the bands of Table S83, at least ten configurations; every group counts the same.
+  nothing_fixed  (another context only) the bands of Table S75, at least ten configurations; every group counts the same.
 
 Rules, lowest value first, ties share the choice: ``random``; ``most_accurate``; ``least_accurate``; ``disagreement``; ``neural_confidence`` (highest);
 ``posterior_entropy``; ``three_measures``, the loss that a regression on these three and their squares predicts, learned from the losses counted in the choosing half;

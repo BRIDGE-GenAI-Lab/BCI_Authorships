@@ -649,7 +649,7 @@ def test_both_projections_of_the_reference_prior(tmp_path):
     reference = "Qwen/Qwen2.5-32B"
     first = {"prior": reference, "checkpoint_revision": "r", "device": "mps", "dtype": "float16"}
     word_boundary = dict(first, word_boundary_aware=True)
-    # the block keys Figure 7 reads
+    # the block keys of the digest
     assert cf.digest_key(reference, "word_boundary") == reference
     assert cf.digest_key(reference, "first_character") == "Qwen/Qwen2.5-32B (first-character)"
     assert cf.digest_key(cf.NGRAM_PRIOR, None) == cf.NGRAM_PRIOR

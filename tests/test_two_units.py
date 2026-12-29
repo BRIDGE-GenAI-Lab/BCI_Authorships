@@ -1,4 +1,4 @@
-"""NCF in two units (Proposition 5): one formula gives pooled NCF, the forecast of corrected minus overturned letters, and ablation."""
+"""NCF in two units (Proposition 4): one formula gives pooled NCF, the forecast of corrected minus overturned letters, and ablation."""
 import sys
 from pathlib import Path
 

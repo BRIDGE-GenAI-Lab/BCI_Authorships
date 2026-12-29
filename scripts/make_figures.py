@@ -144,7 +144,7 @@ FAMILY_LABEL = {
     "recurrentgemma": "RecurrentGemma",
 }
 # Base versus instruction-tuned status for the 21 neural priors, the fill encoding in Figure 3.
-# SOURCE: eTable 19, the full prior-ladder inventory, whose Type column carries this
+# SOURCE: Table S19, the full prior-ladder inventory, whose Type column carries this
 # classification per prior (14 of the 21 neural priors are base models and 7 are
 # instruction-tuned). If the ladder changes, this set has to change with it.
 INSTRUCTION_TUNED = frozenset({
@@ -157,7 +157,7 @@ INSTRUCTION_TUNED = frozenset({
     "openai/gpt-oss-20b",
 })
 # What the archive's short condition codes mean, for eFigure 2's axis.
-# SOURCE: eTable 8, the per-condition table, whose Condition column carries exactly these
+# SOURCE: Table S8, the per-condition table, whose Condition column carries exactly these
 # names.
 CONDITION_LABEL = {
     "Static": "Static",
@@ -169,7 +169,7 @@ CONDITION_LABEL = {
     "Dyn": "Dynamic stopping",
     "Dry": "Dry electrodes",
 }
-# The four source studies, in the order eTable 7 lists them.
+# The four source studies, in the order Table S7 lists them.
 STUDY_LABEL = {
     "StudyB": "Study B",
     "StudyF": "Study F",
@@ -304,7 +304,7 @@ def prior_share_ecdf(share):
     cannot drift apart in how it is derived. They deliberately differ in what they derive it
     from: Figure 1's inset takes the calibrated per-selection shares from
     calibrated_primary_selections(), the principal (calibrated) basis, while eFigure 3 takes
-    the raw, uncalibrated shares in attribution.parquet, the basis eTable 14 and the whole
+    the raw, uncalibrated shares in attribution.parquet, the basis Table S14 and the whole
     secondary and sensitivity family are computed on. Each figure says which basis it used.
     """
     share = np.sort(np.asarray(share, dtype=float))
@@ -1176,7 +1176,7 @@ def figure2(digest, attribution):
 
     Every quantity drawn here is on the calibrated-fusion basis of Figure 1's co-primary
     estimates, the basis the Results lead with. The raw estimates are the labeled
-    sensitivity comparison, in eTable 2, eTable 3, and eTable 5.
+    sensitivity comparison, in Table S2, Table S3, and Table S5.
     """
     secondary = digest["secondary"]
     calibrated = secondary["calibrated"]
@@ -1354,7 +1354,7 @@ def figure2(digest, attribution):
     # "adjusted P" and leaving the others bare would put two kinds of P side by side in one
     # panel with nothing on the figure to separate them. Adjusting is also a property of a
     # family whose fifth member (target type) is not drawn here at all, which makes an inline
-    # "adjusted P" read as if the correction covered what the reader can see. The adjusted values are in the Results and eTable 30; none of them changes a
+    # "adjusted P" read as if the correction covered what the reader can see. The adjusted values are in the Results and Table S30; none of them changes a
     # conclusion (every P in this figure is below .002 on either treatment).
     position_or = models["phantom_by_position"]["terms"]["position_in_phrase"]
     # Same reasoning as panel b's NCF annotation below: the number must come from the model
@@ -1589,12 +1589,12 @@ def _figure3_rows(digest):
     """One record per prior in the calibrated ladder, carrying everything both panels plot.
 
     Every value is read from output/stats_digest.json on the held-out, per-source calibrated
-    basis (Table 2's primary basis): participant-weighted phantom agreement and prior capture
+    basis (Table S72's primary basis): participant-weighted phantom agreement and prior capture
     with their bootstrap intervals, the accuracy gained by adding the prior as fused minus
     neural-only accuracy in percentage points, and each prior's own next-character prediction
     quality (mean negative log-likelihood of the intended character, and mean entropy) - a
     property of the language model itself, not of how it fuses with the neural decoder. The
-    uniform null has no calibrated basis (Table 2's note: there is no shape for a temperature to
+    uniform null has no calibrated basis (Table S72's note: there is no shape for a temperature to
     correct on a prior that carries no information) and so is absent from prior_ladder_calibrated
     and from these rows; _raw_ladder_rows below is where it appears.
     """
@@ -1733,7 +1733,7 @@ def _prior_marker(row):
     the character 5-grams and the square is the uniform null, neither of which has a tuning
     status to show. Colour stays free for architecture family throughout.
 
-    Family colour decodes only against Table 2 and eTable 19 (there is no in-panel key), and
+    Family colour decodes only against Table S72 and Table S19 (there is no in-panel key), and
     the architecture-family permutation test found no between-family variance above its null,
     so the encoding names a grouping with no demonstrated effect; that is an argument for a
     single ink. At the 183 mm the journal prints, though, a single-ink version of panel a's
@@ -2188,7 +2188,7 @@ def _figure3_panel_a(ax, rows, digest):
     """Phantom agreement against next-character prediction quality, one point per prior.
 
     Every prior in the calibrated ladder - the 21 neural language models and the 3 character
-    5-grams alike - has a next-character NLL (eTable 25), unlike the parameter-count axis
+    5-grams alike - has a next-character NLL (Table S25), unlike the parameter-count axis
     _parameter_count_phantom_scatter plots, which the 3 character 5-grams and the uniform null
     have no position on at all. Nothing here needs a gutter: every row draws at its own
     measured x.
@@ -2275,10 +2275,10 @@ def _figure3_panel_a(ax, rows, digest):
                 ((right, top), (left, top)), ((left, top), (left, bottom))]
 
     # Descriptive, not the equivalence test _parameter_count_phantom_scatter
-    # reports (eTable 18 is parameter-count-specific): restricted to the 21 neural priors so that
+    # reports (Table S18 is parameter-count-specific): restricted to the 21 neural priors so that
     # the correlation measures predictive quality within one model class rather than partly
     # measuring the gap between classes. The 5-grams have the same well-defined NLL and are
-    # plotted on this axis; only eTable 25's correlation leaves them out. That reason is
+    # plotted on this axis; only Table S25's correlation leaves them out. That reason is
     # stated in the caption rather than repeated here, because a box long enough to explain it
     # would right-align into the best 5-gram's own label: at this panel's width, ha="right"
     # only fixes the box's right edge, and its longest line would reach most of the way back
@@ -2450,7 +2450,7 @@ def _figure3_panel_b(ax, rows, digest):
         segments.append(((far["capture"], near["gain"]), (far["capture"], far["gain"])))
 
     # Backs this panel's title: the paired participant-cluster bootstrap comparing each side's
-    # own best performer on calibrated accuracy (eMethods; digest key
+    # own best performer on calibrated accuracy (digest key
     # character_model_vs_llm_accuracy), restricted to the two models the ladder actually
     # produced rather than to any fixed pair.
     gap = digest["sensitivity"]["character_model_vs_llm_accuracy"]
@@ -2518,8 +2518,8 @@ def figure3(digest):
     costs (b).
 
     Both panels are scatter plots on the axes the questions are about. Panel a uses
-    next-character NLL, which predicts phantom agreement (eTable 25), rather than parameter
-    count, which model scale did not predict (eTable 9, eTable 23; that axis is drawn in
+    next-character NLL, which predicts phantom agreement (Table S25), rather than parameter
+    count, which model scale did not predict (Table S9, Table S23; that axis is drawn in
     eFigure 4 by _parameter_count_phantom_scatter above).
     """
     rows = _figure3_rows(digest)
@@ -2614,7 +2614,7 @@ def _rank_label(rank, short=False):
 
     ``neural_rank_of_target`` counts the symbols with strictly greater neural probability, so 1
     is the neural posterior's runner-up and 0 means the intended character was tied with its own
-    top symbol and lost only the deterministic tie-break. eTable 11 and eTable 26 name the
+    top symbol and lost only the deterministic tie-break. Table S11 and Table S26 name the
     categories the same way; panel b's category labels and panel d's profile headers both come
     from here so they cannot drift apart.
     """
@@ -2652,9 +2652,9 @@ def _calibrated_phantom_frame():
 def _phantom_cases(calibrated_frame):
     """The phantom-agreement selections of the primary analysis, one row each.
 
-    Panels a to c are the per-selection distributions behind eTable 26's summary, so this is the
+    Panels a to c are the per-selection distributions behind Table S26's summary, so this is the
     same subset that table is computed on: calibrated fusion at the primary prior
-    (eTable 11 reports the raw, uncalibrated fusion as the sensitivity comparison), every selection where the fused posterior emitted the intended
+    (Table S11 reports the raw, uncalibrated fusion as the sensitivity comparison), every selection where the fused posterior emitted the intended
     character and the neural posterior alone would not have.
     """
     return calibrated_frame[calibrated_frame["phantom_agreement"].astype(bool)].copy()
@@ -2685,11 +2685,11 @@ def _check_against_digest(cases, digest):
             raise RuntimeError(
                 f"Figure 4 computed {key} = {value!r} from the calibrated frame but "
                 f"output/stats_digest.json reports {stored[key]!r}. The figure must draw the "
-                "distribution eTable 26 summarises; re-run scripts/run_stats.py before "
+                "distribution Table S26 summarises; re-run scripts/run_stats.py before "
                 "re-rendering."
             )
     # The digest's rank breakdown counts only ranks 1, 2 and 3-or-worse, so it omits the cases
-    # tied at the top; eTable 26 states that omission and gives the three shares out of the
+    # tied at the top; Table S26 states that omission and gives the three shares out of the
     # non-tied cases. Panel b draws all four categories, so only the three are checked here.
     for key, rank in (("1", 1), ("2", 2), ("3_or_worse", 3)):
         drawn_count = int((ranks >= 3).sum() if rank == 3 else (ranks == rank).sum())
@@ -3349,7 +3349,7 @@ EFIGURE2_XLIM = (-0.55, 13.3)
 def _efigure2_cells(digest):
     """One record per study and condition that actually occurs, with its interval, on the
     calibrated-fusion basis (Methods) -- the same basis as Figure 1's co-primary estimates
-    and of Table 2 (eTable 8 reports the raw, uncalibrated fusion).
+    and of Table S72 (Table S8 reports the raw, uncalibrated fusion).
 
     Conditions are nested in studies in this archive: each source study ran its own set, so
     most study-by-condition combinations do not exist and a study-by-condition matrix is
@@ -3392,7 +3392,7 @@ def _efigure2_cells(digest):
 def efigure2(digest, attribution):
     """Phantom agreement by source study and stimulation condition, as a faceted dot plot, on
     the calibrated-fusion basis (Methods) -- the same basis as Figure 1's co-primary estimates
-    and of Table 2 (eTable 8 reports the raw, uncalibrated fusion as a sensitivity
+    and of Table S72 (Table S8 reports the raw, uncalibrated fusion as a sensitivity
     comparison).
 
     One facet per source study, one row per condition that study ran, point area increasing
@@ -3663,8 +3663,8 @@ def efigure3(digest, attribution):
 def efigure4(digest, attribution):
     """Phantom agreement against parameter count on the raw, uncalibrated ladder.
 
-    Figure 3 panel a plots each prior's next-character NLL (eTable 25) instead, because
-    parameter count does not predict phantom agreement on either basis (eTable 9 raw, eTable 23
+    Figure 3 panel a plots each prior's next-character NLL (Table S25) instead, because
+    parameter count does not predict phantom agreement on either basis (Table S9 raw, Table S23
     calibrated). The parameter-count scatter is kept here as its own supplementary figure,
     drawn by _parameter_count_phantom_scatter.
 

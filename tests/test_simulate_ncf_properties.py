@@ -1,4 +1,4 @@
-"""Regression test for the NCF construct-validity simulation (eTable 12)."""
+"""Regression test for the NCF construct-validity simulation (Table S12)."""
 
 import json
 import sys

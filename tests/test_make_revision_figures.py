@@ -353,3 +353,10 @@ def test_panel_d_row_labels_use_the_plain_decoder_names():
     assert labels[1].replace("\n", " ") == r2.DECODER_NAME["swlda8"]
     assert labels[1].replace("\n", " ") == "SWLDA 8 channels (online classifier rebuilt)"
     assert len(labels[0].split("\n")) == len(labels[1].split("\n")) == 2
+
+
+def test_panel_d_names_the_decoder_of_the_range_over_language_models():
+    """The third row is a median over 21 language models, all with the logistic decoder: the label says so, on one line that ends before the axis."""
+    rows = figure1_panel_d_rows(_stats(), _revision(), _ladder())
+    ranges = [r["label"] for r in rows if r["kind"] == "range"]
+    assert ranges == [f"{r2.DECODER_NAME['logistic']}, median of 21 neural language models"] * 2

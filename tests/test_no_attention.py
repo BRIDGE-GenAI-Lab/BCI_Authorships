@@ -1,4 +1,4 @@
-"""Flash evidence without attention and the silent cap (Table S64)."""
+"""Flash evidence without attention and the silent cap (Table S70)."""
 import sys
 from pathlib import Path
 

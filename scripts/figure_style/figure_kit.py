@@ -11,7 +11,6 @@ INK = "#1A1A1A"  # axes, text, main data
 KEY = "#2C5FAA"  # the one accent
 ERROR = "#C0392B"  # errors and the worse outcome only
 CONTEXT = "#9AA0A6"  # secondary data
-ACCENT2 = "#1B7340"  # a second accent
 ACCENT3 = "#C65102"  # a further accent
 MUTED = "#6B7280"  # notes and reference lines
 

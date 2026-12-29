@@ -5,7 +5,7 @@ repetitions of row and column flashes, eight electrodes, licence CC BY-NC-ND 4.0
 trained on six of a person's seven words and scores the seventh. Stored: cumulative evidence for the six rows and six
 columns after every repetition.
 
-Third cohort: OpenNeuro ds007720 (BCI-FIT, Peters et al., version 1.0.1), five people with ALS, dry electrodes, copy
+Third cohort: OpenNeuro ds007720 (BCI-FIT, Peters et al., version 1.0.0; 1.0.1 holds the same recordings), five people with ALS, dry electrodes, copy
 spelling with single characters over several visits, licence CC0. The same discriminant is trained on the person's own
 calibration recordings of the same visit, or the latest earlier one, and scores the copy-spelling runs. Stored: evidence for the 28
 keys at every selection with one identifiable target.

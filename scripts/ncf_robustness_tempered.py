@@ -82,7 +82,7 @@ DEFINITIONS = {
                   "reference, concentration of summed prior share in the top 10% of selections and Gini on values "
                   "clipped to [0, 1] (n_below_0 and n_above_1 count the clipped values), participant-weighted mean",
     "untempered_rows": "measure_comparison_digest robustness (logistic) and headline_block.robustness (swlda8) read "
-                      "every variant at beta != 1 against n itself (untempered); they are unchanged",
+                       "every variant at beta != 1 against n itself (untempered); they are unchanged",
 }
 
 

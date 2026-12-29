@@ -444,7 +444,7 @@ PHANTOM_VC_GROUPS = {
 
 
 def six_char_words_only_position_effect(frame: pd.DataFrame) -> dict:
-    """The eTable 2 position-in-word effect restricted to 6-character words only.
+    """The Table S2 position-in-word effect restricted to 6-character words only.
 
     With variable-length words, "later position" is confounded with "closer to the end
     of a shorter word", so a position gradient could partly reflect word length rather
@@ -452,7 +452,7 @@ def six_char_words_only_position_effect(frame: pd.DataFrame) -> dict:
     reaches every one of the six positions (the corpus maximum), holds length fixed
     while position still varies from 1 to 6. Reuses the identical fitting call
     ("ncf ~ position_in_phrase" via fit_mixed_continuous) already used for the
-    unrestricted eTable 2 model rather than a separately shaped fit.
+    unrestricted Table S2 model rather than a separately shaped fit.
     """
     subset = frame[frame["phrase_length"] == 6]
     fit = fit_mixed_continuous(subset, "ncf ~ position_in_phrase")
@@ -468,7 +468,7 @@ def _composite_session_key(frame: pd.DataFrame) -> pd.Series:
     archive), so two different participants' first sessions would otherwise be silently
     pooled as if they were the same session. Combining it with the participant identifier
     recovers one distinct key per real recording session, matching the 115 sessions
-    reported in eTable 1. Factored out from word_and_session_adjusted_position_effect so
+    reported in Table S1. Factored out from word_and_session_adjusted_position_effect so
     this specific fix is directly unit-testable rather than only observable indirectly
     through a downstream model fit.
     """
@@ -476,9 +476,9 @@ def _composite_session_key(frame: pd.DataFrame) -> pd.Series:
 
 
 def word_and_session_adjusted_position_effect(frame: pd.DataFrame) -> dict:
-    """The eTable 2 position-in-word effect adjusted for word identity and session.
+    """The Table S2 position-in-word effect adjusted for word identity and session.
 
-    The eTable 2 model carries only a participant random intercept, so it cannot rule out
+    The Table S2 model carries only a participant random intercept, so it cannot rule out
     two confounds: the same word recurring across the corpus (word identity), and
     clustering within a recording session. Both are added here as CROSSED random-effect
     structure, alongside participant, via fit_mixed_continuous's `vc_groups` mechanism, with
@@ -1084,8 +1084,8 @@ def permuted_context_frame(
 
 def _mean_ncf_phantom_agreement(frame: pd.DataFrame) -> tuple[float, float]:
     """Unweighted mean NCF and phantom agreement across one frame's rows, matching the
-    convention used for the other formalism/sensitivity comparisons (eTable 13, eTable
-    14). Shared by negative_control_attribution's per-permutation loop and by the caller
+    convention used for the other formalism/sensitivity comparisons (Table S13, Table
+    S14). Shared by negative_control_attribution's per-permutation loop and by the caller
     computing the real, unpermuted comparison value.
     """
     ncf_values, phantom_values = [], []
@@ -1276,10 +1276,10 @@ def emitted_context_summary(frame: pd.DataFrame) -> dict[str, float]:
     """Mean NCF and phantom agreement under the closed-loop emitted-context primary-prior
     attribution (scripts/build_attribution_emitted_context.py, run on a GPU cluster). Reports unweighted
     means, in the same shape as negative_control_attribution() so the intended- and
-    emitted-context sides of eTable 16 are directly comparable, plus participant-clustered
+    emitted-context sides of Table S16 are directly comparable, plus participant-clustered
     bootstrap CIs and participant-weighted means. Also reports how often the emitted context actually diverged from the
     archive's intended context (a wrong earlier emission in the same phrase), the statistic
-    reported in eMethods S1.14 and eTable 16.
+    reported in Note S1.14 and Table S16.
     """
     diverged = int((frame["emitted_context"] != frame["context_prefix"]).sum())
     ncf_result = cluster_bootstrap(frame, lambda data: participant_mean(data, "ncf"))
@@ -1402,7 +1402,7 @@ def emitted_context_paired_calibrated_comparison(
 def excluding_dynamic_stopping(primary: pd.DataFrame, condition: str) -> dict[str, object]:
     """Co-primary estimates with "Dynamic stopping with bigram model" removed.
 
-    That condition is documented (eTable 8) as having run a bigram language-model prior
+    That condition is documented (Table S8) as having run a bigram language-model prior
     online during the original session, so its retrospective attribution could be circular: the
     live decision was already language-informed before this study's own prior was ever
     applied. Plain "Dynamic stopping" also halts a trial early, but on the neural classifier's
